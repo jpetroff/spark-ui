@@ -17,7 +17,7 @@ import { isEditableElement } from "@spark/shared/common/zag/dom-query/index.ts";
 import { isOpeningInNewTab } from "@spark/shared/common/zag/dom-query/index.ts";
 import { observeAttributes } from "@spark/shared/common/zag/dom-query/index.ts";
 import { raf } from "@spark/shared/common/zag/dom-query/index.ts";
-import { scrollIntoView } from "@spark/shared/common/zag/dom-query/index.ts";
+import { scrollToNearest } from "@spark/shared/common/zag/dom-query/index.ts";
 import { getInteractionModality } from "@spark/shared/common/zag/focus-visible/index.ts";
 import { setInteractionModality } from "@spark/shared/common/zag/focus-visible/index.ts";
 import { trackFocusVisible } from "@spark/shared/common/zag/focus-visible/index.ts";
@@ -143,10 +143,12 @@ export const machine = createMachine<MenuSchema>({
       typeaheadState: { ...getByTypeahead.defaultOptions },
       positioningOverride: {},
       focusMenuFrame: AnimationFrame.create(),
+      returnFocusFrame: AnimationFrame.create(),
+      returnFocusEl: null,
     }
   },
 
-  exit: ["cancelFocusMenu"],
+  exit: ["cancelFocusMenu", "cancelReturnFocus"],
 
   computed: {
     isRtl: ({ prop }) => prop("dir") === "rtl",
@@ -213,16 +215,16 @@ export const machine = createMachine<MenuSchema>({
         OPEN: openTransitions,
         CONTEXT_MENU_START: {
           target: "opening:contextmenu",
-          actions: ["setAnchorPoint", "setTriggerValue"],
+          actions: ["setAnchorPoint", "setReturnFocusEl", "setTriggerValue"],
         },
         CONTEXT_MENU: [
           {
             guard: "isOpenControlled",
-            actions: ["setAnchorPoint", "setTriggerValue", "invokeOnOpen"],
+            actions: ["setAnchorPoint", "setReturnFocusEl", "setTriggerValue", "invokeOnOpen"],
           },
           {
             target: "open",
-            actions: ["setAnchorPoint", "setTriggerValue", "invokeOnOpen"],
+            actions: ["setAnchorPoint", "setReturnFocusEl", "setTriggerValue", "invokeOnOpen"],
           },
         ],
         TRIGGER_CLICK: [
@@ -351,7 +353,8 @@ export const machine = createMachine<MenuSchema>({
 
     closed: {
       tags: ["closed"],
-      entry: ["clearHighlightedItem", "unlockParentOnClose", "clearAnchorPoint"],
+      entry: ["clearHighlightedItem", "unlockParentOnClose", "clearAnchorPoint", "clearReturnFocusEl"],
+      exit: ["cancelReturnFocus"],
       on: {
         OPEN: openTransitions,
         "CONTROLLED.OPEN": [
@@ -371,16 +374,16 @@ export const machine = createMachine<MenuSchema>({
         ],
         CONTEXT_MENU_START: {
           target: "opening:contextmenu",
-          actions: ["setAnchorPoint", "setTriggerValue"],
+          actions: ["setAnchorPoint", "setReturnFocusEl", "setTriggerValue"],
         },
         CONTEXT_MENU: [
           {
             guard: "isOpenControlled",
-            actions: ["setAnchorPoint", "setTriggerValue", "invokeOnOpen"],
+            actions: ["setAnchorPoint", "setReturnFocusEl", "setTriggerValue", "invokeOnOpen"],
           },
           {
             target: "open",
-            actions: ["setAnchorPoint", "setTriggerValue", "invokeOnOpen"],
+            actions: ["setAnchorPoint", "setReturnFocusEl", "setTriggerValue", "invokeOnOpen"],
           },
         ],
         TRIGGER_CLICK: [
@@ -699,7 +702,7 @@ export const machine = createMachine<MenuSchema>({
           const itemEl = scope.getById(computed("highlightedId")!)
           const contentEl = dom.getContentEl(scope)
 
-          scrollIntoView(itemEl, { rootEl: contentEl, block: "nearest" })
+          scrollToNearest(itemEl, { rootEl: contentEl })
         }
         const rafCleanup = raf(() => {
           setInteractionModality("virtual")
@@ -723,6 +726,12 @@ export const machine = createMachine<MenuSchema>({
     actions: {
       setAnchorPoint({ context, event }) {
         context.set("anchorPoint", (prev) => (isEqual(prev, event.point) ? prev : event.point))
+      },
+      setReturnFocusEl({ scope, refs }) {
+        refs.set("returnFocusEl", scope.getActiveElement())
+      },
+      clearReturnFocusEl({ refs }) {
+        refs.set("returnFocusEl", null)
       },
       setSubmenuPlacement({ context, computed, refs }) {
         if (!context.get("isSubmenu")) return
@@ -830,11 +839,12 @@ export const machine = createMachine<MenuSchema>({
       clearHighlightedItem({ context }) {
         context.set("highlightedValue", null)
       },
-      focusMenu({ scope, refs }) {
+      focusMenu({ scope, refs, prop }) {
         refs.get("focusMenuFrame").request(() => {
           const contentEl = dom.getContentEl(scope)
           const initialFocusEl = getInitialFocus({
             root: contentEl,
+            getInitialEl: prop("initialFocusEl"),
             enabled: !contains(contentEl, scope.getActiveElement()),
             filter(node) {
               return !node.role?.startsWith("menuitem")
@@ -890,12 +900,29 @@ export const machine = createMachine<MenuSchema>({
 
         prop("onSelect")?.({ value, modifiers: getModifierKeys(event.modifiers) })
       },
-      focusTrigger({ scope, context, event }) {
-        if (context.get("isSubmenu") || context.get("anchorPoint") || event.restoreFocus === false) return
+      focusTrigger({ scope, context, event, refs, prop }) {
+        const restoreFocus = event.restoreFocus ?? event.previousEvent?.restoreFocus
+        if (context.get("isSubmenu") || restoreFocus === false) return
+
+        const getFinalFocusEl = () => prop("finalFocusEl")?.()
+
+        // Context menus return focus to whatever was focused when they opened
+        if (context.get("anchorPoint")) {
+          const returnFocusEl = refs.get("returnFocusEl")
+          refs.get("returnFocusFrame").request(() => {
+            const el = getFinalFocusEl() || returnFocusEl
+            el?.focus({ preventScroll: true })
+          })
+          return
+        }
+
         queueMicrotask(() => {
-          const triggerEl = dom.getActiveTriggerEl(scope, context.get("triggerValue"))
-          triggerEl?.focus({ preventScroll: true })
+          const el = getFinalFocusEl() || dom.getActiveTriggerEl(scope, context.get("triggerValue"))
+          el?.focus({ preventScroll: true })
         })
+      },
+      cancelReturnFocus({ refs }) {
+        refs.get("returnFocusFrame").cancel()
       },
       highlightMatchedItem({ scope, context, event, refs }) {
         const node = dom.getElemByKey(scope, {

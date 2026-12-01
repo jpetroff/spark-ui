@@ -4,6 +4,7 @@ import { dispatchInputCheckedEvent } from "@spark/shared/common/zag/dom-query/in
 import { setElementChecked } from "@spark/shared/common/zag/dom-query/index.ts";
 import { trackFormControl } from "@spark/shared/common/zag/dom-query/index.ts";
 import { trackPress } from "@spark/shared/common/zag/dom-query/index.ts";
+import { trackRenderedParts } from "@spark/shared/common/zag/dom-query/index.ts";
 import { trackFocusVisible } from "@spark/shared/common/zag/focus-visible/index.ts";
 import * as dom from "./switch.dom.ts"
 import type { SwitchSchema } from "./switch.types.ts";
@@ -48,6 +49,9 @@ export const machine = createMachine<SwitchSchema>({
       hovered: bindable<boolean>(() => ({
         defaultValue: false,
       })),
+      rendered: bindable<{ label: boolean }>(() => ({
+        defaultValue: { label: true },
+      })),
     }
   },
 
@@ -64,7 +68,7 @@ export const machine = createMachine<SwitchSchema>({
     })
   },
 
-  effects: ["trackFormControlState", "trackPressEvent", "trackFocusVisible"],
+  effects: ["trackFormControlState", "trackPressEvent", "trackFocusVisible", "trackRenderedElements"],
 
   on: {
     "CHECKED.TOGGLE": [
@@ -123,6 +127,14 @@ export const machine = createMachine<SwitchSchema>({
             const checked = context.initial("checked")
             send({ type: "CHECKED.SET", checked: !!checked, src: "form-reset" })
           },
+        })
+      },
+      trackRenderedElements({ context, scope }) {
+        return trackRenderedParts({
+          getContainerEl: () => dom.getRootEl(scope),
+          getRootNode: () => scope.getRootNode(),
+          parts: { label: () => dom.getLabelEl(scope) },
+          onChange: (rendered) => context.set("rendered", rendered),
         })
       },
     },

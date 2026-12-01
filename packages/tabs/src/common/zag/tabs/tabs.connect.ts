@@ -5,6 +5,7 @@ import { getEventKey } from "@spark/shared/common/zag/dom-query/index.ts";
 import { getEventTarget } from "@spark/shared/common/zag/dom-query/index.ts";
 import { isAnchorElement } from "@spark/shared/common/zag/dom-query/index.ts";
 import { isComposingEvent } from "@spark/shared/common/zag/dom-query/index.ts";
+import { isDownloadingEvent } from "@spark/shared/common/zag/dom-query/index.ts";
 import { isOpeningInNewTab } from "@spark/shared/common/zag/dom-query/index.ts";
 import { isSafari } from "@spark/shared/common/zag/dom-query/index.ts";
 import type { EventKeyMap } from "@spark/shared/common/zag/types/index.ts";
@@ -172,7 +173,9 @@ export function connect<T extends PropTypes>(service: Service<TabsSchema>, norma
         },
         onClick(event) {
           if (event.defaultPrevented) return
+          if (isDownloadingEvent(event)) return
           if (isOpeningInNewTab(event)) return
+          if (event.shiftKey && isAnchorElement(event.currentTarget)) return
           if (disabled) return
           if (isSafari()) {
             event.currentTarget.focus()

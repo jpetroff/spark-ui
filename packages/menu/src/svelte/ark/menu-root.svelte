@@ -42,6 +42,8 @@ import { useMenuMachineContext } from "./use-menu-machine-context.ts";
       'highlightedValue',
       'id',
       'ids',
+      'finalFocusEl',
+      'initialFocusEl',
       'loopFocus',
       'navigate',
       'onEscapeKeyDown',

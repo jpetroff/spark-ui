@@ -4,6 +4,7 @@ import { trackDismissableElement } from "@spark/shared/common/zag/dismissable/in
 import { getInitialFocus } from "@spark/shared/common/zag/dom-query/index.ts";
 import { proxyTabFocus } from "@spark/shared/common/zag/dom-query/index.ts";
 import { raf } from "@spark/shared/common/zag/dom-query/index.ts";
+import { trackRenderedParts } from "@spark/shared/common/zag/dom-query/index.ts";
 import { trapFocus } from "@spark/shared/common/zag/focus-trap/index.ts";
 import { getPlacement } from "@spark/shared/common/zag/popper/get-placement.ts";
 import { preventBodyScroll } from "@spark/shared/common/zag/remove-scroll/index.ts";
@@ -103,8 +104,8 @@ export const machine = createMachine<PopoverSchema>({
     },
 
     open: {
-      entry: ["checkRenderedElements"],
       effects: [
+        "trackRenderedElements",
         "trapFocus",
         "preventScroll",
         "hideContentBelow",
@@ -149,6 +150,15 @@ export const machine = createMachine<PopoverSchema>({
       isOpenControlled: ({ prop }) => prop("open") != undefined,
     },
     effects: {
+      trackRenderedElements({ context, scope }) {
+        return trackRenderedParts({
+          getContainerEl: () => dom.getContentEl(scope),
+          getRootNode: () => scope.getRootNode(),
+          parts: { title: () => dom.getTitleEl(scope), description: () => dom.getDescriptionEl(scope) },
+          onChange: (rendered) => context.set("renderedElements", rendered),
+        })
+      },
+
       trackPositioning({ context, prop, scope }) {
         context.set("currentPlacement", prop("positioning").placement)
         const anchorEl = dom.getAnchorEl(scope)

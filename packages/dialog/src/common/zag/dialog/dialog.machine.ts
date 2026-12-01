@@ -4,6 +4,7 @@ import { trackDismissableElement } from "@spark/shared/common/zag/dismissable/in
 import { getInitialFocus } from "@spark/shared/common/zag/dom-query/index.ts";
 import { isFocusOutside } from "@spark/shared/common/zag/dom-query/index.ts";
 import { raf } from "@spark/shared/common/zag/dom-query/index.ts";
+import { trackRenderedParts } from "@spark/shared/common/zag/dom-query/index.ts";
 import { trapFocus } from "@spark/shared/common/zag/focus-trap/index.ts";
 import { preventBodyScroll } from "@spark/shared/common/zag/remove-scroll/index.ts";
 import * as dom from "./dialog.dom.ts"
@@ -64,8 +65,8 @@ export const machine = createMachine<DialogSchema>({
 
   states: {
     open: {
-      entry: ["checkRenderedElements", "setReturnFocusEl", "setInitialFocus"],
-      effects: ["trackDismissableElement", "trapFocus", "preventScroll", "hideContentBelow"],
+      entry: ["setReturnFocusEl", "setInitialFocus"],
+      effects: ["trackRenderedElements", "trackDismissableElement", "trapFocus", "preventScroll", "hideContentBelow"],
       on: {
         "CONTROLLED.CLOSE": {
           target: "closed",
@@ -135,6 +136,15 @@ export const machine = createMachine<DialogSchema>({
     },
 
     effects: {
+      trackRenderedElements({ context, scope }) {
+        return trackRenderedParts({
+          getContainerEl: () => dom.getContentEl(scope),
+          getRootNode: () => scope.getRootNode(),
+          parts: { title: () => dom.getTitleEl(scope), description: () => dom.getDescriptionEl(scope) },
+          onChange: (rendered) => context.set("rendered", rendered),
+        })
+      },
+
       trackDismissableElement({ scope, send, prop }) {
         const getContentEl = () => dom.getContentEl(scope)
         let restoreFocus = true
@@ -236,15 +246,6 @@ export const machine = createMachine<DialogSchema>({
           })
           if (!element) return
           element.focus({ preventScroll: true })
-        })
-      },
-
-      checkRenderedElements({ context, scope }) {
-        raf(() => {
-          context.set("rendered", {
-            title: !!dom.getTitleEl(scope),
-            description: !!dom.getDescriptionEl(scope),
-          })
         })
       },
 
