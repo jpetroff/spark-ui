@@ -3,12 +3,12 @@
   "importerVersion": 2,
   "upstream": {
     "ark": {
-      "commit": "9a3f857e79d5e891afb928781c2c8a0559f49181",
-      "version": "5.40.0"
+      "commit": "02fe0ac4e8dcc2c7b95d1d447caea5ef0ef81fba",
+      "version": "5.40.1"
     },
     "zag": {
-      "commit": "b03b597a70aab3b646b02f5d545d6bc0ebde6ea4",
-      "version": "1.47.0"
+      "commit": "cb967cd6678242c7455d3a35d4e2b6209306eb03",
+      "version": "1.49.0"
     }
   },
   "components": [
@@ -160,6 +160,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -331,6 +332,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -546,6 +548,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -770,6 +773,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -958,6 +962,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -1119,6 +1124,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -1204,6 +1210,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -1271,6 +1278,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -1406,6 +1414,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -1569,6 +1578,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -1745,6 +1755,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -1943,6 +1954,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -2061,6 +2073,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -2186,6 +2199,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -2416,6 +2430,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -2575,6 +2590,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -2798,6 +2814,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -3011,6 +3028,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -3099,6 +3117,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -3182,6 +3201,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -3363,6 +3383,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -3564,6 +3585,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -3754,6 +3776,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -3927,6 +3950,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -4109,6 +4133,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -4280,6 +4305,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -4397,6 +4423,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -4576,6 +4603,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -4743,6 +4771,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -4907,6 +4936,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -5072,6 +5102,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -5233,6 +5264,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -5396,6 +5428,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -5611,6 +5644,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -5834,6 +5868,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -5972,6 +6007,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -6076,6 +6112,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -6214,6 +6251,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -6379,6 +6417,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -6545,6 +6584,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -6688,6 +6728,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -6838,6 +6879,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -7005,6 +7047,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -7131,6 +7174,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -7236,6 +7280,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -7439,6 +7484,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -7633,6 +7679,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -10009,12 +10056,15 @@
     },
     "ark:packages/react/src/components/menu/menu-context-trigger.tsx": {
       "destination": "packages/menu/src/react/ark/menu-context-trigger.tsx",
-      "upstreamHash": "b32d4fb21f8c2be29f624e1470740dd2ed834d0c3124ec478e28e75b75761af0",
-      "generatedHash": "c63662f9858493a994adb1c1a4f02f1be1f335a944cd3c67a92eb6e190b07016",
+      "upstreamHash": "3e31e6817d86c51e3dc920cb43139f5ab250041da25bf33073b2a5c6c671bc88",
+      "generatedHash": "5a6426302f1e4763aadfdcbd80e8bb69a73dcd6236f3ed86b22b1682615a6dc6",
       "dependencies": [
         "ark:packages/react/src/components/factory.ts",
         "ark:packages/react/src/components/menu/use-menu-context.ts",
-        "zag:packages/frameworks/react/src/index.ts"
+        "ark:packages/react/src/types.ts",
+        "ark:packages/react/src/utils/create-split-props.ts",
+        "zag:packages/frameworks/react/src/index.ts",
+        "zag:packages/machines/menu/src/index.ts"
       ],
       "external": {
         "react": ">=18.0.0"
@@ -10201,8 +10251,8 @@
     },
     "ark:packages/react/src/components/menu/menu-root.tsx": {
       "destination": "packages/menu/src/react/ark/menu-root.tsx",
-      "upstreamHash": "78e1939e96a99df0d6da7fc35b5548bbcc2a323d80807a4319862b657d343680",
-      "generatedHash": "f28f5361351037a39273adc5534e0eb1e206926a3314359b6c87c58b02f484db",
+      "upstreamHash": "81624c4b0fbdf408d8b4cd8c006d76ec6d441abef4e1f8f166887a758b816724",
+      "generatedHash": "8e105c9f6cbf4bf4c813645a6bcb1e2dc3e28e8d15b56f42397df4786cea1a37",
       "dependencies": [
         "ark:packages/react/src/components/menu/use-menu-context.ts",
         "ark:packages/react/src/components/menu/use-menu-machine-context.ts",
@@ -15733,13 +15783,15 @@
     },
     "ark:packages/svelte/src/lib/components/menu/menu-context-trigger.svelte": {
       "destination": "packages/menu/src/svelte/ark/menu-context-trigger.svelte",
-      "upstreamHash": "7058ce123c19f17cc7bf2358884cf506c172e840b7cc81ace10ed90951a2afec",
-      "generatedHash": "63364c6370c237840a51c2ff2464d12f1bdf255e568c7028fc0686533c58217a",
+      "upstreamHash": "fa290c9758fb0c689e763510d4f8dbb3c84d5ed8ec78f5dc94be5b00485e1133",
+      "generatedHash": "01406799f7e7fc2216fb03b5307d744aa489ce46506ea41952634d07edec9f1d",
       "dependencies": [
         "ark:packages/svelte/src/lib/components/factory/factory.svelte",
         "ark:packages/svelte/src/lib/components/menu/use-menu-context.ts",
         "ark:packages/svelte/src/lib/types.ts",
-        "zag:packages/frameworks/svelte/src/index.ts"
+        "ark:packages/svelte/src/lib/utils/create-split-props.ts",
+        "zag:packages/frameworks/svelte/src/index.ts",
+        "zag:packages/machines/menu/src/index.ts"
       ],
       "external": {}
     },
@@ -15909,8 +15961,8 @@
     },
     "ark:packages/svelte/src/lib/components/menu/menu-root.svelte": {
       "destination": "packages/menu/src/svelte/ark/menu-root.svelte",
-      "upstreamHash": "1e2b83724bf7563d924916644b37406c900703282de1273168dc3ad3ccac402e",
-      "generatedHash": "3e4fc6c387af77682713d5079f2cd1a8ea5711dc08c0a22aa9c5faff6e3b9fe1",
+      "upstreamHash": "5bb8b8396a2efb4ff95e59f2e7bf4cb99f0f1d3c08a7425c06a8ced57d9e9ce5",
+      "generatedHash": "27ddc10a7a2dfb0504f48e08b5f7261cacba4a1ab98da9b4f31f571e51d31425",
       "dependencies": [
         "ark:packages/svelte/src/lib/components/menu/use-menu-context.ts",
         "ark:packages/svelte/src/lib/components/menu/use-menu-machine-context.ts",
@@ -19133,8 +19185,8 @@
     },
     "zag:packages/core/src/types.ts": {
       "destination": "packages/shared/src/common/zag/core/types.ts",
-      "upstreamHash": "eda217bb1139a4b274b3a45ffd67feddceeeff0dc0157ec30885c14de4938031",
-      "generatedHash": "eda217bb1139a4b274b3a45ffd67feddceeeff0dc0157ec30885c14de4938031",
+      "upstreamHash": "e97436cb1787bd6510548e3a8a61072268e0982ce2a9e00cb3ef195795d05858",
+      "generatedHash": "e97436cb1787bd6510548e3a8a61072268e0982ce2a9e00cb3ef195795d05858",
       "dependencies": [],
       "external": {}
     },
@@ -19168,8 +19220,8 @@
     },
     "zag:packages/frameworks/react/src/machine.ts": {
       "destination": "packages/shared/src/react/zag/machine.ts",
-      "upstreamHash": "c30aa40c0328436f3f2b510aff1fb49728d9ecaa6c9d5b0a653998a75b2a799b",
-      "generatedHash": "cff54b82a0798ad0dcdeba281a2ca91bebf4e000d7d2ba3ca8a6fff777dffeaf",
+      "upstreamHash": "dbba2877fcd420c21c777b81a95437e32fd1503e7209d5a1d4ea658a7672d4c6",
+      "generatedHash": "bd7dac8293983e9fcc8a3e868d152bfc1ebf0c60ef85acffcca817b93876e358",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/frameworks/react/src/bindable.ts",
@@ -19227,8 +19279,8 @@
     },
     "zag:packages/frameworks/react/src/track.ts": {
       "destination": "packages/shared/src/react/zag/track.ts",
-      "upstreamHash": "88e8319f3ac8bc9e969764df373b7753c10aee55d02eecd04afb51b52f11c1b4",
-      "generatedHash": "88e8319f3ac8bc9e969764df373b7753c10aee55d02eecd04afb51b52f11c1b4",
+      "upstreamHash": "23e903a95b301f8df9128c18a0e4250c092a14dc53710c26821a19164958b6d1",
+      "generatedHash": "23e903a95b301f8df9128c18a0e4250c092a14dc53710c26821a19164958b6d1",
       "dependencies": [],
       "external": {
         "react": ">=18.0.0"
@@ -19405,8 +19457,8 @@
     },
     "zag:packages/machines/checkbox/src/checkbox.connect.ts": {
       "destination": "packages/checkbox/src/common/zag/checkbox/checkbox.connect.ts",
-      "upstreamHash": "7caddcec6c48cd768ac0d7c770ea15516771e72fe8389987f9cf64230327ca29",
-      "generatedHash": "7b5579a40e8209857880ab169c21e7786684972c6ea5411dea3c1c043b4a7005",
+      "upstreamHash": "7f75fdc3b77a6425e17be0353b2ee88f0fc994f96f0897c27dacec4f0935eaa4",
+      "generatedHash": "26a8b5fad2b2e2892f2887f00b48053201d6aecbac170d8988f2469dda89f88f",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/checkbox/src/checkbox.anatomy.ts",
@@ -19421,8 +19473,8 @@
     },
     "zag:packages/machines/checkbox/src/checkbox.dom.ts": {
       "destination": "packages/checkbox/src/common/zag/checkbox/checkbox.dom.ts",
-      "upstreamHash": "52f7b9976afbe7b60e4b93d7c61ca9efb3b9ebba48ff38308d43d3324be5c75e",
-      "generatedHash": "d0c6c89257be0f8ca15d23e586c94b6eafd40517d8872dedbb0c8a536a624b27",
+      "upstreamHash": "b7aa6417ef674e8db727946f483fba09cbd7c99532924efbe14c61bc153bffa8",
+      "generatedHash": "242593cc16de34a7d9a52918edb7a3ed460c0cef6d918e08319998aad3477bc8",
       "dependencies": [
         "zag:packages/core/src/index.ts"
       ],
@@ -19430,8 +19482,8 @@
     },
     "zag:packages/machines/checkbox/src/checkbox.machine.ts": {
       "destination": "packages/checkbox/src/common/zag/checkbox/checkbox.machine.ts",
-      "upstreamHash": "a0798001fff5b9ed4df8d7f0a784835bdc22ed1c208dc8187e4b1959922d91c8",
-      "generatedHash": "474221245c43c48e9a17dccd755a99d748f543c577dec0d551ea1e6bc9e72fc7",
+      "upstreamHash": "3998e8be63d8b969c53ab3068491763e0a702dcafbab8ca882800c9dc73a10aa",
+      "generatedHash": "81304a85c6978f450661d8f285ddbc7f3675cde106e6ead2b279d1f85f644d8d",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/checkbox/src/checkbox.dom.ts",
@@ -19454,8 +19506,8 @@
     },
     "zag:packages/machines/checkbox/src/checkbox.types.ts": {
       "destination": "packages/checkbox/src/common/zag/checkbox/checkbox.types.ts",
-      "upstreamHash": "5b632603a93ac5fed62cc2b79654e4f72e031098fbc6faf04eb24fed36f50468",
-      "generatedHash": "be85b441afa74036b45976d743511bdd66c2c97d24b1a11be6d8ca05e85989fd",
+      "upstreamHash": "14b2b1ec4b8f96407c443911dab2082ac6a353038582190d1d700788c0c9d132",
+      "generatedHash": "8e007457d07c684ce90cde954e9b5806b4cd0b0d6627ff72b8f1f596957deb5d",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/types/src/index.ts"
@@ -19486,8 +19538,8 @@
     },
     "zag:packages/machines/collapsible/src/collapsible.connect.ts": {
       "destination": "packages/collapsible/src/common/zag/collapsible/collapsible.connect.ts",
-      "upstreamHash": "04501f9fe052f2e4cc51334a81ec3633d8119a10232c25451cf5d8d819972f47",
-      "generatedHash": "ebfc6be5a197d0465b9be796bc2cc1d7aa9f6b1ffe92c4d411065acd6f61e613",
+      "upstreamHash": "2bef46ba32d0906e6cf62287c2c276e12117aee9ee7a508c63fa910359cd2499",
+      "generatedHash": "f9cf40559e6700c96fe2d16afd2dd6bced23b84f00e057e909d74a2dcd70964a",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/collapsible/src/collapsible.anatomy.ts",
@@ -19565,8 +19617,8 @@
     },
     "zag:packages/machines/date-picker/src/date-picker.connect.ts": {
       "destination": "packages/date-picker/src/common/zag/date-picker/date-picker.connect.ts",
-      "upstreamHash": "915f0be7b31d76935f8b2b96ec6552f0ccfabd24e10230a254db5bacd73e98ed",
-      "generatedHash": "9c3011f0536afa65181c92e4097ce69275a9ebf03164732307fef6bd7567e2e1",
+      "upstreamHash": "c132ac9c93cff6ce4b26f5694967cdc5fd82abe1fbdc9fc345a4e347f5dcc4cf",
+      "generatedHash": "86ed5cfdeb6ee5f54a5319485aa92f859013013224615c11dd073096bae01532",
       "dependencies": [
         "zag:packages/machines/date-picker/src/date-picker.anatomy.ts",
         "zag:packages/machines/date-picker/src/date-picker.dom.ts",
@@ -19597,8 +19649,8 @@
     },
     "zag:packages/machines/date-picker/src/date-picker.machine.ts": {
       "destination": "packages/date-picker/src/common/zag/date-picker/date-picker.machine.ts",
-      "upstreamHash": "11dd9a1d089f54fce4d6d0becfaf616ba6f9f927810ef4a67e1ee33db0e984a0",
-      "generatedHash": "24bb9ab86c09e779db8b595f8156a31f1ba172d2abb3e033f3a1df17f66d4572",
+      "upstreamHash": "319daeee5861361b15a559370de46e3bcf0efafe530d805fd9b4eb826c022702",
+      "generatedHash": "b12fe693c4329d774aad576162e66fb3d95b3197800c6551aba006eacbaae449",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/date-picker/src/date-picker.dom.ts",
@@ -19639,8 +19691,8 @@
     },
     "zag:packages/machines/date-picker/src/date-picker.types.ts": {
       "destination": "packages/date-picker/src/common/zag/date-picker/date-picker.types.ts",
-      "upstreamHash": "253e4bab10d24ae3d78cd5edf6dd394cdfe62531e28a9d6d75a16d99691a5a72",
-      "generatedHash": "b46ab0cba15286f2772e1b5ca649bdaad0f3cd8b116ae6bdc77c4e9c7c331e76",
+      "upstreamHash": "d088740030398a4d9896635bdb353cc6c7905565a8e3fdf4210651e937ad8771",
+      "generatedHash": "db92a546f41120cecde540f8a4da856d0b4cbeb04e7028d21be882b3538446e9",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/types/src/index.ts",
@@ -19721,8 +19773,8 @@
     },
     "zag:packages/machines/dialog/src/dialog.machine.ts": {
       "destination": "packages/dialog/src/common/zag/dialog/dialog.machine.ts",
-      "upstreamHash": "dc90dbd223bd489c55410f11d1d99446ee30a65aa98611c7ca6163e242101e7e",
-      "generatedHash": "38f9a51f56a50f662f5c5fb939fe8daec5953146fca7759a1390b6d5584cf376",
+      "upstreamHash": "1ed44256a81ef1b26e69c4f020b05195dfd54c5a83e00750d3467638d4a94196",
+      "generatedHash": "0cb04465b69f9139b6a1e41a5dc9ebc731720f3c9152fccd4dccf4ddd8cab7da",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/dialog/src/dialog.dom.ts",
@@ -19748,8 +19800,8 @@
     },
     "zag:packages/machines/dialog/src/dialog.types.ts": {
       "destination": "packages/dialog/src/common/zag/dialog/dialog.types.ts",
-      "upstreamHash": "47392535c80bcdc83a274441f1939f9a16599a840712c9703d483c5ca5bf7adc",
-      "generatedHash": "752f10734dcc20da73dbb1e12f8e5c5ea8c117ecb0a423275aff1d4bcfef66e2",
+      "upstreamHash": "e9194498cb5ee1d04ca4345e04571e7a88ab23c7f09a1bea0e34e84f49c82bc0",
+      "generatedHash": "f2e55683c4cc8c3b47c22524c7c62decb885315ff6f7456cc288d5b7950838b4",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/types/src/index.ts",
@@ -19782,8 +19834,8 @@
     },
     "zag:packages/machines/floating-panel/src/floating-panel.connect.ts": {
       "destination": "packages/floating-panel/src/common/zag/floating-panel/floating-panel.connect.ts",
-      "upstreamHash": "6b6b366620d4118dffbd62bc1b17b1868ec128e252f8e6cc0a0ab41b897952f5",
-      "generatedHash": "4d21ef4a14aa25e7f4fedf97c1b79de457bcdb6e999d83d2270fef229882dcb8",
+      "upstreamHash": "362ff3cf75f46d2bc466e36a98dbccc90b12ea1854569747bc6f6d193ab93a31",
+      "generatedHash": "6c965c90f08a6a9647766cb89a4cfc054b87e0644c9e62e71dd52b8f4d52133e",
       "dependencies": [
         "zag:packages/machines/floating-panel/src/floating-panel.anatomy.ts",
         "zag:packages/machines/floating-panel/src/floating-panel.dom.ts",
@@ -20022,8 +20074,8 @@
     },
     "zag:packages/machines/menu/src/menu.machine.ts": {
       "destination": "packages/menu/src/common/zag/menu/menu.machine.ts",
-      "upstreamHash": "3192eefde29bbc113c55ea5195c3a9e8c82a3f97b691faeed66038900ce6f3ee",
-      "generatedHash": "7e476ec9fb648cbcdb917ec7626688232d91d96d82154a8879811d4539dcd72d",
+      "upstreamHash": "209722893c7451ffb014d3a3c33eac72933f153b95c7411f6d0cf1d3484c909a",
+      "generatedHash": "73dc5b5cc9b6cac1e807cd5b08334569d45f301f241e01bc27576896a531a60c",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/menu/src/menu.dom.ts",
@@ -20042,8 +20094,8 @@
     },
     "zag:packages/machines/menu/src/menu.props.ts": {
       "destination": "packages/menu/src/common/zag/menu/menu.props.ts",
-      "upstreamHash": "142ea67480fa3ab8cebeedd99fe0e73f8aa7b3f416a37cc0b997a9aadef3d788",
-      "generatedHash": "9c8f5394a9cd17d5666bcb4684920a2293b175ace527657d7c83ad030b990834",
+      "upstreamHash": "b1e73dec4599f1cf5a0bba97e5c946c5c128d11ed3a2a4ba25fc7c820e4ce7dc",
+      "generatedHash": "f60fa1e2cf162496ea14852580021a6da0be5e6d4f314e41cac2352d200c6be2",
       "dependencies": [
         "zag:packages/machines/menu/src/menu.types.ts",
         "zag:packages/types/src/index.ts",
@@ -20053,8 +20105,8 @@
     },
     "zag:packages/machines/menu/src/menu.types.ts": {
       "destination": "packages/menu/src/common/zag/menu/menu.types.ts",
-      "upstreamHash": "86371601d0ab95de0a11bc3d0397ac17eb9738a8e907041fd5749c22e08f5383",
-      "generatedHash": "f079a6c14fd403734a3c31da4fcaa17e740a1dd8da3f89c3eff90c82c2f1c0dd",
+      "upstreamHash": "7a4a84c9637459365cd63527af25401c97d38d678937b935cf1b58252222b6b0",
+      "generatedHash": "33f2485fc62ca259656be22eb9c4f8d6d5d2a9d41344e1bc0cc73148964e4fed",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/types/src/index.ts",
@@ -20141,8 +20193,8 @@
     },
     "zag:packages/machines/number-input/src/number-input.machine.ts": {
       "destination": "packages/number-input/src/common/zag/number-input/number-input.machine.ts",
-      "upstreamHash": "c6c44a3666cf7207dd22bec44c327de5b218d207d5259f290f1a92fedbe1fb54",
-      "generatedHash": "c1e41c9eb608204af1094f61b4dd995ab2039f76021392e875caf499da280720",
+      "upstreamHash": "cf0779bc91a4fc29fc15ad59f98335a3a3e1d934ddc32160009040a7c89e0bbb",
+      "generatedHash": "d6484874c5a44b9ec5437a8cce6fdd4ad9529029c4f8ea455b38d936a779aea1",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/number-input/src/cursor.ts",
@@ -20179,11 +20231,12 @@
     },
     "zag:packages/machines/number-input/src/number-input.types.ts": {
       "destination": "packages/number-input/src/common/zag/number-input/number-input.types.ts",
-      "upstreamHash": "ea562e2900b6afd2026e7bb5c05e7ffb2e87a7641f5ee32652eb454960c474a3",
-      "generatedHash": "c5a52a6524cd345c9fa965b8a658d967839f7e2fafce7cf125b2dd853c4d98b5",
+      "upstreamHash": "4bf0cfe49def3670ac6478e191f0ac2f204fb9ed4d9dc7978f29c1ac985cb651",
+      "generatedHash": "3b14c826f121713bc0bea23a2513cbf60ae2ae622dc246b6302ade8643896c2a",
       "dependencies": [
         "zag:packages/core/src/index.ts",
-        "zag:packages/types/src/index.ts"
+        "zag:packages/types/src/index.ts",
+        "zag:packages/utilities/dom-query/src/index.ts"
       ],
       "external": {
         "@internationalized/number": "3.6.9"
@@ -20255,8 +20308,8 @@
     },
     "zag:packages/machines/popover/src/popover.machine.ts": {
       "destination": "packages/popover/src/common/zag/popover/popover.machine.ts",
-      "upstreamHash": "2d8cdb8fdfbf0b69714200a8020ef46bd4b4dc7db908177f9b4cc81e542b0d4f",
-      "generatedHash": "b78aa13b46d0829a79b16c5e7815698b95749b071bee72beb46d06af155cbf9f",
+      "upstreamHash": "db41541add7ba9a8a24162e390d833ea4a83e67f2120823bbbc143843ff31bef",
+      "generatedHash": "4298beebe7dba6d8336636984e0eef1a960917bd1589ce2525a4e8a47f654b71",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/popover/src/popover.dom.ts",
@@ -20283,8 +20336,8 @@
     },
     "zag:packages/machines/popover/src/popover.types.ts": {
       "destination": "packages/popover/src/common/zag/popover/popover.types.ts",
-      "upstreamHash": "c5dd442c8f75ca1413f7b0407058faeecc0e145062bd4a6fedf687c9627d3b3c",
-      "generatedHash": "36624a103aad6fff9ef908a08a03d94d5f519201e66b280602fdef63334ddd60",
+      "upstreamHash": "0ebefe9496f469f1a72cc1adf8375bbc2636245245a6b0426f6286c7778363ca",
+      "generatedHash": "96bca7a3a283cbc808679ca23a034f3735f0bf7fc12b8074f75c5ae7d1501fa5",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/types/src/index.ts",
@@ -20318,8 +20371,8 @@
     },
     "zag:packages/machines/presence/src/presence.machine.ts": {
       "destination": "packages/presence/src/common/zag/presence/presence.machine.ts",
-      "upstreamHash": "1b65ae25d6ee787445150c744deefdd1a92d113b5dbff924101ff68bf757a243",
-      "generatedHash": "3489f01c591d3c763c00b82702affd90890bdd4c1984c7e85488abeaa88d3d4d",
+      "upstreamHash": "99291c0c9f919a5b0d28007b31e56b5cca7f5d39b15f834c745b665d5641f083",
+      "generatedHash": "bef295a5af446507ca0f96c1916cea5b658c2cfa8dd29e47fe83f78fc127985e",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/presence/src/presence.types.ts",
@@ -20370,8 +20423,8 @@
     },
     "zag:packages/machines/radio-group/src/radio-group.connect.ts": {
       "destination": "packages/radio-group/src/common/zag/radio-group/radio-group.connect.ts",
-      "upstreamHash": "413b1da1c9e65d664043ac50ff700d1b2ca35d7e38f949bf676a015f53608892",
-      "generatedHash": "a298d61049377dbde385810932e58d5ee9d855b9fcd39db29ff279404debe3cf",
+      "upstreamHash": "a5a25bd2f5a03539e431ce8afbc14066d005a6b31cfa6dce81653b5387836bc8",
+      "generatedHash": "edc097cbebbaf83244ccd6072a563cdfe9531cc0b0a2fc62dd04c169270a12ca",
       "dependencies": [
         "zag:packages/machines/radio-group/src/radio-group.anatomy.ts",
         "zag:packages/machines/radio-group/src/radio-group.dom.ts",
@@ -20386,8 +20439,8 @@
     },
     "zag:packages/machines/radio-group/src/radio-group.dom.ts": {
       "destination": "packages/radio-group/src/common/zag/radio-group/radio-group.dom.ts",
-      "upstreamHash": "aa72b0ad3cf20a76af8a51a81367ed58eeeccc87492e1929587b2fb08211fec5",
-      "generatedHash": "a373fb6db0c71e959421099006c093a2b9cd91207c98cd96f3b90ae060541038",
+      "upstreamHash": "61a0e157bf1e5d4e3a52006853ce269108bb161f83c903d0efe9b7c804c8368f",
+      "generatedHash": "6104387a0611620147f053efe64298d7115ccec4f9eda07726b47cf5c4889cec",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/utilities/dom-query/src/index.ts",
@@ -20397,8 +20450,8 @@
     },
     "zag:packages/machines/radio-group/src/radio-group.machine.ts": {
       "destination": "packages/radio-group/src/common/zag/radio-group/radio-group.machine.ts",
-      "upstreamHash": "61b42af7d6d72f1d9e4e2a53c37e9f31d4cba7a1492494b75aed7facd6e862b5",
-      "generatedHash": "54572270c9050c6521a61c2b0a02000060d417bd8c56ad4005d4af30e89c051b",
+      "upstreamHash": "b48d808e1811931333c173d10b968d0eb60ed436da6489677f9f477f4fe6959d",
+      "generatedHash": "3d2d147c4d6b65bfd20d8e026679d60018cf77e3e13ddd6eb3b7e70ceb886003",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/radio-group/src/radio-group.dom.ts",
@@ -20422,8 +20475,8 @@
     },
     "zag:packages/machines/radio-group/src/radio-group.types.ts": {
       "destination": "packages/radio-group/src/common/zag/radio-group/radio-group.types.ts",
-      "upstreamHash": "706e6b00b10572d9c07a57be76d856543bef644461fe2f8c1a1d04eeed083cdf",
-      "generatedHash": "4bb52bfb7648aa43894f30e57162342e226a33b6f3bf24c54866c294ff1d4835",
+      "upstreamHash": "1696027580806178a620b105a1054875afcc1396a02a7b62e096cde0fd4f4a10",
+      "generatedHash": "0278b3ddf0759b77b63edb94bedba28dab0ee5cacc2e9c6c8118da01bda749ee",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/types/src/index.ts"
@@ -20610,8 +20663,8 @@
     },
     "zag:packages/machines/select/src/select.connect.ts": {
       "destination": "packages/select/src/common/zag/select/select.connect.ts",
-      "upstreamHash": "d9f01059a111ed9f7fecb12c27173220c737549ab2446fbe519b54849ebc286b",
-      "generatedHash": "c3d7d2f9a5cb581eb3e65c665b0c7528d41842195f1e25609ad2260780e962a8",
+      "upstreamHash": "75746cf51e57ca1c19ea876474aafeb588028ed1dfb6b86eb9528b3193791b1b",
+      "generatedHash": "660bea7340a2deff9a1686bec9ced23ef19957719b6fec9a87096520e966b151",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/select/src/select.anatomy.ts",
@@ -20629,8 +20682,8 @@
     },
     "zag:packages/machines/select/src/select.dom.ts": {
       "destination": "packages/select/src/common/zag/select/select.dom.ts",
-      "upstreamHash": "5588da4c32e0b00dfe6534cf813c47b89c2e4cd908813cb7886b3fe2a7c6c818",
-      "generatedHash": "50c8885de5922625ebc501855c96c8c769677b66c0eadae57afa7c62eb157dd4",
+      "upstreamHash": "972851fe71f73442c1cf5440685bd88e643dae71588c9549fe6da4e46ce758c4",
+      "generatedHash": "20d8d2426fbc0e9ed5ba15bc16caa3395e0b14ea4bef0ca76f41207cb8c6f40f",
       "dependencies": [
         "zag:packages/core/src/index.ts"
       ],
@@ -20638,8 +20691,8 @@
     },
     "zag:packages/machines/select/src/select.machine.ts": {
       "destination": "packages/select/src/common/zag/select/select.machine.ts",
-      "upstreamHash": "24ab6ee4ba78caf5ce8a7dc6b8917b28b7ee1d19d380fc07723cc46e81dceb9a",
-      "generatedHash": "9fd8777e632f57ae797583cf39ae1aa32285bef1afde378d9fb087d7d12dc94e",
+      "upstreamHash": "651e470497f2ae23d4891cc3a9db463da98d892fa8ed496497a6090be543ec92",
+      "generatedHash": "08caecd49acd74d6de8cc3d0969ea207f7467f573e6c0d39a6c8302bd401b7d8",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/select/src/select.collection.ts",
@@ -20668,8 +20721,8 @@
     },
     "zag:packages/machines/select/src/select.types.ts": {
       "destination": "packages/select/src/common/zag/select/select.types.ts",
-      "upstreamHash": "38fda48aa3d905f50308607b0284a89587a4f6ca5c6acc383e035046bdac0704",
-      "generatedHash": "72580c25ef5b239b1e73f0600394d3baef59e8491394e2e5fcaff213f2664194",
+      "upstreamHash": "da08fa90ef0ec3215c69bc8ade36d9e99e99b40d75ce9354a51230570094259e",
+      "generatedHash": "ac02eed34dc3681df766e26bd2bf898c9e2972a24956be3308904d6afc46f557",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/types/src/index.ts",
@@ -20705,8 +20758,8 @@
     },
     "zag:packages/machines/switch/src/switch.connect.ts": {
       "destination": "packages/switch/src/common/zag/switch/switch.connect.ts",
-      "upstreamHash": "6fbb847455d1d5f59e134809402d11b23293c4cea1975418d2b404a3337e8be5",
-      "generatedHash": "fa4c6e42f5f3a457688ca62a0f5aa7e36cdfbab54f4313a43221e90785b02cba",
+      "upstreamHash": "6b756c421a5b25dbd52c8a40b487abb8623afc5f823e5283e88adc607131f12f",
+      "generatedHash": "e7bd39b008c0217ea32ba19d61729e370c8b3199c1903f0eca72e6b12f8b1c18",
       "dependencies": [
         "zag:packages/machines/switch/src/switch.anatomy.ts",
         "zag:packages/machines/switch/src/switch.dom.ts",
@@ -20720,8 +20773,8 @@
     },
     "zag:packages/machines/switch/src/switch.dom.ts": {
       "destination": "packages/switch/src/common/zag/switch/switch.dom.ts",
-      "upstreamHash": "1755c7b62b1353d1e323b9d47b3b43154038927f5f66811a6b0fb693165e8f6c",
-      "generatedHash": "24f006b6d4c5e3897936e0616cd52fa09e296766744407cc25290e934eb67d76",
+      "upstreamHash": "ef61c04ad9fd2c2021ebcbe1fda99f41aea18a59ee4cd8d262715ee5985b2197",
+      "generatedHash": "de37c33165f4cd92f409b1cd1b425b4d9692834ee36b600c695e4e200b1ebf69",
       "dependencies": [
         "zag:packages/core/src/index.ts"
       ],
@@ -20729,8 +20782,8 @@
     },
     "zag:packages/machines/switch/src/switch.machine.ts": {
       "destination": "packages/switch/src/common/zag/switch/switch.machine.ts",
-      "upstreamHash": "4990af474379c27b6a5068fbc171949101f3a61a7c51effb6b101844f7799ebd",
-      "generatedHash": "5094be993b8b274419cf42827fbc014577a443e29e0378aacc37d7b1dafc9329",
+      "upstreamHash": "ec9af18fb5dd605673ce04927a2e66712d25e93f6ca923e621a5724173df5425",
+      "generatedHash": "5e270cff1d39deb00a343bef549f996e1bfd1bbc981c4c5a80b7997fffc5079d",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/switch/src/switch.dom.ts",
@@ -20753,8 +20806,8 @@
     },
     "zag:packages/machines/switch/src/switch.types.ts": {
       "destination": "packages/switch/src/common/zag/switch/switch.types.ts",
-      "upstreamHash": "6b881bfcd9dc81e92c955eaefa111894df1b56e1d2b63a619eb7f2fd3bfc7c84",
-      "generatedHash": "46162d3135694788cfb4a6380e4ba629453e3d67a237e6f0fd2d17482ba5aa4e",
+      "upstreamHash": "e9dbebc5706d4477d23afe7fb7b63c18d0cb6b88eb3697d4670586b06e5cd40e",
+      "generatedHash": "7435074f8fb8f06d8e216c9ddfd3ebe84bb7d25a98e3d880610358e335319419",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/types/src/index.ts"
@@ -20785,8 +20838,8 @@
     },
     "zag:packages/machines/tabs/src/tabs.connect.ts": {
       "destination": "packages/tabs/src/common/zag/tabs/tabs.connect.ts",
-      "upstreamHash": "fc080353b1dc694cbbb1981df75ac69fab4c716ea7189557de5988556b0b7e17",
-      "generatedHash": "cb113daf0690a9448d0b9298bf098ab40ddcee995a81f8c7289563982c8423c4",
+      "upstreamHash": "40d657dfdbab4495fd9c7a70d3cd7e7a73e51fe01ccdf81405ef7ea8e37d66f0",
+      "generatedHash": "cbf1e3f6882603fbcca73d56e44599133bdee2a7fa8a29cb91bd3b9d52e49f46",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/machines/tabs/src/tabs.anatomy.ts",
@@ -21130,8 +21183,8 @@
     },
     "zag:packages/machines/tree-view/src/tree-view.types.ts": {
       "destination": "packages/tree-view/src/common/zag/tree-view/tree-view.types.ts",
-      "upstreamHash": "6e5698569c6f34b1d82a239e7c1333a2cc7dacbb0e2705f0b92c6fb593302d5d",
-      "generatedHash": "a6d36f23e6c909cc47c7a6416799a27acd9857b8130c4b457a811e73e007a3f6",
+      "upstreamHash": "89f43c25a364e372d4bd0f781c5cb089a688cadc05e05ddaa5afddc8266d36a5",
+      "generatedHash": "67fdc3318520fab40603abcd84d3cea1fe8e1ace96ca0ccbcc874a1c37a3cee9",
       "dependencies": [
         "zag:packages/core/src/index.ts",
         "zag:packages/types/src/index.ts",
@@ -21196,8 +21249,8 @@
     },
     "zag:packages/types/src/jsx.ts": {
       "destination": "packages/shared/src/common/zag/types/jsx.ts",
-      "upstreamHash": "6d20bfaff121c5002b170b26a6b9b698f330409941412eb5addf9d3013c91400",
-      "generatedHash": "6d20bfaff121c5002b170b26a6b9b698f330409941412eb5addf9d3013c91400",
+      "upstreamHash": "6c4ab87b2715815d2cc62fd89445aca73a60893c4f15347216075cf7ca287295",
+      "generatedHash": "6c4ab87b2715815d2cc62fd89445aca73a60893c4f15347216075cf7ca287295",
       "dependencies": [],
       "external": {
         "csstype": "3.2.3"
@@ -21279,8 +21332,8 @@
     },
     "zag:packages/utilities/collection/src/grid-collection.ts": {
       "destination": "packages/shared/src/common/zag/collection/grid-collection.ts",
-      "upstreamHash": "fdb1d23a80a679ca7bfbfb295eaf33cdf40cfe19cbd01c8cd9aa604c04907cd3",
-      "generatedHash": "0c6d8128e44301916a49a74e13e92f779e0c6f5cea78cfb7c74ad0f202b3a0de",
+      "upstreamHash": "998291b088aa45b454632cd7a4caecf1e997e9da8233e7f3bf5e514e8fa8fbae",
+      "generatedHash": "44b10e5265abcb87a3cb971a300b6bf87d23e231c76ca365427b1caa67aa5e9c",
       "dependencies": [
         "zag:packages/utilities/collection/src/list-collection.ts",
         "zag:packages/utilities/collection/src/types.ts",
@@ -21304,8 +21357,8 @@
     },
     "zag:packages/utilities/collection/src/list-collection.ts": {
       "destination": "packages/shared/src/common/zag/collection/list-collection.ts",
-      "upstreamHash": "4a611dd47bea8904a34ec4e97d99f7181f22b57654c3c848155f7aa1016108f0",
-      "generatedHash": "8b4acbe4bdba3041c85575f75d6d3709561b52677a0d1323b3c7b322a4ec46be",
+      "upstreamHash": "cec8f6952fe015d138b03ba92d2a422e90fca5bb3ebd67448452a5ba914f7b31",
+      "generatedHash": "43b84a0a80e19e65269567321cf16d68cfef96dbee0599f3030662df13b59d24",
       "dependencies": [
         "zag:packages/utilities/collection/src/types.ts",
         "zag:packages/utilities/core/src/index.ts"
@@ -21407,8 +21460,8 @@
     },
     "zag:packages/utilities/core/src/number.ts": {
       "destination": "packages/shared/src/common/zag/utils/number.ts",
-      "upstreamHash": "09c8c8b0c600d6dd89e998de2e7ff81c56da8a08dfb407b5d7314cf7c03ea16a",
-      "generatedHash": "09c8c8b0c600d6dd89e998de2e7ff81c56da8a08dfb407b5d7314cf7c03ea16a",
+      "upstreamHash": "b68a54b52d918e32f8a9b32c4b7bf4b83b44ab5a43506905e1e8ab991fca9e04",
+      "generatedHash": "b68a54b52d918e32f8a9b32c4b7bf4b83b44ab5a43506905e1e8ab991fca9e04",
       "dependencies": [],
       "external": {}
     },
@@ -21476,8 +21529,8 @@
     },
     "zag:packages/utilities/date-utils/src/date-month.ts": {
       "destination": "packages/shared/src/common/zag/date-utils/date-month.ts",
-      "upstreamHash": "d75b7d13103c41ac2ca1ad5a2283d7ecc29ba8752286a38d4591d64c80794143",
-      "generatedHash": "d75b7d13103c41ac2ca1ad5a2283d7ecc29ba8752286a38d4591d64c80794143",
+      "upstreamHash": "28856c255ff8763bc5fa5d339a8ad11cd6f000cf8cfeac2af17ba76d28469e3b",
+      "generatedHash": "28856c255ff8763bc5fa5d339a8ad11cd6f000cf8cfeac2af17ba76d28469e3b",
       "dependencies": [],
       "external": {
         "@internationalized/date": ">=3.0.0"
@@ -21624,8 +21677,8 @@
     },
     "zag:packages/utilities/dismissable/src/dismissable-layer.ts": {
       "destination": "packages/shared/src/common/zag/dismissable/dismissable-layer.ts",
-      "upstreamHash": "fb6b438d0ca96a5fff963fff180fbb567a68d225625b60419a37d19f9831da23",
-      "generatedHash": "53b1980142bb978ff50c03313cdc590950f052762ebe214e6f0d9090f85661c0",
+      "upstreamHash": "47bd2fadf129777149727a5cc9d422005eaacfa3d53aec91f5708d78cd3c31fa",
+      "generatedHash": "ffb31b48b0e3b39a4ff5a660c77b1ea9196c00c27aa936b204a7c2ff294b2e84",
       "dependencies": [
         "zag:packages/utilities/core/src/index.ts",
         "zag:packages/utilities/dismissable/src/escape-keydown.ts",
@@ -21658,8 +21711,8 @@
     },
     "zag:packages/utilities/dismissable/src/layer-stack.ts": {
       "destination": "packages/shared/src/common/zag/dismissable/layer-stack.ts",
-      "upstreamHash": "fabf10ebaf452f052803417a1a0f0b4af67c4615cf783dcddc9af2de149f118f",
-      "generatedHash": "c3c8d5d39148c64c3623ec36bfcdbad73a447d03d5b60bc7dce825de64263949",
+      "upstreamHash": "3b56c1b215b50564a0c17fb68924a339b8a78bf6c4a287b95fadb08cb13a6644",
+      "generatedHash": "131dff6c2aa1e68e11d5dd4621affdd77a5714943517e22831f619e82073f8c0",
       "dependencies": [
         "zag:packages/utilities/dom-query/src/index.ts"
       ],
@@ -21735,8 +21788,8 @@
     },
     "zag:packages/utilities/dom-query/src/index.ts": {
       "destination": "packages/shared/src/common/zag/dom-query/index.ts",
-      "upstreamHash": "44435efc1726663f5c01758d250c2992f949453e37c6b38883809aa8008dd5e5",
-      "generatedHash": "1c0a6c1abfe2382852885dd479d9ff2f514c7fd068ac30823f68c0cb9fa9d37e",
+      "upstreamHash": "4a688e35886f0b432e9a887d10d30b28e49505babca10e7c4e1ebd32e797c91a",
+      "generatedHash": "9ac9428ca1a5bccbd30a778317f904e8f1839658276f0e98e23c407a41d0eac1",
       "dependencies": [
         "zag:packages/utilities/dom-query/src/caret.ts",
         "zag:packages/utilities/dom-query/src/computed-style.ts",
@@ -21757,6 +21810,7 @@
         "zag:packages/utilities/dom-query/src/proxy-tab-focus.ts",
         "zag:packages/utilities/dom-query/src/query.ts",
         "zag:packages/utilities/dom-query/src/raf.ts",
+        "zag:packages/utilities/dom-query/src/rendered-parts.ts",
         "zag:packages/utilities/dom-query/src/resize-observer.ts",
         "zag:packages/utilities/dom-query/src/scale.ts",
         "zag:packages/utilities/dom-query/src/scope.ts",
@@ -21811,8 +21865,8 @@
     },
     "zag:packages/utilities/dom-query/src/node.ts": {
       "destination": "packages/shared/src/common/zag/dom-query/node.ts",
-      "upstreamHash": "33030305199f2b7e903386c91fdc02c3ada2a5e652161583d481eea30d709e04",
-      "generatedHash": "f74387b0108d258c2293ebe2075c83ac69d342f013156c205bc10a529537d65f",
+      "upstreamHash": "ae2e90eddb92c31097024142c87b06fe6398c095a275fbf51325f5b9c1cc1d06",
+      "generatedHash": "1cf846a7dbbea09a558752552de2f2fc4c6f1c9f2b56f3716393c66ae41e92da",
       "dependencies": [
         "zag:packages/utilities/dom-query/src/shared.ts"
       ],
@@ -21901,6 +21955,16 @@
       "upstreamHash": "2c2ab95003b8e54ebed9fef431b8d2459317e7a706a4b901acc51561215674b7",
       "generatedHash": "2c2ab95003b8e54ebed9fef431b8d2459317e7a706a4b901acc51561215674b7",
       "dependencies": [],
+      "external": {}
+    },
+    "zag:packages/utilities/dom-query/src/rendered-parts.ts": {
+      "destination": "packages/shared/src/common/zag/dom-query/rendered-parts.ts",
+      "upstreamHash": "d8f8c8a0e54c81900aca5dca469c3d165657792bcc83f645f1eb55a7246b855e",
+      "generatedHash": "ec6574d217010057dcfe8301851bc98f22aea2c60732b02fa855a3ebe1d50541",
+      "dependencies": [
+        "zag:packages/utilities/dom-query/src/mutation-observer.ts",
+        "zag:packages/utilities/dom-query/src/raf.ts"
+      ],
       "external": {}
     },
     "zag:packages/utilities/dom-query/src/resize-observer.ts": {
@@ -22242,8 +22306,8 @@
     },
     "zag:packages/utilities/hotkeys/src/store.ts": {
       "destination": "packages/shared/src/common/zag/hotkeys/store.ts",
-      "upstreamHash": "36905adacf63dd2381bb1f18ee033ef78d83bdbc6784313ce3a81cd2bb13a38c",
-      "generatedHash": "12cd894c9492ca0b9a9ecebb47dc5affd494245c56fa17ab21cbcd0e4db4393f",
+      "upstreamHash": "2e2a80150d7e741f63639fe6a7e4fe4b8f74533037bbcd0e0b9981f130e3e20d",
+      "generatedHash": "e244e6b13a1e3921b6b5e655cae785acc007cc3c2aa03ebd125ba848b54d3418",
       "dependencies": [
         "zag:packages/utilities/hotkeys/src/modifier.ts",
         "zag:packages/utilities/hotkeys/src/normalize.ts",
@@ -22405,8 +22469,8 @@
     },
     "zag:packages/utilities/interact-outside/src/frame-utils.ts": {
       "destination": "packages/shared/src/common/zag/interact-outside/frame-utils.ts",
-      "upstreamHash": "1024e4e542def556d20fa158d5c1d3eeb3cf5b70b92f091f4391308c04236c4f",
-      "generatedHash": "1024e4e542def556d20fa158d5c1d3eeb3cf5b70b92f091f4391308c04236c4f",
+      "upstreamHash": "b70e608b68b45cbb712ea67e729affd6b9f4061bc2fcf6e86689599b87373aa7",
+      "generatedHash": "b70e608b68b45cbb712ea67e729affd6b9f4061bc2fcf6e86689599b87373aa7",
       "dependencies": [],
       "external": {}
     },

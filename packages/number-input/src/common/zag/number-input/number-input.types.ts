@@ -1,3 +1,4 @@
+import type { AnimationFrame } from "@spark/shared/common/zag/dom-query/index.ts";
 import type { NumberParser } from "@internationalized/number"
 import type { EventObject } from "@spark/shared/common/zag/core/index.ts";
 import type { Machine } from "@spark/shared/common/zag/core/index.ts";
@@ -279,6 +280,9 @@ export interface NumberInputSchema {
   props: RequiredBy<NumberInputProps, PropsWithDefault>
   context: PrivateContext
   computed: ComputedContext
+  refs: {
+    syncFrame: AnimationFrame
+  }
   action: string
   event: EventObject
   guard: string

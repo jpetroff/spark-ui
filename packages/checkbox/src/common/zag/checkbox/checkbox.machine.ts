@@ -4,6 +4,7 @@ import { dispatchInputCheckedEvent } from "@spark/shared/common/zag/dom-query/in
 import { setElementChecked } from "@spark/shared/common/zag/dom-query/index.ts";
 import { trackFormControl } from "@spark/shared/common/zag/dom-query/index.ts";
 import { trackPress } from "@spark/shared/common/zag/dom-query/index.ts";
+import { trackRenderedParts } from "@spark/shared/common/zag/dom-query/index.ts";
 import { trackFocusVisible } from "@spark/shared/common/zag/focus-visible/index.ts";
 import * as dom from "./checkbox.dom.ts"
 import type { CheckboxSchema } from "./checkbox.types.ts";
@@ -38,6 +39,9 @@ export const machine = createMachine<CheckboxSchema>({
       active: bindable(() => ({ defaultValue: false })),
       focused: bindable(() => ({ defaultValue: false })),
       hovered: bindable(() => ({ defaultValue: false })),
+      rendered: bindable<{ label: boolean }>(() => ({
+        defaultValue: { label: true },
+      })),
     }
   },
 
@@ -52,7 +56,7 @@ export const machine = createMachine<CheckboxSchema>({
     })
   },
 
-  effects: ["trackFormControlState", "trackPressEvent", "trackFocusVisible"],
+  effects: ["trackFormControlState", "trackPressEvent", "trackFocusVisible", "trackRenderedElements"],
 
   on: {
     "CHECKED.TOGGLE": [
@@ -119,6 +123,15 @@ export const machine = createMachine<CheckboxSchema>({
           onFormReset() {
             context.set("checked", context.initial("checked"))
           },
+        })
+      },
+
+      trackRenderedElements({ context, scope }) {
+        return trackRenderedParts({
+          getContainerEl: () => dom.getRootEl(scope),
+          getRootNode: () => scope.getRootNode(),
+          parts: { label: () => dom.getLabelEl(scope) },
+          onChange: (rendered) => context.set("rendered", rendered),
         })
       },
     },

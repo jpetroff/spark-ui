@@ -10,6 +10,7 @@ import type { PositioningOptions } from "@spark/shared/common/zag/popper/types.t
 import type { Point } from "@spark/shared/common/zag/rect-utils/index.ts";
 import type { CommonProperties } from "@spark/shared/common/zag/types/index.ts";
 import type { DirectionProperty } from "@spark/shared/common/zag/types/index.ts";
+import type { MaybeElement } from "@spark/shared/common/zag/types/index.ts";
 import type { PropTypes } from "@spark/shared/common/zag/types/index.ts";
 import type { RequiredBy } from "@spark/shared/common/zag/types/index.ts";
 
@@ -109,6 +110,16 @@ export interface MenuProps extends DirectionProperty, CommonProperties, Dismissa
    */
   loopFocus?: boolean | undefined
   /**
+   * The element to focus when the menu opens.
+   * Return `false` to skip moving focus, or `null` to use the default.
+   */
+  initialFocusEl?: (() => MaybeElement | false) | undefined
+  /**
+   * The element to focus when the menu closes.
+   * Return `null` to use the default (the trigger, or the element focused before a context menu opened).
+   */
+  finalFocusEl?: (() => MaybeElement) | undefined
+  /**
    * The options used to dynamically position the menu
    */
   positioning?: PositioningOptions | undefined
@@ -189,6 +200,8 @@ export interface MenuSchema {
     typeaheadState: TypeaheadState
     positioningOverride: Partial<PositioningOptions>
     focusMenuFrame: AnimationFrame
+    returnFocusFrame: AnimationFrame
+    returnFocusEl: HTMLElement | null
   }
 
   action: string

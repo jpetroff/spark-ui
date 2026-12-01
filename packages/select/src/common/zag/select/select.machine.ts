@@ -6,8 +6,9 @@ import { getInitialFocus } from "@spark/shared/common/zag/dom-query/index.ts";
 import { markAsInternalChangeEvent } from "@spark/shared/common/zag/dom-query/index.ts";
 import { observeAttributes } from "@spark/shared/common/zag/dom-query/index.ts";
 import { raf } from "@spark/shared/common/zag/dom-query/index.ts";
-import { scrollIntoView } from "@spark/shared/common/zag/dom-query/index.ts";
+import { scrollToNearest } from "@spark/shared/common/zag/dom-query/index.ts";
 import { trackFormControl } from "@spark/shared/common/zag/dom-query/index.ts";
+import { trackRenderedParts } from "@spark/shared/common/zag/dom-query/index.ts";
 import { getInteractionModality } from "@spark/shared/common/zag/focus-visible/index.ts";
 import { setInteractionModality } from "@spark/shared/common/zag/focus-visible/index.ts";
 import { trackFocusVisible } from "@spark/shared/common/zag/focus-visible/index.ts";
@@ -47,6 +48,9 @@ export const machine = createMachine<SelectSchema>({
     const initialSelectedItems = prop("collection").findMany(initialValue)
 
     return {
+      rendered: bindable<{ label: boolean }>(() => ({
+        defaultValue: { label: true },
+      })),
       value: bindable(() => ({
         defaultValue: prop("defaultValue"),
         value: prop("value"),
@@ -174,7 +178,7 @@ export const machine = createMachine<SelectSchema>({
     },
   },
 
-  effects: ["trackFormControlState"],
+  effects: ["trackFormControlState", "trackRenderedElements"],
 
   states: {
     idle: {
@@ -451,6 +455,15 @@ export const machine = createMachine<SelectSchema>({
     },
 
     effects: {
+      trackRenderedElements({ context, scope }) {
+        return trackRenderedParts({
+          getContainerEl: () => dom.getRootEl(scope),
+          getRootNode: () => scope.getRootNode(),
+          parts: { label: () => dom.getLabelEl(scope) },
+          onChange: (rendered) => context.set("rendered", rendered),
+        })
+      },
+
       trackFocusVisible({ scope }) {
         return trackFocusVisible({ root: scope.getRootNode?.() })
       },
@@ -524,7 +537,7 @@ export const machine = createMachine<SelectSchema>({
           }
 
           const itemEl = dom.getItemEl(scope, highlightedValue)
-          scrollIntoView(itemEl, { rootEl: contentEl, block: "nearest" })
+          scrollToNearest(itemEl, { rootEl: contentEl })
         }
 
         const rafCleanup = raf(() => {
