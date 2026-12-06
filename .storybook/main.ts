@@ -6,6 +6,7 @@ const config: StorybookConfig = {
   framework: '@storybook/react-vite',
   staticDirs: ['../public'],
   core: { disableTelemetry: true },
+  storySorts: [{ method: 'alphabetical' }],
 }
 
 export default config
