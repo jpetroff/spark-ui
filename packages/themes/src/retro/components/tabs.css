@@ -30,6 +30,14 @@
     border-radius: var(--radius-control) var(--radius-control) 0 0;
   }
 
+  /* Icon-only tabs are square; the label stays as visually hidden text. */
+  :where([data-scope='tabs'][data-part='trigger']):where([data-icon-only]) {
+    padding-inline: 0;
+    inline-size: var(--size-row-min);
+    min-inline-size: var(--size-row-min);
+    block-size: var(--size-row-min);
+  }
+
   :where([data-scope='tabs'][data-part='trigger']):where(:hover) {
     background-color: var(--color-background-neutral-hover);
   }
@@ -64,6 +72,22 @@
     flex-direction: column;
     border-block-end: 0;
     border-inline-end: var(--size-border) solid var(--color-border-divider);
+  }
+
+  /* Vertical tabs start their content at the same edge so icons share a column. */
+  :where([data-scope='tabs'][data-part='trigger']):where([data-orientation='vertical']):not(
+      :where([data-icon-only])
+    ) {
+    justify-content: flex-start;
+  }
+
+  :where([data-scope='tabs'][data-part='trigger']):where(
+      :disabled,
+      [data-disabled],
+      [aria-disabled='true']
+    )
+    > :where([data-slot='icon']) {
+    color: var(--color-icon-disabled);
   }
 
   :where([data-scope='tabs'][data-part='trigger']):is(:focus-visible, [data-focus-visible]) {

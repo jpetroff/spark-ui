@@ -1,6 +1,7 @@
 import './styles.css'
 
 import type { ComponentProps, Snippet } from 'svelte'
+import type { HTMLAttributes } from 'svelte/elements'
 import { Field as FieldParts } from './svelte/ark/index.ts'
 import FieldComponent from './svelte/field-composition.svelte'
 export * from './svelte/ark/index.ts'
@@ -28,6 +29,12 @@ export interface FieldProps {
   helperText?: Snippet
   /** Optional error, shown when parts.root.invalid is true. */
   errorText?: Snippet
+  /** Leading icon inside the control box, rendered in the shared icon slot. */
+  startIcon?: Snippet
+  /** Trailing icon inside the control box, rendered in the shared icon slot. */
+  endIcon?: Snippet
+  /** Extra items after the input inside the control box, such as a clear button. */
+  endSlot?: Snippet
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
     /** required, invalid, disabled, readOnly and layout classes. */
@@ -36,6 +43,11 @@ export interface FieldProps {
     label?: Omit<ComponentProps<typeof FieldParts.Label>, 'children'>
     /** Required marker; only shown when required. */
     requiredIndicator?: Omit<ComponentProps<typeof FieldParts.RequiredIndicator>, 'children'>
+    /**
+     * Box around the input and its icons; it shows focus with :focus-within. Compound usage
+     * can reproduce it with <div class="spark-field-control" data-scope="field" data-part="control">.
+     */
+    control?: Omit<HTMLAttributes<HTMLDivElement>, 'children'>
     /** Input type, name, value/defaultValue, placeholder, ref and events. */
     input?: Omit<ComponentProps<typeof FieldParts.Input>, 'children'>
     /** Hint classes and DOM props. */

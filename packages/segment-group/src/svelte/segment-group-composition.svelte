@@ -10,9 +10,20 @@
 <ComponentParts.Root {...parts.root}>
   <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
   {#each items as item (item.value)}
-    <ComponentParts.Item {...parts.item} value={item.value} disabled={item.disabled}>
+    {@const iconOnly = !!item.iconOnly && !!item.icon}
+    <ComponentParts.Item
+      {...parts.item}
+      value={item.value}
+      disabled={item.disabled}
+      data-icon-only={iconOnly ? '' : undefined}
+      title={iconOnly ? item.label : undefined}
+    >
       <ComponentParts.ItemControl {...parts.itemControl} />
-      <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
+      {#if item.icon}<span data-slot="icon" aria-hidden="true">{@render item.icon()}</span>{/if}
+      <ComponentParts.ItemText
+        {...parts.itemText}
+        class={[iconOnly && 'spark-visually-hidden', parts.itemText?.class].filter(Boolean).join(' ') || undefined}
+      >{item.label}</ComponentParts.ItemText>
       <ComponentParts.ItemHiddenInput {...parts.itemHiddenInput} />
     </ComponentParts.Item>
   {/each}

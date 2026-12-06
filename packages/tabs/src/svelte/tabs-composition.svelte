@@ -10,7 +10,17 @@
 <ComponentParts.Root {...parts.root}>
   <ComponentParts.List {...parts.list} aria-label={label}>
     {#each items as item (item.value)}
-      <ComponentParts.Trigger {...parts.trigger} value={item.value} disabled={item.disabled}>{item.label}</ComponentParts.Trigger>
+      {@const iconOnly = !!item.iconOnly && !!item.icon}
+      <ComponentParts.Trigger
+        {...parts.trigger}
+        value={item.value}
+        disabled={item.disabled}
+        data-icon-only={iconOnly ? '' : undefined}
+        title={iconOnly ? item.label : undefined}
+      >
+        {#if item.icon}<span data-slot="icon" aria-hidden="true">{@render item.icon()}</span>{/if}
+        {#if iconOnly}<span class="spark-visually-hidden">{item.label}</span>{:else}{item.label}{/if}
+      </ComponentParts.Trigger>
     {/each}
   </ComponentParts.List>
   {#each items as item (item.value)}

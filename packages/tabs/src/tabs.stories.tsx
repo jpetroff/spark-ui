@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Tabs } from './react.tsx'
 import { useState } from 'react'
+import { expect } from 'storybook/test'
 const items = [
   { value: 'overview', label: 'Overview', content: 'Your project at a glance.' },
   { value: 'settings', label: 'Settings', content: 'Manage your project settings.' },
@@ -37,5 +38,32 @@ export const Controlled: Story = {
         parts={{ root: { value, onValueChange: (details) => setValue(details.value) } }}
       />
     )
+  },
+}
+
+/* Line Awesome is loaded for Storybook and the playground only; any SVG or icon font works. */
+const iconItems = [
+  { ...items[0], icon: <i className="las la-home" /> },
+  { ...items[1], icon: <i className="las la-cog" /> },
+  { ...items[2], icon: <i className="las la-credit-card" /> },
+]
+
+export const WithIcons: Story = { args: { items: iconItems } }
+
+export const VerticalWithIcons: Story = {
+  args: {
+    items: iconItems,
+    parts: { root: { defaultValue: 'overview', orientation: 'vertical' } },
+  },
+}
+
+/** Icon-only tabs are square; the label stays as the accessible name and tooltip. */
+export const IconOnly: Story = {
+  args: { items: iconItems.map((item) => ({ ...item, iconOnly: true })) },
+  play: async ({ canvas }) => {
+    const tab = canvas.getByRole('tab', { name: 'Settings' })
+    const { width, height } = tab.getBoundingClientRect()
+    await expect(width).toBeCloseTo(height, 0)
+    await expect(tab).toHaveAttribute('title', 'Settings')
   },
 }

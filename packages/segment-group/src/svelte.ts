@@ -9,8 +9,12 @@ export * from './svelte/ark/index.ts'
 export interface SegmentGroupProps {
   /** Accessible group label. */
   label: Snippet
-  /** Unique values with display labels and optional disabled states. */
-  items: { value: string; label: string; disabled?: boolean }[]
+  /**
+   * Unique values with display labels and optional disabled states. `icon` renders in the shared
+   * icon slot; `iconOnly` hides the label visually (it stays the option's accessible name and
+   * tooltip) and makes the segment square.
+   */
+  items: { value: string; label: string; disabled?: boolean; icon?: Snippet; iconOnly?: boolean }[]
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, onValueChange, disabled, name and orientation. */

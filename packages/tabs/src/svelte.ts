@@ -9,8 +9,19 @@ export * from './svelte/ark/index.ts'
 export interface TabsProps {
   /** Accessible name for the tab list. */
   label: string
-  /** Unique values, trigger labels and corresponding panel content. */
-  items: { value: string; label: string; content: Snippet; disabled?: boolean }[]
+  /**
+   * Unique values, trigger labels and corresponding panel content. `icon` renders in the shared
+   * icon slot; `iconOnly` hides the label visually (it stays the tab's accessible name and tooltip)
+   * and makes the tab square.
+   */
+  items: {
+    value: string
+    label: string
+    content: Snippet
+    disabled?: boolean
+    icon?: Snippet
+    iconOnly?: boolean
+  }[]
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, onValueChange, orientation and activationMode. */

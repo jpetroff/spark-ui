@@ -104,4 +104,16 @@
     border-color: var(--color-border-disabled);
     cursor: not-allowed;
   }
+
+  /*
+   * Row icons follow the branch indicator. Leaf rows reserve the indicator's width
+   * (--size-icon + --space-content-gap), so branch and leaf icons share a column.
+   */
+  :where(
+      [data-scope='tree-view'][data-part='branch-control'],
+      [data-scope='tree-view'][data-part='item']
+    ):where(:disabled, [data-disabled], [aria-disabled='true'])
+    > :where([data-slot='icon']) {
+    color: var(--color-icon-disabled);
+  }
 }

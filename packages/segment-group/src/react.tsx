@@ -10,8 +10,18 @@ export * from './react/ark/index.ts'
 export interface SegmentGroupProps {
   /** Accessible group label. */
   label: ReactNode
-  /** Unique values with display labels and optional disabled states. */
-  items: { value: string; label: string; disabled?: boolean }[]
+  /**
+   * Unique values with display labels and optional disabled states. `icon` renders in the shared
+   * icon slot; `iconOnly` hides the label visually (it stays the option's accessible name and
+   * tooltip) and makes the segment square.
+   */
+  items: {
+    value: string
+    label: string
+    disabled?: boolean
+    icon?: ReactNode
+    iconOnly?: boolean
+  }[]
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, onValueChange, disabled, name and orientation. */
@@ -43,18 +53,37 @@ export const SegmentGroup = Object.assign(function SegmentGroup({
   return (
     <ComponentParts.Root {...parts.root}>
       <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
-      {items.map((item) => (
-        <ComponentParts.Item
-          {...parts.item}
-          key={item.value}
-          value={item.value}
-          disabled={item.disabled}
-        >
-          <ComponentParts.ItemControl {...parts.itemControl} />
-          <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
-          <ComponentParts.ItemHiddenInput {...parts.itemHiddenInput} />
-        </ComponentParts.Item>
-      ))}
+      {items.map((item) => {
+        const iconOnly = !!item.iconOnly && item.icon != null
+        return (
+          <ComponentParts.Item
+            {...parts.item}
+            key={item.value}
+            value={item.value}
+            disabled={item.disabled}
+            data-icon-only={iconOnly ? '' : undefined}
+            title={iconOnly ? item.label : undefined}
+          >
+            <ComponentParts.ItemControl {...parts.itemControl} />
+            {item.icon != null && (
+              <span data-slot="icon" aria-hidden="true">
+                {item.icon}
+              </span>
+            )}
+            <ComponentParts.ItemText
+              {...parts.itemText}
+              className={
+                [iconOnly && 'spark-visually-hidden', parts.itemText?.className]
+                  .filter(Boolean)
+                  .join(' ') || undefined
+              }
+            >
+              {item.label}
+            </ComponentParts.ItemText>
+            <ComponentParts.ItemHiddenInput {...parts.itemHiddenInput} />
+          </ComponentParts.Item>
+        )
+      })}
     </ComponentParts.Root>
   )
 }, ComponentParts)

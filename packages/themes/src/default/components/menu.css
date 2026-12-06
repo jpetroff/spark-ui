@@ -213,4 +213,37 @@
     :where([data-scope='menu'][data-part='item-indicator']) {
     color: var(--color-icon-disabled);
   }
+
+  /* Icon-only triggers are square; pass an aria-label for their accessible name. */
+  :where([data-scope='menu'][data-part='trigger']):where([data-icon-only]) {
+    padding-inline: 0;
+    inline-size: var(--size-row-min);
+    min-inline-size: var(--size-row-min);
+    block-size: var(--size-row-min);
+  }
+
+  /*
+   * Item icons share the trigger icon's column: item padding already subtracts the list inset
+   * and border from --space-row-inline. Text takes the remaining space so it lines up too.
+   */
+  :where([data-scope='menu'][data-part='item-text']) {
+    flex: 1;
+    min-inline-size: 0;
+    text-align: start;
+  }
+
+  :where([data-scope='menu'][data-part='item-indicator']) {
+    margin-inline-start: auto;
+  }
+
+  :where(
+      [data-scope='menu'][data-part='trigger'],
+      [data-scope='menu'][data-part='item'],
+      [data-scope='menu'][data-part='checkbox-item'],
+      [data-scope='menu'][data-part='radio-item'],
+      [data-scope='menu'][data-part='trigger-item']
+    ):where(:disabled, [data-disabled], [aria-disabled='true'])
+    > :where([data-slot='icon']) {
+    color: var(--color-icon-disabled);
+  }
 }

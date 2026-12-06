@@ -9,7 +9,17 @@ export * from './svelte/ark/index.ts'
 export interface TreeViewSampleNode {
   id: string
   name: string
+  /** Row icon, rendered in the shared icon slot. Takes precedence over `nodeIcon`. */
+  icon?: Snippet
   children?: TreeViewSampleNode[]
+}
+
+/** Row state passed to `nodeIcon`. */
+export interface TreeViewNodeIconState {
+  /** Whether the row is a branch. */
+  branch: boolean
+  /** Whether the branch is expanded. */
+  expanded: boolean
 }
 
 /** Editable assembled TreeView. Subcomponents remain available as TreeView.Root, etc. */
@@ -19,6 +29,11 @@ export interface TreeViewProps {
   /** Nodes with globally unique IDs; children create expandable branches. */
   nodes: TreeViewSampleNode[]
   /** Branch expansion arrow content. Defaults to a text glyph that the theme rotates when open. */
+  /**
+   * Icon for every row without its own `icon`, e.g. folder/file icons. Branch and leaf icons
+   * share a column because leaf rows reserve the branch indicator's width.
+   */
+  nodeIcon?: Snippet<[TreeViewSampleNode, TreeViewNodeIconState]>
   branchIndicator?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

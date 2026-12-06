@@ -181,4 +181,34 @@
   ) {
     background-color: var(--color-background-field);
   }
+
+  /*
+   * Icons. The trigger icon and item icons share one column: item padding already subtracts
+   * the list inset and border from --space-row-inline. Text takes the remaining space so the
+   * value text and item text also line up, and indicators stay at the end.
+   */
+  :where(
+    [data-scope='select'][data-part='value-text'],
+    [data-scope='select'][data-part='item-text']
+  ) {
+    flex: 1;
+    min-inline-size: 0;
+    text-align: start;
+  }
+
+  :where(
+    [data-scope='select'][data-part='indicator'],
+    [data-scope='select'][data-part='item-indicator']
+  ) {
+    margin-inline-start: auto;
+  }
+
+  :where([data-scope='select'][data-part='trigger'], [data-scope='select'][data-part='item']):where(
+      :disabled,
+      [data-disabled],
+      [aria-disabled='true']
+    )
+    > :where([data-slot='icon']) {
+    color: var(--color-icon-disabled);
+  }
 }

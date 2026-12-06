@@ -49,3 +49,17 @@ export const CustomizedWrapper: Story = {
 export const IconIndicator: Story = {
   args: { branchIndicator: <i className="las la-angle-right" /> },
 }
+
+/**
+ * nodeIcon gives every row an icon; leaf icons line up with branch icons because leaf rows
+ * reserve the indicator's width (Line Awesome is Storybook-only).
+ */
+export const WithIcons: Story = {
+  args: {
+    branchIndicator: <i className="las la-angle-right" />,
+    nodeIcon: (_node, { branch, expanded }) => (
+      <i className={branch ? (expanded ? 'las la-folder-open' : 'las la-folder') : 'las la-file'} />
+    ),
+    parts: { root: { defaultExpandedValue: ['src', 'components'] } },
+  },
+}

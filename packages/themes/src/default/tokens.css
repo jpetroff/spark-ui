@@ -102,7 +102,13 @@
     --space-list-inset: var(--space-unit);
   }
 
-  /* Default density, including a reset inside a compact or spacious subtree. */
+  /*
+   * Default density, including a reset inside a compact or spacious subtree.
+   * --space-row-inline and --size-icon define the shared icon column: a leading icon
+   * starts --space-row-inline inside a control border, and list rows subtract their
+   * inset so their icons share that column. --size-row-min is also the edge of a
+   * square icon-only control.
+   */
   :where(:root, [data-spark-density='md']) {
     --size-row-min: 2.25rem;
     --size-icon: 1rem;

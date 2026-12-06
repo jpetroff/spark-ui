@@ -12,7 +12,17 @@ export * from './react/ark/index.ts'
 export interface TreeViewSampleNode {
   id: string
   name: string
+  /** Row icon, rendered in the shared icon slot. Takes precedence over `nodeIcon`. */
+  icon?: ReactNode
   children?: TreeViewSampleNode[]
+}
+
+/** Row state passed to `nodeIcon`. */
+export interface TreeViewNodeIconState {
+  /** Whether the row is a branch. */
+  branch: boolean
+  /** Whether the branch is expanded. */
+  expanded: boolean
 }
 
 /** Editable assembled TreeView. Subcomponents remain available as TreeView.Root, etc. */
@@ -22,6 +32,11 @@ export interface TreeViewProps {
   /** Nodes with globally unique IDs; children create expandable branches. */
   nodes: TreeViewSampleNode[]
   /** Branch expansion arrow content. Defaults to a text glyph that the theme rotates when open. */
+  /**
+   * Icon for every row without its own `icon`, e.g. folder/file icons. Branch and leaf icons
+   * share a column because leaf rows reserve the branch indicator's width.
+   */
+  nodeIcon?: (node: TreeViewSampleNode, state: TreeViewNodeIconState) => ReactNode
   branchIndicator?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -60,6 +75,7 @@ export interface TreeViewProps {
 export const TreeView = Object.assign(function TreeView({
   label,
   nodes,
+  nodeIcon,
   branchIndicator = '▸',
   parts = {},
 }: TreeViewProps) {
@@ -73,6 +89,15 @@ export const TreeView = Object.assign(function TreeView({
     [nodes],
   )
 
+  function renderIcon(node: TreeViewSampleNode, state: TreeViewNodeIconState): ReactNode {
+    const icon = node.icon ?? nodeIcon?.(node, state)
+    return icon == null ? null : (
+      <span data-slot="icon" aria-hidden="true">
+        {icon}
+      </span>
+    )
+  }
+
   function renderNode(node: TreeViewSampleNode, indexPath: number[]): ReactNode {
     return (
       <ComponentParts.NodeProvider key={node.id} node={node} indexPath={indexPath}>
@@ -82,6 +107,9 @@ export const TreeView = Object.assign(function TreeView({
               <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>
                 {branchIndicator}
               </ComponentParts.BranchIndicator>
+              <ComponentParts.NodeContext>
+                {(state) => renderIcon(node, { branch: true, expanded: state.expanded })}
+              </ComponentParts.NodeContext>
               <ComponentParts.BranchText {...parts.branchText}>
                 {node.name}
               </ComponentParts.BranchText>
@@ -92,6 +120,7 @@ export const TreeView = Object.assign(function TreeView({
           </ComponentParts.Branch>
         ) : (
           <ComponentParts.Item {...parts.item}>
+            {renderIcon(node, { branch: false, expanded: false })}
             <ComponentParts.ItemText {...parts.itemText}>{node.name}</ComponentParts.ItemText>
           </ComponentParts.Item>
         )}

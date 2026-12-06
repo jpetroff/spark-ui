@@ -17,8 +17,12 @@ export type { ButtonProps as ButtonRootProps } from './svelte/button.svelte'
  * For ordinary CSS, target the stable .spark-* selectors or install the Spark theme.
  */
 export interface ButtonProps {
-  /** Button label or icon; supply aria-label for an icon-only button. */
+  /** Button label. Leave it out with `icon` for a square icon-only button. */
   children?: Snippet
+  /** Leading icon, rendered in the shared icon slot. Icon-only buttons need parts.button['aria-label']. */
+  icon?: Snippet
+  /** Trailing icon, rendered in the shared icon slot. */
+  endIcon?: Snippet
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
     /** Native button events, ref, disabled, type, variant and size. */

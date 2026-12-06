@@ -15,8 +15,12 @@ export type { ButtonProps as ButtonRootProps } from './react/button.tsx'
  * For ordinary CSS, target the stable .spark-* selectors or install the Spark theme.
  */
 export interface ButtonProps {
-  /** Button label or icon; supply aria-label for an icon-only button. */
+  /** Button label. Leave it out with `icon` for a square icon-only button. */
   children?: ReactNode
+  /** Leading icon, rendered in the shared icon slot. Icon-only buttons need parts.button['aria-label']. */
+  icon?: ReactNode
+  /** Trailing icon, rendered in the shared icon slot. */
+  endIcon?: ReactNode
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
     /** Native button events, ref, disabled, type, variant and size. */
@@ -29,10 +33,28 @@ export interface ButtonProps {
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/button
  * @example
  * <Button parts={{ button: { variant: "outline", disabled: false } }}>Save</Button>
+ * <Button icon={<PlusIcon />}>Add</Button>
+ * <Button icon={<TrashIcon />} parts={{ button: { "aria-label": "Delete" } }} />
  */
 export const Button = Object.assign(
-  function Button({ children, parts = {} }: ButtonProps) {
-    return <ButtonPrimitive {...parts.button}>{children}</ButtonPrimitive>
+  function Button({ children, icon, endIcon, parts = {} }: ButtonProps) {
+    const hasLabel = children != null && children !== false && children !== ''
+    const iconOnly = !hasLabel && (icon != null || endIcon != null)
+    return (
+      <ButtonPrimitive data-icon-only={iconOnly ? '' : undefined} {...parts.button}>
+        {icon != null && (
+          <span data-slot="icon" aria-hidden="true">
+            {icon}
+          </span>
+        )}
+        {children}
+        {endIcon != null && (
+          <span data-slot="icon" aria-hidden="true">
+            {endIcon}
+          </span>
+        )}
+      </ButtonPrimitive>
+    )
   },
   { Root: ButtonPrimitive },
 )

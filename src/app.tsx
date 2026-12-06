@@ -33,6 +33,28 @@ const icons = {
   check: <i className="las la-check" />,
   minus: <i className="las la-minus" />,
   branch: <i className="las la-angle-right" />,
+  plus: <i className="las la-plus" />,
+  arrow: <i className="las la-arrow-right" />,
+  search: <i className="las la-search" />,
+  close: <i className="las la-times" />,
+  mail: <i className="las la-envelope" />,
+  trash: <i className="las la-trash" />,
+  cog: <i className="las la-cog" />,
+  user: <i className="las la-user" />,
+  bell: <i className="las la-bell" />,
+  more: <i className="las la-ellipsis-h" />,
+  pen: <i className="las la-pen" />,
+  copy: <i className="las la-copy" />,
+  code: <i className="las la-code" />,
+  list: <i className="las la-list" />,
+  grid: <i className="las la-th-large" />,
+  columns: <i className="las la-columns" />,
+  bold: <i className="las la-bold" />,
+  italic: <i className="las la-italic" />,
+  underline: <i className="las la-underline" />,
+  folder: <i className="las la-folder" />,
+  folderOpen: <i className="las la-folder-open" />,
+  file: <i className="las la-file" />,
 }
 const checkboxIcons = { indicator: icons.check, indeterminateIndicator: icons.minus }
 const selectIcons = { indicator: icons.caret, itemIndicator: icons.check }
@@ -42,6 +64,33 @@ const frameworks = [
   { value: 'svelte', label: 'Svelte' },
   { value: 'vue', label: 'Vue', disabled: true },
 ]
+const iconFrameworks = [
+  { value: 'react', label: 'React', icon: <i className="las la-atom" /> },
+  { value: 'svelte', label: 'Svelte', icon: <i className="las la-fire" /> },
+  { value: 'vue', label: 'Vue', icon: <i className="las la-leaf" />, disabled: true },
+]
+const menuItems = [
+  { value: 'edit', label: 'Edit', icon: icons.pen },
+  { value: 'duplicate', label: 'Duplicate', icon: icons.copy },
+  { value: 'archive', label: 'Archive', icon: icons.trash, disabled: true },
+]
+const viewItems = [
+  { value: 'list', label: 'List', icon: icons.list },
+  { value: 'grid', label: 'Grid', icon: icons.grid },
+  { value: 'board', label: 'Board', icon: icons.columns },
+]
+const formatItems = [
+  { value: 'bold', label: 'Bold', icon: icons.bold, iconOnly: true },
+  { value: 'italic', label: 'Italic', icon: icons.italic, iconOnly: true },
+  { value: 'underline', label: 'Underline', icon: icons.underline, iconOnly: true },
+]
+const settingsTabs = [
+  { value: 'profile', label: 'Profile', icon: icons.user, content: 'Profile details.' },
+  { value: 'alerts', label: 'Alerts', icon: icons.bell, content: 'Alert preferences.' },
+  { value: 'advanced', label: 'Advanced', icon: icons.cog, content: 'Advanced options.' },
+]
+const fileIcon = (_node: unknown, state: { branch: boolean; expanded: boolean }) =>
+  state.branch ? (state.expanded ? icons.folderOpen : icons.folder) : icons.file
 const plans = [
   { value: 'free', label: 'Free' },
   { value: 'pro', label: 'Pro' },
@@ -86,6 +135,73 @@ function NotificationSample() {
         Show notification
       </Button>
       <Toast toaster={toaster} parts={{ toaster: { label: 'Canvas notifications' } }} />
+    </>
+  )
+}
+
+function ClearableSearch() {
+  const [query, setQuery] = useState('')
+  return (
+    <Field
+      label="Search projects"
+      startIcon={icons.search}
+      endSlot={
+        query ? (
+          <Button
+            icon={icons.close}
+            parts={{
+              button: {
+                variant: 'ghost',
+                size: 'sm',
+                'aria-label': 'Clear search',
+                onClick: () => setQuery(''),
+              },
+            }}
+          />
+        ) : null
+      }
+      parts={{
+        input: {
+          type: 'search',
+          placeholder: 'Type to search',
+          value: query,
+          onChange: (event) => setQuery(event.currentTarget.value),
+        },
+      }}
+    />
+  )
+}
+
+/** Icon controls stacked so their icons share one column. */
+function IconControls({ idPrefix }: { idPrefix: string }) {
+  return (
+    <>
+      <ClearableSearch />
+      <Select
+        label="Framework"
+        icon={icons.code}
+        items={iconFrameworks}
+        {...selectIcons}
+        parts={{ root: { defaultValue: ['react'], name: `${idPrefix}-framework` } }}
+      />
+      <Field
+        label="Email"
+        endIcon={icons.mail}
+        parts={{ input: { type: 'email', placeholder: 'you@example.com' } }}
+      />
+      <div className="canvas-row">
+        <Menu triggerIcon={icons.pen} trigger="Edit" items={menuItems} />
+        <Menu
+          triggerIcon={icons.more}
+          items={menuItems}
+          parts={{ trigger: { 'aria-label': 'More actions' } }}
+        />
+        <Button icon={icons.plus}>Add</Button>
+        <Button
+          icon={icons.trash}
+          parts={{ button: { variant: 'outline', 'aria-label': 'Delete' } }}
+        />
+      </div>
     </>
   )
 }
@@ -145,6 +261,79 @@ export function App() {
             <Button parts={{ button: { variant: 'secondary' } }}>Cancel</Button>
             <Button parts={{ button: { variant: 'outline' } }}>Preview</Button>
             <Button parts={{ button: { variant: 'ghost' } }}>More</Button>
+          </div>
+          <div className="canvas-sample canvas-stack" aria-label="Buttons with icons" role="group">
+            <div className="canvas-row">
+              <Button icon={icons.plus}>New project</Button>
+              <Button icon={icons.cog} parts={{ button: { variant: 'secondary' } }}>
+                Settings
+              </Button>
+              <Button endIcon={icons.arrow} parts={{ button: { variant: 'outline' } }}>
+                Continue
+              </Button>
+            </div>
+            {(['default', 'secondary', 'outline', 'ghost'] as const).map((variant) => (
+              <div className="canvas-row" key={variant}>
+                {(['sm', 'default', 'lg'] as const).map((size) => (
+                  <Button
+                    key={size}
+                    icon={icons.trash}
+                    parts={{
+                      button: { variant, size, 'aria-label': `Delete (${variant} ${size})` },
+                    }}
+                  />
+                ))}
+                <Button
+                  icon={icons.cog}
+                  parts={{
+                    button: { variant, disabled: true, 'aria-label': 'Settings (disabled)' },
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+          <div className="canvas-sample canvas-stack">
+            <IconControls idPrefix="md" />
+          </div>
+          <div className="canvas-sample canvas-sample--wide canvas-stack">
+            <Tabs
+              label="Settings with icons"
+              items={settingsTabs}
+              parts={{ root: { defaultValue: 'profile' } }}
+            />
+            <Tabs
+              label="Settings, icon only"
+              items={settingsTabs.map((item) => ({ ...item, iconOnly: true }))}
+              parts={{ root: { defaultValue: 'alerts' } }}
+            />
+            <Tabs
+              label="Vertical settings"
+              items={settingsTabs}
+              parts={{ root: { defaultValue: 'profile', orientation: 'vertical' } }}
+            />
+          </div>
+          <div className="canvas-sample canvas-stack">
+            <SegmentGroup
+              label="View"
+              items={viewItems}
+              parts={{ root: { defaultValue: 'list', orientation: 'horizontal' } }}
+            />
+            <SegmentGroup
+              label="Layout"
+              items={viewItems.map((item) => ({ ...item, iconOnly: true }))}
+              parts={{ root: { defaultValue: 'grid', orientation: 'horizontal' } }}
+            />
+            <SegmentGroup
+              label="Format"
+              items={formatItems}
+              parts={{ root: { defaultValue: 'bold', orientation: 'horizontal' } }}
+            />
+          </div>
+          <div className="canvas-sample canvas-stack" data-spark-density="sm">
+            <IconControls idPrefix="sm" />
+          </div>
+          <div className="canvas-sample canvas-stack" data-spark-density="lg">
+            <IconControls idPrefix="lg" />
           </div>
           <div className="canvas-sample canvas-stack">
             <Field
@@ -261,6 +450,7 @@ export function App() {
                 label="Project files"
                 nodes={files}
                 branchIndicator={icons.branch}
+                nodeIcon={fileIcon}
                 parts={{ root: { defaultExpandedValue: ['src', 'components'] } }}
               />
             </ScrollArea>

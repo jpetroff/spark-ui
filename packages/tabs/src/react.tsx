@@ -10,8 +10,19 @@ export * from './react/ark/index.ts'
 export interface TabsProps {
   /** Accessible name for the tab list. */
   label: string
-  /** Unique values, trigger labels and corresponding panel content. */
-  items: { value: string; label: string; content: ReactNode; disabled?: boolean }[]
+  /**
+   * Unique values, trigger labels and corresponding panel content. `icon` renders in the shared
+   * icon slot; `iconOnly` hides the label visually (it stays the tab's accessible name and tooltip)
+   * and makes the tab square.
+   */
+  items: {
+    value: string
+    label: string
+    content: ReactNode
+    disabled?: boolean
+    icon?: ReactNode
+    iconOnly?: boolean
+  }[]
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, onValueChange, orientation and activationMode. */
@@ -41,8 +52,19 @@ export const Tabs = Object.assign(function Tabs({ label, items, parts = {} }: Ta
             key={item.value}
             value={item.value}
             disabled={item.disabled}
+            data-icon-only={item.iconOnly && item.icon != null ? '' : undefined}
+            title={item.iconOnly && item.icon != null ? item.label : undefined}
           >
-            {item.label}
+            {item.icon != null && (
+              <span data-slot="icon" aria-hidden="true">
+                {item.icon}
+              </span>
+            )}
+            {item.iconOnly && item.icon != null ? (
+              <span className="spark-visually-hidden">{item.label}</span>
+            ) : (
+              item.label
+            )}
           </ComponentParts.Trigger>
         ))}
       </ComponentParts.List>

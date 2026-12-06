@@ -20,7 +20,7 @@
     transition: background-color var(--duration-interaction) var(--ease-interaction);
   }
 
-  :where(.spark-button) > :where(svg) {
+  :where(.spark-button) > :where(svg, [data-slot='icon']) {
     color: var(--color-icon-default);
     inline-size: var(--size-icon);
     block-size: var(--size-icon);
@@ -37,7 +37,7 @@
   :where(.spark-button):not(
       :where(.spark-button-secondary, .spark-button-outline, .spark-button-ghost)
     )
-    > :where(svg) {
+    > :where(svg, [data-slot='icon']) {
     color: var(--color-icon-on-strong);
   }
 
@@ -84,10 +84,12 @@
     background-color: var(--color-background-neutral-pressed);
   }
 
-  :where(.spark-button-icon) {
+  /* Icon-only buttons are square at every size: --size-row-min follows the size scope. */
+  :where(.spark-button-icon, .spark-button[data-icon-only]) {
     min-inline-size: var(--size-row-min);
     padding-inline: 0;
     inline-size: var(--size-row-min);
+    block-size: var(--size-row-min);
   }
 
   :where(.spark-button):is(:focus-visible, [data-focus-visible]) {
@@ -95,7 +97,8 @@
     outline-offset: var(--_focus-offset, var(--space-focus-offset));
   }
 
-  :where(.spark-button):where(:disabled, [data-disabled], [aria-disabled='true']) > :where(svg) {
+  :where(.spark-button):where(:disabled, [data-disabled], [aria-disabled='true'])
+    > :where(svg, [data-slot='icon']) {
     color: var(--color-icon-disabled);
   }
 

@@ -8,10 +8,18 @@ export * from './react/ark/index.ts'
 
 /** Editable assembled Menu. Subcomponents remain available as Menu.Root, etc. */
 export interface MenuProps {
-  /** Accessible trigger content. */
-  trigger: ReactNode
-  /** Action values are reported through parts.root.onSelect. */
-  items: { value: string; label: string; disabled?: boolean }[]
+  /**
+   * Trigger label. Leave it out with `triggerIcon` for a square icon-only trigger; then pass
+   * parts.trigger['aria-label'].
+   */
+  trigger?: ReactNode
+  /** Leading trigger icon, rendered in the shared icon slot. */
+  triggerIcon?: ReactNode
+  /**
+   * Action values are reported through parts.root.onSelect. An item `icon` renders in the shared
+   * icon slot, in the same column as the trigger icon.
+   */
+  items: { value: string; label: string; disabled?: boolean; icon?: ReactNode }[]
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Open/defaultOpen, onSelect, positioning and dismissal options. */
@@ -34,11 +42,25 @@ export interface MenuProps {
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/menu
  * @example
  * <Menu trigger="Actions" items={[{ value: "edit", label: "Edit" }]} />
+ * <Menu triggerIcon={<MoreIcon />} parts={{ trigger: { "aria-label": "More actions" } }} items={[{ value: "edit", label: "Edit", icon: <EditIcon /> }]} />
  */
-export const Menu = Object.assign(function Menu({ trigger, items, parts = {} }: MenuProps) {
+export const Menu = Object.assign(function Menu({
+  trigger,
+  triggerIcon,
+  items,
+  parts = {},
+}: MenuProps) {
+  const iconOnly = (trigger == null || trigger === '') && triggerIcon != null
   return (
     <ComponentParts.Root {...parts.root}>
-      <ComponentParts.Trigger {...parts.trigger}>{trigger}</ComponentParts.Trigger>
+      <ComponentParts.Trigger data-icon-only={iconOnly ? '' : undefined} {...parts.trigger}>
+        {triggerIcon != null && (
+          <span data-slot="icon" aria-hidden="true">
+            {triggerIcon}
+          </span>
+        )}
+        {trigger}
+      </ComponentParts.Trigger>
       <ComponentParts.Positioner {...parts.positioner}>
         <ComponentParts.Content {...parts.content}>
           {items.map((item) => (
@@ -48,6 +70,11 @@ export const Menu = Object.assign(function Menu({ trigger, items, parts = {} }: 
               value={item.value}
               disabled={item.disabled}
             >
+              {item.icon != null && (
+                <span data-slot="icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+              )}
               <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
             </ComponentParts.Item>
           ))}

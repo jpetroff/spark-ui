@@ -40,10 +40,18 @@ Each visual index exports an assembled component under its actual name, with mat
 | ------------ | ---------------------------------------------------------------------------------------------------------------------- |
 | `Button`     | Native Button with `parts.button` for events, refs, disabled, variant, and size                                        |
 | `Checkbox`   | Label, control, checked/mixed indicators, and native hidden input                                                      |
-| `Field`      | Label, required marker, Input, hint, and error; replace Input and its prop type for Textarea or Select                 |
+| `Field`      | Label, required marker, Control box with Input and icons, hint, and error; replace Input for Textarea or Select        |
 | `Dialog`     | Trigger, backdrop, positioner, titled/described content, body, and close button                                        |
 | `Popover`    | Trigger, positioner, titled/described content, body, and close button                                                  |
 | `DatePicker` | Single-date day calendar with navigation, weekdays, and selectable cells; use primitives for range or month/year views |
+
+### Icon slots
+
+Button, Field, Select, Menu, Tabs, SegmentGroup and TreeView accept icons through their assembled props: `icon`/`endIcon` (Button), `startIcon`/`endIcon`/`endSlot` (Field), `icon` plus item `icon` (Select), `triggerIcon` plus item `icon` (Menu), item `icon`/`iconOnly` (Tabs, SegmentGroup), and node `icon` or `nodeIcon` (TreeView). React takes nodes; Svelte takes snippets. Each icon is wrapped in `<span data-slot="icon" aria-hidden="true">`, which the theme sizes to `--size-icon` for SVG and icon fonts alike. In compound markup, use the same wrapper.
+
+- **Alignment.** A leading icon starts `--space-row-inline` inside the control border. Menu and Select rows subtract their list inset, so trigger, input and dropdown-row icons share one column at every density.
+- **Icon-only.** Elements with only an icon get `data-icon-only` and become squares of `--size-row-min`. Name them with `aria-label` (Button, Menu trigger). For Tabs and SegmentGroup items, `iconOnly` keeps the label as visually hidden text and as the tooltip.
+- **Field control.** The assembled Field wraps its input in `Field.Control` (`.spark-field-control`). That box draws the border, invalid and disabled states, and the `:focus-within` ring, so focus looks the same when an icon or extra item such as a clear button sits beside the input. Clicking the box or an icon focuses the input. A standalone `Field.Input` keeps its own input styling.
 
 The additional imported samples cover:
 

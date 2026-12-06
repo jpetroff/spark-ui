@@ -17,4 +17,28 @@
   :where(code, kbd, pre, samp) {
     font-family: var(--font-family-mono);
   }
+
+  /*
+   * Icon slot shared by every component. Assembled components wrap icon content in
+   * <span data-slot="icon" aria-hidden="true">. Icons render at --size-icon and sit in
+   * a column that starts --space-row-inline inside the control edge, so a trigger icon,
+   * an input icon and the icons of its dropdown rows line up.
+   */
+  :where([data-slot='icon']) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
+    font-size: var(--size-icon);
+    line-height: 1;
+    color: var(--color-icon-default);
+    pointer-events: none;
+  }
+
+  :where([data-slot='icon']) > :where(svg) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
 }

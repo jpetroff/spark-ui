@@ -9,10 +9,15 @@ export * from './svelte/ark/index.ts'
 export interface SelectProps {
   /** Associated label. */
   label: Snippet
-  /** Unique values and labels; this wrapper builds a list collection for you. */
-  items: { value: string; label: string; disabled?: boolean }[]
+  /**
+   * Unique values and labels; this wrapper builds a list collection for you. An item `icon`
+   * renders in the shared icon slot, in the same column as the trigger `icon`.
+   */
+  items: { value: string; label: string; disabled?: boolean; icon?: Snippet }[]
   /** Displayed before a value is selected. */
   placeholder?: string
+  /** Leading trigger icon, rendered in the shared icon slot. */
+  icon?: Snippet
   /** Dropdown caret content. Defaults to a text glyph; pass an icon snippet to replace it. */
   indicator?: Snippet
   /** Selected option marker content. Defaults to a text check mark. */

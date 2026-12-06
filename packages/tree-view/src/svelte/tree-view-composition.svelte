@@ -5,7 +5,7 @@
   import { createTreeCollection } from './ark/index.ts'
   import type { TreeViewSampleNode } from '../svelte.ts'
 
-  let { label, nodes, branchIndicator, parts = {} }: TreeViewProps = $props()
+  let { label, nodes, nodeIcon, branchIndicator, parts = {} }: TreeViewProps = $props()
   const collection = $derived(
     createTreeCollection<TreeViewSampleNode>({
       nodeToValue: (node) => node.id,
@@ -15,12 +15,23 @@
   )
 </script>
 
+{#snippet renderIcon(node: TreeViewSampleNode, branch: boolean, expanded: boolean)}
+  {#if node.icon}
+    <span data-slot="icon" aria-hidden="true">{@render node.icon()}</span>
+  {:else if nodeIcon}
+    <span data-slot="icon" aria-hidden="true">{@render nodeIcon(node, { branch, expanded })}</span>
+  {/if}
+{/snippet}
+
 {#snippet renderNode(node: TreeViewSampleNode, indexPath: number[])}
   <ComponentParts.NodeProvider {node} {indexPath}>
     {#if node.children?.length}
       <ComponentParts.Branch {...parts.branch}>
         <ComponentParts.BranchControl {...parts.branchControl}>
           <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>{#if branchIndicator}{@render branchIndicator()}{:else}▸{/if}</ComponentParts.BranchIndicator>
+          <ComponentParts.NodeContext>
+            {#snippet render(state)}{@render renderIcon(node, true, state().expanded)}{/snippet}
+          </ComponentParts.NodeContext>
           <ComponentParts.BranchText {...parts.branchText}>{node.name}</ComponentParts.BranchText>
         </ComponentParts.BranchControl>
         <ComponentParts.BranchContent {...parts.branchContent}>
@@ -31,6 +42,7 @@
       </ComponentParts.Branch>
     {:else}
       <ComponentParts.Item {...parts.item}>
+        {@render renderIcon(node, false, false)}
         <ComponentParts.ItemText {...parts.itemText}>{node.name}</ComponentParts.ItemText>
       </ComponentParts.Item>
     {/if}

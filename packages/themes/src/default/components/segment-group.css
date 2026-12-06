@@ -34,6 +34,19 @@
     cursor: pointer;
   }
 
+  /* The empty selection control must not add a flex gap before the icon or text. */
+  :where([data-scope='segment-group'][data-part='item-control']):empty {
+    display: none;
+  }
+
+  /* Icon-only segments are square; the label stays as visually hidden text. */
+  :where([data-scope='segment-group'][data-part='item']):where([data-icon-only]) {
+    padding-inline: 0;
+    inline-size: var(--size-row-min);
+    min-inline-size: var(--size-row-min);
+    block-size: var(--size-row-min);
+  }
+
   :where([data-scope='segment-group'][data-part='item']):where(:hover) {
     background-color: var(--color-background-neutral-hover);
   }
@@ -74,5 +87,14 @@
     background-color: var(--color-background-disabled);
     border-color: var(--color-border-disabled);
     cursor: not-allowed;
+  }
+
+  :where([data-scope='segment-group'][data-part='item']):where(
+      :disabled,
+      [data-disabled],
+      [aria-disabled='true']
+    )
+    > :where([data-slot='icon']) {
+    color: var(--color-icon-disabled);
   }
 }

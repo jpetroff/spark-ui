@@ -12,10 +12,15 @@ export * from './react/ark/index.ts'
 export interface SelectProps {
   /** Associated label. */
   label: ReactNode
-  /** Unique values and labels; this wrapper builds a list collection for you. */
-  items: { value: string; label: string; disabled?: boolean }[]
+  /**
+   * Unique values and labels; this wrapper builds a list collection for you. An item `icon`
+   * renders in the shared icon slot, in the same column as the trigger `icon`.
+   */
+  items: { value: string; label: string; disabled?: boolean; icon?: ReactNode }[]
   /** Displayed before a value is selected. */
   placeholder?: string
+  /** Leading trigger icon, rendered in the shared icon slot. */
+  icon?: ReactNode
   /** Dropdown caret content. Defaults to a text glyph; pass an icon element to replace it. */
   indicator?: ReactNode
   /** Selected option marker content. Defaults to a text check mark. */
@@ -56,11 +61,13 @@ export interface SelectProps {
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/select
  * @example
  * <Select label="Framework" items={[{ value: "react", label: "React" }, { value: "svelte", label: "Svelte" }]} />
+ * <Select label="View" icon={<EyeIcon />} items={[{ value: "grid", label: "Grid", icon: <GridIcon /> }]} />
  */
 export const Select = Object.assign(function Select({
   label,
   items,
   placeholder = 'Select an option',
+  icon,
   indicator = '▾',
   itemIndicator = '✓',
   parts = {},
@@ -71,6 +78,11 @@ export const Select = Object.assign(function Select({
       <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       <ComponentParts.Control {...parts.control}>
         <ComponentParts.Trigger {...parts.trigger}>
+          {icon != null && (
+            <span data-slot="icon" aria-hidden="true">
+              {icon}
+            </span>
+          )}
           <ComponentParts.ValueText {...parts.valueText} placeholder={placeholder} />
           <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>
             {indicator}
@@ -82,6 +94,11 @@ export const Select = Object.assign(function Select({
           <ComponentParts.List {...parts.list}>
             {collection.items.map((item) => (
               <ComponentParts.Item {...parts.item} key={item.value} item={item}>
+                {item.icon != null && (
+                  <span data-slot="icon" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                )}
                 <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
                 <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
                   {itemIndicator}

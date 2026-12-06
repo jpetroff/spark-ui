@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import { Button } from '@spark/button/react.tsx'
 import { Field } from './react.tsx'
 
 const meta = {
@@ -66,5 +68,94 @@ export const CustomizedWrapper: Story = {
       errorText="Enter a valid email address."
       parts={{ root: args, input: { type: 'email', placeholder: 'you@example.com' } }}
     />
+  ),
+}
+
+/* Line Awesome is loaded for Storybook and the playground only; any SVG or icon font works. */
+const search = <i className="las la-search" />
+const mail = <i className="las la-envelope" />
+const close = <i className="las la-times" />
+
+/**
+ * Icons and extra items sit inside the control box. The box draws the focus ring with
+ * :focus-within, and clicking an icon focuses the input.
+ */
+export const WithIcons: Story = {
+  render: (args) => (
+    <Field
+      label="Search"
+      startIcon={search}
+      endSlot={
+        <Button
+          icon={close}
+          parts={{ button: { variant: 'ghost', size: 'sm', 'aria-label': 'Clear search' } }}
+        />
+      }
+      parts={{ root: args, input: { type: 'search', placeholder: 'Search projects' } }}
+    />
+  ),
+  play: async ({ canvas, userEvent, canvasElement }) => {
+    const input = canvas.getByRole('searchbox', { name: 'Search' })
+    const control = canvasElement.querySelector('.spark-field-control')!
+    // Icons ignore pointer events, so a click on one lands on the box, which focuses the input.
+    await userEvent.click(control)
+    await expect(input).toHaveFocus()
+    await expect(control).toHaveStyle({ outlineStyle: 'solid' })
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Clear search' })).toHaveFocus()
+    await expect(control).toHaveStyle({ outlineStyle: 'solid' })
+  },
+}
+
+export const WithEndIcon: Story = {
+  render: (args) => (
+    <Field
+      label="Email"
+      endIcon={mail}
+      parts={{ root: args, input: { type: 'email', placeholder: 'you@example.com' } }}
+    />
+  ),
+}
+
+export const InvalidWithIcon: Story = {
+  args: { invalid: true },
+  render: WithEndIcon.render,
+}
+
+export const DisabledWithIcon: Story = {
+  args: { disabled: true },
+  render: WithIcons.render,
+}
+
+/** Compound usage: Field.Control wraps a textarea; icons stay beside the first line. */
+export const TextareaWithIcon: Story = {
+  render: (args) => (
+    <Field.Root {...args}>
+      <Field.Label>Message</Field.Label>
+      <Field.Control>
+        <span data-slot="icon" aria-hidden="true">
+          <i className="las la-comment" />
+        </span>
+        <Field.Textarea placeholder="Write a message…" />
+      </Field.Control>
+    </Field.Root>
+  ),
+}
+
+/** Compound usage with a native select inside the control box. */
+export const SelectWithIcon: Story = {
+  render: (args) => (
+    <Field.Root {...args}>
+      <Field.Label>Country</Field.Label>
+      <Field.Control>
+        <span data-slot="icon" aria-hidden="true">
+          <i className="las la-globe" />
+        </span>
+        <Field.Select defaultValue="fi">
+          <option value="fi">Finland</option>
+          <option value="gb">United Kingdom</option>
+        </Field.Select>
+      </Field.Control>
+    </Field.Root>
   ),
 }
