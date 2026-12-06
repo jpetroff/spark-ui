@@ -4,7 +4,14 @@
   import { Select as ComponentParts } from './ark/index.ts'
   import { createListCollection } from './ark/index.ts'
 
-  let { label, items, placeholder = 'Select an option', parts = {} }: SelectProps = $props()
+  let {
+    label,
+    items,
+    placeholder = 'Select an option',
+    indicator,
+    itemIndicator,
+    parts = {},
+  }: SelectProps = $props()
   const collection = $derived(createListCollection({ items }))
 </script>
 
@@ -13,7 +20,7 @@
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Trigger {...parts.trigger}>
       <ComponentParts.ValueText {...parts.valueText} {placeholder} />
-      <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>▾</ComponentParts.Indicator>
+      <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>{#if indicator}{@render indicator()}{:else}▾{/if}</ComponentParts.Indicator>
     </ComponentParts.Trigger>
   </ComponentParts.Control>
   <ComponentParts.Positioner {...parts.positioner}>
@@ -22,7 +29,7 @@
         {#each collection.items as item (item.value)}
           <ComponentParts.Item {...parts.item} {item}>
             <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
-            <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>✓</ComponentParts.ItemIndicator>
+            <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}✓{/if}</ComponentParts.ItemIndicator>
           </ComponentParts.Item>
         {/each}
       </ComponentParts.List>

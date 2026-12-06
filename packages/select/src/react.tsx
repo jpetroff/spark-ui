@@ -16,6 +16,10 @@ export interface SelectProps {
   items: { value: string; label: string; disabled?: boolean }[]
   /** Displayed before a value is selected. */
   placeholder?: string
+  /** Dropdown caret content. Defaults to a text glyph; pass an icon element to replace it. */
+  indicator?: ReactNode
+  /** Selected option marker content. Defaults to a text check mark. */
+  itemIndicator?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, multiple, onValueChange, disabled, name and positioning. */
@@ -57,6 +61,8 @@ export const Select = Object.assign(function Select({
   label,
   items,
   placeholder = 'Select an option',
+  indicator = '▾',
+  itemIndicator = '✓',
   parts = {},
 }: SelectProps) {
   const collection = useMemo(() => createListCollection({ items }), [items])
@@ -67,7 +73,7 @@ export const Select = Object.assign(function Select({
         <ComponentParts.Trigger {...parts.trigger}>
           <ComponentParts.ValueText {...parts.valueText} placeholder={placeholder} />
           <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>
-            ▾
+            {indicator}
           </ComponentParts.Indicator>
         </ComponentParts.Trigger>
       </ComponentParts.Control>
@@ -78,7 +84,7 @@ export const Select = Object.assign(function Select({
               <ComponentParts.Item {...parts.item} key={item.value} item={item}>
                 <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
                 <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
-                  ✓
+                  {itemIndicator}
                 </ComponentParts.ItemIndicator>
               </ComponentParts.Item>
             ))}

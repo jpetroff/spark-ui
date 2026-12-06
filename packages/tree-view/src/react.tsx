@@ -21,6 +21,8 @@ export interface TreeViewProps {
   label: ReactNode
   /** Nodes with globally unique IDs; children create expandable branches. */
   nodes: TreeViewSampleNode[]
+  /** Branch expansion arrow content. Defaults to a text glyph that the theme rotates when open. */
+  branchIndicator?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Expanded/selected values, selectionMode, callbacks and render strategy. */
@@ -58,6 +60,7 @@ export interface TreeViewProps {
 export const TreeView = Object.assign(function TreeView({
   label,
   nodes,
+  branchIndicator = '▸',
   parts = {},
 }: TreeViewProps) {
   const collection = useMemo(
@@ -77,7 +80,7 @@ export const TreeView = Object.assign(function TreeView({
           <ComponentParts.Branch {...parts.branch}>
             <ComponentParts.BranchControl {...parts.branchControl}>
               <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>
-                ▸
+                {branchIndicator}
               </ComponentParts.BranchIndicator>
               <ComponentParts.BranchText {...parts.branchText}>
                 {node.name}

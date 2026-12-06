@@ -45,3 +45,23 @@ export const CustomizedWrapper: Story = {
     />
   ),
 }
+
+export const IconIndicators: Story = {
+  args: { defaultChecked: true },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Replace the text marks with any icon element. Storybook loads Line Awesome for display only; components do not depend on it.',
+      },
+    },
+  },
+  render: (args) => (
+    <Checkbox
+      label="Accept terms and conditions"
+      indicator={<i className="las la-check" />}
+      indeterminateIndicator={<i className="las la-minus" />}
+      parts={{ root: args }}
+    />
+  ),
+}

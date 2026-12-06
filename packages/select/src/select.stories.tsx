@@ -42,3 +42,12 @@ export const Controlled: Story = {
     )
   },
 }
+
+/** Replace the text caret and check mark with any icon element (Line Awesome is Storybook-only). */
+export const IconIndicators: Story = {
+  args: {
+    indicator: <i className="las la-angle-down" />,
+    itemIndicator: <i className="las la-check" />,
+    parts: { root: { defaultValue: ['react'] } },
+  },
+}

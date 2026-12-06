@@ -27,6 +27,16 @@ import { Toggle } from '@spark/toggle/react.tsx'
 import { TreeView } from '@spark/tree-view/react.tsx'
 import { useStructureOutlines } from './use-structure-outlines'
 
+/** Line Awesome icons are loaded for the playground only (see sample-styles.css). */
+const icons = {
+  caret: <i className="las la-angle-down" />,
+  check: <i className="las la-check" />,
+  minus: <i className="las la-minus" />,
+  branch: <i className="las la-angle-right" />,
+}
+const checkboxIcons = { indicator: icons.check, indeterminateIndicator: icons.minus }
+const selectIcons = { indicator: icons.caret, itemIndicator: icons.check }
+
 const frameworks = [
   { value: 'react', label: 'React' },
   { value: 'svelte', label: 'Svelte' },
@@ -141,14 +151,14 @@ export function App() {
               label="Email"
               parts={{ input: { type: 'email', placeholder: 'you@example.com' } }}
             />
-            <Checkbox label="Accept terms" />
+            <Checkbox label="Accept terms" {...checkboxIcons} />
             <Switch label="Email notifications" />
           </div>
           <div className="canvas-sample canvas-sample--small">
             <RadioGroup label="Plan" items={plans} parts={{ root: { defaultValue: 'free' } }} />
           </div>
           <div className="canvas-sample canvas-stack">
-            <Select label="Framework" items={frameworks} />
+            <Select label="Framework" items={frameworks} {...selectIcons} />
             <NumberInput
               label="Quantity"
               parts={{ root: { defaultValue: '3', min: 0, max: 10 } }}
@@ -186,9 +196,14 @@ export function App() {
                       <Select
                         label="Preferred framework"
                         items={frameworks}
+                        {...selectIcons}
                         parts={{ root: { defaultValue: ['react'] } }}
                       />
-                      <Checkbox label="Share profile" parts={{ root: { defaultChecked: true } }} />
+                      <Checkbox
+                        label="Share profile"
+                        {...checkboxIcons}
+                        parts={{ root: { defaultChecked: true } }}
+                      />
                       <div>
                         <Button parts={{ button: { type: 'submit' } }}>Update profile</Button>
                       </div>
@@ -245,6 +260,7 @@ export function App() {
               <TreeView
                 label="Project files"
                 nodes={files}
+                branchIndicator={icons.branch}
                 parts={{ root: { defaultExpandedValue: ['src', 'components'] } }}
               />
             </ScrollArea>
@@ -258,7 +274,7 @@ export function App() {
                 frameworks: ['React', 'Svelte'],
                 settings: { notifications: true, theme: 'dark' },
               }}
-              parts={{ root: { defaultExpandedDepth: 2 } }}
+              parts={{ root: { defaultExpandedDepth: 2 }, tree: { arrow: icons.branch } }}
             />
           </div>
           <div className="canvas-sample canvas-sample--small canvas-stack">

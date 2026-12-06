@@ -1,0 +1,35 @@
+@layer spark.components {
+  :where([class*='spark-fieldset-']) {
+    box-sizing: border-box;
+    font: var(--font-size-control)/var(--line-height-control) var(--font-family-ui);
+  }
+
+  :where(.spark-fieldset-root) {
+    display: grid;
+    min-inline-size: 0;
+    margin: 0;
+    gap: var(--space-stack-gap);
+    padding: var(--space-panel-inset);
+    border: var(--size-border) solid var(--color-border-divider);
+    border-radius: var(--radius-control);
+    color: var(--color-text-primary);
+  }
+
+  :where(.spark-fieldset-legend) {
+    font-weight: var(--font-weight-title);
+    padding-inline: var(--space-list-inset);
+  }
+
+  :where(.spark-fieldset-helper-text) {
+    color: var(--color-text-secondary);
+  }
+
+  :where(.spark-fieldset-error-text) {
+    color: var(--color-text-danger);
+  }
+
+  :where([class*='spark-fieldset-']):is(:focus-visible, [data-focus-visible]) {
+    outline: var(--size-focus-ring) solid var(--color-outline-focus);
+    outline-offset: var(--space-focus-offset);
+  }
+}

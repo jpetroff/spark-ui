@@ -13,6 +13,10 @@ export interface SelectProps {
   items: { value: string; label: string; disabled?: boolean }[]
   /** Displayed before a value is selected. */
   placeholder?: string
+  /** Dropdown caret content. Defaults to a text glyph; pass an icon snippet to replace it. */
+  indicator?: Snippet
+  /** Selected option marker content. Defaults to a text check mark. */
+  itemIndicator?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, multiple, onValueChange, disabled, name and positioning. */

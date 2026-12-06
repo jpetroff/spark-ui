@@ -23,6 +23,10 @@ export * from './svelte/ark/index.ts'
 export interface CheckboxProps {
   /** Accessible label shown next to the control. */
   label: Snippet
+  /** Checked mark content. Defaults to a text check mark; pass an icon snippet to replace it. */
+  indicator?: Snippet
+  /** Mixed-state mark content. Defaults to a text minus sign. */
+  indeterminateIndicator?: Snippet
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
     /** checked/defaultChecked, onCheckedChange, disabled, invalid, name and value. */

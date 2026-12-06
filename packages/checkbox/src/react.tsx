@@ -17,6 +17,10 @@ export * from './react/ark/index.ts'
 export interface CheckboxProps {
   /** Accessible label shown next to the control. */
   label: ReactNode
+  /** Checked mark content. Defaults to a text check mark; pass an icon element to replace it. */
+  indicator?: ReactNode
+  /** Mixed-state mark content. Defaults to a text minus sign. */
+  indeterminateIndicator?: ReactNode
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
     /** checked/defaultChecked, onCheckedChange, disabled, invalid, name and value. */
@@ -43,15 +47,20 @@ export interface CheckboxProps {
  * @example
  * <Checkbox label="Accept terms" parts={{ root: { defaultChecked: true, name: "terms" } }} />
  */
-export const Checkbox = Object.assign(function Checkbox({ label, parts = {} }: CheckboxProps) {
+export const Checkbox = Object.assign(function Checkbox({
+  label,
+  indicator = '✓',
+  indeterminateIndicator = '−',
+  parts = {},
+}: CheckboxProps) {
   return (
     <CheckboxParts.Root {...parts.root}>
       <CheckboxParts.Control {...parts.control}>
         <CheckboxParts.Indicator aria-hidden="true" {...parts.indicator}>
-          ✓
+          {indicator}
         </CheckboxParts.Indicator>
         <CheckboxParts.Indicator aria-hidden="true" {...parts.indeterminateIndicator} indeterminate>
-          −
+          {indeterminateIndicator}
         </CheckboxParts.Indicator>
       </CheckboxParts.Control>
       <CheckboxParts.Label {...parts.label}>{label}</CheckboxParts.Label>

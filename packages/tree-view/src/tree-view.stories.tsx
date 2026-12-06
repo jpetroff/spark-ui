@@ -44,3 +44,8 @@ export const CustomizedWrapper: Story = {
     },
   },
 }
+
+/** Replace the text arrow with any icon element; the theme still rotates it when open (Line Awesome is Storybook-only). */
+export const IconIndicator: Story = {
+  args: { branchIndicator: <i className="las la-angle-right" /> },
+}

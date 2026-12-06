@@ -18,6 +18,8 @@ export interface TreeViewProps {
   label: Snippet
   /** Nodes with globally unique IDs; children create expandable branches. */
   nodes: TreeViewSampleNode[]
+  /** Branch expansion arrow content. Defaults to a text glyph that the theme rotates when open. */
+  branchIndicator?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Expanded/selected values, selectionMode, callbacks and render strategy. */

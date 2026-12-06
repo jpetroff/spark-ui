@@ -5,7 +5,7 @@
   import { createTreeCollection } from './ark/index.ts'
   import type { TreeViewSampleNode } from '../svelte.ts'
 
-  let { label, nodes, parts = {} }: TreeViewProps = $props()
+  let { label, nodes, branchIndicator, parts = {} }: TreeViewProps = $props()
   const collection = $derived(
     createTreeCollection<TreeViewSampleNode>({
       nodeToValue: (node) => node.id,
@@ -20,7 +20,7 @@
     {#if node.children?.length}
       <ComponentParts.Branch {...parts.branch}>
         <ComponentParts.BranchControl {...parts.branchControl}>
-          <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>▸</ComponentParts.BranchIndicator>
+          <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>{#if branchIndicator}{@render branchIndicator()}{:else}▸{/if}</ComponentParts.BranchIndicator>
           <ComponentParts.BranchText {...parts.branchText}>{node.name}</ComponentParts.BranchText>
         </ComponentParts.BranchControl>
         <ComponentParts.BranchContent {...parts.branchContent}>
