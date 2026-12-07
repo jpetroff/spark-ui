@@ -1,3 +1,18 @@
+/*
+ * Spark default theme: entry point
+ * ================================
+ * Import this file once, globally, so content rendered through portals also gets the tokens.
+ *
+ *   colors.css               primitive palette; edit to shift a hue everywhere
+ *   tokens.css               semantic tokens; edit to retheme a role, density or layer
+ *   base.css                 page surface, fonts and the shared icon slot
+ *   components/<name>.css    look of one component; edit to restyle it alone
+ *   tailwind.css             optional Tailwind v4 utilities, imported separately
+ *
+ * Component rules use zero-specificity selectors in one layer, so where two files style the
+ * same element the later import wins. Keep this order unless you mean to change that.
+ */
+
 /* Match the order declared by the functional foundation in either import order. */
 @layer spark.tokens, spark.base, spark.components;
 @import './colors.css' layer(spark.tokens);

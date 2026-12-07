@@ -1,4 +1,14 @@
+/*
+ * Spark default theme: document base
+ * ==================================
+ * Page-level rules that every component relies on. Values come from tokens.css:
+ *   Surfaces       background-surface and text-primary paint the root and each layer scope.
+ *   Typography     font-family-ui for the page, font-family-mono for code, kbd, pre, samp.
+ *   Icon slot      size-icon and icon-default for every data-slot="icon" element.
+ */
 @layer spark.base {
+  /* Paints the page and each data-spark-layer region with its current surface, so a panel
+     marked data-spark-layer="1" changes color without its own rule. */
   :where(
     :root,
     [data-spark-layer='0'],
