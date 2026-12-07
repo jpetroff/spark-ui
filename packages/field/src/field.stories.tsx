@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Button } from '@spark/button/react.tsx'
 import { Field } from './react.tsx'
+import { icons } from '@/icons.tsx'
 
 const meta = {
   title: 'Components/Field',
@@ -71,10 +72,9 @@ export const CustomizedWrapper: Story = {
   ),
 }
 
-/* Line Awesome is loaded for Storybook and the playground only; any SVG or icon font works. */
-const search = <i className="las la-search" />
-const mail = <i className="las la-envelope" />
-const close = <i className="las la-times" />
+const search = icons.search
+const mail = icons.mail
+const close = icons.close
 
 /**
  * Icons and extra items sit inside the control box. The box draws the focus ring with
@@ -134,7 +134,7 @@ export const TextareaWithIcon: Story = {
       <Field.Label>Message</Field.Label>
       <Field.Control>
         <span data-slot="icon" aria-hidden="true">
-          <i className="las la-comment" />
+          {icons.comment}
         </span>
         <Field.Textarea placeholder="Write a message…" />
       </Field.Control>
@@ -149,7 +149,7 @@ export const SelectWithIcon: Story = {
       <Field.Label>Country</Field.Label>
       <Field.Control>
         <span data-slot="icon" aria-hidden="true">
-          <i className="las la-globe" />
+          {icons.globe}
         </span>
         <Field.Select defaultValue="fi">
           <option value="fi">Finland</option>

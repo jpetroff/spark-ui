@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Select } from './react.tsx'
 import { useState } from 'react'
 import { expect, waitFor } from 'storybook/test'
+import { icons } from '@/icons.tsx'
 const items = [
   { value: 'react', label: 'React' },
   { value: 'svelte', label: 'Svelte' },
@@ -47,8 +48,8 @@ export const Controlled: Story = {
 /** Replace the text caret and check mark with any icon element (Line Awesome is Storybook-only). */
 export const IconIndicators: Story = {
   args: {
-    indicator: <i className="las la-angle-down" />,
-    itemIndicator: <i className="las la-check" />,
+    indicator: icons.caret,
+    itemIndicator: icons.check,
     parts: { root: { defaultValue: ['react'] } },
   },
 }
@@ -59,14 +60,14 @@ export const IconIndicators: Story = {
  */
 export const WithIcons: Story = {
   args: {
-    icon: <i className="las la-code" />,
+    icon: icons.code,
     items: [
-      { value: 'react', label: 'React', icon: <i className="las la-atom" /> },
-      { value: 'svelte', label: 'Svelte', icon: <i className="las la-fire" /> },
-      { value: 'vue', label: 'Vue', icon: <i className="las la-leaf" />, disabled: true },
+      { value: 'react', label: 'React', icon: icons.atom },
+      { value: 'svelte', label: 'Svelte', icon: icons.fire },
+      { value: 'vue', label: 'Vue', icon: icons.leaf, disabled: true },
     ],
-    indicator: <i className="las la-angle-down" />,
-    itemIndicator: <i className="las la-check" />,
+    indicator: icons.caret,
+    itemIndicator: icons.check,
     parts: { root: { defaultValue: ['react'] } },
   },
   play: async ({ canvas, userEvent, canvasElement }) => {

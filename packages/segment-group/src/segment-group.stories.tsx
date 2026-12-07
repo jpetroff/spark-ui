@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SegmentGroup } from './react.tsx'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
+import { icons } from '@/icons.tsx'
 const items = [
   { value: 'starter', label: 'Starter' },
   { value: 'pro', label: 'Pro' },
@@ -41,11 +42,10 @@ export const Controlled: Story = {
   },
 }
 
-/* Line Awesome is loaded for Storybook and the playground only; any SVG or icon font works. */
 const viewItems = [
-  { value: 'list', label: 'List', icon: <i className="las la-list" /> },
-  { value: 'grid', label: 'Grid', icon: <i className="las la-th-large" /> },
-  { value: 'board', label: 'Board', icon: <i className="las la-columns" />, disabled: true },
+  { value: 'list', label: 'List', icon: icons.list },
+  { value: 'grid', label: 'Grid', icon: icons.grid },
+  { value: 'board', label: 'Board', icon: icons.columns, disabled: true },
 ]
 
 export const WithIcons: Story = {

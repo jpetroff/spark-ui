@@ -1,8 +1,6 @@
 /* Change this theme import to update both the canvas and Storybook. */
 @import '../packages/themes/src/retro/index.css';
 @import './fonts/fonts.css';
-/* Demo-only icon font (playground + Storybook); not part of distributed components. */
-@import 'line-awesome/dist/line-awesome/css/line-awesome.min.css';
 
 body {
   margin: 0;

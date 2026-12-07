@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Checkbox } from './react.tsx'
+import { icons } from '@/icons.tsx'
 
 const meta = {
   title: 'Components/Checkbox',
@@ -59,8 +60,8 @@ export const IconIndicators: Story = {
   render: (args) => (
     <Checkbox
       label="Accept terms and conditions"
-      indicator={<i className="las la-check" />}
-      indeterminateIndicator={<i className="las la-minus" />}
+      indicator={icons.check}
+      indeterminateIndicator={icons.minus}
       parts={{ root: args }}
     />
   ),

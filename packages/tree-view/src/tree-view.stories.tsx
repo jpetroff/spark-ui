@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TreeView } from './react.tsx'
+import { icons } from '@/icons.tsx'
 
 const nodes = [
   {
@@ -47,7 +48,7 @@ export const CustomizedWrapper: Story = {
 
 /** Replace the text arrow with any icon element; the theme still rotates it when open (Line Awesome is Storybook-only). */
 export const IconIndicator: Story = {
-  args: { branchIndicator: <i className="las la-angle-right" /> },
+  args: { branchIndicator: icons.branch },
 }
 
 /**
@@ -56,10 +57,9 @@ export const IconIndicator: Story = {
  */
 export const WithIcons: Story = {
   args: {
-    branchIndicator: <i className="las la-angle-right" />,
-    nodeIcon: (_node, { branch, expanded }) => (
-      <i className={branch ? (expanded ? 'las la-folder-open' : 'las la-folder') : 'las la-file'} />
-    ),
+    branchIndicator: icons.branch,
+    nodeIcon: (_node, { branch, expanded }) =>
+      branch ? (expanded ? icons.folderOpen : icons.folder) : icons.file,
     parts: { root: { defaultExpandedValue: ['src', 'components'] } },
   },
 }

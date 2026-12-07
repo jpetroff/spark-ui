@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Button } from './react.tsx'
+import { icons } from '@/icons.tsx'
 
 const meta = {
   title: 'Components/Button',
@@ -38,10 +39,9 @@ export const CustomizedWrapper: Story = {
   ),
 }
 
-/* Line Awesome is loaded for Storybook and the playground only; any SVG or icon font works. */
-const plus = <i className="las la-plus" />
-const arrow = <i className="las la-arrow-right" />
-const trash = <i className="las la-trash" />
+const plus = icons.plus
+const arrow = icons.arrow
+const trash = icons.trash
 
 /** A leading icon renders in the shared icon slot, before the label. */
 export const WithIcon: Story = {

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Menu } from './react.tsx'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
+import { icons } from '@/icons.tsx'
 const items = [
   { value: 'edit', label: 'Edit' },
   { value: 'duplicate', label: 'Duplicate' },
@@ -39,23 +40,22 @@ export const Selection: Story = {
   },
 }
 
-/* Line Awesome is loaded for Storybook and the playground only; any SVG or icon font works. */
 const iconItems = [
-  { value: 'edit', label: 'Edit', icon: <i className="las la-pen" /> },
-  { value: 'duplicate', label: 'Duplicate', icon: <i className="las la-copy" /> },
-  { value: 'delete', label: 'Delete', icon: <i className="las la-trash" />, disabled: true },
+  { value: 'edit', label: 'Edit', icon: icons.pen },
+  { value: 'duplicate', label: 'Duplicate', icon: icons.copy },
+  { value: 'delete', label: 'Delete', icon: icons.trash, disabled: true },
 ]
 
 /** Trigger and item icons share one column. */
 export const WithIcons: Story = {
-  args: { triggerIcon: <i className="las la-file" />, items: iconItems },
+  args: { triggerIcon: icons.file, items: iconItems },
 }
 
 /** Without trigger text the trigger is square; aria-label names it. */
 export const IconOnlyTrigger: Story = {
   args: {
     trigger: undefined,
-    triggerIcon: <i className="las la-ellipsis-h" />,
+    triggerIcon: icons.more,
     items: iconItems,
     parts: { trigger: { 'aria-label': 'Document actions' } },
   },

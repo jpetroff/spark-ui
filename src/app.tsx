@@ -26,36 +26,8 @@ import { Toast, createToaster } from '@spark/toast/react.tsx'
 import { Toggle } from '@spark/toggle/react.tsx'
 import { TreeView } from '@spark/tree-view/react.tsx'
 import { useStructureOutlines } from './use-structure-outlines'
+import { icons } from './icons.tsx'
 
-/** Line Awesome icons are loaded for the playground only (see sample-styles.css). */
-const icons = {
-  caret: <i className="las la-angle-down" />,
-  check: <i className="las la-check" />,
-  minus: <i className="las la-minus" />,
-  branch: <i className="las la-angle-right" />,
-  plus: <i className="las la-plus" />,
-  arrow: <i className="las la-arrow-right" />,
-  search: <i className="las la-search" />,
-  close: <i className="las la-times" />,
-  mail: <i className="las la-envelope" />,
-  trash: <i className="las la-trash" />,
-  cog: <i className="las la-cog" />,
-  user: <i className="las la-user" />,
-  bell: <i className="las la-bell" />,
-  more: <i className="las la-ellipsis-h" />,
-  pen: <i className="las la-pen" />,
-  copy: <i className="las la-copy" />,
-  code: <i className="las la-code" />,
-  list: <i className="las la-list" />,
-  grid: <i className="las la-th-large" />,
-  columns: <i className="las la-columns" />,
-  bold: <i className="las la-bold" />,
-  italic: <i className="las la-italic" />,
-  underline: <i className="las la-underline" />,
-  folder: <i className="las la-folder" />,
-  folderOpen: <i className="las la-folder-open" />,
-  file: <i className="las la-file" />,
-}
 const checkboxIcons = { indicator: icons.check, indeterminateIndicator: icons.minus }
 const selectIcons = { indicator: icons.caret, itemIndicator: icons.check }
 
@@ -65,9 +37,9 @@ const frameworks = [
   { value: 'vue', label: 'Vue', disabled: true },
 ]
 const iconFrameworks = [
-  { value: 'react', label: 'React', icon: <i className="las la-atom" /> },
-  { value: 'svelte', label: 'Svelte', icon: <i className="las la-fire" /> },
-  { value: 'vue', label: 'Vue', icon: <i className="las la-leaf" />, disabled: true },
+  { value: 'react', label: 'React', icon: icons.atom },
+  { value: 'svelte', label: 'Svelte', icon: icons.fire },
+  { value: 'vue', label: 'Vue', icon: icons.leaf, disabled: true },
 ]
 const menuItems = [
   { value: 'edit', label: 'Edit', icon: icons.pen },
