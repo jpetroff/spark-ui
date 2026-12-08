@@ -1,0 +1,26 @@
+@layer spark.base {
+  :where([data-scope='slider'][hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  /* Thumbs and the range are absolutely positioned by Zag; the control centers them on the track. */
+  :where([data-scope='slider'][data-part='control']) {
+    display: flex;
+    align-items: center;
+  }
+  :where([data-scope='slider'][data-part='control'][data-orientation='vertical']) {
+    flex-direction: column;
+  }
+  :where([data-scope='slider'][data-part='track']) {
+    position: relative;
+    flex: 1;
+  }
+  :where([data-scope='slider'][data-part='range'][data-orientation='horizontal']) {
+    block-size: 100%;
+  }
+  :where([data-scope='slider'][data-part='range'][data-orientation='vertical']) {
+    inline-size: 100%;
+  }
+  :where([data-scope='slider'][data-part='marker-group']) {
+    position: relative;
+  }
+}

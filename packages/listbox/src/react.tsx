@@ -1,15 +1,69 @@
 'use client'
 
 import './styles.css'
-import type { ComponentProps } from 'react'
+
+import type { ComponentProps, ReactNode } from 'react'
+import { useMemo } from 'react'
+import { createListCollection } from './react/ark/index.ts'
 import { Listbox as ComponentParts } from './react/ark/index.ts'
 export * from './react/ark/index.ts'
 
-export type ListboxProps = ComponentProps<typeof ComponentParts.Root>
-
-/** Editable assembly. Add subcomponents and their props here as needed. */
-function AssembledComponent(props: ListboxProps) {
-  return <ComponentParts.Root {...props} />
+/** Editable assembled Listbox. Subcomponents remain available as Listbox.Root, etc. */
+export interface ListboxProps {
+  /** Visible label. */
+  label: ReactNode
+  /** Options; this wrapper builds the list collection. An item `icon` renders in the shared icon slot. */
+  items: { value: string; label: string; disabled?: boolean; icon?: ReactNode }[]
+  /** Selected option marker. Defaults to a text check mark. */
+  itemIndicator?: ReactNode
+  /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
+  parts?: {
+    /** value/defaultValue, selectionMode, onValueChange, orientation, loopFocus and disabled. */
+    root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children' | 'collection'>
+    /** Label props. */
+    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
+    /** Listbox props. */
+    content?: Omit<ComponentProps<typeof ComponentParts.Content>, 'children'>
+    /** Props shared by options; item data comes from items. */
+    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'item'>
+    /** Option text props. */
+    itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
+    /** Selected option marker props. */
+    itemIndicator?: Omit<ComponentProps<typeof ComponentParts.ItemIndicator>, 'children'>
+  }
 }
 
-export const Listbox = Object.assign(AssembledComponent, ComponentParts)
+/**
+ * Customize this assembly and its documented parts for your application.
+ * Ark anatomy and behavior: https://ark-ui.com/docs/components/listbox
+ * @example
+ * <Listbox label="Plan" items={[{ value: "free", label: "Free" }, { value: "pro", label: "Pro" }]} />
+ */
+export const Listbox = Object.assign(function Listbox({
+  label,
+  items,
+  itemIndicator = '✓',
+  parts = {},
+}: ListboxProps) {
+  const collection = useMemo(() => createListCollection({ items }), [items])
+  return (
+    <ComponentParts.Root {...parts.root} collection={collection}>
+      <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
+      <ComponentParts.Content {...parts.content}>
+        {collection.items.map((item) => (
+          <ComponentParts.Item {...parts.item} key={item.value} item={item}>
+            {item.icon != null && (
+              <span data-slot="icon" aria-hidden="true">
+                {item.icon}
+              </span>
+            )}
+            <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
+            <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
+              {itemIndicator}
+            </ComponentParts.ItemIndicator>
+          </ComponentParts.Item>
+        ))}
+      </ComponentParts.Content>
+    </ComponentParts.Root>
+  )
+}, ComponentParts)

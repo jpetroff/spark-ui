@@ -1,15 +1,79 @@
 'use client'
 
 import './styles.css'
-import type { ComponentProps } from 'react'
+
+import type { ComponentProps, ReactNode } from 'react'
 import { Pagination as ComponentParts } from './react/ark/index.ts'
 export * from './react/ark/index.ts'
 
-export type PaginationProps = ComponentProps<typeof ComponentParts.Root>
-
-/** Editable assembly. Add subcomponents and their props here as needed. */
-function AssembledComponent(props: PaginationProps) {
-  return <ComponentParts.Root {...props} />
+/** Editable assembled Pagination. Subcomponents remain available as Pagination.Root, etc. */
+export interface PaginationProps {
+  /** Accessible name of the navigation landmark. */
+  label?: string
+  /** Accessible name of the previous-page button. */
+  prevLabel?: string
+  /** Accessible name of the next-page button. */
+  nextLabel?: string
+  /** Previous-page icon. Defaults to a text glyph. */
+  prevIcon?: ReactNode
+  /** Next-page icon. Defaults to a text glyph. */
+  nextIcon?: ReactNode
+  /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
+  parts?: {
+    /** count, pageSize, page/defaultPage, siblingCount, boundaryCount and onPageChange. */
+    root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
+    /** Previous-page button props. */
+    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children'>
+    /** Props shared by page buttons. */
+    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'type' | 'value'>
+    /** Props shared by gaps. */
+    ellipsis?: Omit<ComponentProps<typeof ComponentParts.Ellipsis>, 'children' | 'index'>
+    /** Next-page button props. */
+    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children'>
+  }
 }
 
-export const Pagination = Object.assign(AssembledComponent, ComponentParts)
+/**
+ * Customize this assembly and its documented parts for your application.
+ * Ark anatomy and behavior: https://ark-ui.com/docs/components/pagination
+ * @example
+ * <Pagination parts={{ root: { count: 120, pageSize: 10 } }} />
+ */
+export const Pagination = Object.assign(function Pagination({
+  label = 'Pagination',
+  prevLabel = 'Previous page',
+  nextLabel = 'Next page',
+  prevIcon = '‹',
+  nextIcon = '›',
+  parts = {},
+}: PaginationProps) {
+  return (
+    <ComponentParts.Root aria-label={label} {...parts.root}>
+      <ComponentParts.PrevTrigger aria-label={prevLabel} {...parts.prevTrigger}>
+        <span data-slot="icon" aria-hidden="true">
+          {prevIcon}
+        </span>
+      </ComponentParts.PrevTrigger>
+      <ComponentParts.Context>
+        {(pagination) =>
+          pagination.pages.map((page, index) =>
+            page.type === 'page' ? (
+              <ComponentParts.Item {...parts.item} key={index} type="page" value={page.value}>
+                {page.value}
+              </ComponentParts.Item>
+            ) : (
+              <ComponentParts.Ellipsis {...parts.ellipsis} key={index} index={index}>
+                …
+              </ComponentParts.Ellipsis>
+            ),
+          )
+        }
+      </ComponentParts.Context>
+      <ComponentParts.NextTrigger aria-label={nextLabel} {...parts.nextTrigger}>
+        <span data-slot="icon" aria-hidden="true">
+          {nextIcon}
+        </span>
+      </ComponentParts.NextTrigger>
+    </ComponentParts.Root>
+  )
+}, ComponentParts)

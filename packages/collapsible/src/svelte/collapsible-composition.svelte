@@ -1,9 +1,15 @@
-<!-- Editable assembly. Add subcomponents and their props here as needed. -->
+<!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
   import type { CollapsibleProps } from '../svelte.ts'
   import { Collapsible as ComponentParts } from './ark/index.ts'
 
-  let props: CollapsibleProps = $props()
+  let { trigger, children, indicator, parts = {} }: CollapsibleProps = $props()
 </script>
 
-<ComponentParts.Root {...props} />
+<ComponentParts.Root {...parts.root}>
+  <ComponentParts.Trigger {...parts.trigger}>
+    <span data-slot="label">{@render trigger()}</span>
+    <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>{#if indicator}{@render indicator()}{:else}▾{/if}</ComponentParts.Indicator>
+  </ComponentParts.Trigger>
+  <ComponentParts.Content {...parts.content}>{@render children?.()}</ComponentParts.Content>
+</ComponentParts.Root>

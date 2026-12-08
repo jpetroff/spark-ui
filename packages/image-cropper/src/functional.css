@@ -1,0 +1,16 @@
+@layer spark.base {
+  :where([data-scope='image-cropper'][hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  :where([data-scope='image-cropper'][data-part='image']) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  :where([data-scope='image-cropper'][data-part='handle']) {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

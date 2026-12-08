@@ -1,9 +1,30 @@
-<!-- Editable assembly. Add subcomponents and their props here as needed. -->
+<!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
   import type { TagsInputProps } from '../svelte.ts'
   import { TagsInput as ComponentParts } from './ark/index.ts'
 
-  let props: TagsInputProps = $props()
+  let { label, placeholder = 'Add tag', clearLabel = 'Clear all', deleteIcon, parts = {} }: TagsInputProps = $props()
 </script>
 
-<ComponentParts.Root {...props} />
+{#snippet glyph()}<span data-slot="icon" aria-hidden="true">{#if deleteIcon}{@render deleteIcon()}{:else}×{/if}</span>{/snippet}
+<ComponentParts.Root {...parts.root}>
+  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
+  <ComponentParts.Control {...parts.control}>
+    <ComponentParts.Context>
+      {#snippet render(tags)}
+        {#each tags().value as value, index (index)}
+          <ComponentParts.Item {...parts.item} {index} {value}>
+            <ComponentParts.ItemPreview {...parts.itemPreview}>
+              <ComponentParts.ItemText {...parts.itemText}>{value}</ComponentParts.ItemText>
+              <ComponentParts.ItemDeleteTrigger {...parts.itemDeleteTrigger}>{@render glyph()}</ComponentParts.ItemDeleteTrigger>
+            </ComponentParts.ItemPreview>
+            <ComponentParts.ItemInput {...parts.itemInput} />
+          </ComponentParts.Item>
+        {/each}
+      {/snippet}
+    </ComponentParts.Context>
+    <ComponentParts.Input {...parts.input} {placeholder} />
+    <ComponentParts.ClearTrigger aria-label={clearLabel} title={clearLabel} {...parts.clearTrigger}>{@render glyph()}</ComponentParts.ClearTrigger>
+  </ComponentParts.Control>
+  <ComponentParts.HiddenInput {...parts.hiddenInput} />
+</ComponentParts.Root>

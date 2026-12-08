@@ -1,0 +1,50 @@
+@layer spark.base {
+  :where([data-scope='navigation-menu'][hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  /* Without a viewport, each panel drops below its item. With a viewport, panels render inside it. */
+  :where([data-scope='navigation-menu'][data-part='list']) {
+    position: relative;
+  }
+  :where([data-scope='navigation-menu'][data-part='item']) {
+    position: relative;
+  }
+  :where([data-scope='navigation-menu'][data-part='content']):not(
+    :where([data-scope='navigation-menu'][data-part='viewport'] *)
+  ) {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    max-inline-size: calc(100vw - 2rem);
+  }
+  [data-scope='navigation-menu'][data-part='content'] {
+    z-index: var(--spark-overlay-base);
+  }
+  :where([data-scope='navigation-menu'][data-part='list'][data-orientation='vertical'])
+    :where([data-scope='navigation-menu'][data-part='content']):not(
+      :where([data-scope='navigation-menu'][data-part='viewport'] *)
+    ) {
+    inset-block-start: 0;
+    inset-inline-start: 100%;
+  }
+  :where([data-scope='navigation-menu'][data-part='viewport-positioner']) {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    z-index: var(--spark-overlay-base);
+  }
+  :where([data-scope='navigation-menu'][data-part='viewport']) {
+    position: relative;
+    overflow: hidden;
+    inline-size: var(--viewport-width);
+    block-size: var(--viewport-height);
+  }
+  :where([data-scope='navigation-menu'][data-part='indicator']) {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: var(--trigger-width);
+    translate: var(--trigger-x) 0;
+  }
+}

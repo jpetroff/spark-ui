@@ -1,0 +1,33 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import { ColorPicker, parseColor } from './react.tsx'
+
+const swatches = ['#e11d48', '#f59e0b', '#10b981', '#2563eb', '#7c3aed', '#0f172a']
+
+const meta = {
+  title: 'Components/ColorPicker',
+  component: ColorPicker,
+  args: {
+    label: 'Brand color',
+    swatches,
+    parts: { root: { defaultValue: parseColor('#2563eb') } },
+  },
+  decorators: [(Story) => <div style={{ minBlockSize: '22rem' }}>{Story()}</div>],
+} satisfies Meta<typeof ColorPicker>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Brand color' }))
+    await expect(await canvas.findByRole('slider', { name: 'hue' })).toBeVisible()
+  },
+}
+export const Open: Story = {
+  args: { parts: { root: { defaultValue: parseColor('#10b981'), defaultOpen: true } } },
+}
+export const WithoutAlpha: Story = { args: { showAlpha: false } }
+export const Disabled: Story = {
+  args: { parts: { root: { defaultValue: parseColor('#2563eb'), disabled: true } } },
+}

@@ -1,0 +1,43 @@
+@layer spark.base {
+  :where([data-scope='color-picker'][hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  [data-scope='color-picker'][data-part='positioner'] {
+    z-index: var(--z-index, var(--spark-overlay-base));
+  }
+  [data-scope='color-picker'][data-part='content'] {
+    z-index: calc(var(--spark-overlay-base) + var(--layer-index, 0));
+  }
+  :where([data-scope='color-picker'][data-part='content']) {
+    box-sizing: border-box;
+    max-inline-size: var(--available-width, 100vw);
+  }
+  /* Area, slider and swatch geometry. Zag positions thumbs with inline left/top. */
+  :where(
+    [data-scope='color-picker'][data-part='area'],
+    [data-scope='color-picker'][data-part='channel-slider'],
+    [data-scope='color-picker'][data-part='swatch-trigger'],
+    [data-scope='color-picker'][data-part='trigger']
+  ) {
+    position: relative;
+  }
+  :where([data-scope='color-picker'][data-part='area-background']) {
+    block-size: 100%;
+  }
+  :where([data-scope='color-picker'][data-part='channel-slider-track']) {
+    block-size: 100%;
+  }
+  :where(
+    [data-scope='color-picker'][data-part='area-thumb'],
+    [data-scope='color-picker'][data-part='channel-slider-thumb']
+  ) {
+    position: absolute;
+    box-sizing: border-box;
+    transform: translate(-50%, -50%);
+  }
+  /* Zag sets position: relative inline, so fill the trigger by size; DOM order keeps it above the grid. */
+  :where([data-scope='color-picker'][data-part='swatch']) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

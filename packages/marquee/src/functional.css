@@ -1,0 +1,51 @@
+@layer spark.base {
+  :where([data-scope='marquee'][hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  /* Zag measures and sets the custom properties; CSS runs the loop. */
+  :where([data-scope='marquee'][data-part='content']) {
+    animation-timing-function: linear;
+    animation-duration: var(--marquee-duration);
+    animation-delay: var(--marquee-delay);
+    animation-iteration-count: var(--marquee-loop-count);
+  }
+  :where([data-scope='marquee'][data-part='content']):is([data-side='start'], [data-side='end']) {
+    animation-name: spark-marquee-x;
+  }
+  :where([data-scope='marquee'][data-part='content']):is([data-side='top'], [data-side='bottom']) {
+    animation-name: spark-marquee-y;
+  }
+  :where([data-scope='marquee'][data-part='content'][data-reverse]) {
+    animation-direction: reverse;
+  }
+  [data-scope='marquee'][data-part='root'][data-paused] [data-part='content'] {
+    animation-play-state: paused;
+  }
+  :where([data-scope='marquee'][data-part='edge']) {
+    z-index: 1;
+  }
+  /* People who ask for less motion get static content. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-scope='marquee'][data-part='content'] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes spark-marquee-x {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(var(--marquee-translate));
+  }
+}
+
+@keyframes spark-marquee-y {
+  from {
+    transform: translateY(0%);
+  }
+  to {
+    transform: translateY(var(--marquee-translate));
+  }
+}

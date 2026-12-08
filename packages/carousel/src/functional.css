@@ -1,0 +1,8 @@
+@layer spark.base {
+  :where([data-scope='carousel'][hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  :where([data-scope='carousel'][data-part='item-group']) {
+    min-inline-size: 0;
+  }
+}

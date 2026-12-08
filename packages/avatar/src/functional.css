@@ -1,0 +1,14 @@
+@layer spark.base {
+  :where([data-scope='avatar'][hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  :where([data-scope='avatar'][data-part='root']) {
+    position: relative;
+    overflow: hidden;
+  }
+  :where([data-scope='avatar'][data-part='image']) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}

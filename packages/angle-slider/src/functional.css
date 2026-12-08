@@ -1,0 +1,22 @@
+@layer spark.base {
+  :where([data-scope='angle-slider'][hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  /* The dial rotates full-height thumb and marker strips around its center. */
+  :where([data-scope='angle-slider'][data-part='control']) {
+    position: relative;
+    border-radius: 50%;
+  }
+  :where([data-scope='angle-slider'][data-part='marker-group']) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  :where([data-scope='angle-slider']:is([data-part='thumb'], [data-part='marker'])) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - var(--spark-angle-slider-strip, 2px) / 2);
+    inline-size: var(--spark-angle-slider-strip, 2px);
+    transform-origin: center;
+  }
+}

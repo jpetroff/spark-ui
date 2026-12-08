@@ -1,0 +1,33 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
+import { PasswordInput } from './react.tsx'
+
+const meta = {
+  title: 'Components/PasswordInput',
+  component: PasswordInput,
+  args: {
+    label: 'Password',
+    parts: {
+      input: { name: 'password', autoComplete: 'current-password', placeholder: 'Enter password' },
+    },
+  },
+  decorators: [(Story) => <div style={{ inlineSize: '18rem' }}>{Story()}</div>],
+} satisfies Meta<typeof PasswordInput>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const input = canvas.getByLabelText('Password')
+    await userEvent.type(input, 'hunter2')
+    await expect(input).toHaveAttribute('type', 'password')
+    await userEvent.click(canvas.getByRole('button', { name: 'Show password' }))
+    await expect(input).toHaveAttribute('type', 'text')
+  },
+}
+export const Visible: Story = {
+  args: { parts: { root: { defaultVisible: true }, input: { defaultValue: 'correct horse' } } },
+}
+export const Invalid: Story = { args: { parts: { root: { invalid: true } } } }
+export const Disabled: Story = { args: { parts: { root: { disabled: true } } } }

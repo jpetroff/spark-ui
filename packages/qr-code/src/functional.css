@@ -1,0 +1,11 @@
+@layer spark.base {
+  :where([data-scope='qr-code'][hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  :where([data-scope='qr-code'][data-part='root']) {
+    inline-size: fit-content;
+  }
+  :where([data-scope='qr-code'][data-part='frame']) {
+    display: block;
+  }
+}

@@ -1,9 +1,29 @@
-<!-- Editable assembly. Add subcomponents and their props here as needed. -->
+<!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
   import type { FileUploadProps } from '../svelte.ts'
   import { FileUpload as ComponentParts } from './ark/index.ts'
 
-  let props: FileUploadProps = $props()
+  let { label, dropzoneText, triggerLabel, deleteLabel = 'Remove file', parts = {} }: FileUploadProps = $props()
 </script>
 
-<ComponentParts.Root {...props} />
+<ComponentParts.Root {...parts.root}>
+  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
+  <ComponentParts.Dropzone {...parts.dropzone}>
+    <span>{#if dropzoneText}{@render dropzoneText()}{:else}Drag files here or{/if}</span>
+    <ComponentParts.Trigger {...parts.trigger}>{#if triggerLabel}{@render triggerLabel()}{:else}Browse files{/if}</ComponentParts.Trigger>
+  </ComponentParts.Dropzone>
+  <ComponentParts.ItemGroup {...parts.itemGroup}>
+    <ComponentParts.Context>
+      {#snippet render(upload)}
+        {#each upload().acceptedFiles as file (file.name)}
+          <ComponentParts.Item {...parts.item} {file}>
+            <ComponentParts.ItemName {...parts.itemName} />
+            <ComponentParts.ItemSizeText {...parts.itemSizeText} />
+            <ComponentParts.ItemDeleteTrigger aria-label={deleteLabel} title={deleteLabel} {...parts.itemDeleteTrigger}><span data-slot="icon" aria-hidden="true">×</span></ComponentParts.ItemDeleteTrigger>
+          </ComponentParts.Item>
+        {/each}
+      {/snippet}
+    </ComponentParts.Context>
+  </ComponentParts.ItemGroup>
+  <ComponentParts.HiddenInput {...parts.hiddenInput} />
+</ComponentParts.Root>

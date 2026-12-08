@@ -1,9 +1,23 @@
-<!-- Editable assembly. Add subcomponents and their props here as needed. -->
+<!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
   import type { DrawerProps } from '../svelte.ts'
   import { Drawer as ComponentParts } from './ark/index.ts'
 
-  let props: DrawerProps = $props()
+  let { title, description, trigger, children, closeLabel = 'Close', closeIcon, showGrabber = true, parts = {} }: DrawerProps = $props()
 </script>
 
-<ComponentParts.Root {...props} />
+<ComponentParts.Root {...parts.root}>
+  <ComponentParts.Trigger {...parts.trigger}>{#if trigger}{@render trigger()}{:else}Open drawer{/if}</ComponentParts.Trigger>
+  <ComponentParts.Backdrop {...parts.backdrop} />
+  <ComponentParts.Positioner {...parts.positioner}>
+    <ComponentParts.Content {...parts.content}>
+      {#if showGrabber}<ComponentParts.Grabber {...parts.grabber}><ComponentParts.GrabberIndicator /></ComponentParts.Grabber>{/if}
+      <ComponentParts.Title {...parts.title}>{@render title()}</ComponentParts.Title>
+      {#if description}<ComponentParts.Description {...parts.description}>{@render description()}</ComponentParts.Description>{/if}
+      {@render children?.()}
+      <ComponentParts.CloseTrigger aria-label={closeLabel} title={closeLabel} {...parts.closeTrigger}>
+        <span data-slot="icon" aria-hidden="true">{#if closeIcon}{@render closeIcon()}{:else}×{/if}</span>
+      </ComponentParts.CloseTrigger>
+    </ComponentParts.Content>
+  </ComponentParts.Positioner>
+</ComponentParts.Root>

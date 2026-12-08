@@ -93,6 +93,9 @@
     /* Lower-emphasis icons and decorative chrome.
        Used by: TreeView.BranchIndicator, JsonTreeView.BranchIndicator, ScrollArea.Thumb. */
     --color-icon-muted: var(--color-stone-neutral-275);
+    /* Filled rating icons, such as the stars up to the chosen value.
+       Used by: RatingGroup.Item when highlighted. */
+    --color-icon-rating: var(--color-warning-175);
 
     /* ─── 3. Neutral controls ────────────────────────────────────────────────────────────
        Translucent white fills, so one value works on every layer. They mix with the nearest
@@ -115,6 +118,9 @@
       var(--color-stone-neutral-25) 10%,
       transparent
     );
+    /* Groove of a track that a value moves along.
+       Used by: Slider.Track, Progress.Track and Progress.CircleTrack, AngleSlider.Control. */
+    --color-background-track: var(--color-background-neutral-pressed);
 
     /* ─── 4. Fields ──────────────────────────────────────────────────────────────────────
        Boxes that take typed or chosen values. Their border is in section 8 and their
@@ -181,6 +187,9 @@
        Used by: Checkbox.Control when checked, Tabs.Trigger when selected, Menu.Item when
        checked. */
     --color-border-selected: var(--color-stone-neutral-125);
+    /* Filled part of a track up to the current value, and the thumb that drags it.
+       Used by: Slider.Range and Slider.Thumb, Progress.Range, Steps.Separator when complete. */
+    --color-background-range: var(--color-background-action);
 
     /* ─── 7. Disabled state ──────────────────────────────────────────────────────────────
        Every disabled part reads all four of these, so edit them as one set. */
@@ -207,6 +216,9 @@
     /* Width of every border in the theme.
        Used by: Button and Field.Input borders, Menu.Content outline, Switch.Control sizing. */
     --size-border: 1px;
+    /* Thickness of a track that a value moves along.
+       Used by: Slider.Track, Progress.Track, Steps.Separator. */
+    --size-track: 0.375rem;
     /* Edge that marks an interactive control.
        Used by: Button variant="outline", Field control box, Checkbox.Control. */
     --color-border-control: var(--color-stone-neutral-275);
@@ -291,6 +303,12 @@
     /* Easing of a state transition.
        Used by: Button background change, Switch.Thumb slide. */
     --ease-interaction: ease-out;
+    /* Length of a panel sliding in or out from an edge.
+       Used by: Drawer.Content slide and swipe release, Drawer.Backdrop fade. */
+    --duration-overlay: 320ms;
+    /* Easing of a panel sliding in or out; settles gently like a released sheet.
+       Used by: Drawer.Content, Drawer.Backdrop. */
+    --ease-overlay: cubic-bezier(0.32, 0.72, 0, 1);
 
     /* ─── 13. Typography ─────────────────────────────────────────────────────────────────
        Sizes that change with density (control text and line height) are in section 15. */
@@ -446,10 +464,11 @@
   /* ─── 17. Accessibility overrides ───────────────────────────────────────────────────────
    * These come last so they win over the defaults above. */
 
-  /* Stops Button and Switch transitions for people who ask for less motion. */
+  /* Stops Button and Switch transitions and Drawer slides for people who ask for less motion. */
   @media (prefers-reduced-motion: reduce) {
     :root {
       --duration-interaction: 0ms;
+      --duration-overlay: 0ms;
     }
   }
 

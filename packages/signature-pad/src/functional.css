@@ -1,0 +1,12 @@
+@layer spark.base {
+  :where([data-scope='signature-pad'][hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  :where([data-scope='signature-pad'][data-part='control']) {
+    box-sizing: border-box;
+  }
+  :where([data-scope='signature-pad'][data-part='guide']) {
+    position: absolute;
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,30 @@
+@layer spark.base {
+  :where([data-scope='progress'][hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+  /* The ring reads --size and --thickness; Zag derives its radius and dash offset from them. */
+  :where([data-scope='progress'][data-part='circle']) {
+    --size: 4rem;
+    --thickness: 0.375rem;
+  }
+  :where([data-scope='progress'][data-part='circle-container']) {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+  }
+  :where([data-scope='progress'][data-part='circle-container']) > * {
+    grid-area: 1 / 1;
+  }
+  :where([data-scope='progress'][data-part='track']) {
+    position: relative;
+    overflow: hidden;
+  }
+  :where([data-scope='progress'][data-part='range']) {
+    block-size: 100%;
+  }
+  :where([data-scope='progress'][data-part='track'][data-orientation='vertical'])
+    :where([data-scope='progress'][data-part='range']) {
+    inline-size: 100%;
+    block-size: auto;
+  }
+}

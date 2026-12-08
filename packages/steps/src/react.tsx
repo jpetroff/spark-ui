@@ -1,15 +1,91 @@
 'use client'
 
 import './styles.css'
-import type { ComponentProps } from 'react'
+
+import type { ComponentProps, ReactNode } from 'react'
 import { Steps as ComponentParts } from './react/ark/index.ts'
 export * from './react/ark/index.ts'
 
-export type StepsProps = ComponentProps<typeof ComponentParts.Root>
-
-/** Editable assembly. Add subcomponents and their props here as needed. */
-function AssembledComponent(props: StepsProps) {
-  return <ComponentParts.Root {...props} />
+/** Editable assembled Steps. Subcomponents remain available as Steps.Root, etc. */
+export interface StepsProps {
+  /** Steps in order: trigger title, optional description and panel content. */
+  items: { title: string; description?: string; content: ReactNode }[]
+  /** Shown after the last step is completed. */
+  completed?: ReactNode
+  /** Back button text. */
+  prevLabel?: ReactNode
+  /** Next button text. */
+  nextLabel?: ReactNode
+  /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
+  parts?: {
+    /** step/defaultStep, onStepChange, onStepComplete, linear and orientation. The count comes from items. */
+    root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children' | 'count'>
+    /** Step list props. */
+    list?: Omit<ComponentProps<typeof ComponentParts.List>, 'children'>
+    /** Props shared by list items. */
+    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'index'>
+    /** Props shared by step buttons. */
+    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children'>
+    /** Props shared by the numbered markers. */
+    indicator?: Omit<ComponentProps<typeof ComponentParts.Indicator>, 'children'>
+    /** Props shared by connectors between steps. */
+    separator?: Omit<ComponentProps<typeof ComponentParts.Separator>, 'children'>
+    /** Props shared by step panels. */
+    content?: Omit<ComponentProps<typeof ComponentParts.Content>, 'children' | 'index'>
+    /** Completion panel props. */
+    completedContent?: Omit<ComponentProps<typeof ComponentParts.CompletedContent>, 'children'>
+    /** Back button props. */
+    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children'>
+    /** Next button props. */
+    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children'>
+  }
 }
 
-export const Steps = Object.assign(AssembledComponent, ComponentParts)
+/**
+ * Customize this assembly and its documented parts for your application.
+ * Ark anatomy and behavior: https://ark-ui.com/docs/components/steps
+ * @example
+ * <Steps items={[{ title: "Account", content: "Account details" }, { title: "Billing", content: "Payment method" }]} completed="All set." />
+ */
+export const Steps = Object.assign(function Steps({
+  items,
+  completed,
+  prevLabel = 'Back',
+  nextLabel = 'Next',
+  parts = {},
+}: StepsProps) {
+  return (
+    <ComponentParts.Root {...parts.root} count={items.length}>
+      <ComponentParts.List {...parts.list}>
+        {items.map((item, index) => (
+          <ComponentParts.Item {...parts.item} key={index} index={index}>
+            <ComponentParts.Trigger {...parts.trigger}>
+              <ComponentParts.Indicator {...parts.indicator}>{index + 1}</ComponentParts.Indicator>
+              <span data-slot="label">
+                <span data-slot="title">{item.title}</span>
+                {item.description != null && (
+                  <span data-slot="description">{item.description}</span>
+                )}
+              </span>
+            </ComponentParts.Trigger>
+            {index < items.length - 1 && <ComponentParts.Separator {...parts.separator} />}
+          </ComponentParts.Item>
+        ))}
+      </ComponentParts.List>
+      {items.map((item, index) => (
+        <ComponentParts.Content {...parts.content} key={index} index={index}>
+          {item.content}
+        </ComponentParts.Content>
+      ))}
+      {completed != null && (
+        <ComponentParts.CompletedContent {...parts.completedContent}>
+          {completed}
+        </ComponentParts.CompletedContent>
+      )}
+      <div data-scope="steps" data-part="actions">
+        <ComponentParts.PrevTrigger {...parts.prevTrigger}>{prevLabel}</ComponentParts.PrevTrigger>
+        <ComponentParts.NextTrigger {...parts.nextTrigger}>{nextLabel}</ComponentParts.NextTrigger>
+      </div>
+    </ComponentParts.Root>
+  )
+}, ComponentParts)

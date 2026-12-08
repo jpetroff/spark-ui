@@ -1,9 +1,20 @@
-<!-- Editable assembly. Add subcomponents and their props here as needed. -->
+<!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
   import type { AccordionProps } from '../svelte.ts'
   import { Accordion as ComponentParts } from './ark/index.ts'
 
-  let props: AccordionProps = $props()
+  let { items, indicator, parts = {} }: AccordionProps = $props()
 </script>
 
-<ComponentParts.Root {...props} />
+<ComponentParts.Root {...parts.root}>
+  {#each items as item (item.value)}
+    <ComponentParts.Item {...parts.item} value={item.value} disabled={item.disabled}>
+      <ComponentParts.ItemTrigger {...parts.itemTrigger}>
+        {#if item.icon}<span data-slot="icon" aria-hidden="true">{@render item.icon()}</span>{/if}
+        <span data-slot="label">{item.label}</span>
+        <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if indicator}{@render indicator()}{:else}▾{/if}</ComponentParts.ItemIndicator>
+      </ComponentParts.ItemTrigger>
+      <ComponentParts.ItemContent {...parts.itemContent}>{@render item.content()}</ComponentParts.ItemContent>
+    </ComponentParts.Item>
+  {/each}
+</ComponentParts.Root>

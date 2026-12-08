@@ -1,0 +1,41 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Fieldset } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
+import { Checkbox } from '@spark/checkbox/react.tsx'
+
+const meta = {
+  title: 'Components/Fieldset',
+  component: Fieldset,
+  args: {
+    legend: 'Contact details',
+    helperText: 'We only use these for order updates.',
+    children: (
+      <>
+        <Field label="Email" />
+        <Field label="Phone" />
+      </>
+    ),
+  },
+  decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
+} satisfies Meta<typeof Fieldset>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+export const Invalid: Story = {
+  args: { errorText: 'Add at least one way to reach you.', parts: { root: { invalid: true } } },
+}
+export const Disabled: Story = { args: { parts: { root: { disabled: true } } } }
+export const Checkboxes: Story = {
+  args: {
+    legend: 'Notifications',
+    helperText: undefined,
+    children: (
+      <>
+        <Checkbox label="Order updates" />
+        <Checkbox label="Product news" />
+      </>
+    ),
+  },
+}
