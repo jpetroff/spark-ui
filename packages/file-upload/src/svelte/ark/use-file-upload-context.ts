@@ -1,0 +1,7 @@
+import { createContext } from "@spark/shared/svelte/ark/utils/create-context.ts";
+import type { UseFileUploadReturn } from "./use-file-upload.svelte.ts";
+
+export interface UseFileUploadContext extends UseFileUploadReturn {}
+export const [FileUploadProvider, useFileUploadContext] = createContext<UseFileUploadContext>({
+  name: 'FileUploadContext',
+})
