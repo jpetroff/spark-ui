@@ -187,8 +187,7 @@
     [aria-disabled='true']
   ) {
     color: var(--color-text-disabled);
-    background-color: var(--color-background-disabled);
-    border-color: var(--color-border-disabled);
+    background: none;
     cursor: not-allowed;
   }
 
@@ -199,8 +198,7 @@
     [data-scope='menu'][data-part='trigger-item']
   ):where(:disabled, [data-disabled], [aria-disabled='true']) {
     color: var(--color-text-disabled);
-    background-color: var(--color-background-disabled);
-    border-color: var(--color-border-disabled);
+    background: none;
     cursor: not-allowed;
   }
 

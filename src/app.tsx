@@ -26,7 +26,7 @@ import { Toast, createToaster } from '@spark/toast/react.tsx'
 import { Toggle } from '@spark/toggle/react.tsx'
 import { TreeView } from '@spark/tree-view/react.tsx'
 import { useStructureOutlines } from './use-structure-outlines'
-import { icons } from './icons.tsx'
+import { icons } from './icons-tabler.tsx'
 
 const checkboxIcons = { indicator: icons.check, indeterminateIndicator: icons.minus }
 const selectIcons = { indicator: icons.caret, itemIndicator: icons.check }
