@@ -1,0 +1,15 @@
+'use client'
+
+import './styles.css'
+import type { ComponentProps } from 'react'
+import { ColorPicker as ComponentParts } from './react/ark/index.ts'
+export * from './react/ark/index.ts'
+
+export type ColorPickerProps = ComponentProps<typeof ComponentParts.Root>
+
+/** Editable assembly. Add subcomponents and their props here as needed. */
+function AssembledComponent(props: ColorPickerProps) {
+  return <ComponentParts.Root {...props} />
+}
+
+export const ColorPicker = Object.assign(AssembledComponent, ComponentParts)
