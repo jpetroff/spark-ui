@@ -38,11 +38,13 @@ export const Multiple: Story = {
 }
 export const Invalid: Story = { args: { parts: { root: { invalid: true } } } }
 export const Disabled: Story = { args: { parts: { root: { disabled: true } } } }
-/** Icons for the open button, options and selected marker (Line Awesome is Storybook-only). */
+/** Icons for the clear and open buttons, options and selected marker (Line Awesome is Storybook-only). */
 export const WithIcons: Story = {
   args: {
     indicator: icons.caret,
+    clearIcon: icons.close,
     itemIndicator: icons.check,
     items: items.map((item) => ({ ...item, icon: icons.globe })),
+    parts: { root: { defaultValue: ['it'] } },
   },
 }

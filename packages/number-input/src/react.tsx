@@ -10,6 +10,10 @@ export * from './react/ark/index.ts'
 export interface NumberInputProps {
   /** Associated input label. */
   label: ReactNode
+  /** Decrease button icon. Defaults to a text minus sign. */
+  decrementIcon?: ReactNode
+  /** Increase button icon. Defaults to a text plus sign. */
+  incrementIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, min, max, step, disabled, name and change callbacks. */
@@ -35,6 +39,8 @@ export interface NumberInputProps {
  */
 export const NumberInput = Object.assign(function NumberInput({
   label,
+  decrementIcon = '−',
+  incrementIcon = '+',
   parts = {},
 }: NumberInputProps) {
   return (
@@ -42,11 +48,15 @@ export const NumberInput = Object.assign(function NumberInput({
       <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       <ComponentParts.Control {...parts.control}>
         <ComponentParts.DecrementTrigger aria-label="Decrease value" {...parts.decrementTrigger}>
-          −
+          <span data-slot="icon" aria-hidden="true">
+            {decrementIcon}
+          </span>
         </ComponentParts.DecrementTrigger>
         <ComponentParts.Input {...parts.input} />
         <ComponentParts.IncrementTrigger aria-label="Increase value" {...parts.incrementTrigger}>
-          +
+          <span data-slot="icon" aria-hidden="true">
+            {incrementIcon}
+          </span>
         </ComponentParts.IncrementTrigger>
       </ComponentParts.Control>
     </ComponentParts.Root>

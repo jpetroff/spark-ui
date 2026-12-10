@@ -20,6 +20,8 @@ export interface ComboboxProps {
   emptyText?: Snippet
   /** Accessible name of the clear button. */
   clearLabel?: string
+  /** Clear button icon. Defaults to a text cross. */
+  clearIcon?: Snippet
   /** Accessible name of the open button. */
   triggerLabel?: string
   /** Open button content. Defaults to a text caret. */

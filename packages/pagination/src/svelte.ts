@@ -17,6 +17,8 @@ export interface PaginationProps {
   prevIcon?: Snippet
   /** Next-page icon. Defaults to a text glyph. */
   nextIcon?: Snippet
+  /** Gap marker between page ranges. Defaults to a text ellipsis. */
+  ellipsisIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** count, pageSize, page/defaultPage, siblingCount, boundaryCount and onPageChange. */

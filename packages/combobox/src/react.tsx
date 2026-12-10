@@ -23,6 +23,8 @@ export interface ComboboxProps {
   emptyText?: ReactNode
   /** Accessible name of the clear button. */
   clearLabel?: string
+  /** Clear button icon. Defaults to a text cross. */
+  clearIcon?: ReactNode
   /** Accessible name of the open button. */
   triggerLabel?: string
   /** Open button content. Defaults to a text caret. */
@@ -72,6 +74,7 @@ export const Combobox = Object.assign(function Combobox({
   placeholder = 'Search',
   emptyText = 'No results',
   clearLabel = 'Clear value',
+  clearIcon = '×',
   triggerLabel = 'Show options',
   indicator = '▾',
   itemIndicator = '✓',
@@ -102,7 +105,7 @@ export const Combobox = Object.assign(function Combobox({
           {...parts.clearTrigger}
         >
           <span data-slot="icon" aria-hidden="true">
-            ×
+            {clearIcon}
           </span>
         </ComponentParts.ClearTrigger>
         <ComponentParts.Trigger aria-label={triggerLabel} {...parts.trigger}>

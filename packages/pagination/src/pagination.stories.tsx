@@ -22,10 +22,12 @@ export const MiddlePage: Story = {
   args: { parts: { root: { count: 120, pageSize: 10, defaultPage: 6 } } },
 }
 export const FewPages: Story = { args: { parts: { root: { count: 30, pageSize: 10 } } } }
-/** Replace the text arrows with icons (Line Awesome is Storybook-only). */
+/** Replace the text arrows and gap ellipsis with icons (Line Awesome is Storybook-only). */
 export const WithIcons: Story = {
   args: {
     prevIcon: <span style={{ display: 'inline-flex', rotate: '180deg' }}>{icons.arrow}</span>,
     nextIcon: icons.arrow,
+    ellipsisIcon: icons.more,
+    parts: { root: { count: 120, pageSize: 10, defaultPage: 6 } },
   },
 }

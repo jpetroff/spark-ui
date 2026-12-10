@@ -28,12 +28,12 @@ export interface TreeViewProps {
   label: Snippet
   /** Nodes with globally unique IDs; children create expandable branches. */
   nodes: TreeViewSampleNode[]
-  /** Branch expansion arrow content. Defaults to a text glyph that the theme rotates when open. */
   /**
    * Icon for every row without its own `icon`, e.g. folder/file icons. Branch and leaf icons
    * share a column because leaf rows reserve the branch indicator's width.
    */
   nodeIcon?: Snippet<[TreeViewSampleNode, TreeViewNodeIconState]>
+  /** Branch expansion arrow content. Defaults to a text glyph that the theme rotates when open. */
   branchIndicator?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

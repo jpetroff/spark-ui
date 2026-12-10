@@ -15,6 +15,8 @@ export interface FileUploadProps {
   triggerLabel?: Snippet
   /** Accessible name of each remove button. */
   deleteLabel?: string
+  /** Remove button icon. Defaults to a text cross. */
+  deleteIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** accept, maxFiles, maxFileSize, onFileAccept, onFileReject, directory, disabled and name. */

@@ -18,6 +18,8 @@ export interface PaginationProps {
   prevIcon?: ReactNode
   /** Next-page icon. Defaults to a text glyph. */
   nextIcon?: ReactNode
+  /** Gap marker between page ranges. Defaults to a text ellipsis. */
+  ellipsisIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** count, pageSize, page/defaultPage, siblingCount, boundaryCount and onPageChange. */
@@ -45,6 +47,7 @@ export const Pagination = Object.assign(function Pagination({
   nextLabel = 'Next page',
   prevIcon = '‹',
   nextIcon = '›',
+  ellipsisIcon = '…',
   parts = {},
 }: PaginationProps) {
   return (
@@ -63,7 +66,9 @@ export const Pagination = Object.assign(function Pagination({
               </ComponentParts.Item>
             ) : (
               <ComponentParts.Ellipsis {...parts.ellipsis} key={index} index={index}>
-                …
+                <span data-slot="icon" aria-hidden="true">
+                  {ellipsisIcon}
+                </span>
               </ComponentParts.Ellipsis>
             ),
           )

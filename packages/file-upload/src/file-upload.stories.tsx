@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { FileUpload } from './react.tsx'
+import { icons } from '@/icons.tsx'
 
 const meta = {
   title: 'Components/FileUpload',
@@ -31,3 +32,16 @@ export const ImagesOnly: Story = {
   },
 }
 export const Disabled: Story = { args: { parts: { root: { disabled: true } } } }
+/** Replace the remove glyph with an icon (Line Awesome is Storybook-only). */
+export const IconDelete: Story = {
+  args: { deleteIcon: icons.trash },
+  play: async ({ canvasElement, canvas, userEvent }) => {
+    const input = canvasElement.querySelector<HTMLInputElement>('input[type="file"]')!
+    await userEvent.upload(
+      input,
+      new File(['quarterly numbers'], 'report.csv', { type: 'text/csv' }),
+    )
+    const remove = await canvas.findByRole('button', { name: 'Remove file' })
+    await expect(remove.querySelector('svg')).not.toBeNull()
+  },
+}

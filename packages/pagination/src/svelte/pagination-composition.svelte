@@ -3,7 +3,7 @@
   import type { PaginationProps } from '../svelte.ts'
   import { Pagination as ComponentParts } from './ark/index.ts'
 
-  let { label = 'Pagination', prevLabel = 'Previous page', nextLabel = 'Next page', prevIcon, nextIcon, parts = {} }: PaginationProps = $props()
+  let { label = 'Pagination', prevLabel = 'Previous page', nextLabel = 'Next page', prevIcon, nextIcon, ellipsisIcon, parts = {} }: PaginationProps = $props()
 </script>
 
 <ComponentParts.Root aria-label={label} {...parts.root}>
@@ -16,7 +16,7 @@
         {#if page.type === 'page'}
           <ComponentParts.Item {...parts.item} type="page" value={page.value}>{page.value}</ComponentParts.Item>
         {:else}
-          <ComponentParts.Ellipsis {...parts.ellipsis} {index}>…</ComponentParts.Ellipsis>
+          <ComponentParts.Ellipsis {...parts.ellipsis} {index}><span data-slot="icon" aria-hidden="true">{#if ellipsisIcon}{@render ellipsisIcon()}{:else}…{/if}</span></ComponentParts.Ellipsis>
         {/if}
       {/each}
     {/snippet}

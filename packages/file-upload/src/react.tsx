@@ -16,6 +16,8 @@ export interface FileUploadProps {
   triggerLabel?: ReactNode
   /** Accessible name of each remove button. */
   deleteLabel?: string
+  /** Remove button icon. Defaults to a text cross. */
+  deleteIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** accept, maxFiles, maxFileSize, onFileAccept, onFileReject, directory, disabled and name. */
@@ -52,6 +54,7 @@ export const FileUpload = Object.assign(function FileUpload({
   dropzoneText = 'Drag files here or',
   triggerLabel = 'Browse files',
   deleteLabel = 'Remove file',
+  deleteIcon = '×',
   parts = {},
 }: FileUploadProps) {
   return (
@@ -74,7 +77,7 @@ export const FileUpload = Object.assign(function FileUpload({
                   {...parts.itemDeleteTrigger}
                 >
                   <span data-slot="icon" aria-hidden="true">
-                    ×
+                    {deleteIcon}
                   </span>
                 </ComponentParts.ItemDeleteTrigger>
               </ComponentParts.Item>
