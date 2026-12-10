@@ -27,9 +27,13 @@ export const run = (command: string, args: string[], cwd = root) =>
       code === 0 ? resolve() : reject(new Error(`${command} exited ${code}`)),
     )
   })
+// The test registry is built into its own folder so the served `public/r` keeps its public URLs.
+const output = '.vendor-tests/registry'
+const served = path.join(root, output, 'public')
+fs.rmSync(path.join(root, output), { recursive: true, force: true })
 const server = http.createServer((req, res) => {
-  const file = path.resolve(root, 'public', `.${decodeURIComponent(req.url!.split('?')[0]!)}`)
-  if (!file.startsWith(path.join(root, 'public') + path.sep) || !fs.existsSync(file)) {
+  const file = path.resolve(served, `.${decodeURIComponent(req.url!.split('?')[0]!)}`)
+  if (!file.startsWith(served + path.sep) || !fs.existsSync(file)) {
     res.writeHead(404)
     res.end()
     return
@@ -40,7 +44,9 @@ const server = http.createServer((req, res) => {
 await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
 const address = server.address() as { port: number }
 process.env.REGISTRY_BASE_URL = `http://127.0.0.1:${address.port}/r`
-buildRegistry()
+// `shadcn add` fetches `colors/<baseColor>.json` from REGISTRY_URL: Spark's stub, not ui.shadcn.com.
+process.env.REGISTRY_URL = process.env.REGISTRY_BASE_URL
+buildRegistry({ output })
 try {
   for (const framework of ['react', 'svelte'] as const) {
     const dir = path.join(base, framework)
@@ -324,5 +330,5 @@ export default function App(){const [count,setCount]=useState(0);return <Environ
 } finally {
   server.close()
   delete process.env.REGISTRY_BASE_URL
-  buildRegistry()
+  delete process.env.REGISTRY_URL
 }

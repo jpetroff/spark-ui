@@ -294,8 +294,23 @@ function registryThemes(items: RegistryTheme[]) {
   return themes
 }
 
-export function buildRegistry() {
+// `shadcn add` always fetches `colors/<baseColor>.json` from its default registry, or from
+// `REGISTRY_URL` when consumers point that at Spark. Spark items carry no color variables, so an
+// empty base color satisfies it. Names cover shadcn 4.x and the older gray/slate.
+const baseColors = ['neutral', 'gray', 'zinc', 'stone', 'slate', 'mauve', 'olive', 'mist', 'taupe']
+const emptyBaseColor = {
+  inlineColors: { light: {}, dark: {} },
+  cssVars: { light: {}, dark: {} },
+  cssVarsV4: { light: {}, dark: {} },
+  inlineColorsTemplate: '',
+  cssVarsTemplate: '',
+}
+// `output` (relative to the repo root) redirects every generated file, e.g. for tests that must
+// not touch the served `public/r`.
+export function buildRegistry({ output }: { output?: string } = {}) {
   if (!fs.existsSync(path.join(root, lockPath))) return
+  const emit = (file: string, content: string) =>
+    write(output ? path.join(output, file) : file, content)
   const lock = json(lockPath)
   const paths = syncAliases(root, true)
   const sourceFiles = Object.values(lock.files).map((f: any) => f.destination) as string[]
@@ -464,22 +479,22 @@ export function buildRegistry() {
         files: files.map(({ content, ...file }: any) => file),
       })),
     }
-    write(`registry.${framework}.json`, stringify(registry))
+    emit(`registry.${framework}.json`, stringify(registry))
     for (const item of items) {
       // Every file has an alias-prefixed `registry:file` target; one item type keeps them together.
       if (item.type !== 'registry:lib')
         throw new Error(`Registry item ${item.name} must be registry:lib (got ${item.type})`)
       const content = stringify({ $schema: `${schema}/registry-item.json`, ...item })
-      write(`public/r/${release}/${framework}/${item.name}.json`, content)
+      emit(`public/r/${release}/${framework}/${item.name}.json`, content)
       if (!item.name.startsWith('source-')) {
-        write(`public/r/${framework}/${item.name}.json`, content)
+        emit(`public/r/${framework}/${item.name}.json`, content)
         // `spark-styles` and themes are identical for both frameworks; the React copy is canonical.
         if (
           item.name !== 'upstream-licenses' &&
           (framework === 'react' ||
             (item.name !== 'spark-styles' && !item.name.startsWith('spark-theme-')))
         )
-          write(`public/r/${item.name}.json`, content)
+          emit(`public/r/${item.name}.json`, content)
       }
     }
   }
@@ -489,9 +504,10 @@ export function buildRegistry() {
     ),
     ...generated,
   ]
-  write('registry.json', stringify(catalog))
+  emit('registry.json', stringify(catalog))
   // `shadcn build` copied the pre-rewrite catalog; refresh it so URLs match this release.
-  write('public/r/registry.json', stringify({ ...catalog, homepage: base.replace(/\/r$/, '') }))
+  emit('public/r/registry.json', stringify({ ...catalog, homepage: base.replace(/\/r$/, '') }))
+  for (const color of baseColors) emit(`public/r/colors/${color}.json`, stringify(emptyBaseColor))
   console.log(`Built React and Svelte registry release ${release}`)
 }
 export function verify() {

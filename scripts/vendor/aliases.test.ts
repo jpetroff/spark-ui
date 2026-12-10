@@ -234,6 +234,10 @@ test('registry output resolves aliases to canonical installed files and verifier
     const published = JSON.parse(fs.readFileSync(path.join(dir, 'public/r/registry.json'), 'utf8'))
     const listed = new Set(published.items.map((entry: { name: string }) => entry.name))
     assert.ok(listed.has('sample-react') && listed.has('sample-svelte'))
+    const neutral = JSON.parse(
+      fs.readFileSync(path.join(dir, 'public/r/colors/neutral.json'), 'utf8'),
+    )
+    assert.deepEqual(neutral.cssVarsV4, { light: {}, dark: {} })
     put(themeTokens, ':root { --probe: blue; }')
     run('registry')
     const updated = JSON.parse(

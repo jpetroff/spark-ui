@@ -154,6 +154,16 @@ pnpm dlx shadcn@latest add @spark/dialog-react
 pnpm dlx shadcn@latest add https://5173--main--spark-ui--eugene.coder.intranet/r/tabs-svelte.json
 ```
 
+Use `shadcn` 4.7.0 or later: earlier versions write `@ui/…` targets as literal `@ui/` folders. Pin it in the consumer when it runs a local `shadcn` binary.
+
+`shadcn add` always fetches a base color, `colors/<baseColor>.json`, from `ui.shadcn.com`. Where that host is unreachable, set `REGISTRY_URL` to Spark's registry; the build serves an empty base color for every `shadcn` base color name (Spark items carry no color variables), and nothing else is requested from `REGISTRY_URL`:
+
+```sh
+REGISTRY_URL=https://5173--main--spark-ui--eugene.coder.intranet/r pnpm dlx shadcn@latest add @spark/toast-svelte
+```
+
+The dev and preview servers answer missing `/r/…` paths with a JSON 404, never the app's HTML.
+
 Public React and Svelte items, `spark-styles`, and the themes are listed in the root `registry.json` (served as `r/registry.json`). `registry.react.json` and `registry.svelte.json` are generated catalogs.
 
 The installed layout is `<ui alias>/<component>/index.tsx` (React) or `index.ts` (Svelte), `styles.css`, `react/` or `svelte/`, and `common/`. Every item, including the internal `source-*` dependencies, is `registry:lib`, and every file is a `registry:file` with an alias-prefixed target such as `@ui/select/index.tsx`; the registry build fails otherwise. The `shadcn` CLI resolves `@ui/` and `@components/` against the consumer's aliases and writes `registry:file` content unchanged, so `.svelte` files install as published. Shared files, including `spark-utils.ts`, install under `<ui alias>/_spark/`. Themes install under `<components alias>/css/<theme>/` (`@components/css/…` targets). Workspace `@spark/` imports are rewritten to normal relative imports during registry generation; consumers need no Spark aliases, Ark packages, or Zag packages. Each source module has one canonical target and one internal registry item; a public item explicitly lists its complete dependency closure, avoiding registry cycles. Installing another component reuses the same context/store/layer-stack files.
@@ -166,7 +176,7 @@ For production, set the public registry URL before building. The base URL is tak
 REGISTRY_BASE_URL=https://your-domain.example/r pnpm registry:build
 ```
 
-Check that no local URLs remain: `grep -rlE '127\.0\.0\.1|localhost' public/r/*.json public/r/react public/r/svelte` should print nothing. Old release directories under `public/r/<hash>/` (including ones written by `pnpm test:registry`, which builds against a temporary `127.0.0.1` server) keep their original URLs.
+Check that no local URLs remain: `grep -rlE '127\.0\.0\.1|localhost' public/r/*.json public/r/react public/r/svelte` should print nothing. Old release directories under `public/r/<hash>/` keep their original URLs. `pnpm test:registry` builds its registry against a temporary `127.0.0.1` server into `.vendor-tests/registry/`, never into the served `public/r`.
 
 Publish the entire `public/r` directory. Retain previous release directories: public aliases point to immutable, content-addressed release dependencies. Release identity includes the locked graph, source contents, and registry base URL. Do not mix shared sources from different releases in one consumer project; upgrade interacting components together. Registry CLI overwrite is not a three-way merge for consumer customizations.
 
