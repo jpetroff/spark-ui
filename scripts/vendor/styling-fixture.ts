@@ -8,7 +8,7 @@ type StylingMode = (typeof stylingModes)[number]
 export function configureStyling(dir: string, mode: StylingMode) {
   const file = path.join(dir, 'src/app.css')
   const original = fs.readFileSync(file, 'utf8')
-  const themes = path.join(dir, 'src/components/ui/themes')
+  const themes = path.join(dir, 'src/components/css')
   const alternate = path.join(themes, 'alternate')
   const createAlternate = mode === 'alternate'
 
@@ -35,15 +35,14 @@ export function configureStyling(dir: string, mode: StylingMode) {
   }
 
   const theme = createAlternate ? 'alternate' : 'default'
-  const imports =
-    mode === 'functional' ? [] : [`@import './components/ui/themes/${theme}/index.css';`]
+  const imports = mode === 'functional' ? [] : [`@import './components/css/${theme}/index.css';`]
   if (mode === 'tailwind') {
     imports.unshift(
       '@layer theme, base, spark.tokens, spark.base, spark.components, components, utilities;',
       `@import '${path.join(root, 'node_modules/tailwindcss/index.css')}';`,
     )
     imports.push(
-      "@import './components/ui/themes/default/tailwind.css';",
+      "@import './components/css/default/tailwind.css';",
       "@source inline('bg-spark-info-surface');",
     )
   }

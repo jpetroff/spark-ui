@@ -4,17 +4,16 @@ Component installs include the CSS required for positioning, overlay stacking, s
 
 ## Install and select a theme
 
-Use the registry URL for your framework. The commands below use the local canvas server.
+The theme is the same for React and Svelte. With the `@spark` registry configured in `components.json` (see the root README):
 
 ```sh
-pnpm dlx shadcn add http://localhost:5173/r/react/spark-theme-default.json
-pnpm dlx shadcn-svelte add http://localhost:5173/r/svelte/spark-theme-default.json
+pnpm dlx shadcn@latest add @spark/spark-theme-default
 ```
 
-The theme installs under `<ui alias>/themes/default/`. Add one import near the top of your global stylesheet, adjusting the path to your UI directory:
+The theme installs under `<components alias>/css/default/`, beside `ui/`. Component installs never add or overwrite it. Add one import near the top of your global stylesheet, adjusting the path to your components directory:
 
 ```css
-@import './components/ui/themes/default/index.css';
+@import './components/css/default/index.css';
 ```
 
 To make a project theme, copy the `default` folder as a sibling and point the import at its `index.css`. Edit `tokens.css` for shared values such as color, density, or typography. Edit `components/button.css` to change Button alone. Use the existing `.spark-*` classes and Ark's `data-scope`, `data-part`, and state attributes. Keep the theme import global so elements rendered through portals inherit its tokens. The canvas and Storybook both select their theme in `src/sample-styles.css`.
@@ -185,8 +184,8 @@ Nothing in the default component setup imports Tailwind, uses utility classes, o
 /* Your application's CSS entry. Configure Tailwind in your application build. */
 @layer theme, base, spark.tokens, spark.base, spark.components, components, utilities;
 @import 'tailwindcss';
-@import './components/ui/themes/default/index.css';
-@import './components/ui/themes/default/tailwind.css';
+@import './components/css/default/index.css';
+@import './components/css/default/tailwind.css';
 ```
 
 You can then add literal utility strings to `className` / `class` in the public wrappers, or through `parts`. Include those installed source files in your Tailwind source scanning. With this order, normal utilities override Spark's component layer. Utilities that reference Spark tokens use the selected theme's values or your own definitions. Tailwind's optional reset is the application's choice.

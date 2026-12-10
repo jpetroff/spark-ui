@@ -1,0 +1,6 @@
+/* Theme CSS is injected by .storybook/themes.ts from the toolbar selection. */
+@import '../src/fonts/fonts.css';
+
+body {
+  margin: 0;
+}

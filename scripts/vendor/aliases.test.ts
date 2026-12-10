@@ -191,20 +191,32 @@ test('registry output resolves aliases to canonical installed files and verifier
     for (const framework of ['react', 'svelte']) {
       const folder = path.join(dir, 'public/r', release, framework)
       const theme = JSON.parse(fs.readFileSync(path.join(folder, 'spark-theme-probe.json'), 'utf8'))
-      const prefix = framework === 'react' ? '@ui/' : ''
-      assert.equal(theme.files[0].target, `${prefix}themes/probe/index.css`)
-      assert.equal(theme.files[0].content, "@import './tokens.css';")
-      const entries = fs
-        .readdirSync(folder)
-        .flatMap((file) => JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8')).files)
-      const targets = new Set(
-        entries.map((entry: { target: string }) => entry.target.replace(/^@ui\//, '')),
+      assert.deepEqual(
+        { type: theme.files[0].type, target: theme.files[0].target },
+        { type: 'registry:file', target: '@components/css/probe/index.css' },
       )
+      assert.equal(theme.files[0].content, "@import './tokens.css';")
+      const items = fs
+        .readdirSync(folder)
+        .map((file) => JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8')))
+      for (const item of items) {
+        assert.equal(item.$schema, 'https://ui.shadcn.com/schema/registry-item.json')
+        assert.equal(item.type, 'registry:lib')
+        for (const file of item.files) {
+          assert.equal(file.type, 'registry:file')
+          assert.match(file.target, /^@(ui|components)\//)
+        }
+      }
+      const entries = items.flatMap((item) => item.files)
+      // Paths relative to the `ui` alias; themes install in `<components>/css/`, beside `ui/`.
+      const location = (target: string) =>
+        target.replace(/^@ui\//, '').replace(/^@components\/css\//, '../css/')
+      const targets = new Set(entries.map((entry: { target: string }) => location(entry.target)))
       for (const entry of entries) {
         rewriteModules(entry.path, entry.content, (specifier) => {
           assert.ok(!specifier.startsWith('@spark/'))
           if (specifier.startsWith('.')) {
-            const installed = entry.target.replace(/^@ui\//, '')
+            const installed = location(entry.target)
             assert.ok(
               targets.has(
                 path.posix.normalize(path.posix.join(path.posix.dirname(installed), specifier)),
@@ -219,6 +231,9 @@ test('registry output resolves aliases to canonical installed files and verifier
       }
     }
     assert.ok(catalog.items.length > 0)
+    const published = JSON.parse(fs.readFileSync(path.join(dir, 'public/r/registry.json'), 'utf8'))
+    const listed = new Set(published.items.map((entry: { name: string }) => entry.name))
+    assert.ok(listed.has('sample-react') && listed.has('sample-svelte'))
     put(themeTokens, ':root { --probe: blue; }')
     run('registry')
     const updated = JSON.parse(

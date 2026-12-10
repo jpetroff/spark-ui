@@ -100,33 +100,24 @@ try {
       hooks: '@/hooks',
       lib: '@/lib',
     }
+    // Both frameworks install with the `shadcn` CLI. `@spark` lets items be added by name.
     write(
       dir,
       'components.json',
-      stringify(
-        framework === 'react'
-          ? {
-              $schema: 'https://ui.shadcn.com/schema.json',
-              style: 'new-york',
-              rsc: false,
-              tsx: true,
-              tailwind: {
-                config: '',
-                css: 'src/app.css',
-                baseColor: 'neutral',
-                cssVariables: true,
-              },
-              aliases,
-            }
-          : {
-              $schema: 'https://shadcn-svelte.com/schema.json',
-              style: 'new-york',
-              tailwind: { css: 'src/app.css', baseColor: 'neutral' },
-              aliases,
-              typescript: true,
-              registry: 'https://shadcn-svelte.com/registry',
-            },
-      ),
+      stringify({
+        $schema: 'https://ui.shadcn.com/schema.json',
+        style: 'new-york',
+        rsc: false,
+        tsx: true,
+        tailwind: {
+          config: '',
+          css: 'src/app.css',
+          baseColor: 'neutral',
+          cssVariables: true,
+        },
+        aliases,
+        registries: { '@spark': `${process.env.REGISTRY_BASE_URL}/{name}.json` },
+      }),
     )
     write(dir, 'src/app.css', ':root { --fixture-large-row: 3rem; }\n')
     write(
@@ -142,11 +133,7 @@ try {
     if (framework === 'svelte') write(dir, 'svelte.config.js', `export default {}`)
     write(dir, 'index.html', '<html><body><div id="app"></div></body></html>')
     await run('pnpm', ['install', '--ignore-workspace', '--no-frozen-lockfile'], dir)
-    const cli = path.join(
-      root,
-      'node_modules',
-      framework === 'react' ? 'shadcn/dist/index.js' : 'shadcn-svelte/dist/index.mjs',
-    )
+    const cli = path.join(root, 'node_modules/shadcn/dist/index.js')
     const names = [
       'button',
       'checkbox',
@@ -161,35 +148,16 @@ try {
     const urls = names.map(
       (name) => `${process.env.REGISTRY_BASE_URL}/${framework}/${name}-${framework}.json`,
     )
-    await run(process.execPath, [
-      cli,
-      'add',
-      urls.at(-1)!,
-      '--cwd',
-      dir,
-      '--yes',
-      ...(framework === 'svelte' ? ['--no-deps-install', '--skip-preflight'] : []),
-    ])
+    await run(process.execPath, [cli, 'add', urls.at(-1)!, '--cwd', dir, '--yes'])
     const ui = path.join(dir, 'src/components/ui')
-    const themeDir = path.join(ui, 'themes/default')
+    const themeDir = path.join(dir, 'src/components/css/default')
     assert.ok(fs.existsSync(path.join(ui, 'styles/functional-tokens.css')))
     assert.ok(!fs.existsSync(path.join(ui, 'styles/tokens.css')))
     assert.ok(!fs.existsSync(themeDir))
     const globalStyles = fs.readFileSync(path.join(dir, 'src/app.css'), 'utf8')
     const override = ':root { --color-outline-focus: rebeccapurple; }\n'
     write(dir, 'src/project-theme.css', override)
-    await run(process.execPath, [
-      cli,
-      'add',
-      ...urls,
-      '--cwd',
-      dir,
-      '--yes',
-      '--overwrite',
-      ...(framework === 'svelte' ? ['--no-deps-install', '--skip-preflight'] : []),
-    ])
-    if (framework === 'svelte')
-      await run('pnpm', ['install', '--ignore-workspace', '--no-frozen-lockfile'], dir)
+    await run(process.execPath, [cli, 'add', ...urls, '--cwd', dir, '--yes', '--overwrite'])
     const walk = (folder: string): string[] =>
       fs
         .readdirSync(folder, { withFileTypes: true })
@@ -215,7 +183,6 @@ try {
       dir,
       '--yes',
       '--overwrite',
-      ...(framework === 'svelte' ? ['--no-deps-install', '--skip-preflight'] : []),
     ])
     for (const [file, digest] of before)
       assert.equal(hash(fs.readFileSync(file, 'utf8')), digest, `Order changed ${file}`)
@@ -237,7 +204,6 @@ try {
       '--cwd',
       dir,
       '--yes',
-      ...(framework === 'svelte' ? ['--no-deps-install', '--skip-preflight'] : []),
     ])
     assert.equal(fs.readFileSync(path.join(dir, 'src/app.css'), 'utf8'), globalStyles)
     assert.ok(fs.existsSync(path.join(themeDir, 'index.css')))
@@ -246,16 +212,7 @@ try {
     const originalTokens = fs.readFileSync(tokensFile, 'utf8')
     const customizedTokens = originalTokens + '\n/* project customization */\n'
     fs.writeFileSync(tokensFile, customizedTokens)
-    await run(process.execPath, [
-      cli,
-      'add',
-      urls[0]!,
-      '--cwd',
-      dir,
-      '--yes',
-      '--overwrite',
-      ...(framework === 'svelte' ? ['--no-deps-install', '--skip-preflight'] : []),
-    ])
+    await run(process.execPath, [cli, 'add', urls[0]!, '--cwd', dir, '--yes', '--overwrite'])
     assert.equal(
       fs.readFileSync(tokensFile, 'utf8'),
       customizedTokens,
@@ -269,6 +226,22 @@ try {
         (name) => name.startsWith('@ark-ui/') || name.startsWith('@zag-js/'),
       ),
     )
+    assert.ok(fs.existsSync(path.join(ui, '_spark/utils/spark-utils.ts')))
+    assert.ok(!fs.existsSync(path.join(ui, 'utils')) && !fs.existsSync(path.join(ui, 'themes')))
+    // Install by name through the `@spark` registry: `@spark/<component>-<framework>`.
+    for (const name of ['tabs', 'toggle']) {
+      fs.rmSync(path.join(ui, name), { recursive: true, force: true })
+      await run(process.execPath, [
+        cli,
+        'add',
+        `@spark/${name}-${framework}`,
+        '--cwd',
+        dir,
+        '--yes',
+        '--overwrite',
+      ])
+      assert.ok(fs.existsSync(path.join(ui, name, `index.${framework === 'react' ? 'tsx' : 'ts'}`)))
+    }
     const selectItems = JSON.stringify(
       Array.from({ length: 30 }, (_, index) => ({
         value: `option-${index + 1}`,

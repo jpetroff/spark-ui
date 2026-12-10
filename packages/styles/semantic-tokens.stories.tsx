@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@spark/button/react.tsx'
 import { Checkbox } from '@spark/checkbox/react.tsx'
 import { Field } from '@spark/field/react.tsx'
-import tokenSource from '../themes/src/default/tokens.css?raw'
 import './semantic-tokens.css'
 
 const densities = ['sm', 'md', 'lg'] as const
@@ -11,33 +10,67 @@ type Density = (typeof densities)[number]
 type Token = readonly [name: string, description: string]
 type TokenTable = { title?: string; tokens: Token[] }
 
-// Read the first root and the explicit density rules, never the later media or layer overrides.
-const rules = Array.from(
-  tokenSource.matchAll(/(?:^|\n)\s*(:root|:where\([^{}]+\))\s*\{([^{}]*)\}/g),
-  ([, selector, body]) => ({ selector, body }),
+// tokens.css of every theme in packages/themes/src, keyed by theme name. The page shows the
+// theme selected in the Storybook toolbar.
+const tokenSources = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>('../themes/src/*/tokens.css', {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    }),
+  ).map(([path, source]) => [path.split('/').at(-2)!, source]),
 )
 
-function declarations(selector: string) {
-  const rule = rules.find((rule) => rule.selector === selector)
-  if (!rule) throw new Error(`Semantic tokens: missing rule ${selector}`)
-  return new Map(
-    Array.from(rule.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g), ([, name, value]) => [
-      name,
-      value.replace(/\s+/g, ' ').trim(),
-    ]),
-  )
+type ThemeValues = {
+  theme: string
+  source: string
+  base: Map<string, string>
+  profiles: Record<Density, Map<string, string>>
+  names: Set<string>
 }
 
-const base = declarations(':root')
-const profiles = Object.fromEntries(
-  densities.map((density) => {
-    const rule = rules.find(({ selector }) =>
-      selector.includes(`[data-spark-density='${density}']`),
+// Read the first root and the explicit density rules, never the later media or layer overrides.
+function readTheme(theme: string): ThemeValues {
+  const source = tokenSources[theme]
+  if (source === undefined) throw new Error(`Semantic tokens: unknown theme ${theme}`)
+  const rules = Array.from(
+    source.matchAll(/(?:^|\n)\s*(:root|:where\([^{}]+\))\s*\{([^{}]*)\}/g),
+    ([, selector, body]) => ({ selector, body }),
+  )
+  const declarations = (selector: string) => {
+    const rule = rules.find((rule) => rule.selector === selector)
+    if (!rule) throw new Error(`Semantic tokens (${theme}): missing rule ${selector}`)
+    return new Map(
+      Array.from(rule.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g), ([, name, value]) => [
+        name,
+        value.replace(/\s+/g, ' ').trim(),
+      ]),
     )
-    if (!rule) throw new Error(`Semantic tokens: missing density ${density}`)
-    return [density, declarations(rule.selector)]
-  }),
-) as Record<Density, Map<string, string>>
+  }
+  const profiles = Object.fromEntries(
+    densities.map((density) => {
+      const rule = rules.find(({ selector }) =>
+        selector.includes(`[data-spark-density='${density}']`),
+      )
+      if (!rule) throw new Error(`Semantic tokens (${theme}): missing density ${density}`)
+      return [density, declarations(rule.selector)]
+    }),
+  ) as Record<Density, Map<string, string>>
+  return {
+    theme,
+    source,
+    base: declarations(':root'),
+    profiles,
+    names: new Set(Array.from(source.matchAll(/(--[\w-]+)\s*:/g), ([, name]) => name)),
+  }
+}
+
+const themeValues = new Map<string, ThemeValues>()
+function valuesFor(theme: string) {
+  if (!themeValues.has(theme)) themeValues.set(theme, readTheme(theme))
+  return themeValues.get(theme)!
+}
 
 const sizing: TokenTable[] = [
   {
@@ -47,6 +80,7 @@ const sizing: TokenTable[] = [
       ['--size-indicator', 'Checkbox and radio indicator dimensions.'],
       ['--size-border', 'Standard border thickness.'],
       ['--size-focus-ring', 'Keyboard focus outline thickness.'],
+      ['--size-track', 'Thickness of a slider, progress or steps track.'],
     ],
   },
 ]
@@ -90,6 +124,7 @@ const colors: TokenTable[] = [
       ['--color-text-link-hover', 'Link text on hover.'],
       ['--color-icon-default', 'Standard interface icons.'],
       ['--color-icon-muted', 'Lower-emphasis interface icons.'],
+      ['--color-icon-rating', 'Filled rating icons, such as stars up to the chosen value.'],
       ['--color-icon-on-strong', 'Icons on solid action fills.'],
       ['--color-icon-disabled', 'Icons in disabled controls.'],
     ],
@@ -120,6 +155,11 @@ const colors: TokenTable[] = [
       ['--color-background-action', 'Solid primary action fill.'],
       ['--color-background-action-hover', 'Primary action fill on hover.'],
       ['--color-background-action-pressed', 'Primary action fill while pressed.'],
+      ['--color-background-track', 'Groove of a slider or progress track.'],
+      [
+        '--color-background-range',
+        'Filled part of a track up to the current value, and its thumb.',
+      ],
     ],
   },
   {
@@ -169,16 +209,23 @@ const motion: TokenTable[] = [
         'Duration of control transitions; becomes 0ms for reduced motion.',
       ],
       ['--ease-interaction', 'Easing curve for control transitions.'],
+      [
+        '--duration-overlay',
+        'Duration of a panel sliding in or out from an edge; becomes 0ms for reduced motion.',
+      ],
+      ['--ease-overlay', 'Easing curve of a panel sliding in or out.'],
     ],
   },
 ]
 
-// Fail visibly if the source or catalog changes without updating its counterpart.
 const documented = [sizing, spacing, colors, typography, radii, elevation, motion].flatMap(
   (tables) => tables.flatMap(({ tokens }) => tokens),
 )
-const sourceNames = new Set(Array.from(tokenSource.matchAll(/(--[\w-]+)\s*:/g), ([, name]) => name))
 const catalogNames = documented.map(([name]) => name)
+
+// The catalog describes the default theme. Fail visibly if its source or the catalog changes
+// without updating its counterpart; other themes may omit or add tokens and only show the gap.
+const { names: sourceNames, base, profiles } = valuesFor('default')
 const missing = [...sourceNames].filter((name) => !catalogNames.includes(name))
 const invalid = documented.filter(
   ([name, description], index) =>
@@ -372,7 +419,12 @@ function MotionDemo() {
   )
 }
 
-function TokenRows({ tokens }: { tokens: Token[] }) {
+function NotSet() {
+  return <span className="semantic-tokens-unset">not set</span>
+}
+
+function TokenRows({ tokens, values }: { tokens: Token[]; values: ThemeValues }) {
+  const { base, profiles } = values
   const invariant = tokens.filter(([name]) => !profiles.md.has(name))
   const varying = tokens.filter(([name]) => profiles.md.has(name))
   return (
@@ -423,13 +475,15 @@ function TokenRows({ tokens }: { tokens: Token[] }) {
                       {densityDependent ? (
                         densities.map((density) => (
                           <td key={density}>
-                            <code>{profiles[density].get(name)}</code>
+                            {profiles[density].has(name) ? (
+                              <code>{profiles[density].get(name)}</code>
+                            ) : (
+                              <NotSet />
+                            )}
                           </td>
                         ))
                       ) : (
-                        <td>
-                          <code>{base.get(name)}</code>
-                        </td>
+                        <td>{base.has(name) ? <code>{base.get(name)}</code> : <NotSet />}</td>
                       )}
                       <td>{description}</td>
                     </tr>
@@ -446,10 +500,12 @@ function TokenRows({ tokens }: { tokens: Token[] }) {
 function TokenGroup({
   title,
   tables,
+  values,
   children,
 }: {
   title: string
   tables: TokenTable[]
+  values: ThemeValues
   children: ReactNode
 }) {
   const [showStructure, setShowStructure] = useState(false)
@@ -481,50 +537,77 @@ function TokenGroup({
       {tables.map(({ title: tableTitle, tokens }, index) => (
         <div className="semantic-tokens-table-group" key={tableTitle ?? index}>
           {tableTitle && <h3>{tableTitle}</h3>}
-          <TokenRows tokens={tokens} />
+          <TokenRows tokens={tokens} values={values} />
         </div>
       ))}
     </section>
   )
 }
 
-function SemanticTokensPage() {
+function SemanticTokensPage({ theme }: { theme: string }) {
+  const values = valuesFor(theme)
+  const unset = catalogNames.filter((name) => !values.names.has(name))
+  const extra = [...values.names].filter((name) => !catalogNames.includes(name))
   return (
     <main className="semantic-tokens" data-spark-layer="0" data-spark-density="md">
       <header>
         <h1>Semantic tokens</h1>
         <p>
-          {catalogNames.length} tokens for the default dark theme. Values show CSS declarations,
-          including aliases and calculations.
+          {catalogNames.length} tokens for the <strong>{theme}</strong> theme. Values show CSS
+          declarations, including aliases and calculations.
         </p>
+        {unset.length > 0 && (
+          <p>
+            Not set by this theme:{' '}
+            {unset.map((name, index) => (
+              <span key={name}>
+                {index > 0 && ', '}
+                <code>{name}</code>
+              </span>
+            ))}
+            .
+          </p>
+        )}
+        {extra.length > 0 && (
+          <p>
+            Set by this theme but not documented here:{' '}
+            {extra.map((name, index) => (
+              <span key={name}>
+                {index > 0 && ', '}
+                <code>{name}</code>
+              </span>
+            ))}
+            .
+          </p>
+        )}
         <p>
           Density-dependent examples and values show sm, md (default), and lg. Show structure
           outlines all rendered elements and nested component parts in each demo.
         </p>
       </header>
-      <TokenGroup title="Sizing" tables={sizing}>
+      <TokenGroup title="Sizing" tables={sizing} values={values}>
         <SizingDemo />
       </TokenGroup>
-      <TokenGroup title="Spacing" tables={spacing}>
+      <TokenGroup title="Spacing" tables={spacing} values={values}>
         <SpacingDemo />
       </TokenGroup>
-      <TokenGroup title="Colors" tables={colors}>
+      <TokenGroup title="Colors" tables={colors} values={values}>
         <ColorsDemo />
       </TokenGroup>
-      <TokenGroup title="Typography" tables={typography}>
+      <TokenGroup title="Typography" tables={typography} values={values}>
         <TypographyDemo />
       </TokenGroup>
-      <TokenGroup title="Radii" tables={radii}>
+      <TokenGroup title="Radii" tables={radii} values={values}>
         <RadiiDemo />
       </TokenGroup>
-      <TokenGroup title="Elevation" tables={elevation}>
+      <TokenGroup title="Elevation" tables={elevation} values={values}>
         <ElevationDemo />
       </TokenGroup>
-      <TokenGroup title="Motion" tables={motion}>
+      <TokenGroup title="Motion" tables={motion} values={values}>
         <MotionDemo />
       </TokenGroup>
       <footer>
-        Values read from <code>packages/themes/src/default/tokens.css</code>. Surface scopes and
+        Values read from <code>packages/themes/src/{theme}/tokens.css</code>. Surface scopes and
         accessibility preferences can override defaults. Primitive palette and internal functional
         variables are documented separately.
       </footer>
@@ -540,4 +623,6 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
-export const Overview: Story = { render: () => <SemanticTokensPage /> }
+export const Overview: Story = {
+  render: (_, { globals }) => <SemanticTokensPage theme={globals.theme ?? 'default'} />,
+}

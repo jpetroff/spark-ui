@@ -3,11 +3,31 @@ import { HoverCard } from '@spark/hover-card/react.tsx'
 import { Portal } from '@spark/portal/react.tsx'
 import { Popover } from '@spark/popover/react.tsx'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import paletteSource from '../themes/src/default/colors.css?raw'
-import tokenSource from '../themes/src/default/tokens.css?raw'
 import './colors.css'
 
-// Read the default theme declarations, before density/layer and accessibility overrides.
+// colors.css and tokens.css of every theme in packages/themes/src, keyed by theme name. The page
+// shows the theme selected in the Storybook toolbar.
+function byTheme(sources: Record<string, string>) {
+  return Object.fromEntries(
+    Object.entries(sources).map(([path, source]) => [path.split('/').at(-2)!, source]),
+  )
+}
+const paletteSources = byTheme(
+  import.meta.glob<string>('../themes/src/*/colors.css', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  }),
+)
+const tokenSources = byTheme(
+  import.meta.glob<string>('../themes/src/*/tokens.css', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  }),
+)
+
+// Read the theme declarations, before density/layer and accessibility overrides.
 function declarations(source: string) {
   const root = source.match(/:root\s*\{([^}]+)\}/)?.[1] ?? ''
   return new Map(
@@ -18,41 +38,58 @@ function declarations(source: string) {
   )
 }
 
-const palette = declarations(paletteSource)
-const tokens = declarations(tokenSource)
+function readTheme(theme: string) {
+  const paletteSource = paletteSources[theme]
+  const tokenSource = tokenSources[theme]
+  if (paletteSource === undefined || tokenSource === undefined) {
+    throw new Error(`Colors: theme ${theme} needs colors.css and tokens.css`)
+  }
+  const palette = declarations(paletteSource)
+  const tokens = declarations(tokenSource)
 
-// Follow aliases as well as every var() in a color-mix; never compare hex values,
-// since two independently named swatches can have the same value.
-function paletteReferences(name: string, visited = new Set<string>()): Set<string> {
-  if (palette.has(name)) return new Set([name])
-  if (visited.has(name)) return new Set()
-  const next = new Set(visited).add(name)
-  return new Set(
-    Array.from((tokens.get(name) ?? '').matchAll(/var\((--[\w-]+)/g)).flatMap(([, reference]) => [
-      ...paletteReferences(reference, next),
-    ]),
-  )
+  // Follow aliases as well as every var() in a color-mix; never compare hex values,
+  // since two independently named swatches can have the same value.
+  function paletteReferences(name: string, visited = new Set<string>()): Set<string> {
+    if (palette.has(name)) return new Set([name])
+    if (visited.has(name)) return new Set()
+    const next = new Set(visited).add(name)
+    return new Set(
+      Array.from((tokens.get(name) ?? '').matchAll(/var\((--[\w-]+)/g)).flatMap(([, reference]) => [
+        ...paletteReferences(reference, next),
+      ]),
+    )
+  }
+
+  const semanticTokens = [...tokens]
+    .filter(([name]) => name.startsWith('--color-'))
+    .map(([name, value]) => ({ name, value, references: paletteReferences(name) }))
+
+  const swatches = [...palette].map(([name, value]) => {
+    const [, family, shade] = name.match(/^--color-(.+)-(\d+)$/)!
+    return {
+      name,
+      value,
+      family,
+      shade,
+      usages: semanticTokens.filter(({ references }) => references.has(name)),
+    }
+  })
+
+  return {
+    palette,
+    semanticTokens,
+    swatches,
+    families: [...new Set(swatches.map(({ family }) => family))],
+    usedCount: swatches.filter(({ usages }) => usages.length > 0).length,
+    shades: [...new Set(swatches.map(({ shade }) => shade))],
+  }
 }
 
-const semanticTokens = [...tokens]
-  .filter(([name]) => name.startsWith('--color-'))
-  .map(([name, value]) => ({ name, value, references: paletteReferences(name) }))
-
-const swatches = [...palette].map(([name, value]) => {
-  const [, family, shade] = name.match(/^--color-(.+)-(\d+)$/)!
-  return {
-    name,
-    value,
-    family,
-    shade,
-    usages: semanticTokens.filter(({ references }) => references.has(name)),
-  }
-})
-
-const families = [...new Set(swatches.map(({ family }) => family))]
-const usedCount = swatches.filter(({ usages }) => usages.length > 0).length
-
-const shades = [...new Set(swatches.map(({ shade }) => shade))]
+const themes = new Map<string, ReturnType<typeof readTheme>>()
+function themeColors(theme: string) {
+  if (!themes.has(theme)) themes.set(theme, readTheme(theme))
+  return themes.get(theme)!
+}
 
 const filterGroups = [
   { name: 'Usage', options: ['text', 'background', 'icon'] },
@@ -87,10 +124,13 @@ function matchesModifier(name: string, modifier: string): boolean {
   return `${name}-`.includes(`-${modifier}-`)
 }
 
-function ColorsPage() {
+function ColorsPage({ theme }: { theme: string }) {
+  const { palette, semanticTokens, swatches, families, usedCount, shades } = themeColors(theme)
   const paletteId = useId()
   const [popoverOpen, setPopoverOpen] = useState(false)
-  const [selectedSwatch, setSelectedSwatch] = useState<(typeof swatches)[number]>()
+  // Kept by name so a theme switch shows the same swatch with the new theme's values.
+  const [selectedName, setSelectedName] = useState<string | null>(null)
+  const selectedSwatch = swatches.find(({ name }) => name === selectedName)
   const [query, setQuery] = useState('')
   const [filters, setFilters] = useState<Filters>(emptyFilters)
   const search = query.trim().toLowerCase()
@@ -156,10 +196,8 @@ function ColorsPage() {
           unmountOnExit
           open={popoverOpen}
           onOpenChange={({ open }) => setPopoverOpen(open)}
-          triggerValue={selectedSwatch?.name ?? null}
-          onTriggerValueChange={({ value }) =>
-            setSelectedSwatch(swatches.find(({ name }) => name === value))
-          }
+          triggerValue={selectedSwatch ? selectedName : null}
+          onTriggerValueChange={({ value }) => setSelectedName(value)}
           ids={{ trigger: swatchTriggerId }}
           positioning={{ placement: 'bottom', strategy: 'fixed', gutter: 8 }}
         >
@@ -256,7 +294,7 @@ function ColorsPage() {
       <section className="color-reference-semantics" aria-labelledby="semantics-heading">
         <div className="color-reference-section-heading">
           <h2 id="semantics-heading">Semantic colors</h2>
-          <p>Default dark theme</p>
+          <p>{theme} theme</p>
         </div>
         <p className="color-reference-hint">
           Semantic previews preserve opacity. Source swatches include references through aliases.
@@ -363,9 +401,8 @@ function ColorsPage() {
         </div>
       </section>
       <footer>
-        Default theme reference from <code>packages/themes/src/default/colors.css</code> and{' '}
-        <code>packages/themes/src/default/tokens.css</code>. Swatches use the selected preview
-        theme.
+        Reference from <code>packages/themes/src/{theme}/colors.css</code> and{' '}
+        <code>packages/themes/src/{theme}/tokens.css</code>, the theme selected in the toolbar.
       </footer>
     </main>
   )
@@ -380,4 +417,6 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Overview: Story = { render: () => <ColorsPage /> }
+export const Overview: Story = {
+  render: (_, { globals }) => <ColorsPage theme={globals.theme ?? 'default'} />,
+}

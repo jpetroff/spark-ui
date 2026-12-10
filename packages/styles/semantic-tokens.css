@@ -277,3 +277,10 @@
     min-inline-size: 42rem;
   }
 }
+
+/* A catalog token the selected theme leaves undefined. */
+.semantic-tokens-unset {
+  color: var(--color-text-warning);
+  font-size: 0.75rem;
+  font-style: italic;
+}

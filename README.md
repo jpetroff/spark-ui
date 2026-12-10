@@ -55,9 +55,9 @@ Start `pnpm dev`, then run this from a consumer project already initialized with
 pnpm dlx shadcn@latest add http://localhost:5173/r/button.json
 ```
 
-Button uses the same framework layout as the other components: `button/index.tsx` for React or `button/index.ts` for Svelte, plus its framework implementation, shared variants, and stylesheet. The registry also includes `utils/spark-utils.ts`, installs `clsx`, and resolves the shared `spark-styles` dependency. Imports are rewritten to relative paths; consumers need no Spark aliases. The existing `button.json` URL remains a React alias for `button-react.json`. Components load their functional CSS automatically. Install `spark-theme-default` separately and import its stylesheet to use the dark theme. See [styling and customization](packages/styles/README.md) for theme installation, customization, and optional Tailwind integration.
+Button uses the same framework layout as the other components: `button/index.tsx` for React or `button/index.ts` for Svelte, plus its framework implementation, shared variants, and stylesheet. The registry also includes `_spark/utils/spark-utils.ts`, installs `clsx`, and resolves the shared `spark-styles` dependency. Imports are rewritten to relative paths; consumers need no Spark aliases. The existing `button.json` URL remains a React alias for `button-react.json`. Components load their functional CSS automatically. Install `spark-theme-default` separately and import its stylesheet to use the dark theme. See [styling and customization](packages/styles/README.md) for theme installation, customization, and optional Tailwind integration.
 
-Registry JSON is also served by Storybook at `http://localhost:6006/r/button.json`. To publish, set `homepage` in `registry.json` to your production URL, run a build, and host either `dist/` or `storybook-static/` as static files. Consumers can then use the deployed item URL or configure their own namespace:
+Registry JSON is also served by Storybook at `http://localhost:6006/r/button.json`. To publish, set `homepage` in `registry.json` to your public URL (the registry is served from `<homepage>/r`), run a build, and host either `dist/` or `storybook-static/` as static files. Consumers can then use the deployed item URL or configure their own namespace:
 
 ```json
 {
@@ -71,7 +71,7 @@ Registry JSON is also served by Storybook at `http://localhost:6006/r/button.jso
 pnpm dlx shadcn@latest add @spark-ui/button
 ```
 
-The registry homepage initially points to the local playground. No public hosting address is configured.
+The registry homepage is `https://5173--main--spark-ui--eugene.coder.intranet`, the dev server's public address, so `pnpm dev` serves the registry at `https://5173--main--spark-ui--eugene.coder.intranet/r`. Every `registryDependencies` URL in the generated items is absolute and derived from it.
 
 ## Adding a component
 
@@ -102,6 +102,16 @@ Native framework items declare `meta.framework` (`react` or `svelte`) in `regist
 
 Registry JSON is generated before either dev server starts. Re-run `pnpm registry:build` after editing source to refresh the copy served at `/r/`; component previews update through Vite HMR.
 
+Storybook loads every theme in `packages/themes/src/<name>/index.css` and offers them in the **Theme** toolbar dropdown; the choice is kept in the URL (`&globals=theme:retro`). A new theme directory appears there without configuration. To choose themes when starting or building Storybook:
+
+```sh
+STORYBOOK_THEME=retro pnpm storybook            # start on retro, keep the dropdown
+STORYBOOK_THEMES=retro pnpm storybook:build     # ship retro only, no dropdown
+STORYBOOK_THEMES=default,retro pnpm storybook   # limit the dropdown
+```
+
+Unknown names stop Storybook at startup. The playground canvas still takes its theme from the import in `src/sample-styles.css`.
+
 ## Editable Ark/Zag imports
 
 Ark and Zag are read-only upstream sources in sibling `../ark` and `../zag` checkouts. The importer reads **committed Git objects**, pins both commits in `vendor.lock.json`, and never changes those repositories. Set `ARK_SOURCE` / `ZAG_SOURCE` to override their locations. The current imports include Checkbox, Field, Dialog, Popover, Locale, and Environment for React and Svelte; Button stays native.
@@ -128,22 +138,35 @@ Applying imports creates a local, Git-ignored `.import.lock.json` ledger. It ret
 
 ### Registry installation
 
-```sh
-pnpm dlx shadcn add http://localhost:5173/r/react/button-react.json
-pnpm dlx shadcn-svelte add http://localhost:5173/r/svelte/button-svelte.json
+The registry works only with the `shadcn` CLI, for React and Svelte projects alike. Every item name ends in its framework: `<component>-react` or `<component>-svelte`. Configure the registry in the consumer's `components.json` (keep `"tsx": true`; Svelte projects use the same file):
+
+```json
+{
+  "registries": {
+    "@spark": "https://5173--main--spark-ui--eugene.coder.intranet/r/{name}.json"
+  }
+}
 ```
 
-Replace the component name with `checkbox`, `field`, `dialog`, `popover`, `locale`, or `environment`. React public items and native framework items are included in the root `registry.json`. `registry.react.json` and `registry.svelte.json` are generated catalogs.
+```sh
+pnpm dlx shadcn@latest add @spark/dialog-svelte @spark/tabs-svelte
+pnpm dlx shadcn@latest add @spark/dialog-react
+pnpm dlx shadcn@latest add https://5173--main--spark-ui--eugene.coder.intranet/r/tabs-svelte.json
+```
 
-The installed layout is `<ui alias>/<component>/index.tsx` (React) or `index.ts` (Svelte), `styles.css`, `react/` or `svelte/`, and `common/`. Shared files install under `<ui alias>/_spark/`. Workspace `@spark/` imports are rewritten to normal relative imports during registry generation; consumers need no Spark aliases, Ark packages, or Zag packages. Each source module has one canonical target and one internal registry item; a public item explicitly lists its complete dependency closure, avoiding registry cycles. Installing another component reuses the same context/store/layer-stack files.
+Public React and Svelte items, `spark-styles`, and the themes are listed in the root `registry.json` (served as `r/registry.json`). `registry.react.json` and `registry.svelte.json` are generated catalogs.
+
+The installed layout is `<ui alias>/<component>/index.tsx` (React) or `index.ts` (Svelte), `styles.css`, `react/` or `svelte/`, and `common/`. Every item, including the internal `source-*` dependencies, is `registry:lib`, and every file is a `registry:file` with an alias-prefixed target such as `@ui/select/index.tsx`; the registry build fails otherwise. The `shadcn` CLI resolves `@ui/` and `@components/` against the consumer's aliases and writes `registry:file` content unchanged, so `.svelte` files install as published. Shared files, including `spark-utils.ts`, install under `<ui alias>/_spark/`. Themes install under `<components alias>/css/<theme>/` (`@components/css/…` targets). Workspace `@spark/` imports are rewritten to normal relative imports during registry generation; consumers need no Spark aliases, Ark packages, or Zag packages. Each source module has one canonical target and one internal registry item; a public item explicitly lists its complete dependency closure, avoiding registry cycles. Installing another component reuses the same context/store/layer-stack files.
 
 Third-party packages such as Floating UI, Internationalized Date, and framework runtimes remain npm dependencies. Node ambient types are declared because upstream sources reference `process` and `Error.captureStackTrace`. Preserve the included Ark/Zag license notices when redistributing.
 
-For production, set the public registry URL before building:
+For production, set the public registry URL before building. The base URL is taken from `REGISTRY_BASE_URL` when set, otherwise from `registry.json` `homepage` + `/r`:
 
 ```sh
 REGISTRY_BASE_URL=https://your-domain.example/r pnpm registry:build
 ```
+
+Check that no local URLs remain: `grep -rlE '127\.0\.0\.1|localhost' public/r/*.json public/r/react public/r/svelte` should print nothing. Old release directories under `public/r/<hash>/` (including ones written by `pnpm test:registry`, which builds against a temporary `127.0.0.1` server) keep their original URLs.
 
 Publish the entire `public/r` directory. Retain previous release directories: public aliases point to immutable, content-addressed release dependencies. Release identity includes the locked graph, source contents, and registry base URL. Do not mix shared sources from different releases in one consumer project; upgrade interacting components together. Registry CLI overwrite is not a three-way merge for consumer customizations.
 

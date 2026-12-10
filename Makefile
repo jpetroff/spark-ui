@@ -41,3 +41,6 @@ bootstrap-upstream:
 
 verify-imports:
 	@node scripts/vendor/import.ts verify
+
+run:
+	REGISTRY_BASE_URL=https://5173--main--spark-ui--eugene.coder.intranet/r pnpm dev

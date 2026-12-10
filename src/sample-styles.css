@@ -1,4 +1,4 @@
-/* Change this theme import to update both the canvas and Storybook. */
+/* Change this theme import to update the playground canvas. Storybook has its own theme toolbar (.storybook/themes.ts). */
 @import '../packages/themes/src/retro/index.css';
 @import './fonts/fonts.css';
 

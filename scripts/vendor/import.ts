@@ -241,12 +241,24 @@ export async function generate(
   return manifest
 }
 
+// Install path relative to the consumer's `ui` alias. Shared runtime and utilities live under `_spark/`.
 export function installed(file: string) {
-  const result = file.replace(
-    /^packages\/([^/]+)\/src\//,
-    (_, name) => `${name === 'shared' ? '_spark' : name}/`,
-  )
+  const result = file
+    .replace(/^packages\/utils\/src\//, '_spark/utils/')
+    .replace(/^packages\/([^/]+)\/src\//, (_, name) => `${name === 'shared' ? '_spark' : name}/`)
   return result.replace(/\/react\.tsx$/, '/index.tsx').replace(/\/svelte\.ts$/, '/index.ts')
+}
+const themeSource = /^packages\/themes\/src\//
+// React and Svelte items share one `shadcn` layout: `registry:file` targets prefixed with a
+// `components.json` alias. Themes are optional and set up separately, so they install beside
+// `ui/` in `<components alias>/css/<theme>/`.
+export function registryFile(file: string) {
+  return {
+    type: 'registry:file',
+    target: themeSource.test(file)
+      ? `@components/${file.replace(themeSource, 'css/')}`
+      : `@ui/${installed(file)}`,
+  }
 }
 type RegistryTheme = {
   name: string
@@ -322,22 +334,27 @@ export function buildRegistry() {
       ...native.flatMap((item) => item.files.map((file: any) => file.path)),
     ]),
   ].sort()
+  // REGISTRY_BASE_URL wins; otherwise registry.json `homepage` + /r is the public base.
+  const base = (
+    process.env.REGISTRY_BASE_URL ||
+    `${String(catalog.homepage || 'http://localhost:5173').replace(/\/+$/, '')}/r`
+  ).replace(/\/+$/, '')
+  if (!/^https?:\/\//.test(base))
+    throw new Error(
+      'Registry base URL (REGISTRY_BASE_URL or registry.json homepage) must be an absolute HTTP(S) URL',
+    )
   const release = hash(
     JSON.stringify(lock) +
       '\0registry-v5\0' +
       JSON.stringify([native, themes]) +
-      (process.env.REGISTRY_BASE_URL ?? 'http://localhost:5173/r') +
+      base +
       '\0' +
       all.map((file) => `${file}\0${fs.readFileSync(path.join(root, file), 'utf8')}`).join('\0'),
   ).slice(0, 20)
-  const base = (process.env.REGISTRY_BASE_URL ?? 'http://localhost:5173/r').replace(/\/$/, '')
-  if (!/^https?:\/\//.test(base))
-    throw new Error('REGISTRY_BASE_URL must be an absolute HTTP(S) URL')
   const sourceName = (id: string) => `source-${hash(id).slice(0, 20)}`
   const fileEntry = (file: string, framework = 'react') => ({
     path: file,
-    type: framework === 'react' ? 'registry:file' : 'registry:ui',
-    target: framework === 'react' ? `@ui/${installed(file)}` : installed(file),
+    ...registryFile(file),
     content: rewriteModules(file, fs.readFileSync(path.join(root, file), 'utf8'), (specifier) => {
       const target = resolveSourceImport(file, specifier, paths)
       if (target === undefined) return specifier
@@ -346,10 +363,12 @@ export function buildRegistry() {
       return relative(installed(file), installed(target))
     }),
   })
+  const schema = 'https://ui.shadcn.com/schema'
+  const generatedNames = new Set(Object.keys(lock.entries))
+  const generated: any[] = []
   for (const framework of ['react', 'svelte']) {
-    const schema =
-      framework === 'react' ? 'https://ui.shadcn.com/schema' : 'https://shadcn-svelte.com/schema'
     const items: any[] = []
+    const dependency = (name: string) => `${base}/${release}/${framework}/${name}.json`
     const reachable = new Set<string>(
       Object.values(lock.entries)
         .filter((e: any) => e.framework === framework)
@@ -384,7 +403,7 @@ export function buildRegistry() {
       const stylesheet = `packages/${entry.component}/src/styles.css`
       items.push({
         name,
-        type: 'registry:ui',
+        type: 'registry:lib',
         title: `${entry.component} (${framework})`,
         devDependencies: [
           '@types/node@^26.6.6',
@@ -395,7 +414,7 @@ export function buildRegistry() {
           ...entry.files.map((id: string) => sourceName(id)),
           'upstream-licenses',
           ...(loadsFoundation(stylesheet) ? ['spark-styles'] : []),
-        ].map((item) => `${base}/${release}/${framework}/${item}.json`),
+        ].map(dependency),
         files: [
           fileEntry(starter, framework),
           fileEntry(stylesheet, framework),
@@ -416,29 +435,26 @@ export function buildRegistry() {
             ? {
                 registryDependencies: [
                   ...(item.registryDependencies ?? []),
-                  `${base}/${release}/${framework}/spark-styles.json`,
+                  dependency('spark-styles'),
                 ],
               }
             : {}),
           files: files.map((file: any) => fileEntry(file.path, framework)),
         })),
     )
-    if (framework === 'react') {
-      const generatedNames = new Set(Object.keys(lock.entries))
-      const generated = items
-        .filter((item) => generatedNames.has(item.name) || item.name === 'spark-styles')
+    // Public React and Svelte items join the root catalog (`shadcn` lists and builds from it).
+    generated.push(
+      ...items
+        .filter(
+          (item) =>
+            generatedNames.has(item.name) ||
+            (item.name === 'spark-styles' && framework === 'react'),
+        )
         .map(({ files, ...item }) => ({
           ...item,
           files: files.map(({ content, ...file }: any) => file),
-        }))
-      catalog.items = [
-        ...catalog.items.filter(
-          (item: any) => !generatedNames.has(item.name) && item.name !== 'spark-styles',
-        ),
-        ...generated,
-      ]
-      write('registry.json', stringify(catalog))
-    }
+        })),
+    )
     const registry = {
       $schema: `${schema}/registry.json`,
       name: `spark-ui-${framework}`,
@@ -450,10 +466,14 @@ export function buildRegistry() {
     }
     write(`registry.${framework}.json`, stringify(registry))
     for (const item of items) {
+      // Every file has an alias-prefixed `registry:file` target; one item type keeps them together.
+      if (item.type !== 'registry:lib')
+        throw new Error(`Registry item ${item.name} must be registry:lib (got ${item.type})`)
       const content = stringify({ $schema: `${schema}/registry-item.json`, ...item })
       write(`public/r/${release}/${framework}/${item.name}.json`, content)
       if (!item.name.startsWith('source-')) {
         write(`public/r/${framework}/${item.name}.json`, content)
+        // `spark-styles` and themes are identical for both frameworks; the React copy is canonical.
         if (
           item.name !== 'upstream-licenses' &&
           (framework === 'react' ||
@@ -463,6 +483,15 @@ export function buildRegistry() {
       }
     }
   }
+  catalog.items = [
+    ...catalog.items.filter(
+      (item: any) => !generatedNames.has(item.name) && item.name !== 'spark-styles',
+    ),
+    ...generated,
+  ]
+  write('registry.json', stringify(catalog))
+  // `shadcn build` copied the pre-rewrite catalog; refresh it so URLs match this release.
+  write('public/r/registry.json', stringify({ ...catalog, homepage: base.replace(/\/r$/, '') }))
   console.log(`Built React and Svelte registry release ${release}`)
 }
 export function verify() {
