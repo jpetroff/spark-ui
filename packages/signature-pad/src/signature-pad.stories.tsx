@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SignaturePad } from './react.tsx'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 import getStroke from 'perfect-freehand'
 import { getSvgPathFromStroke } from './common/zag/signature-pad/get-svg-path.ts'
 
@@ -18,7 +18,7 @@ const sampleSignature = getSvgPathFromStroke(
 const meta = {
   title: 'Components/SignaturePad',
   component: SignaturePad,
-  args: { label: 'Sign here' },
+  args: { label: 'Sign here', clearIcon: icons.reset },
   decorators: [(Story) => <div style={{ inlineSize: '24rem' }}>{Story()}</div>],
 } satisfies Meta<typeof SignaturePad>
 
@@ -36,5 +36,3 @@ export const WithSignature: Story = {
   },
 }
 export const Disabled: Story = { args: { parts: { root: { disabled: true } } } }
-/** Replace the clear glyph with an icon (Line Awesome is Storybook-only). */
-export const IconClear: Story = { args: { clearIcon: icons.trash } }

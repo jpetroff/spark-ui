@@ -9,7 +9,10 @@ export * from './svelte/ark/index.ts'
 export interface RatingGroupProps {
   /** Visible label for the rating. */
   label: Snippet
-  /** Content of each rating item. Defaults to a text star; highlighted items change color. */
+  /**
+   * Content of each rating item: a text glyph or an icon element. Defaults to a text star.
+   * It renders twice, a track layer and a fill layer the theme colors and clips for half values.
+   */
   icon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

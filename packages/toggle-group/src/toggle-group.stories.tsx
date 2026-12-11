@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { ToggleGroup } from './react.tsx'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const items = [
   { value: 'list', label: 'List' },

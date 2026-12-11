@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Checkbox } from './react.tsx'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const meta = {
   title: 'Components/Checkbox',
@@ -9,9 +9,9 @@ const meta = {
   render: (args) => (
     <Checkbox.Root {...args}>
       <Checkbox.Control>
-        <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
+        <Checkbox.Indicator aria-hidden="true">{icons.check}</Checkbox.Indicator>
         <Checkbox.Indicator indeterminate aria-hidden="true">
-          −
+          {icons.minus}
         </Checkbox.Indicator>
       </Checkbox.Control>
       <Checkbox.Label>Accept terms and conditions</Checkbox.Label>
@@ -42,27 +42,9 @@ export const CustomizedWrapper: Story = {
   render: (args) => (
     <Checkbox
       label="Accept terms and conditions"
-      parts={{ root: args, control: { title: 'Customizable control' } }}
-    />
-  ),
-}
-
-export const IconIndicators: Story = {
-  args: { defaultChecked: true },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Replace the text marks with any icon element. Storybook loads Line Awesome for display only; components do not depend on it.',
-      },
-    },
-  },
-  render: (args) => (
-    <Checkbox
-      label="Accept terms and conditions"
       indicator={icons.check}
       indeterminateIndicator={icons.minus}
-      parts={{ root: args }}
+      parts={{ root: args, control: { title: 'Customizable control' } }}
     />
   ),
 }

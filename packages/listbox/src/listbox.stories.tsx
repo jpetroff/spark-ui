@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Listbox } from './react.tsx'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const items = [
   { value: 'free', label: 'Free' },
@@ -13,7 +13,7 @@ const items = [
 const meta = {
   title: 'Components/Listbox',
   component: Listbox,
-  args: { label: 'Plan', items },
+  args: { label: 'Plan', items, itemIndicator: icons.check },
   decorators: [(Story) => <div style={{ inlineSize: '16rem' }}>{Story()}</div>],
 } satisfies Meta<typeof Listbox>
 
@@ -34,7 +34,6 @@ export const Multiple: Story = {
 export const Disabled: Story = { args: { parts: { root: { disabled: true } } } }
 export const WithIcons: Story = {
   args: {
-    itemIndicator: icons.check,
     items: [
       { value: 'list', label: 'List', icon: icons.list },
       { value: 'grid', label: 'Grid', icon: icons.grid },

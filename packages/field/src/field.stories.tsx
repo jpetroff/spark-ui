@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Button } from '@spark/button/react.tsx'
 import { Field } from './react.tsx'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const meta = {
   title: 'Components/Field',

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Fieldset } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { Checkbox } from '@spark/checkbox/react.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const meta = {
   title: 'Components/Fieldset',
@@ -33,8 +34,16 @@ export const Checkboxes: Story = {
     helperText: undefined,
     children: (
       <>
-        <Checkbox label="Order updates" />
-        <Checkbox label="Product news" />
+        <Checkbox
+          label="Order updates"
+          indicator={icons.check}
+          indeterminateIndicator={icons.minus}
+        />
+        <Checkbox
+          label="Product news"
+          indicator={icons.check}
+          indeterminateIndicator={icons.minus}
+        />
       </>
     ),
   },

@@ -10,7 +10,10 @@ export * from './react/ark/index.ts'
 export interface RatingGroupProps {
   /** Visible label for the rating. */
   label: ReactNode
-  /** Content of each rating item. Defaults to a text star; highlighted items change color. */
+  /**
+   * Content of each rating item: a text glyph or an icon element. Defaults to a text star.
+   * It renders twice, a track layer and a fill layer the theme colors and clips for half values.
+   */
   icon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -47,7 +50,8 @@ export const RatingGroup = Object.assign(function RatingGroup({
             rating.items.map((index) => (
               <ComponentParts.Item {...parts.item} key={index} index={index}>
                 <span data-slot="rating-icon" aria-hidden="true">
-                  {icon}
+                  <span data-layer="track">{icon}</span>
+                  <span data-layer="fill">{icon}</span>
                 </span>
               </ComponentParts.Item>
             ))

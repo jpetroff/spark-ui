@@ -1,12 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { TagsInput } from './react.tsx'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const meta = {
   title: 'Components/TagsInput',
   component: TagsInput,
-  args: { label: 'Topics', parts: { root: { defaultValue: ['design', 'react'] } } },
+  args: {
+    label: 'Topics',
+    deleteIcon: icons.close,
+    parts: { root: { defaultValue: ['design', 'react'] } },
+  },
   decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
 } satisfies Meta<typeof TagsInput>
 
@@ -29,5 +33,3 @@ export const Invalid: Story = {
 export const Disabled: Story = {
   args: { parts: { root: { defaultValue: ['design'], disabled: true } } },
 }
-/** Replace the delete glyph with an icon (Line Awesome is Storybook-only). */
-export const IconDelete: Story = { args: { deleteIcon: icons.close } }

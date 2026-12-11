@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Tour, useTour } from './react.tsx'
 import { Button } from '@spark/button/react.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const steps = [
   {
@@ -44,7 +45,7 @@ function TourDemo() {
         <Button parts={{ button: { id: 'tour-upload', variant: 'secondary' } }}>Upload</Button>
         <Button parts={{ button: { id: 'tour-share', variant: 'secondary' } }}>Share</Button>
       </div>
-      <Tour tour={tour} />
+      <Tour tour={tour} closeIcon={icons.close} />
     </div>
   )
 }

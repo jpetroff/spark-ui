@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { NavigationMenu } from './react.tsx'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const items = [
   {
@@ -42,7 +42,7 @@ const items = [
 const meta = {
   title: 'Components/NavigationMenu',
   component: NavigationMenu,
-  args: { label: 'Main', items },
+  args: { label: 'Main', items, indicator: icons.caret },
   parameters: { layout: 'padded' },
   decorators: [(Story) => <div style={{ minBlockSize: '18rem' }}>{Story()}</div>],
 } satisfies Meta<typeof NavigationMenu>

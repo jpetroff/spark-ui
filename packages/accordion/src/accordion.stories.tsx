@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Accordion } from './react.tsx'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const items = [
   { value: 'shipping', label: 'Shipping', content: 'Orders ship within two business days.' },
@@ -17,7 +17,7 @@ const items = [
 const meta = {
   title: 'Components/Accordion',
   component: Accordion,
-  args: { items },
+  args: { items, indicator: icons.caret },
   decorators: [(Story) => <div style={{ inlineSize: '24rem' }}>{Story()}</div>],
 } satisfies Meta<typeof Accordion>
 
@@ -42,10 +42,9 @@ export const Disabled: Story = {
     await expect(canvas.getByRole('button', { name: /shipping/i })).toBeDisabled()
   },
 }
-/** Leading item icons share the icon slot (Line Awesome is Storybook-only). */
+/** Leading item icons share the icon slot (Tabler icons are Storybook-only). */
 export const WithIcons: Story = {
   args: {
-    indicator: icons.caret,
     items: [
       { ...items[0], icon: icons.globe },
       { ...items[1], icon: icons.arrow },

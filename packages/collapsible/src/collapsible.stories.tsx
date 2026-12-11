@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Collapsible } from './react.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const meta = {
   title: 'Components/Collapsible',
@@ -8,6 +9,7 @@ const meta = {
   args: {
     trigger: 'Advanced options',
     children: 'Retry failed jobs automatically and keep logs for 30 days.',
+    indicator: icons.caret,
   },
 } satisfies Meta<typeof Collapsible>
 

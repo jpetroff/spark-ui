@@ -13,7 +13,10 @@
       {#snippet render(rating)}
         {#each rating().items as index (index)}
           <ComponentParts.Item {...parts.item} {index}>
-            <span data-slot="rating-icon" aria-hidden="true">{#if icon}{@render icon()}{:else}★{/if}</span>
+            <span data-slot="rating-icon" aria-hidden="true">
+              <span data-layer="track">{#if icon}{@render icon()}{:else}★{/if}</span>
+              <span data-layer="fill">{#if icon}{@render icon()}{:else}★{/if}</span>
+            </span>
           </ComponentParts.Item>
         {/each}
       {/snippet}

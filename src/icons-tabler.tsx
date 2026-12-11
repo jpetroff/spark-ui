@@ -15,11 +15,14 @@ import {
   IconBold,
   IconCheck,
   IconChevronDown,
+  IconChevronLeft,
   IconChevronRight,
   IconCode,
   IconCopy,
   IconCreditCard,
   IconDots,
+  IconEye,
+  IconEyeOff,
   IconFile,
   IconFlame,
   IconFolder,
@@ -35,8 +38,10 @@ import {
   IconMinus,
   IconPencil,
   IconPlus,
+  IconRotate,
   IconSearch,
   IconSettings,
+  IconStarFilled,
   IconTrash,
   IconUnderline,
   IconUser,
@@ -50,6 +55,7 @@ export const icons = {
   // Indicators
   caret: <IconChevronDown stroke={STROKE} />, // la-angle-down
   branch: <IconChevronRight stroke={STROKE} />, // la-angle-right
+  prev: <IconChevronLeft stroke={STROKE} />, // la-angle-left
   check: <IconCheck stroke={STROKE} />,
   minus: <IconMinus stroke={STROKE} />,
   // Actions
@@ -61,6 +67,9 @@ export const icons = {
   copy: <IconCopy stroke={STROKE} />,
   trash: <IconTrash stroke={STROKE} />,
   more: <IconDots stroke={STROKE} />, // la-ellipsis-h
+  reset: <IconRotate stroke={STROKE} />, // la-undo
+  eye: <IconEye stroke={STROKE} />,
+  eyeOff: <IconEyeOff stroke={STROKE} />, // la-eye-slash
   // Objects
   mail: <IconMail stroke={STROKE} />, // la-envelope
   comment: <IconMessageCircle stroke={STROKE} />, // la-comment (round bubble)
@@ -69,6 +78,7 @@ export const icons = {
   cog: <IconSettings stroke={STROKE} />, // la-cog
   user: <IconUser stroke={STROKE} />,
   bell: <IconBell stroke={STROKE} />,
+  star: <IconStarFilled />, // la-star (solid)
   creditCard: <IconCreditCard stroke={STROKE} />,
   code: <IconCode stroke={STROKE} />,
   folder: <IconFolder stroke={STROKE} />,

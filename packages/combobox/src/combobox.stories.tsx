@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Combobox } from './react.tsx'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const items = [
   { value: 'fr', label: 'France' },
@@ -14,7 +14,13 @@ const items = [
 const meta = {
   title: 'Components/Combobox',
   component: Combobox,
-  args: { label: 'Country', items },
+  args: {
+    label: 'Country',
+    items,
+    indicator: icons.caret,
+    clearIcon: icons.close,
+    itemIndicator: icons.check,
+  },
   decorators: [
     (Story) => <div style={{ inlineSize: '18rem', minBlockSize: '16rem' }}>{Story()}</div>,
   ],
@@ -38,12 +44,9 @@ export const Multiple: Story = {
 }
 export const Invalid: Story = { args: { parts: { root: { invalid: true } } } }
 export const Disabled: Story = { args: { parts: { root: { disabled: true } } } }
-/** Icons for the clear and open buttons, options and selected marker (Line Awesome is Storybook-only). */
+/** Options with leading icons (Tabler icons are Storybook-only). */
 export const WithIcons: Story = {
   args: {
-    indicator: icons.caret,
-    clearIcon: icons.close,
-    itemIndicator: icons.check,
     items: items.map((item) => ({ ...item, icon: icons.globe })),
     parts: { root: { defaultValue: ['it'] } },
   },

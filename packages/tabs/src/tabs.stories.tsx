@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Tabs } from './react.tsx'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 const items = [
   { value: 'overview', label: 'Overview', content: 'Your project at a glance.' },
   { value: 'settings', label: 'Settings', content: 'Manage your project settings.' },

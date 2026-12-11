@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { FileUpload } from './react.tsx'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 
 const meta = {
   title: 'Components/FileUpload',
   component: FileUpload,
-  args: { label: 'Attachments', parts: { root: { maxFiles: 3 } } },
+  args: { label: 'Attachments', deleteIcon: icons.trash, parts: { root: { maxFiles: 3 } } },
   decorators: [(Story) => <div style={{ inlineSize: '24rem' }}>{Story()}</div>],
 } satisfies Meta<typeof FileUpload>
 
@@ -21,7 +21,9 @@ export const Default: Story = {
       new File(['quarterly numbers'], 'report.csv', { type: 'text/csv' }),
     )
     await expect(await canvas.findByText('report.csv')).toBeVisible()
-    await userEvent.click(canvas.getByRole('button', { name: 'Remove file' }))
+    const remove = canvas.getByRole('button', { name: 'Remove file' })
+    await expect(remove.querySelector('svg')).not.toBeNull()
+    await userEvent.click(remove)
     await expect(canvas.queryByText('report.csv')).toBeNull()
   },
 }
@@ -32,16 +34,3 @@ export const ImagesOnly: Story = {
   },
 }
 export const Disabled: Story = { args: { parts: { root: { disabled: true } } } }
-/** Replace the remove glyph with an icon (Line Awesome is Storybook-only). */
-export const IconDelete: Story = {
-  args: { deleteIcon: icons.trash },
-  play: async ({ canvasElement, canvas, userEvent }) => {
-    const input = canvasElement.querySelector<HTMLInputElement>('input[type="file"]')!
-    await userEvent.upload(
-      input,
-      new File(['quarterly numbers'], 'report.csv', { type: 'text/csv' }),
-    )
-    const remove = await canvas.findByRole('button', { name: 'Remove file' })
-    await expect(remove.querySelector('svg')).not.toBeNull()
-  },
-}

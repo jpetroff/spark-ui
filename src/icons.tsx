@@ -10,6 +10,7 @@
 import { LaIcon } from 'line-awesome/react'
 import {
   lasAngleDown,
+  lasAngleLeft,
   lasAngleRight,
   lasArrowRight,
   lasAtom,
@@ -23,6 +24,8 @@ import {
   lasCreditCard,
   lasEllipsisH,
   lasEnvelope,
+  lasEye,
+  lasEyeSlash,
   lasFile,
   lasFire,
   lasFolder,
@@ -36,10 +39,12 @@ import {
   lasPen,
   lasPlus,
   lasSearch,
+  lasStar,
   lasThLarge,
   lasTimes,
   lasTrash,
   lasUnderline,
+  lasUndo,
   lasUser,
 } from 'line-awesome'
 
@@ -50,6 +55,7 @@ export const icons = {
   // Indicators
   caret: <LaIcon icon={lasAngleDown} />,
   branch: <LaIcon icon={lasAngleRight} />,
+  prev: <LaIcon icon={lasAngleLeft} />,
   check: <LaIcon icon={lasCheck} />,
   minus: <LaIcon icon={lasMinus} />,
   // Actions
@@ -61,6 +67,9 @@ export const icons = {
   copy: <LaIcon icon={lasCopy} />,
   trash: <LaIcon icon={lasTrash} />,
   more: <LaIcon icon={lasEllipsisH} />,
+  reset: <LaIcon icon={lasUndo} />,
+  eye: <LaIcon icon={lasEye} />,
+  eyeOff: <LaIcon icon={lasEyeSlash} />,
   // Objects
   mail: <LaIcon icon={lasEnvelope} />,
   comment: <LaIcon icon={lasComment} />,
@@ -70,6 +79,7 @@ export const icons = {
   cog: <IconSettings stroke={STROKE} />,
   user: <LaIcon icon={lasUser} />,
   bell: <LaIcon icon={lasBell} />,
+  star: <LaIcon icon={lasStar} />,
   creditCard: <LaIcon icon={lasCreditCard} />,
   code: <LaIcon icon={lasCode} />,
   folder: <LaIcon icon={lasFolder} />,

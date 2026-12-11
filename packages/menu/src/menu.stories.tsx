@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Menu } from './react.tsx'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 const items = [
   { value: 'edit', label: 'Edit' },
   { value: 'duplicate', label: 'Duplicate' },

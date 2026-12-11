@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Select } from './react.tsx'
 import { useState } from 'react'
 import { expect, waitFor } from 'storybook/test'
-import { icons } from '@/icons.tsx'
+import { icons } from '@/icons-tabler.tsx'
 const items = [
   { value: 'react', label: 'React' },
   { value: 'svelte', label: 'Svelte' },
@@ -11,7 +11,7 @@ const items = [
 const meta = {
   title: 'Components/Select',
   component: Select,
-  args: { label: 'Framework', items },
+  args: { label: 'Framework', items, indicator: icons.caret, itemIndicator: icons.check },
 } satisfies Meta<typeof Select>
 
 export default meta
@@ -45,18 +45,9 @@ export const Controlled: Story = {
   },
 }
 
-/** Replace the text caret and check mark with any icon element (Line Awesome is Storybook-only). */
-export const IconIndicators: Story = {
-  args: {
-    indicator: icons.caret,
-    itemIndicator: icons.check,
-    parts: { root: { defaultValue: ['react'] } },
-  },
-}
-
 /**
  * Trigger and option icons share one column, as do the value and option text
- * (Line Awesome is Storybook-only).
+ * (Tabler icons are Storybook-only).
  */
 export const WithIcons: Story = {
   args: {
@@ -66,8 +57,6 @@ export const WithIcons: Story = {
       { value: 'svelte', label: 'Svelte', icon: icons.fire },
       { value: 'vue', label: 'Vue', icon: icons.leaf, disabled: true },
     ],
-    indicator: icons.caret,
-    itemIndicator: icons.check,
     parts: { root: { defaultValue: ['react'] } },
   },
   play: async ({ canvas, userEvent, canvasElement }) => {
