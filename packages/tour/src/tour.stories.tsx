@@ -3,6 +3,7 @@ import { expect } from 'storybook/test'
 import { Tour, useTour } from './react.tsx'
 import { Button } from '@spark/button/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const steps = [
   {
@@ -66,3 +67,11 @@ export const Default: Story = {
     await expect(await canvas.findByText('Upload files')).toBeVisible()
   },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

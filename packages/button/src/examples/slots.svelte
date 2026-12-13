@@ -1,0 +1,17 @@
+<script lang="ts">
+  import { Button } from '@spark/button/svelte.ts'
+</script>
+
+<div style="display: flex; gap: 0.5rem">
+  <Button>
+    {#snippet icon()}＋{/snippet}
+    Add item
+  </Button>
+  <Button>
+    Continue to <strong>checkout</strong>
+    {#snippet endIcon()}→{/snippet}
+  </Button>
+  <Button parts={{ button: { 'aria-label': 'Delete' } }}>
+    {#snippet icon()}🗑{/snippet}
+  </Button>
+</div>

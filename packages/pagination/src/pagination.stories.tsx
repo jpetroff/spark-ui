@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Pagination } from './react.tsx'
 import { icons } from '@/icons-tabler.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
   title: 'Components/Pagination',
@@ -27,3 +28,11 @@ export const MiddlePage: Story = {
   args: { parts: { root: { count: 120, pageSize: 10, defaultPage: 6 } } },
 }
 export const FewPages: Story = { args: { parts: { root: { count: 30, pageSize: 10 } } } }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

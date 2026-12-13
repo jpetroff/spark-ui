@@ -9,6 +9,7 @@
   "include": [
     "packages/*/src/common/**/*.ts",
     "packages/*/src/svelte/**/*",
-    "packages/*/src/svelte.ts"
+    "packages/*/src/svelte.ts",
+    "packages/*/src/examples/*.svelte"
   ]
 }

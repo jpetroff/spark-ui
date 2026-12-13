@@ -3,6 +3,7 @@ import { Menu } from './react.tsx'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
 import { icons } from '@/icons-tabler.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 const items = [
   { value: 'edit', label: 'Edit' },
   { value: 'duplicate', label: 'Duplicate' },
@@ -118,3 +119,11 @@ export const CheckboxItems: Story = {
     )
   },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

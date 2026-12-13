@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Steps } from './react.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const items = [
   { title: 'Account', description: 'Email and password', content: 'Create your account.' },
@@ -28,3 +29,11 @@ export const Default: Story = {
 export const SecondStep: Story = { args: { parts: { root: { defaultStep: 1 } } } }
 export const Completed: Story = { args: { parts: { root: { defaultStep: 3 } } } }
 export const Vertical: Story = { args: { parts: { root: { orientation: 'vertical' } } } }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

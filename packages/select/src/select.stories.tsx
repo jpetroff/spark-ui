@@ -3,6 +3,7 @@ import { Select } from './react.tsx'
 import { useState } from 'react'
 import { expect, waitFor } from 'storybook/test'
 import { icons } from '@/icons-tabler.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 const items = [
   { value: 'react', label: 'React' },
   { value: 'svelte', label: 'Svelte' },
@@ -120,3 +121,11 @@ export const CheckboxItems: Story = {
     await expect(svelte.querySelector('[data-part="item-indicator"]')).toBeNull()
   },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

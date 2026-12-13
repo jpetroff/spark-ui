@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ImageCropper } from './react.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const photo =
   'data:image/svg+xml;utf8,' +
@@ -21,3 +22,10 @@ export const Default: Story = {}
 export const Square: Story = { args: { parts: { root: { aspectRatio: 1 } } } }
 export const Circle: Story = { args: { parts: { root: { aspectRatio: 1, cropShape: 'circle' } } } }
 export const NoGrid: Story = { args: { showGrid: false } }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeObject: StoryObj = compose.object

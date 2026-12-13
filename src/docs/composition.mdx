@@ -1,0 +1,234 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import { FrameworkSource } from './composition.tsx'
+import * as AccordionStories from '../../packages/accordion/src/accordion.stories.tsx'
+
+export const partsReact = `<Accordion.Root defaultValue={['shipping']} collapsible>
+  <Accordion.Item value="shipping">
+    <Accordion.ItemTrigger>
+      Shipping
+      <Accordion.ItemIndicator>▾</Accordion.ItemIndicator>
+    </Accordion.ItemTrigger>
+    <Accordion.ItemContent>Orders ship within two business days.</Accordion.ItemContent>
+  </Accordion.Item>
+</Accordion.Root>`
+
+export const partsSvelte = `<Accordion.Root defaultValue={['shipping']} collapsible>
+  <Accordion.Item value="shipping">
+    <Accordion.ItemTrigger>
+      Shipping
+      <Accordion.ItemIndicator>▾</Accordion.ItemIndicator>
+    </Accordion.ItemTrigger>
+    <Accordion.ItemContent>Orders ship within two business days.</Accordion.ItemContent>
+  </Accordion.Item>
+</Accordion.Root>`
+
+export const slotsReact = `<Accordion
+  indicator={<IconChevronDown />}
+  items={[{ value: 'returns', label: 'Returns', icon: <IconRotate />, content: <ReturnsPolicy /> }]}
+/>`
+
+export const slotsSvelte = `<Accordion items={[{ value: 'returns', label: 'Returns', icon: rotate, content: returns }]}>
+  {#snippet indicator()}<ChevronDown />{/snippet}
+</Accordion>`
+
+export const objectReact = `<Accordion
+  items={faq}
+  parts={{
+    root: { multiple: true, defaultValue: ['shipping'] },
+    itemTrigger: { className: 'faq-trigger' },
+  }}
+/>`
+
+export const objectSvelte = `<Accordion
+  items={faq}
+  parts={{
+    root: { multiple: true, defaultValue: ['shipping'] },
+    itemTrigger: { class: 'faq-trigger' },
+  }}
+/>`
+
+<Meta title="Guides/Composition" />
+
+# Composition
+
+Every Spark component is a kit of accessible parts plus an editable assembly of those parts.
+You choose how much of it to write yourself, per component and per use:
+
+<table>
+  <thead>
+    <tr>
+      <th>Style</th>
+      <th>You write</th>
+      <th>Best for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <strong>Compose from parts</strong>
+      </td>
+      <td>
+        The DOM: <code>{'<Accordion.Root>'}</code> with its subcomponents as children
+      </td>
+      <td>Custom layouts, extra elements, leaving parts out</td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Fill property slots</strong>
+      </td>
+      <td>Content: React nodes or Svelte snippets in predefined props</td>
+      <td>Rich labels, icons, links, nested components</td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Configure with a property object</strong>
+      </td>
+      <td>
+        Data: strings, arrays and a nested <code>parts</code> object
+      </td>
+      <td>One-liners, generated or stored configurations</td>
+    </tr>
+  </tbody>
+</table>
+
+All three render the same parts with the same behavior, state and accessibility, in React and in
+Svelte. Each component page has a **Composition** section with a live example of each style and
+its React and Svelte source.
+
+## Compose from parts
+
+Subcomponents hang off the component itself (`Accordion.Root`, `Accordion.Item`,
+`Accordion.ItemTrigger`, …). Nest them like HTML: wrap them in your own elements, reorder them,
+add markup between them or leave optional parts out. State and behavior travel through context, so
+the parts do not care where they are in your tree.
+
+<Canvas of={AccordionStories.ComposeParts} sourceState="none" />
+
+<FrameworkSource react={partsReact} svelte={partsSvelte} />
+
+Parts that need live state, such as a list of uploaded files or the pages of a pagination, read it
+from a `Context` part: a render function in React, a `render` snippet in Svelte.
+
+## Fill property slots
+
+The assembled `<Accordion />` already arranges the parts. Its content props (`label`, `title`,
+`icon`, `indicator`, `children`, item `content`, …) are slots: pass any React node, or a snippet in
+Svelte, and it is rendered in place.
+
+<Canvas of={AccordionStories.ComposeSlots} sourceState="none" />
+
+<FrameworkSource react={slotsReact} svelte={slotsSvelte} />
+
+In Svelte, a snippet declared inside the component's tags becomes the prop of the same name;
+snippets declared at the top level of the template can be referenced from `<script>` and passed in
+data, as `rotate` and `returns` are here.
+
+## Configure with a property object
+
+The same assembled component can be driven entirely by data. Content props accept plain strings and
+arrays, and the nested `parts` object forwards typed props to each subcomponent: state and
+callbacks to `parts.root`, classes and DOM attributes to any part.
+
+<Canvas of={AccordionStories.ComposeObject} sourceState="none" />
+
+<FrameworkSource react={objectReact} svelte={objectSvelte} />
+
+Because the whole configuration is one object, it can be generated, stored, sent from a server or
+spread from a variable (`<Accordion {...config} />`). Every `parts` key is typed from its part's
+props, so your editor completes and checks them.
+
+## Mixing styles
+
+The styles are not exclusive. Put an assembled component inside a hand-composed one, pass a
+composed tree into a slot, or add a `parts` object next to slot props:
+
+```tsx
+<Dialog.Root>
+  <Dialog.Trigger>Invite</Dialog.Trigger>
+  <Dialog.Positioner>
+    <Dialog.Content>
+      <Dialog.Title>Invite people</Dialog.Title>
+      <Field label="Email" startIcon={<IconMail />} parts={{ input: { type: 'email' } }} />
+      <Dialog.CloseTrigger>Done</Dialog.CloseTrigger>
+    </Dialog.Content>
+  </Dialog.Positioner>
+</Dialog.Root>
+```
+
+## React and Svelte
+
+The APIs match name for name. The differences are the ones each framework brings:
+
+<table>
+  <thead>
+    <tr>
+      <th>Concern</th>
+      <th>React</th>
+      <th>Svelte</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Slot content</td>
+      <td>
+        <code>ReactNode</code>
+      </td>
+      <td>
+        <code>Snippet</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Context parts</td>
+      <td>
+        <code>{'<X.Context>{(api) => …}</X.Context>'}</code>
+      </td>
+      <td>
+        <code>{'{#snippet render(api)}…api()…{/snippet}'}</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>asChild</code>
+      </td>
+      <td>one child element</td>
+      <td>
+        <code>{'{#snippet asChild(props)}<a {...props()} />{/snippet}'}</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Classes in <code>parts</code>
+      </td>
+      <td>
+        <code>className</code>
+      </td>
+      <td>
+        <code>class</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        DOM events in <code>parts</code>
+      </td>
+      <td>
+        <code>onClick</code>, <code>onChange</code>
+      </td>
+      <td>
+        <code>onclick</code>, <code>oninput</code>
+      </td>
+    </tr>
+    <tr>
+      <td>Import (installed from the registry)</td>
+      <td>
+        <code>@/components/ui/&lt;name&gt;</code>
+      </td>
+      <td>
+        <code>$lib/components/ui/&lt;name&gt;</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+The assembled components are editable source in your project (`react.tsx`, or
+`svelte/<name>-composition.svelte` for Svelte). If an assembly does not fit, change it, or compose
+the parts yourself.

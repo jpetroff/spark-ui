@@ -1,0 +1,47 @@
+<script lang="ts">
+  import { Combobox, createListCollection } from '@spark/combobox/svelte.ts'
+
+  const frameworks = [
+    { value: 'react', label: 'React', group: 'Libraries' },
+    { value: 'svelte', label: 'Svelte', group: 'Libraries' },
+    { value: 'next', label: 'Next.js', group: 'Meta-frameworks' },
+    { value: 'sveltekit', label: 'SvelteKit', group: 'Meta-frameworks' },
+  ]
+
+  let query = $state('')
+  const collection = $derived(
+    createListCollection({
+      items: frameworks.filter((item) => item.label.toLowerCase().includes(query.toLowerCase())),
+    }),
+  )
+  const groups = $derived([...new Set(collection.items.map((item) => item.group))])
+</script>
+
+<Combobox.Root
+  {collection}
+  onInputValueChange={({ inputValue, reason }) => (query = reason === 'input-change' ? inputValue : '')}
+>
+  <Combobox.Label>Framework</Combobox.Label>
+  <Combobox.Control>
+    <Combobox.Input placeholder="Type to filter" />
+    <Combobox.ClearTrigger aria-label="Clear value">×</Combobox.ClearTrigger>
+    <Combobox.Trigger aria-label="Show frameworks">▾</Combobox.Trigger>
+  </Combobox.Control>
+  <Combobox.Positioner>
+    <Combobox.Content>
+      <Combobox.Empty>Nothing matches “{query}”</Combobox.Empty>
+      <!-- Grouped options: markup the assembled Combobox does not render. -->
+      {#each groups as group (group)}
+        <Combobox.ItemGroup>
+          <Combobox.ItemGroupLabel>{group}</Combobox.ItemGroupLabel>
+          {#each collection.items.filter((item) => item.group === group) as item (item.value)}
+            <Combobox.Item {item}>
+              <Combobox.ItemText>{item.label}</Combobox.ItemText>
+              <Combobox.ItemIndicator>✓</Combobox.ItemIndicator>
+            </Combobox.Item>
+          {/each}
+        </Combobox.ItemGroup>
+      {/each}
+    </Combobox.Content>
+  </Combobox.Positioner>
+</Combobox.Root>

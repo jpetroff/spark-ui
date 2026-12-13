@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Checkbox } from './react.tsx'
 import { icons } from '@/icons-tabler.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
   title: 'Components/Checkbox',
@@ -48,3 +49,11 @@ export const CustomizedWrapper: Story = {
     />
   ),
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

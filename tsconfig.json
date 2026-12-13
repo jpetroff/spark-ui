@@ -98,6 +98,7 @@
     "src/**/*.css",
     "packages/button/src/react.tsx",
     "packages/*/src/*.stories.tsx",
+    "packages/*/src/examples/*.tsx",
     "packages/styles/*.stories.tsx",
     "packages/utils",
     ".storybook",

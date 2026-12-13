@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { DatePicker } from './react.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
   title: 'Components/Date Picker',
@@ -25,3 +26,11 @@ export const CustomizedWrapper: Story = {
     parts: { root: { name: 'appointment' }, input: { placeholder: 'Select an appointment' } },
   },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

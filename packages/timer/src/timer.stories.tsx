@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Timer } from './react.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
   title: 'Components/Timer',
@@ -34,3 +35,10 @@ export const Days: Story = {
     parts: { root: { countdown: true, startMs: 3 * 24 * 60 * 60 * 1000, autoStart: true } },
   },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeObject: StoryObj = compose.object

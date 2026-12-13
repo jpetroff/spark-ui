@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Carousel } from './react.tsx'
 import { icons } from '@/icons-tabler.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const colors = ['#5b6ee1', '#e15b8a', '#3aa881', '#d8a03a', '#8a5be1']
 const slide = (color: string, index: number) =>
@@ -44,3 +45,11 @@ export const TwoPerPage: Story = {
 export const Autoplay: Story = {
   args: { parts: { root: { loop: true, autoplay: { delay: 2500 } } } },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

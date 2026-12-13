@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Tooltip } from './react.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
   title: 'Components/Tooltip',
@@ -26,3 +27,11 @@ export const NoArrow: Story = { args: { showArrow: false, parts: { root: { defau
 export const Placement: Story = {
   args: { parts: { root: { defaultOpen: true, positioning: { placement: 'right' } } } },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

@@ -3,6 +3,7 @@ import { SignaturePad } from './react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import getStroke from 'perfect-freehand'
 import { getSvgPathFromStroke } from './common/zag/signature-pad/get-svg-path.ts'
+import { compositionStories } from '@/docs/composition.tsx'
 
 /** A sample stroke drawn the way the machine draws one: a filled perfect-freehand outline. */
 const sampleSignature = getSvgPathFromStroke(
@@ -36,3 +37,11 @@ export const WithSignature: Story = {
   },
 }
 export const Disabled: Story = { args: { parts: { root: { disabled: true } } } }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

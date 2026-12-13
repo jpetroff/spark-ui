@@ -3,6 +3,7 @@ import { Toast } from './react.tsx'
 import { useState } from 'react'
 import { Button } from '@spark/button/react.tsx'
 import { createToaster, type ToastPlacement, type ToastType } from './react.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 function ToastDemo({
   type = 'success',
   placement = 'bottom-end',
@@ -53,3 +54,11 @@ export const Default: Story = {}
 
 export const Error: Story = { args: { type: 'error' } }
 export const CustomizedWrapper: Story = { args: { placement: 'top-end' } }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

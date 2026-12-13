@@ -3,6 +3,7 @@ import { Fieldset } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { Checkbox } from '@spark/checkbox/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
   title: 'Components/Fieldset',
@@ -48,3 +49,11 @@ export const Checkboxes: Story = {
     ),
   },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

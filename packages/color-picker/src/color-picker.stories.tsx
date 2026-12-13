@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { ColorPicker, parseColor } from './react.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const swatches = ['#e11d48', '#f59e0b', '#10b981', '#2563eb', '#7c3aed', '#0f172a']
 
@@ -31,3 +32,11 @@ export const WithoutAlpha: Story = { args: { showAlpha: false } }
 export const Disabled: Story = {
   args: { parts: { root: { defaultValue: parseColor('#2563eb'), disabled: true } } },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

@@ -3,6 +3,7 @@ import { expect } from 'storybook/test'
 import { Button } from '@spark/button/react.tsx'
 import { Field } from './react.tsx'
 import { icons } from '@/icons-tabler.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
   title: 'Components/Field',
@@ -159,3 +160,11 @@ export const SelectWithIcon: Story = {
     </Field.Root>
   ),
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

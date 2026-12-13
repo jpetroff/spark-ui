@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { JsonTreeView } from './react.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
   title: 'Components/JSON Tree View',
@@ -27,3 +28,10 @@ export const CustomizedWrapper: Story = {
     parts: { root: { quotesOnKeys: false, maxPreviewItems: 2 }, tree: { style: { fontSize: 13 } } },
   },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeObject: StoryObj = compose.object

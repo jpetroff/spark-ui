@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Toggle } from './react.tsx'
 import { useState } from 'react'
+import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
   title: 'Components/Toggle',
@@ -27,3 +28,11 @@ export const Controlled: Story = {
     return <Toggle {...args} parts={{ root: { pressed, onPressedChange: setPressed } }} />
   },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

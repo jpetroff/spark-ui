@@ -3,6 +3,7 @@ import { Tabs } from './react.tsx'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
 import { icons } from '@/icons-tabler.tsx'
+import { compositionStories } from '@/docs/composition.tsx'
 const items = [
   { value: 'overview', label: 'Overview', content: 'Your project at a glance.' },
   { value: 'settings', label: 'Settings', content: 'Manage your project settings.' },
@@ -67,3 +68,11 @@ export const IconOnly: Story = {
     await expect(tab).toHaveAttribute('title', 'Settings')
   },
 }
+
+const compose = compositionStories(
+  import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
+  import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),
+)
+export const ComposeParts: StoryObj = compose.parts
+export const ComposeSlots: StoryObj = compose.slots
+export const ComposeObject: StoryObj = compose.object

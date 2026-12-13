@@ -25,7 +25,7 @@ if (selected && requested.length && !requested.includes(selected)) {
 }
 
 const config: StorybookConfig = {
-  stories: ['../packages/**/*.stories.@(ts|tsx)'],
+  stories: ['../src/docs/**/*.mdx', '../packages/**/*.stories.@(ts|tsx)'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   framework: '@storybook/react-vite',
   staticDirs: ['../public'],
