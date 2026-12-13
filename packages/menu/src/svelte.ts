@@ -2,6 +2,7 @@ import './styles.css'
 
 import type { ComponentProps, Snippet } from 'svelte'
 import { Menu as ComponentParts } from './svelte/ark/index.ts'
+import type { ListItemData, ListItemProps } from '@spark/list-item/svelte.ts'
 import AssembledComponent from './svelte/menu-composition.svelte'
 export * from './svelte/ark/index.ts'
 
@@ -15,10 +16,14 @@ export interface MenuProps {
   /** Leading trigger icon, rendered in the shared icon slot. */
   triggerIcon?: Snippet
   /**
-   * Action values are reported through parts.root.onSelect. An item `icon` renders in the shared
-   * icon slot, in the same column as the trigger icon.
+   * Action values are reported through parts.root.onSelect. Each item renders as a ListItem: `icon`
+   * sits in the same column as the trigger icon, `description` adds a second line, and `shortcut`
+   * and `endIcon` go to the end of the row. Give an item `checked` to make it a checkbox item with
+   * a leading checkbox mark; changes are reported through `onCheckedChange`.
    */
-  items: { value: string; label: string; disabled?: boolean; icon?: Snippet }[]
+  items: ({ value: string; label: string; disabled?: boolean; checked?: boolean } & ListItemData)[]
+  /** Called when a checkbox item (one with `checked`) is toggled. */
+  onCheckedChange?: (value: string, checked: boolean) => void
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Open/defaultOpen, onSelect, positioning and dismissal options. */
@@ -30,7 +35,20 @@ export interface MenuProps {
     /** Menu surface props. */
     content?: Omit<ComponentProps<typeof ComponentParts.Content>, 'children'>
     /** Props shared by actions; values and disabled states come from items. */
-    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'value' | 'disabled'>
+    item?: Omit<
+      ComponentProps<typeof ComponentParts.Item>,
+      'children' | 'value' | 'disabled' | 'valueText' | 'asChild'
+    >
+    /** Props shared by checkbox items; checked state comes from items. */
+    checkboxItem?: Omit<
+      ComponentProps<typeof ComponentParts.CheckboxItem>,
+      'children' | 'value' | 'disabled' | 'valueText' | 'asChild' | 'checked' | 'onCheckedChange'
+    >
+    /** Row layout props shared by every item; content comes from items. */
+    listItem?: Omit<
+      ListItemProps,
+      'label' | 'description' | 'icon' | 'endIcon' | 'shortcut' | 'checkbox' | 'indicator'
+    >
     /** Action text props. */
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
   }

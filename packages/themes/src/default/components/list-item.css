@@ -1,0 +1,105 @@
+/*
+ * ListItem: the inside of every list row and of the triggers and buttons that match them.
+ * Menu, Select, Combobox and Listbox render it as their item element (asChild); Select and
+ * Menu triggers and Button nest it inside the native button. The host keeps the inline
+ * padding, border, fill and states; ListItem owns the gaps, block padding and text lines.
+ *
+ * Block padding is (--size-row-min - --line-height-control) / 2, minus the host border that
+ * --_list-item-edge reports, so a one-line bordered row is exactly --size-row-min tall and a
+ * row with a description grows by one line and keeps the same top and bottom margins.
+ */
+@layer spark.components {
+  :where(.spark-list-item) {
+    gap: var(--space-content-gap);
+    padding-block: max(0px, calc(var(--space-row-block) - var(--_list-item-edge, 0px)));
+    /* Size only: family and weight stay inherited from the host, such as Button's label weight. */
+    font-size: var(--font-size-control);
+    line-height: var(--line-height-control);
+  }
+
+  /*
+   * Leading and trailing columns keep the label's line box, so with a description they stay
+   * centered on the first line. A taller icon overflows into the padding instead of growing
+   * the row.
+   */
+  :where(.spark-list-item-leading, .spark-list-item-trailing) {
+    gap: var(--space-content-gap);
+    block-size: var(--line-height-control);
+  }
+
+  :where(.spark-list-item-trailing) {
+    color: var(--color-text-secondary);
+  }
+
+  :where(.spark-list-item-description) {
+    font-size: var(--font-size-description);
+    line-height: var(--line-height-description);
+    color: var(--color-text-secondary);
+  }
+
+  :where(.spark-list-item-shortcut) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    padding-inline: var(--space-unit);
+    border: var(--size-border) solid var(--color-border-divider);
+    border-radius: var(--radius-control);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-description);
+    line-height: var(--line-height-description);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  /* Checkbox mark: sits in the icon column, so checkbox rows and icon rows align. */
+  :where(.spark-list-item-checkbox) {
+    box-sizing: border-box;
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
+    border: var(--size-border) solid var(--color-border-control);
+    border-radius: var(--radius-control);
+    background-color: var(--color-background-field);
+    color: var(--color-text-primary);
+  }
+
+  :where(
+    .spark-list-item-checkbox[data-state='checked'],
+    .spark-list-item-checkbox[data-state='indeterminate'],
+    .spark-list-item:where([data-state='checked'], [data-state='indeterminate'])
+      .spark-list-item-checkbox:not([data-state]),
+    :where([data-state='checked'], [data-state='indeterminate'])
+      > .spark-list-item
+      .spark-list-item-checkbox:not([data-state])
+  ) {
+    background-color: var(--color-background-selected);
+    border-color: var(--color-border-selected);
+  }
+
+  /* Square icon-only hosts (Button, Menu trigger) center their single icon. */
+  :where([data-icon-only]) > :where(.spark-list-item) {
+    justify-content: center;
+  }
+
+  /* Disabled rows: the root itself (asChild) or a disabled host around it. */
+  :where(
+      .spark-list-item:where(:disabled, [data-disabled], [aria-disabled='true']),
+      :where(:disabled, [data-disabled], [aria-disabled='true']) > .spark-list-item
+    )
+    :where(
+      [data-slot='icon'],
+      .spark-list-item-description,
+      .spark-list-item-shortcut,
+      .spark-list-item-trailing,
+      .spark-list-item-checkbox
+    ) {
+    color: var(--color-icon-disabled);
+  }
+
+  :where(
+      .spark-list-item:where(:disabled, [data-disabled], [aria-disabled='true']),
+      :where(:disabled, [data-disabled], [aria-disabled='true']) > .spark-list-item
+    )
+    :where(.spark-list-item-shortcut, .spark-list-item-checkbox) {
+    border-color: var(--color-border-disabled);
+  }
+}

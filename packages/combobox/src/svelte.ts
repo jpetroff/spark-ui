@@ -2,6 +2,7 @@ import './styles.css'
 
 import type { ComponentProps, Snippet } from 'svelte'
 import { Combobox as ComponentParts } from './svelte/ark/index.ts'
+import type { ListItemData, ListItemProps } from '@spark/list-item/svelte.ts'
 import AssembledComponent from './svelte/combobox-composition.svelte'
 export * from './svelte/ark/index.ts'
 
@@ -11,9 +12,10 @@ export interface ComboboxProps {
   label: Snippet
   /**
    * Options. The wrapper filters them by the typed text (case-insensitive substring) and builds the
-   * list collection. An item `icon` renders in the shared icon slot.
+   * list collection. Each option renders as a ListItem with optional `icon`, `description`,
+   * `endIcon` and `shortcut`.
    */
-  items: { value: string; label: string; disabled?: boolean; icon?: Snippet }[]
+  items: ({ value: string; label: string; disabled?: boolean } & ListItemData)[]
   /** Input hint. */
   placeholder?: string
   /** Shown when no option matches. */
@@ -28,6 +30,11 @@ export interface ComboboxProps {
   indicator?: Snippet
   /** Selected option marker. Defaults to a text check mark. */
   itemIndicator?: Snippet
+  /**
+   * How options show that they are selected: the trailing `itemIndicator` (default), or a leading
+   * checkbox mark, which suits multiple selection.
+   */
+  itemControl?: 'indicator' | 'checkbox'
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** value/defaultValue, multiple, onValueChange, onInputValueChange, openOnClick, allowCustomValue and name. */
@@ -50,8 +57,13 @@ export interface ComboboxProps {
     list?: Omit<ComponentProps<typeof ComponentParts.List>, 'children'>
     /** Empty state props. */
     empty?: Omit<ComponentProps<typeof ComponentParts.Empty>, 'children'>
-    /** Props shared by options; item data comes from items. */
-    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'item'>
+    /** Props shared by options; item data comes from items. Merged onto each option's ListItem. */
+    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'item' | 'asChild'>
+    /** Option row layout props shared by every option; content comes from items. */
+    listItem?: Omit<
+      ListItemProps,
+      'label' | 'description' | 'icon' | 'endIcon' | 'shortcut' | 'checkbox' | 'indicator'
+    >
     /** Option text props. */
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
     /** Selected option marker props. */

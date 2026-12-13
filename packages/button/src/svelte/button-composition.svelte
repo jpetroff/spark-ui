@@ -2,13 +2,12 @@
 <script lang="ts">
   import type { ButtonProps } from '../svelte.ts'
   import Button from './button.svelte'
+  import { ListItem } from '@spark/list-item/svelte.ts'
 
   let { children, icon, endIcon, parts = {} }: ButtonProps = $props()
   const iconOnly = $derived(!children && (!!icon || !!endIcon))
 </script>
 
 <Button data-icon-only={iconOnly ? '' : undefined} {...parts.button}>
-  {#if icon}<span data-slot="icon" aria-hidden="true">{@render icon()}</span>{/if}
-  {@render children?.()}
-  {#if endIcon}<span data-slot="icon" aria-hidden="true">{@render endIcon()}</span>{/if}
+  <ListItem {icon} {endIcon} label={children} />
 </Button>

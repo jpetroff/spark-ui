@@ -82,6 +82,23 @@ export const IconOnly: Story = {
   },
 }
 
+/** Leading and trailing icons: the content is a ListItem, like Menu and Select rows. */
+export const WithStartAndEndIcons: Story = {
+  render: () => (
+    <Button icon={icons.folder} endIcon={icons.caret} parts={{ button: { variant: 'outline' } }}>
+      Projects
+    </Button>
+  ),
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Projects' })
+    await expect(button.querySelectorAll('.spark-list-item [data-slot="icon"]')).toHaveLength(2)
+    // The ListItem block padding makes the button exactly one row tall, border included.
+    const rowMin = getComputedStyle(button).getPropertyValue('--size-row-min')
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+    await expect(button.getBoundingClientRect().height).toBeCloseTo(parseFloat(rowMin) * rem, 0)
+  },
+}
+
 export const DisabledWithIcon: Story = {
   render: () => (
     <Button icon={plus} parts={{ button: { disabled: true } }}>

@@ -378,6 +378,23 @@ export function buildRegistry({ output }: { output?: string } = {}) {
       return relative(installed(file), installed(target))
     }),
   })
+  // Imports of another package's native item (such as Select importing list-item) become a
+  // registry dependency on that item, so installing the importer also installs its files.
+  const nativeDependencies = (files: string[], framework: string) => {
+    const names = new Set(native.map((item) => item.name as string))
+    const found = new Set<string>()
+    for (const file of files) {
+      const own = /^packages\/([^/]+)\/src\//.exec(file)?.[1]
+      rewriteModules(file, fs.readFileSync(path.join(root, file), 'utf8'), (specifier) => {
+        const target = resolveSourceImport(file, specifier, paths)
+        const owner = target && /^packages\/([^/]+)\/src\//.exec(target)?.[1]
+        if (owner && owner !== own && names.has(`${owner}-${framework}`))
+          found.add(`${owner}-${framework}`)
+        return specifier
+      })
+    }
+    return [...found].sort()
+  }
   const schema = 'https://ui.shadcn.com/schema'
   const generatedNames = new Set(Object.keys(lock.entries))
   const generated: any[] = []
@@ -416,6 +433,13 @@ export function buildRegistry({ output }: { output?: string } = {}) {
       if (entry.framework !== framework) continue
       const starter = `packages/${entry.component}/src/${framework === 'react' ? 'react.tsx' : 'svelte.ts'}`
       const stylesheet = `packages/${entry.component}/src/styles.css`
+      const editable = [
+        starter,
+        stylesheet,
+        ...(componentFiles.get(entry.component) ?? []).filter(
+          (file) => !file.includes('/svelte/') || framework === 'svelte',
+        ),
+      ]
       items.push({
         name,
         type: 'registry:lib',
@@ -429,33 +453,37 @@ export function buildRegistry({ output }: { output?: string } = {}) {
           ...entry.files.map((id: string) => sourceName(id)),
           'upstream-licenses',
           ...(loadsFoundation(stylesheet) ? ['spark-styles'] : []),
+          ...nativeDependencies(editable, framework),
         ].map(dependency),
-        files: [
-          fileEntry(starter, framework),
-          fileEntry(stylesheet, framework),
-          ...(componentFiles.get(entry.component) ?? [])
-            .filter((file) => !file.includes('/svelte/') || framework === 'svelte')
-            .map((file) => fileEntry(file, framework)),
-        ],
+        files: editable.map((file) => fileEntry(file, framework)),
       })
     }
     items.push(
       ...native
         .filter((item) => item.meta.framework === framework)
-        .map(({ files, ...item }) => ({
-          ...item,
-          ...(files.some(
-            ({ path }: { path: string }) => path.endsWith('/styles.css') && loadsFoundation(path),
-          )
-            ? {
-                registryDependencies: [
-                  ...(item.registryDependencies ?? []),
-                  dependency('spark-styles'),
-                ],
-              }
-            : {}),
-          files: files.map((file: any) => fileEntry(file.path, framework)),
-        })),
+        .map(({ files, ...item }) => {
+          const sources = files.map((file: any) => file.path as string)
+          const dependencies = [
+            ...(sources.some(
+              (file: string) => file.endsWith('/styles.css') && loadsFoundation(file),
+            )
+              ? ['spark-styles']
+              : []),
+            ...nativeDependencies(sources, framework),
+          ]
+          return {
+            ...item,
+            ...(dependencies.length
+              ? {
+                  registryDependencies: [
+                    ...(item.registryDependencies ?? []),
+                    ...dependencies.map(dependency),
+                  ],
+                }
+              : {}),
+            files: sources.map((file: string) => fileEntry(file, framework)),
+          }
+        }),
     )
     // Public React and Svelte items join the root catalog (`shadcn` lists and builds from it).
     generated.push(

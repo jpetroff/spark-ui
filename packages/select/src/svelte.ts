@@ -2,6 +2,7 @@ import './styles.css'
 
 import type { ComponentProps, Snippet } from 'svelte'
 import { Select as ComponentParts } from './svelte/ark/index.ts'
+import type { ListItemData, ListItemProps } from '@spark/list-item/svelte.ts'
 import AssembledComponent from './svelte/select-composition.svelte'
 export * from './svelte/ark/index.ts'
 
@@ -10,10 +11,11 @@ export interface SelectProps {
   /** Associated label. */
   label: Snippet
   /**
-   * Unique values and labels; this wrapper builds a list collection for you. An item `icon`
-   * renders in the shared icon slot, in the same column as the trigger `icon`.
+   * Unique values and labels; this wrapper builds a list collection for you. Each option renders
+   * as a ListItem: `icon` sits in the same column as the trigger `icon`, `description` adds a
+   * second line, and `endIcon` and `shortcut` go to the end of the row.
    */
-  items: { value: string; label: string; disabled?: boolean; icon?: Snippet }[]
+  items: ({ value: string; label: string; disabled?: boolean } & ListItemData)[]
   /** Displayed before a value is selected. */
   placeholder?: string
   /** Leading trigger icon, rendered in the shared icon slot. */
@@ -22,6 +24,11 @@ export interface SelectProps {
   indicator?: Snippet
   /** Selected option marker content. Defaults to a text check mark. */
   itemIndicator?: Snippet
+  /**
+   * How options show that they are selected: the trailing `itemIndicator` (default), or a leading
+   * checkbox mark, which suits `parts.root.multiple`.
+   */
+  itemControl?: 'indicator' | 'checkbox'
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, multiple, onValueChange, disabled, name and positioning. */
@@ -42,8 +49,13 @@ export interface SelectProps {
     content?: Omit<ComponentProps<typeof ComponentParts.Content>, 'children'>
     /** Listbox props. */
     list?: Omit<ComponentProps<typeof ComponentParts.List>, 'children'>
-    /** Shared item props; item data is supplied by the wrapper. */
-    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'item'>
+    /** Shared item props; item data is supplied by the wrapper. Merged onto each option's ListItem. */
+    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'item' | 'asChild'>
+    /** Option row layout props shared by every option; content comes from items. */
+    listItem?: Omit<
+      ListItemProps,
+      'label' | 'description' | 'icon' | 'endIcon' | 'shortcut' | 'checkbox' | 'indicator'
+    >
     /** Option text props. */
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
     /** Selected option marker props. */

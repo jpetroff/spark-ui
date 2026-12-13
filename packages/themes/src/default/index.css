@@ -18,6 +18,7 @@
 @import './colors.css' layer(spark.tokens);
 @import './tokens.css';
 @import './base.css';
+@import './components/list-item.css';
 @import './components/fieldset.css';
 @import './components/button.css';
 @import './components/checkbox.css';

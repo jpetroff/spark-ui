@@ -3,20 +3,36 @@
   import type { ListboxProps } from '../svelte.ts'
   import { Listbox as ComponentParts } from './ark/index.ts'
   import { createListCollection } from './ark/index.ts'
+  import { ListItem } from '@spark/list-item/svelte.ts'
 
-  let { label, items, itemIndicator, parts = {} }: ListboxProps = $props()
+  let { label: fieldLabel, items, itemIndicator, itemControl = 'indicator', parts = {} }: ListboxProps = $props()
   const collection = $derived(createListCollection({ items }))
 </script>
 
 <ComponentParts.Root {...parts.root} {collection}>
-  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
+  <ComponentParts.Label {...parts.label}>{@render fieldLabel()}</ComponentParts.Label>
   <ComponentParts.Content {...parts.content}>
     {#each collection.items as item (item.value)}
       <ComponentParts.Item {...parts.item} {item}>
-        {#if item.icon}<span data-slot="icon" aria-hidden="true">{@render item.icon()}</span>{/if}
-        <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
-        <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}✓{/if}</ComponentParts.ItemIndicator>
+        {#snippet asChild(props)}
+          <ListItem
+            {...props()}
+            {...parts.listItem}
+            icon={item.icon}
+            endIcon={item.endIcon}
+            description={item.description}
+            shortcut={item.shortcut}
+            checkbox={itemControl === 'checkbox'}
+            indicator={itemControl === 'checkbox' ? undefined : optionIndicator}
+          >
+            {#snippet label()}<ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>{/snippet}
+          </ListItem>
+        {/snippet}
       </ComponentParts.Item>
     {/each}
   </ComponentParts.Content>
 </ComponentParts.Root>
+
+{#snippet optionIndicator()}
+  <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}✓{/if}</ComponentParts.ItemIndicator>
+{/snippet}

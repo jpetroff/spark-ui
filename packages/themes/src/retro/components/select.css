@@ -16,6 +16,9 @@
     background-color: var(--color-background-neutral);
     color: var(--color-text-primary);
     cursor: pointer;
+    /* The nested ListItem pads the block edges, less this border; drop the UA button padding. */
+    padding-block: 0;
+    --_list-item-edge: var(--size-border);
   }
 
   :where([data-scope='select'][data-part='trigger']):where(:hover) {
@@ -71,10 +74,6 @@
   }
 
   :where([data-scope='select'][data-part='item']) {
-    display: flex;
-    align-items: center;
-    gap: var(--space-content-gap);
-    justify-content: space-between;
     min-block-size: var(--size-row-min);
     padding-inline: max(
       0px,
@@ -84,6 +83,16 @@
     border-radius: var(--radius-control);
     cursor: pointer;
     --_focus-offset: calc(-1 * var(--size-focus-ring));
+    --_list-item-edge: var(--size-border);
+  }
+
+  /* Rows render as ListItem, which lays them out; compound markup without it keeps a
+     plain flex row. */
+  :where([data-scope='select'][data-part='item']):where(:not(.spark-list-item)) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-content-gap);
+    justify-content: space-between;
   }
 
   :where([data-scope='select'][data-part='item']) > :where(svg) {

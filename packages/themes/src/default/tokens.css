@@ -356,6 +356,10 @@
    * subtract their inset so their icons line up in the same column. --size-row-min is also
    * the edge of a square icon-only control.
    *
+   * List rows: ListItem pads its block edges by --space-row-block, so a one-line row is
+   * exactly --size-row-min and a row with a description grows by one description line
+   * while keeping the same top and bottom margins.
+   *
    *   token                  sm        md        lg
    *   size-row-min           2rem      2.25rem   2.75rem
    *   size-icon              1rem      1rem      1.25rem
@@ -367,6 +371,9 @@
    *   space-stack-gap        2 units   3 units   4 units
    *   space-panel-inset      3 units   4 units   6 units
    *   space-section-gap      4 units   6 units   8 units
+   *   space-row-block        (size-row-min - line-height-control) / 2 at each density
+   *   font-size-description  0.6875rem 0.75rem   0.875rem
+   *   line-height-description 0.875rem 1rem      1.25rem
    */
 
   /* md: the default, also used to reset a compact or spacious subtree. */
@@ -409,6 +416,16 @@
     /* Indent per tree level, so a child's label lines up under its parent's label.
        Used by: TreeView.BranchContent, JsonTreeView.BranchContent. */
     --space-tree-indent: calc(var(--size-icon) + var(--space-content-gap));
+    /* Block padding of a list row: centers one control line in --size-row-min. Redeclared in
+       each profile so it follows that profile's row and line sizes.
+       Used by: ListItem in Menu.Item, Select.Item and Select.Trigger, Button. */
+    --space-row-block: calc((var(--size-row-min) - var(--line-height-control)) / 2);
+    /* Text size of the second line of a list row and of its shortcut chip.
+       Used by: ListItem description and shortcut in Menu.Item, Select.Item, Listbox.Item. */
+    --font-size-description: 0.75rem;
+    /* Line height paired with the description text size.
+       Used by: ListItem description and shortcut chip. */
+    --line-height-description: 1rem;
   }
 
   /* sm: compact. Also loaded by Button size="sm". */
@@ -425,6 +442,9 @@
     --space-section-gap: calc(4 * var(--space-unit));
     --space-field-gap: var(--space-content-gap);
     --space-tree-indent: calc(var(--size-icon) + var(--space-content-gap));
+    --space-row-block: calc((var(--size-row-min) - var(--line-height-control)) / 2);
+    --font-size-description: 0.6875rem;
+    --line-height-description: 0.875rem;
   }
 
   /* lg: spacious. Also loaded by Button size="lg". */
@@ -441,6 +461,9 @@
     --space-section-gap: calc(8 * var(--space-unit));
     --space-field-gap: var(--space-content-gap);
     --space-tree-indent: calc(var(--size-icon) + var(--space-content-gap));
+    --space-row-block: calc((var(--size-row-min) - var(--line-height-control)) / 2);
+    --font-size-description: 0.875rem;
+    --line-height-description: 1.25rem;
   }
 
   /* ─── 16. Layer scopes ──────────────────────────────────────────────────────────────────

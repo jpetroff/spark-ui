@@ -50,26 +50,28 @@ Button, Field, Select, Menu, Tabs, SegmentGroup and TreeView accept icons throug
 
 - **Alignment.** A leading icon starts `--space-row-inline` inside the control border. Menu and Select rows subtract their list inset, so trigger, input and dropdown-row icons share one column at every density.
 - **Icon-only.** Elements with only an icon get `data-icon-only` and become squares of `--size-row-min`. Name them with `aria-label` (Button, Menu trigger). For Tabs and SegmentGroup items, `iconOnly` keeps the label as visually hidden text and as the tooltip.
+- **List rows.** Button, Menu, Select, Combobox and Listbox lay out their content with `ListItem` (`.spark-list-item`): `[checkbox] [icon] label / description [shortcut] [endIcon] [indicator]`. Dropdown rows render the Ark item _as_ the ListItem (`<Select.Item asChild>`), so each row is one element; triggers and Button nest it inside the native button. ListItem owns the gaps and the block padding, `(--size-row-min − --line-height-control) / 2` (`--space-row-block`), so a one-line row is exactly `--size-row-min` and a row with a `description` grows by one line with the same top and bottom margins. Label and description each clip with an ellipsis, and the leading and trailing columns center on the label line. Items accept `description`, `endIcon` and `shortcut`; Select, Combobox and Listbox take `itemControl="checkbox"` for a leading checkbox mark, and Menu items with `checked` become checkbox items. ListItem is display-only: the host supplies roles, state and events. In compound markup, use it the same way.
 - **Field control.** The assembled Field wraps its input in `Field.Control` (`.spark-field-control`). That box draws the border, invalid and disabled states, and the `:focus-within` ring, so focus looks the same when an icon or extra item such as a clear button sits beside the input. Clicking the box or an icon focuses the input. A standalone `Field.Input` keeps its own input styling.
 
 The additional imported samples cover:
 
-| Component                    | Editable composition                                                                      |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| `NumberInput`                | Label, input, and increment/decrement controls                                            |
-| `Switch`                     | Track, thumb, label, and hidden input                                                     |
-| `RadioGroup`, `SegmentGroup` | Labeled choices with native hidden inputs                                                 |
-| `Select`                     | Labeled list collection, trigger, options, and hidden select; supports multiple selection |
-| `Menu`                       | Trigger and action items; use primitives for submenus and checkbox/radio actions          |
-| `Tabs`                       | Named tab list and matching panels from item data                                         |
-| `HoverCard`                  | Trigger and supplementary hover content                                                   |
-| `FloatingPanel`              | Trigger, draggable titled header, body, close button, and resize handle                   |
-| `ScrollArea`                 | Dimensioned viewport with both scrollbars; supply dimensions through part props           |
-| `TreeView`                   | Recursive `id`/`name` nodes; use primitives for custom collections and async loading      |
-| `JsonTreeView`               | Accessible JSON tree with expansion and display options                                   |
-| `Toggle`, `Swap`             | Toggle button content, or two controlled display states                                   |
-| `Toast`                      | Notification region backed by a stable `createToaster()` store                            |
-| `Format`                     | Callable number formatter with attached byte, time, and relative-time formatters          |
+| Component                    | Editable composition                                                                                        |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `NumberInput`                | Label, input, and increment/decrement controls                                                              |
+| `Switch`                     | Track, thumb, label, and hidden input                                                                       |
+| `RadioGroup`, `SegmentGroup` | Labeled choices with native hidden inputs                                                                   |
+| `Select`                     | Labeled list collection, trigger, options, and hidden select; supports multiple selection and checkbox rows |
+| `Menu`                       | Trigger, action items and `checked` checkbox items; use primitives for submenus and radio actions           |
+| `Tabs`                       | Named tab list and matching panels from item data                                                           |
+| `HoverCard`                  | Trigger and supplementary hover content                                                                     |
+| `FloatingPanel`              | Trigger, draggable titled header, body, close button, and resize handle                                     |
+| `ScrollArea`                 | Dimensioned viewport with both scrollbars; supply dimensions through part props                             |
+| `TreeView`                   | Recursive `id`/`name` nodes; use primitives for custom collections and async loading                        |
+| `JsonTreeView`               | Accessible JSON tree with expansion and display options                                                     |
+| `ListItem`                   | Display-only row layout used by Button, Menu, Select, Combobox and Listbox; three density profiles          |
+| `Toggle`, `Swap`             | Toggle button content, or two controlled display states                                                     |
+| `Toast`                      | Notification region backed by a stable `createToaster()` store                                              |
+| `Format`                     | Callable number formatter with attached byte, time, and relative-time formatters                            |
 
 The visual components have Storybook stories using their public indexes. Format, Highlight, and Portal use their existing primitive presentation. Highlight and Portal indexes include usage examples without an extra assembly. Toast stores should be created once per region; React content uses nodes and Svelte content uses snippets.
 

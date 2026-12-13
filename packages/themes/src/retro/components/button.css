@@ -18,9 +18,12 @@
     font-weight: var(--font-weight-label);
     cursor: pointer;
     transition: background-color var(--duration-interaction) var(--ease-interaction);
+    /* The nested ListItem pads the block edges, less this border; drop the UA button padding. */
+    padding-block: 0;
+    --_list-item-edge: var(--size-border);
   }
 
-  :where(.spark-button) > :where(svg, [data-slot='icon']) {
+  :where(.spark-button) :where(svg, [data-slot='icon']) {
     color: var(--color-icon-default);
     inline-size: var(--size-icon);
     block-size: var(--size-icon);
@@ -37,7 +40,7 @@
   :where(.spark-button):not(
       :where(.spark-button-secondary, .spark-button-outline, .spark-button-ghost)
     )
-    > :where(svg, [data-slot='icon']) {
+    :where(svg, [data-slot='icon']) {
     color: var(--color-icon-on-strong);
   }
 
@@ -98,7 +101,7 @@
   }
 
   :where(.spark-button):where(:disabled, [data-disabled], [aria-disabled='true'])
-    > :where(svg, [data-slot='icon']) {
+    :where(svg, [data-slot='icon']) {
     color: var(--color-icon-disabled);
   }
 
@@ -107,5 +110,14 @@
     background-color: var(--color-background-disabled);
     border-color: var(--color-border-disabled);
     cursor: not-allowed;
+  }
+
+  /* ListItem lays out the content; keep it centered when the button is wider than its content. */
+  :where(.spark-button) > :where(.spark-list-item) {
+    justify-content: center;
+  }
+
+  :where(.spark-button) > :where(.spark-list-item) > :where(.spark-list-item-content) {
+    flex-grow: 0;
   }
 }

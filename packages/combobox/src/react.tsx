@@ -6,6 +6,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { useMemo, useState } from 'react'
 import { createListCollection } from './react/ark/index.ts'
 import { Combobox as ComponentParts } from './react/ark/index.ts'
+import { ListItem, type ListItemData, type ListItemProps } from '@spark/list-item/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Combobox. Subcomponents remain available as Combobox.Root, etc. */
@@ -14,9 +15,10 @@ export interface ComboboxProps {
   label: ReactNode
   /**
    * Options. The wrapper filters them by the typed text (case-insensitive substring) and builds the
-   * list collection. An item `icon` renders in the shared icon slot.
+   * list collection. Each option renders as a ListItem with optional `icon`, `description`,
+   * `endIcon` and `shortcut`.
    */
-  items: { value: string; label: string; disabled?: boolean; icon?: ReactNode }[]
+  items: ({ value: string; label: string; disabled?: boolean } & ListItemData)[]
   /** Input hint. */
   placeholder?: string
   /** Shown when no option matches. */
@@ -31,6 +33,11 @@ export interface ComboboxProps {
   indicator?: ReactNode
   /** Selected option marker. Defaults to a text check mark. */
   itemIndicator?: ReactNode
+  /**
+   * How options show that they are selected: the trailing `itemIndicator` (default), or a leading
+   * checkbox mark, which suits multiple selection.
+   */
+  itemControl?: 'indicator' | 'checkbox'
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** value/defaultValue, multiple, onValueChange, onInputValueChange, openOnClick, allowCustomValue and name. */
@@ -53,14 +60,28 @@ export interface ComboboxProps {
     list?: Omit<ComponentProps<typeof ComponentParts.List>, 'children'>
     /** Empty state props. */
     empty?: Omit<ComponentProps<typeof ComponentParts.Empty>, 'children'>
-    /** Props shared by options; item data comes from items. */
-    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'item'>
+    /** Props shared by options; item data comes from items. Merged onto each option's ListItem. */
+    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'item' | 'asChild'>
+    /** Option row layout props shared by every option; content comes from items. */
+    listItem?: Omit<
+      ListItemProps,
+      'label' | 'description' | 'icon' | 'endIcon' | 'shortcut' | 'checkbox' | 'indicator'
+    >
     /** Option text props. */
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
     /** Selected option marker props. */
     itemIndicator?: Omit<ComponentProps<typeof ComponentParts.ItemIndicator>, 'children'>
   }
 }
+
+/**
+ * Content is the labelled listbox. zag also labels the role-less List inside it, which makes
+ * List a disallowed listbox child for assistive tech (axe aria-required-children). null
+ * overrides that attribute in mergeProps, and React then omits it.
+ */
+const unlabelledList = { 'aria-labelledby': null } as unknown as ComponentProps<
+  typeof ComponentParts.List
+>
 
 /**
  * Customize this assembly and its documented parts for your application.
@@ -78,6 +99,7 @@ export const Combobox = Object.assign(function Combobox({
   triggerLabel = 'Show options',
   indicator = '▾',
   itemIndicator = '✓',
+  itemControl = 'indicator',
   parts = {},
 }: ComboboxProps) {
   const [query, setQuery] = useState('')
@@ -117,18 +139,29 @@ export const Combobox = Object.assign(function Combobox({
       <ComponentParts.Positioner {...parts.positioner}>
         <ComponentParts.Content {...parts.content}>
           <ComponentParts.Empty {...parts.empty}>{emptyText}</ComponentParts.Empty>
-          <ComponentParts.List {...parts.list}>
+          <ComponentParts.List {...unlabelledList} {...parts.list}>
             {collection.items.map((item) => (
-              <ComponentParts.Item {...parts.item} key={item.value} item={item}>
-                {item.icon != null && (
-                  <span data-slot="icon" aria-hidden="true">
-                    {item.icon}
-                  </span>
-                )}
-                <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
-                <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
-                  {itemIndicator}
-                </ComponentParts.ItemIndicator>
+              <ComponentParts.Item {...parts.item} key={item.value} item={item} asChild>
+                <ListItem
+                  {...parts.listItem}
+                  icon={item.icon}
+                  endIcon={item.endIcon}
+                  description={item.description}
+                  shortcut={item.shortcut}
+                  checkbox={itemControl === 'checkbox'}
+                  label={
+                    <ComponentParts.ItemText {...parts.itemText}>
+                      {item.label}
+                    </ComponentParts.ItemText>
+                  }
+                  indicator={
+                    itemControl === 'checkbox' ? undefined : (
+                      <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
+                        {itemIndicator}
+                      </ComponentParts.ItemIndicator>
+                    )
+                  }
+                />
               </ComponentParts.Item>
             ))}
           </ComponentParts.List>

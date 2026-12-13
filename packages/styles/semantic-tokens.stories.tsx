@@ -89,6 +89,10 @@ const spacing: TokenTable[] = [
     tokens: [
       ['--space-unit', 'Base unit used to build spacing calculations.'],
       ['--space-row-inline', 'Horizontal padding inside controls and rows.'],
+      [
+        '--space-row-block',
+        'Vertical padding of a list row: (row height − control line height) / 2.',
+      ],
       ['--space-content-gap', 'Gap between related inline content, such as an icon and label.'],
       ['--space-stack-gap', 'Gap between items in a vertical stack.'],
       ['--space-panel-inset', 'Padding inside panels and containers.'],
@@ -183,6 +187,8 @@ const typography: TokenTable[] = [
       ['--font-size-caption', 'Small supporting text and captions.'],
       ['--font-size-control', 'Text size inside controls.'],
       ['--line-height-control', 'Line height inside controls.'],
+      ['--font-size-description', 'Second line of a list row and its shortcut chip.'],
+      ['--line-height-description', 'Line height paired with the description text size.'],
       ['--font-size-title', 'Section and panel title size.'],
       ['--font-weight-label', 'Emphasis for labels and button text.'],
       ['--font-weight-title', 'Emphasis for titles and headings.'],

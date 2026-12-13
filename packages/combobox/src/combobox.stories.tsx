@@ -51,3 +51,34 @@ export const WithIcons: Story = {
     parts: { root: { defaultValue: ['it'] } },
   },
 }
+
+const describedItems = [
+  { value: 'fr', label: 'France', description: 'Paris · EUR', icon: icons.globe },
+  { value: 'de', label: 'Germany', description: 'Berlin · EUR', icon: icons.globe },
+  { value: 'ch', label: 'Switzerland', description: 'Bern · CHF', icon: icons.globe },
+]
+
+/** Options render as ListItem with a second description line. */
+export const WithDescription: Story = {
+  args: { items: describedItems, parts: { root: { defaultOpen: true } } },
+  play: async ({ canvas }) => {
+    const option = canvas.getByRole('option', { name: /germany/i })
+    await expect(option.querySelector('.spark-list-item-description')).toHaveTextContent('Berlin')
+  },
+}
+
+/** itemControl="checkbox" shows a leading checkbox mark for each selected option. */
+export const CheckboxItems: Story = {
+  args: {
+    items: describedItems,
+    itemControl: 'checkbox',
+    parts: { root: { multiple: true, defaultOpen: true, defaultValue: ['de'] } },
+  },
+  play: async ({ canvas }) => {
+    const option = canvas.getByRole('option', { name: /germany/i })
+    await expect(
+      getComputedStyle(option.querySelector('.spark-list-item-checkbox [data-mark="check"]')!)
+        .visibility,
+    ).toBe('visible')
+  },
+}

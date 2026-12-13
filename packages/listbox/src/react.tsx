@@ -6,16 +6,25 @@ import type { ComponentProps, ReactNode } from 'react'
 import { useMemo } from 'react'
 import { createListCollection } from './react/ark/index.ts'
 import { Listbox as ComponentParts } from './react/ark/index.ts'
+import { ListItem, type ListItemData, type ListItemProps } from '@spark/list-item/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Listbox. Subcomponents remain available as Listbox.Root, etc. */
 export interface ListboxProps {
   /** Visible label. */
   label: ReactNode
-  /** Options; this wrapper builds the list collection. An item `icon` renders in the shared icon slot. */
-  items: { value: string; label: string; disabled?: boolean; icon?: ReactNode }[]
+  /**
+   * Options; this wrapper builds the list collection. Each option renders as a ListItem with
+   * optional `icon`, `description`, `endIcon` and `shortcut`.
+   */
+  items: ({ value: string; label: string; disabled?: boolean } & ListItemData)[]
   /** Selected option marker. Defaults to a text check mark. */
   itemIndicator?: ReactNode
+  /**
+   * How options show that they are selected: the trailing `itemIndicator` (default), or a leading
+   * checkbox mark, which suits multiple selection.
+   */
+  itemControl?: 'indicator' | 'checkbox'
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** value/defaultValue, selectionMode, onValueChange, orientation, loopFocus and disabled. */
@@ -24,8 +33,13 @@ export interface ListboxProps {
     label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Listbox props. */
     content?: Omit<ComponentProps<typeof ComponentParts.Content>, 'children'>
-    /** Props shared by options; item data comes from items. */
-    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'item'>
+    /** Props shared by options; item data comes from items. Merged onto each option's ListItem. */
+    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'item' | 'asChild'>
+    /** Option row layout props shared by every option; content comes from items. */
+    listItem?: Omit<
+      ListItemProps,
+      'label' | 'description' | 'icon' | 'endIcon' | 'shortcut' | 'checkbox' | 'indicator'
+    >
     /** Option text props. */
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
     /** Selected option marker props. */
@@ -43,6 +57,7 @@ export const Listbox = Object.assign(function Listbox({
   label,
   items,
   itemIndicator = '✓',
+  itemControl = 'indicator',
   parts = {},
 }: ListboxProps) {
   const collection = useMemo(() => createListCollection({ items }), [items])
@@ -51,16 +66,25 @@ export const Listbox = Object.assign(function Listbox({
       <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       <ComponentParts.Content {...parts.content}>
         {collection.items.map((item) => (
-          <ComponentParts.Item {...parts.item} key={item.value} item={item}>
-            {item.icon != null && (
-              <span data-slot="icon" aria-hidden="true">
-                {item.icon}
-              </span>
-            )}
-            <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
-            <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
-              {itemIndicator}
-            </ComponentParts.ItemIndicator>
+          <ComponentParts.Item {...parts.item} key={item.value} item={item} asChild>
+            <ListItem
+              {...parts.listItem}
+              icon={item.icon}
+              endIcon={item.endIcon}
+              description={item.description}
+              shortcut={item.shortcut}
+              checkbox={itemControl === 'checkbox'}
+              label={
+                <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
+              }
+              indicator={
+                itemControl === 'checkbox' ? undefined : (
+                  <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
+                    {itemIndicator}
+                  </ComponentParts.ItemIndicator>
+                )
+              }
+            />
           </ComponentParts.Item>
         ))}
       </ComponentParts.Content>

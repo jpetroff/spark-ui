@@ -151,7 +151,8 @@ test('registry output resolves aliases to canonical installed files and verifier
       },
     }
     for (const [file, content] of Object.entries({
-      'packages/sample/src/react.tsx': "export * from './react/ark/index.ts'",
+      'packages/sample/src/react.tsx':
+        "export * from './react/ark/index.ts'\nexport { Row } from '@spark/row/react.tsx'",
       'packages/sample/src/svelte.ts': "export { default as View } from './svelte/ark/view.svelte'",
       'packages/sample/src/styles.css': '',
     })) {
@@ -163,10 +164,18 @@ test('registry output resolves aliases to canonical installed files and verifier
     const themeTokens = 'packages/themes/src/probe/tokens.css'
     put(themeEntry, "@import './tokens.css';")
     put(themeTokens, ':root { --probe: red; }')
+    // A native item that the generated sample imports, as Select imports list-item.
+    put('packages/row/src/react.tsx', 'export const Row = 1')
     put(
       'registry.json',
       JSON.stringify({
         items: [
+          {
+            name: 'row-react',
+            type: 'registry:lib',
+            meta: { framework: 'react' },
+            files: [{ path: 'packages/row/src/react.tsx' }],
+          },
           {
             name: 'spark-theme-probe',
             type: 'registry:lib',
@@ -188,6 +197,12 @@ test('registry output resolves aliases to canonical installed files and verifier
       fs.readFileSync(path.join(dir, 'public/r/react/sample-react.json'), 'utf8'),
     )
     const release = new URL(item.registryDependencies[0]).pathname.split('/')[2]
+    // Importing another package's native item adds that item as a dependency, per framework.
+    assert.ok(item.registryDependencies.at(-1).endsWith(`/${release}/react/row-react.json`))
+    const svelteItem = JSON.parse(
+      fs.readFileSync(path.join(dir, 'public/r/svelte/sample-svelte.json'), 'utf8'),
+    )
+    assert.ok(!svelteItem.registryDependencies.some((url: string) => url.includes('row-')))
     for (const framework of ['react', 'svelte']) {
       const folder = path.join(dir, 'public/r', release, framework)
       const theme = JSON.parse(fs.readFileSync(path.join(folder, 'spark-theme-probe.json'), 'utf8'))

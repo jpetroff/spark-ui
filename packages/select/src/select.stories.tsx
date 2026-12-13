@@ -76,3 +76,47 @@ export const WithIcons: Story = {
     })
   },
 }
+
+const describedItems = [
+  { value: 'react', label: 'React', description: 'Component library by Meta', icon: icons.atom },
+  { value: 'svelte', label: 'Svelte', description: 'Compiler-first framework', icon: icons.fire },
+  { value: 'vue', label: 'Vue', description: 'Progressive framework', icon: icons.leaf },
+]
+
+/** Options render as ListItem: a second description line, clipped like the label. */
+export const WithDescription: Story = {
+  args: { icon: icons.code, items: describedItems, parts: { root: { defaultOpen: true } } },
+  play: async ({ canvas }) => {
+    const option = canvas.getByRole('option', { name: /svelte/i })
+    await expect(option).toHaveClass('spark-list-item')
+    // One-line trigger and two-line option: the trigger stays exactly one row tall.
+    const trigger = canvas.getByRole('combobox', { name: 'Framework' })
+    const rowMin = getComputedStyle(trigger).getPropertyValue('--size-row-min')
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+    await expect(trigger.getBoundingClientRect().height).toBeCloseTo(parseFloat(rowMin) * rem, 0)
+    await expect(option.querySelector('.spark-list-item-description')).toHaveTextContent(
+      'Compiler-first framework',
+    )
+  },
+}
+
+/** itemControl="checkbox" shows a leading checkbox mark that follows the option state. */
+export const CheckboxItems: Story = {
+  args: {
+    itemControl: 'checkbox',
+    items: describedItems,
+    parts: { root: { multiple: true, defaultValue: ['react'] } },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Framework' }))
+    const svelte = canvas.getByRole('option', { name: /svelte/i })
+    const mark = (option: HTMLElement) =>
+      getComputedStyle(option.querySelector('.spark-list-item-checkbox [data-mark="check"]')!)
+        .visibility
+    await expect(mark(canvas.getByRole('option', { name: /react/i }))).toBe('visible')
+    await expect(mark(svelte)).toBe('hidden')
+    await userEvent.click(svelte)
+    await waitFor(() => expect(mark(svelte)).toBe('visible'))
+    await expect(svelte.querySelector('[data-part="item-indicator"]')).toBeNull()
+  },
+}

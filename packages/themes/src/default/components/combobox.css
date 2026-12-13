@@ -169,9 +169,6 @@
   }
 
   :where([data-scope='combobox'][data-part='item']) {
-    display: flex;
-    align-items: center;
-    gap: var(--space-content-gap);
     min-block-size: var(--size-row-min);
     padding-inline: max(
       0px,
@@ -180,6 +177,15 @@
     border: var(--size-border) solid transparent;
     border-radius: var(--radius-control);
     cursor: pointer;
+    --_list-item-edge: var(--size-border);
+  }
+
+  /* Rows render as ListItem, which lays them out; compound markup without it keeps a
+     plain flex row. */
+  :where([data-scope='combobox'][data-part='item']):where(:not(.spark-list-item)) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-content-gap);
   }
 
   :where([data-scope='combobox'][data-part='item']):where([data-highlighted], :hover) {

@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { Button as ButtonPrimitive } from './react/button.tsx'
+import { ListItem } from '@spark/list-item/react.tsx'
 export type { ButtonProps as ButtonRootProps } from './react/button.tsx'
 
 /**
@@ -17,7 +18,11 @@ export type { ButtonProps as ButtonRootProps } from './react/button.tsx'
 export interface ButtonProps {
   /** Button label. Leave it out with `icon` for a square icon-only button. */
   children?: ReactNode
-  /** Leading icon, rendered in the shared icon slot. Icon-only buttons need parts.button['aria-label']. */
+  /**
+   * Leading icon, rendered in the shared icon slot. Icon-only buttons need
+   * parts.button['aria-label']. The content is laid out by ListItem, the same row layout as Menu
+   * and Select, so a Button beside them shares their spacing at every density.
+   */
   icon?: ReactNode
   /** Trailing icon, rendered in the shared icon slot. */
   endIcon?: ReactNode
@@ -42,17 +47,7 @@ export const Button = Object.assign(
     const iconOnly = !hasLabel && (icon != null || endIcon != null)
     return (
       <ButtonPrimitive data-icon-only={iconOnly ? '' : undefined} {...parts.button}>
-        {icon != null && (
-          <span data-slot="icon" aria-hidden="true">
-            {icon}
-          </span>
-        )}
-        {children}
-        {endIcon != null && (
-          <span data-slot="icon" aria-hidden="true">
-            {endIcon}
-          </span>
-        )}
+        <ListItem icon={icon} label={hasLabel ? children : undefined} endIcon={endIcon} />
       </ButtonPrimitive>
     )
   },

@@ -65,3 +65,56 @@ export const IconOnlyTrigger: Story = {
     await expect(width).toBeCloseTo(height, 0)
   },
 }
+
+/** Items take a keyboard shortcut chip and a second description line. */
+export const Shortcuts: Story = {
+  args: {
+    triggerIcon: icons.file,
+    items: [
+      { value: 'edit', label: 'Edit', icon: icons.pen, shortcut: '⌘E' },
+      {
+        value: 'duplicate',
+        label: 'Duplicate',
+        icon: icons.copy,
+        shortcut: '⌘D',
+        description: 'Creates a copy in this folder',
+      },
+      { value: 'delete', label: 'Delete', icon: icons.trash, shortcut: '⌫', disabled: true },
+    ],
+    parts: { root: { defaultOpen: true } },
+  },
+  play: async ({ canvas }) => {
+    const item = canvas.getByRole('menuitem', { name: /duplicate/i })
+    await expect(item.querySelector('kbd')).toHaveTextContent('⌘D')
+  },
+}
+
+/** Items with `checked` become checkbox items with a leading checkbox mark. */
+export const CheckboxItems: Story = {
+  args: { trigger: 'View' },
+  render: function CheckboxItems(args) {
+    const [checked, setChecked] = useState<Record<string, boolean>>({ grid: true, rulers: false })
+    return (
+      <Menu
+        {...args}
+        items={[
+          { value: 'grid', label: 'Show grid', icon: icons.grid, checked: checked.grid },
+          { value: 'rulers', label: 'Show rulers', checked: checked.rulers, shortcut: '⌘R' },
+          { value: 'reset', label: 'Reset view', icon: icons.reset },
+        ]}
+        onCheckedChange={(value, next) => setChecked((state) => ({ ...state, [value]: next }))}
+      />
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'View' }))
+    const rulers = canvas.getByRole('menuitemcheckbox', { name: /show rulers/i })
+    await expect(rulers).toHaveAttribute('aria-checked', 'false')
+    await userEvent.click(rulers)
+    await userEvent.click(canvas.getByRole('button', { name: 'View' }))
+    await expect(canvas.getByRole('menuitemcheckbox', { name: /show rulers/i })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+  },
+}

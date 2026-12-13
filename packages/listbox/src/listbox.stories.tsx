@@ -42,3 +42,32 @@ export const WithIcons: Story = {
     parts: { root: { defaultValue: ['grid'] } },
   },
 }
+
+const plans = [
+  { value: 'free', label: 'Free', description: 'For personal projects' },
+  { value: 'pro', label: 'Pro', description: 'Unlimited projects and history' },
+  { value: 'team', label: 'Team', description: 'Shared workspaces and roles' },
+]
+
+/** Options render as ListItem with a second description line. */
+export const WithDescription: Story = {
+  args: { items: plans, parts: { root: { defaultValue: ['pro'] } } },
+}
+
+/** itemControl="checkbox" suits multiple selection: a leading mark follows each option. */
+export const CheckboxItems: Story = {
+  args: {
+    items: plans,
+    itemControl: 'checkbox',
+    parts: { root: { selectionMode: 'multiple', defaultValue: ['free'] } },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const team = canvas.getByRole('option', { name: /team/i })
+    await userEvent.click(team)
+    await expect(team).toHaveAttribute('aria-selected', 'true')
+    await expect(
+      getComputedStyle(team.querySelector('.spark-list-item-checkbox [data-mark="check"]')!)
+        .visibility,
+    ).toBe('visible')
+  },
+}
