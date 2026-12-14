@@ -4,6 +4,19 @@
     font: var(--font-size-control)/var(--line-height-control) var(--font-family-ui);
   }
 
+  /* Label above the control, spaced like Field, Select and NumberInput. */
+  :where(.spark-date-picker-root) {
+    display: grid;
+    gap: var(--space-field-gap);
+    align-content: start;
+    min-inline-size: 0;
+  }
+
+  :where(.spark-date-picker-label) {
+    font-weight: var(--font-weight-label);
+    color: var(--color-text-primary);
+  }
+
   :where(.spark-date-picker-content):not(:where([data-spark-layer])) {
     --color-background-surface: var(--color-background-layer-3);
   }

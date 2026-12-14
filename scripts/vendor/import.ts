@@ -395,6 +395,25 @@ export function buildRegistry({ output }: { output?: string } = {}) {
     }
     return [...found].sort()
   }
+  // npm packages the editable sources import themselves, such as the Tabler icons that assemblies
+  // render by default, become item dependencies with the range from the root package.json.
+  const rootDependencies: Record<string, string> = json('package.json').dependencies ?? {}
+  const editableDependencies = (files: string[], declared: string[] = []) => {
+    const found = new Map(
+      declared.map((entry) => [entry.slice(0, entry.lastIndexOf('@')) || entry, entry]),
+    )
+    for (const file of files)
+      rewriteModules(file, fs.readFileSync(path.join(root, file), 'utf8'), (specifier) => {
+        if (resolveSourceImport(file, specifier, paths) !== undefined) return specifier
+        const name = specifier.startsWith('@')
+          ? specifier.split('/').slice(0, 2).join('/')
+          : specifier.split('/')[0]!
+        const range = rootDependencies[name]
+        if (range && !found.has(name)) found.set(name, `${name}@${range}`)
+        return specifier
+      })
+    return [...found.values()].sort()
+  }
   const schema = 'https://ui.shadcn.com/schema'
   const generatedNames = new Set(Object.keys(lock.entries))
   const generated: any[] = []
@@ -448,7 +467,7 @@ export function buildRegistry({ output }: { output?: string } = {}) {
           '@types/node@^26.6.6',
           ...(framework === 'react' ? ['@types/react@^19.3.0', '@types/react-dom@^19.0.0'] : []),
         ],
-        dependencies: entry.dependencies,
+        dependencies: editableDependencies(editable, entry.dependencies),
         registryDependencies: [
           ...entry.files.map((id: string) => sourceName(id)),
           'upstream-licenses',
@@ -471,8 +490,10 @@ export function buildRegistry({ output }: { output?: string } = {}) {
               : []),
             ...nativeDependencies(sources, framework),
           ]
+          const packages = editableDependencies(sources, item.dependencies)
           return {
             ...item,
+            ...(packages.length ? { dependencies: packages } : {}),
             ...(dependencies.length
               ? {
                   registryDependencies: [

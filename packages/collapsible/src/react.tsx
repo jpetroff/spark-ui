@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { Collapsible as ComponentParts } from './react/ark/index.ts'
+import { IconChevronDown } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Collapsible. Subcomponents remain available as Collapsible.Root, etc. */
@@ -12,7 +13,7 @@ export interface CollapsibleProps {
   trigger: ReactNode
   /** Content revealed when open. */
   children?: ReactNode
-  /** Open/closed marker after the trigger label. Defaults to a text caret. */
+  /** Open/closed marker after the trigger label. Defaults to the Tabler `chevron-down` icon. */
   indicator?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -36,7 +37,7 @@ export interface CollapsibleProps {
 export const Collapsible = Object.assign(function Collapsible({
   trigger,
   children,
-  indicator = '▾',
+  indicator = <IconChevronDown />,
   parts = {},
 }: CollapsibleProps) {
   return (

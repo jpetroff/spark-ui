@@ -165,7 +165,7 @@ When upgrading from the legacy `theme.css`, remove its imports and any code that
 
 Use `data-spark-layer="0"` for a canvas, `"1"` for a panel, and `"2"` for a nested panel. Floating recipes default to layer `3`. Each layer paints a distinct surface, and translucent state fills respond to the surface behind them.
 
-Set `data-spark-density="sm|md|lg"` on a document or subtree. Default density is `md`. Buttons with explicit `sm` and `lg` sizes use those profiles. Apply the subtree density to a portal mount outside that subtree so its controls match.
+Set `data-density="sm|default|lg"` on a document or subtree, or add the same word to its `data-layout` (for example `data-layout="outer column sm"`). Default density is `default`. Buttons with explicit `sm` and `lg` sizes use those profiles. Apply the subtree density to a portal mount outside that subtree so its controls match.
 
 ## Why `@layer` is plain CSS
 

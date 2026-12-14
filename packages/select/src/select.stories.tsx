@@ -12,7 +12,7 @@ const items = [
 const meta = {
   title: 'Components/Select',
   component: Select,
-  args: { label: 'Framework', items, indicator: icons.caret, itemIndicator: icons.check },
+  args: { label: 'Framework', items },
 } satisfies Meta<typeof Select>
 
 export default meta

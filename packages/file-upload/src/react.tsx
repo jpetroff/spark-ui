@@ -5,6 +5,7 @@ import './styles.css'
 import type { ComponentProps, ReactNode } from 'react'
 import { FileUpload as ComponentParts } from './react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
+import { IconX } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled FileUpload. Subcomponents remain available as FileUpload.Root, etc. */
@@ -17,7 +18,7 @@ export interface FileUploadProps {
   triggerLabel?: ReactNode
   /** Accessible name of each remove button. */
   deleteLabel?: string
-  /** Remove button icon. Defaults to a text cross. */
+  /** Remove button icon. Defaults to the Tabler `x` icon. */
   deleteIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -55,7 +56,7 @@ export const FileUpload = Object.assign(function FileUpload({
   dropzoneText = 'Drag files here or',
   triggerLabel = 'Browse files',
   deleteLabel = 'Remove file',
-  deleteIcon = '×',
+  deleteIcon = <IconX />,
   parts = {},
 }: FileUploadProps) {
   return (

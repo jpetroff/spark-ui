@@ -11,7 +11,7 @@ export interface SignaturePadProps {
   label: Snippet
   /** Accessible name of the clear button. */
   clearLabel?: string
-  /** Clear button icon. Defaults to a text glyph. */
+  /** Clear button icon. Defaults to the Tabler `rotate` icon. */
   clearIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

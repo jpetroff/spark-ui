@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Clipboard } from './react.tsx'
-import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
@@ -10,8 +9,6 @@ const meta = {
   args: {
     label: 'Invite link',
     parts: { root: { defaultValue: 'https://spark-ui.dev/invite/7f3k2' } },
-    icon: icons.copy,
-    copiedIcon: icons.check,
   },
   decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
 } satisfies Meta<typeof Clipboard>
@@ -31,8 +28,8 @@ export const CustomLabels: Story = {
 export const InlineButtonDensities: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 16 }}>
-      {(['sm', 'md', 'lg'] as const).map((density) => (
-        <div key={density} data-spark-density={density}>
+      {(['sm', 'default', 'lg'] as const).map((density) => (
+        <div key={density} data-density={density}>
           <Clipboard {...args} />
         </div>
       ))}

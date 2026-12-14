@@ -112,7 +112,7 @@ export const DisabledWithIcon: Story = {
   ),
 }
 
-const densities = ['sm', 'md', 'lg'] as const
+const densities = ['sm', 'default', 'lg'] as const
 const remOf = (element: Element, token: string) =>
   parseFloat(getComputedStyle(element).getPropertyValue(token)) *
   parseFloat(getComputedStyle(document.documentElement).fontSize)
@@ -152,7 +152,7 @@ export const InlineIconOnly: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
       {densities.map((density) => (
-        <span key={density} data-spark-density={density}>
+        <span key={density} data-density={density}>
           <Button
             icon={trash}
             parts={{ button: { variant: 'inline', 'aria-label': `Delete (${density})` } }}
@@ -250,7 +250,7 @@ export const InlineInsideControls: Story = {
       {densities.map((density) => (
         <div
           key={density}
-          data-spark-density={density}
+          data-density={density}
           data-testid={density}
           style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}
         >

@@ -12,6 +12,9 @@
     display: inline-grid;
     justify-items: center;
     gap: var(--space-field-gap);
+    /* Rows keep their height when a parent stretches the root, such as a form grid
+       row beside a taller field; the label stays next to its control. */
+    align-content: start;
     color: var(--color-text-primary);
   }
 

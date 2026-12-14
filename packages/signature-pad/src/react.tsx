@@ -5,6 +5,7 @@ import './styles.css'
 import type { ComponentProps, ReactNode } from 'react'
 import { SignaturePad as ComponentParts } from './react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
+import { IconRotate } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled SignaturePad. Subcomponents remain available as SignaturePad.Root, etc. */
@@ -13,7 +14,7 @@ export interface SignaturePadProps {
   label: ReactNode
   /** Accessible name of the clear button. */
   clearLabel?: string
-  /** Clear button icon. Defaults to a text glyph. */
+  /** Clear button icon. Defaults to the Tabler `rotate` icon. */
   clearIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -41,7 +42,7 @@ export interface SignaturePadProps {
 export const SignaturePad = Object.assign(function SignaturePad({
   label,
   clearLabel = 'Clear signature',
-  clearIcon = '↺',
+  clearIcon = <IconRotate />,
   parts = {},
 }: SignaturePadProps) {
   return (

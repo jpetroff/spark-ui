@@ -11,6 +11,9 @@
   :where([data-scope='clipboard'][data-part='root']) {
     display: grid;
     gap: var(--space-field-gap);
+    /* Rows keep their height when a parent stretches the root, such as a form grid
+       row beside a taller field; the label stays next to its control. */
+    align-content: start;
     min-inline-size: 0;
     color: var(--color-text-primary);
   }
@@ -94,5 +97,14 @@
   :where([data-scope='clipboard'][data-part='trigger']):where([data-copied])
     :where([data-slot='icon']) {
     color: inherit;
+  }
+
+  /*
+   * Indicator swaps the copy and copied icons inside the inline Button. It adds no box, so
+   * each <span data-slot="icon"> is the button's own flex item and centers on the control,
+   * instead of sitting on a text line inside a block wrapper.
+   */
+  :where([data-scope='clipboard'][data-part='indicator']) {
+    display: contents;
   }
 }

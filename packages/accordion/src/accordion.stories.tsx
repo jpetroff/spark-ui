@@ -18,7 +18,7 @@ const items = [
 const meta = {
   title: 'Components/Accordion',
   component: Accordion,
-  args: { items, indicator: icons.caret },
+  args: { items },
   decorators: [(Story) => <div style={{ inlineSize: '24rem' }}>{Story()}</div>],
 } satisfies Meta<typeof Accordion>
 

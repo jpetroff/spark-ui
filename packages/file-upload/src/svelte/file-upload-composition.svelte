@@ -1,5 +1,6 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import IconX from '@tabler/icons-svelte-runes/icons/x'
   import type { FileUploadProps } from '../svelte.ts'
   import { FileUpload as ComponentParts } from './ark/index.ts'
   import { Button } from '@spark/button/svelte.ts'
@@ -22,7 +23,7 @@
             <ComponentParts.ItemSizeText {...parts.itemSizeText} />
             <ComponentParts.ItemDeleteTrigger aria-label={deleteLabel} title={deleteLabel} {...parts.itemDeleteTrigger}>
               {#snippet asChild(props)}
-                <Button.Root variant="inline" backdrop data-icon-only="" {...props()}><span data-slot="icon" aria-hidden="true">{#if deleteIcon}{@render deleteIcon()}{:else}×{/if}</span></Button.Root>
+                <Button.Root variant="inline" backdrop data-icon-only="" {...props()}><span data-slot="icon" aria-hidden="true">{#if deleteIcon}{@render deleteIcon()}{:else}<IconX />{/if}</span></Button.Root>
               {/snippet}
             </ComponentParts.ItemDeleteTrigger>
           </ComponentParts.Item>

@@ -1,5 +1,6 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import IconX from '@tabler/icons-svelte-runes/icons/x'
   import type { TourProps } from '../svelte.ts'
   import { Tour as ComponentParts } from './ark/index.ts'
 
@@ -13,7 +14,7 @@
     <ComponentParts.Content {...parts.content}>
       <ComponentParts.Arrow><ComponentParts.ArrowTip /></ComponentParts.Arrow>
       <ComponentParts.CloseTrigger aria-label={closeLabel} title={closeLabel} {...parts.closeTrigger}>
-        <span data-slot="icon" aria-hidden="true">{#if closeIcon}{@render closeIcon()}{:else}×{/if}</span>
+        <span data-slot="icon" aria-hidden="true">{#if closeIcon}{@render closeIcon()}{:else}<IconX />{/if}</span>
       </ComponentParts.CloseTrigger>
       <ComponentParts.ProgressText {...parts.progressText} />
       <ComponentParts.Title {...parts.title} />

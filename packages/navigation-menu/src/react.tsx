@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { NavigationMenu as ComponentParts } from './react/ark/index.ts'
+import { IconChevronDown } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled NavigationMenu. Subcomponents remain available as NavigationMenu.Root, etc. */
@@ -27,7 +28,7 @@ export interface NavigationMenuProps {
       current?: boolean
     }[]
   }[]
-  /** Open/closed marker after each panel trigger. Defaults to a text caret. */
+  /** Open/closed marker after each panel trigger. Defaults to the Tabler `chevron-down` icon. */
   indicator?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -55,7 +56,7 @@ export interface NavigationMenuProps {
 export const NavigationMenu = Object.assign(function NavigationMenu({
   label,
   items,
-  indicator = '▾',
+  indicator = <IconChevronDown />,
   parts = {},
 }: NavigationMenuProps) {
   return (

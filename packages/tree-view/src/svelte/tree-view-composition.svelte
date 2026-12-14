@@ -1,5 +1,6 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import IconChevronRight from '@tabler/icons-svelte-runes/icons/chevron-right'
   import type { TreeViewProps } from '../svelte.ts'
   import { TreeView as ComponentParts } from './ark/index.ts'
   import { createTreeCollection } from './ark/index.ts'
@@ -28,7 +29,7 @@
     {#if node.children?.length}
       <ComponentParts.Branch {...parts.branch}>
         <ComponentParts.BranchControl {...parts.branchControl}>
-          <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>{#if branchIndicator}{@render branchIndicator()}{:else}▸{/if}</ComponentParts.BranchIndicator>
+          <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>{#if branchIndicator}{@render branchIndicator()}{:else}<IconChevronRight />{/if}</ComponentParts.BranchIndicator>
           <ComponentParts.NodeContext>
             {#snippet render(state)}{@render renderIcon(node, true, state().expanded)}{/snippet}
           </ComponentParts.NodeContext>

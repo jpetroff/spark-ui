@@ -21,7 +21,6 @@ const meta = {
   args: {
     label: 'Project files',
     nodes,
-    branchIndicator: icons.branch,
     parts: { root: { defaultExpandedValue: ['src'] } },
   },
 } satisfies Meta<typeof TreeView>

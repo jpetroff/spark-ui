@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { Carousel as ComponentParts } from './react/ark/index.ts'
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Carousel. Subcomponents remain available as Carousel.Root, etc. */
@@ -14,9 +15,9 @@ export interface CarouselProps {
   prevLabel?: string
   /** Accessible name of the next button. */
   nextLabel?: string
-  /** Previous button icon. Defaults to a text glyph. */
+  /** Previous button icon. Defaults to the Tabler `chevron-left` icon. */
   prevIcon?: ReactNode
-  /** Next button icon. Defaults to a text glyph. */
+  /** Next button icon. Defaults to the Tabler `chevron-right` icon. */
   nextIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -49,8 +50,8 @@ export const Carousel = Object.assign(function Carousel({
   slides,
   prevLabel = 'Previous slide',
   nextLabel = 'Next slide',
-  prevIcon = '‹',
-  nextIcon = '›',
+  prevIcon = <IconChevronLeft />,
+  nextIcon = <IconChevronRight />,
   parts = {},
 }: CarouselProps) {
   return (

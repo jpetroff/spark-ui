@@ -11,7 +11,7 @@ export interface CollapsibleProps {
   trigger: Snippet
   /** Content revealed when open. */
   children?: Snippet
-  /** Open/closed marker after the trigger label. Defaults to a text caret. */
+  /** Open/closed marker after the trigger label. Defaults to the Tabler `chevron-down` icon. */
   indicator?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

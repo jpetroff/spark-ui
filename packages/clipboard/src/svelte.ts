@@ -13,9 +13,9 @@ export interface ClipboardProps {
   copyLabel?: string
   /** Text announced and shown after copying. */
   copiedLabel?: string
-  /** Copy button icon. Defaults to a text glyph. */
+  /** Copy button icon. Defaults to the Tabler `copy` icon. */
   icon?: Snippet
-  /** Icon shown after copying. Defaults to a text check mark. */
+  /** Icon shown after copying. Defaults to the Tabler `check` icon. */
   copiedIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

@@ -1,5 +1,6 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import IconX from '@tabler/icons-svelte-runes/icons/x'
   import type { DrawerProps } from '../svelte.ts'
   import { Drawer as ComponentParts } from './ark/index.ts'
 
@@ -16,7 +17,7 @@
       {#if description}<ComponentParts.Description {...parts.description}>{@render description()}</ComponentParts.Description>{/if}
       {@render children?.()}
       <ComponentParts.CloseTrigger aria-label={closeLabel} title={closeLabel} {...parts.closeTrigger}>
-        <span data-slot="icon" aria-hidden="true">{#if closeIcon}{@render closeIcon()}{:else}×{/if}</span>
+        <span data-slot="icon" aria-hidden="true">{#if closeIcon}{@render closeIcon()}{:else}<IconX />{/if}</span>
       </ComponentParts.CloseTrigger>
     </ComponentParts.Content>
   </ComponentParts.Positioner>

@@ -33,6 +33,7 @@
 
 .canvas-stack {
   display: grid;
+  align-content: start;
   gap: var(--space-stack-gap);
   min-inline-size: 0;
 }

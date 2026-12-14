@@ -7,6 +7,7 @@ import { useMemo } from 'react'
 import { createListCollection } from './react/ark/index.ts'
 import { Select as ComponentParts } from './react/ark/index.ts'
 import { ListItem, type ListItemData, type ListItemProps } from '@spark/list-item/react.tsx'
+import { IconCheck, IconChevronDown } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Select. Subcomponents remain available as Select.Root, etc. */
@@ -23,9 +24,9 @@ export interface SelectProps {
   placeholder?: string
   /** Leading trigger icon, rendered in the shared icon slot. */
   icon?: ReactNode
-  /** Dropdown caret content. Defaults to a text glyph; pass an icon element to replace it. */
+  /** Dropdown caret content. Defaults to the Tabler `chevron-down` icon; pass an icon element to replace it. */
   indicator?: ReactNode
-  /** Selected option marker content. Defaults to a text check mark. */
+  /** Selected option marker content. Defaults to the Tabler `check` icon. */
   itemIndicator?: ReactNode
   /**
    * How options show that they are selected: the trailing `itemIndicator` (default), or a leading
@@ -91,8 +92,8 @@ export const Select = Object.assign(function Select({
   items,
   placeholder = 'Select an option',
   icon,
-  indicator = '▾',
-  itemIndicator = '✓',
+  indicator = <IconChevronDown />,
+  itemIndicator = <IconCheck />,
   itemControl = 'indicator',
   parts = {},
 }: SelectProps) {

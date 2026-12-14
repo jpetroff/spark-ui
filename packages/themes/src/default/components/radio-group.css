@@ -17,6 +17,12 @@
     gap: var(--space-stack-gap);
   }
 
+  /* Same weight as Field.Label, so stacked form labels match. */
+  :where([data-scope='radio-group'][data-part='label']) {
+    font-weight: var(--font-weight-label);
+    color: var(--color-text-primary);
+  }
+
   :where([data-scope='radio-group'][data-part='item']) {
     display: inline-flex;
     align-items: center;
@@ -65,9 +71,13 @@
   :where([data-scope='radio-group'][data-part='item-control']):where(
       [data-state='checked']
     )::after {
+    /* The dot is inset from the border by a whole number of pixels on every side, so it sits
+       exactly in the middle at every density. Half the indicator (9px in a 16px inner box)
+       would leave a half-pixel gap and render one pixel off center. */
+    --_radio-dot-inset: round(calc(var(--size-indicator) / 5), 1px);
     content: '';
-    inline-size: calc(var(--size-indicator) / 2);
-    block-size: calc(var(--size-indicator) / 2);
+    inline-size: calc(var(--size-indicator) - 2 * (var(--size-border) + var(--_radio-dot-inset)));
+    block-size: calc(var(--size-indicator) - 2 * (var(--size-border) + var(--_radio-dot-inset)));
     border-radius: 50%;
     background-color: currentColor;
   }

@@ -11,9 +11,9 @@ export interface PasswordInputProps {
   label: Snippet
   /** Accessible name of the visibility button. */
   showLabel?: string
-  /** Icon while the password is visible. Defaults to a text glyph. */
+  /** Icon while the password is visible. Defaults to the Tabler `eye` icon. */
   icon?: Snippet
-  /** Icon while the password is hidden. Defaults to a text glyph. */
+  /** Icon while the password is hidden. Defaults to the Tabler `eye-off` icon. */
   hiddenIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

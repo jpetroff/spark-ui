@@ -33,10 +33,30 @@
     background-color: var(--color-background-neutral-pressed);
   }
 
-  :where([data-scope='select'][data-part='indicator']) > :where(svg) {
+  /*
+   * The caret and the selected mark are icon boxes, not text: the icon fills --size-icon and
+   * the box centers in the row, so an SVG never sits on a line box's baseline.
+   */
+  :where(
+    [data-scope='select'][data-part='indicator'],
+    [data-scope='select'][data-part='item-indicator']
+  ) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
     inline-size: var(--size-icon);
     block-size: var(--size-icon);
-    flex: none;
+    color: var(--color-icon-default);
+  }
+
+  :where(
+      [data-scope='select'][data-part='indicator'],
+      [data-scope='select'][data-part='item-indicator']
+    )
+    > :where(svg) {
+    inline-size: 100%;
+    block-size: 100%;
   }
 
   :where([data-scope='select'][data-part='content']):not(:where([data-spark-layer])) {
@@ -57,12 +77,21 @@
   :where([data-scope='select'][data-part='root']) {
     display: grid;
     gap: var(--space-field-gap);
+    /* Rows keep their height when a parent stretches the root, such as a form grid
+       row beside a taller field; the label stays next to its control. */
+    align-content: start;
     min-inline-size: 0;
   }
 
   :where([data-scope='select'][data-part='trigger']) {
     justify-content: space-between;
     inline-size: 100%;
+  }
+
+  /* Same weight as Field.Label, so stacked form labels match. */
+  :where([data-scope='select'][data-part='label']) {
+    font-weight: var(--font-weight-label);
+    color: var(--color-text-primary);
   }
 
   :where([data-scope='select'][data-part='trigger']):where([data-invalid]) {
@@ -125,12 +154,6 @@
     background-color: var(--color-background-selected-pressed);
   }
 
-  :where([data-scope='select'][data-part='item-indicator']) {
-    min-inline-size: var(--size-icon);
-    text-align: center;
-    color: var(--color-icon-default);
-  }
-
   :where([data-scope='select'][data-part='content']):focus-visible
     :where([data-scope='select'][data-part='item']):where([data-highlighted]) {
     outline: var(--size-focus-ring) solid var(--color-outline-focus);
@@ -145,6 +168,14 @@
   :where([data-scope='select'][data-part='content']):is(:focus-visible, [data-focus-visible]) {
     outline: var(--size-focus-ring) solid var(--color-outline-focus);
     outline-offset: var(--_focus-offset, var(--space-focus-offset));
+  }
+
+  /* While a row is highlighted it carries the ring; a second one around the whole popup
+     (ours or the browser's) would double it. */
+  :where([data-scope='select'][data-part='content']):is(:focus-visible, [data-focus-visible]):has(
+      [data-highlighted]
+    ) {
+    outline: none;
   }
 
   :where([data-scope='select'][data-part='item']):is(:focus-visible, [data-focus-visible]) {

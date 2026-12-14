@@ -9,7 +9,7 @@ export * from './svelte/ark/index.ts'
 export interface AccordionProps {
   /** Unique values, trigger labels and panel content. `icon` renders in the shared icon slot. */
   items: { value: string; label: string; content: Snippet; disabled?: boolean; icon?: Snippet }[]
-  /** Open/closed marker beside each trigger label. Defaults to a text caret. */
+  /** Open/closed marker beside each trigger label. Defaults to the Tabler `chevron-down` icon. */
   indicator?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

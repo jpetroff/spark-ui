@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { Checkbox as CheckboxParts } from './react/ark/index.ts'
+import { IconCheck, IconMinus } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /**
@@ -17,9 +18,9 @@ export * from './react/ark/index.ts'
 export interface CheckboxProps {
   /** Accessible label shown next to the control. */
   label: ReactNode
-  /** Checked mark content. Defaults to a text check mark; pass an icon element to replace it. */
+  /** Checked mark content. Defaults to the Tabler `check` icon; pass an icon element to replace it. */
   indicator?: ReactNode
-  /** Mixed-state mark content. Defaults to a text minus sign. */
+  /** Mixed-state mark content. Defaults to the Tabler `minus` icon. */
   indeterminateIndicator?: ReactNode
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
@@ -49,8 +50,8 @@ export interface CheckboxProps {
  */
 export const Checkbox = Object.assign(function Checkbox({
   label,
-  indicator = '✓',
-  indeterminateIndicator = '−',
+  indicator = <IconCheck />,
+  indeterminateIndicator = <IconMinus />,
   parts = {},
 }: CheckboxProps) {
   return (

@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { RatingGroup } from './react.tsx'
-import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
@@ -9,7 +8,6 @@ const meta = {
   component: RatingGroup,
   args: {
     label: 'Rate this recipe',
-    icon: icons.star,
     parts: { root: { count: 5, defaultValue: 3 } },
   },
 } satisfies Meta<typeof RatingGroup>

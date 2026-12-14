@@ -97,8 +97,20 @@
 
   :where([data-scope='navigation-menu'][data-part='trigger']) > :where([data-slot='indicator']) {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
     color: var(--color-icon-default);
     transition: transform var(--duration-interaction) var(--ease-interaction);
+  }
+
+  /* The icon fills the box, so it centers in the row instead of keeping its own 24px size. */
+  :where([data-scope='navigation-menu'][data-part='trigger'] > [data-slot='indicator'])
+    > :where(svg) {
+    inline-size: 100%;
+    block-size: 100%;
   }
 
   :where([data-scope='navigation-menu'][data-part='trigger']):where([data-state='open'])

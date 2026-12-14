@@ -131,12 +131,12 @@ export const Disabled: Story = {
   },
 }
 
-/** sm, md (default) and lg profiles from data-spark-density, with one and two lines. */
+/** sm, default and lg profiles from data-density, with one and two lines. */
 export const Densities: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: '1rem' }}>
-      {(['sm', 'md', 'lg'] as const).map((density) => (
-        <div key={density} data-spark-density={density} data-testid={density}>
+      {(['sm', 'default', 'lg'] as const).map((density) => (
+        <div key={density} data-density={density} data-testid={density}>
           <ListItem icon={icons.cog} label={`Settings (${density})`} shortcut="⌘," />
           <ListItem
             checkbox
@@ -150,7 +150,7 @@ export const Densities: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    for (const density of ['sm', 'md', 'lg']) {
+    for (const density of ['sm', 'default', 'lg']) {
       const row = canvas.getByTestId(density).querySelector('.spark-list-item')!
       await expect(row.getBoundingClientRect().height).toBeCloseTo(token(row, '--size-row-min'), 0)
     }

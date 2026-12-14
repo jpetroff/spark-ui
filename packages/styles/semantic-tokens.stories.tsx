@@ -5,7 +5,7 @@ import { Checkbox } from '@spark/checkbox/react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import './semantic-tokens.css'
 
-const densities = ['sm', 'md', 'lg'] as const
+const densities = ['sm', 'default', 'lg'] as const
 type Density = (typeof densities)[number]
 type Token = readonly [name: string, description: string]
 type TokenTable = { title?: string; tokens: Token[] }
@@ -50,9 +50,7 @@ function readTheme(theme: string): ThemeValues {
   }
   const profiles = Object.fromEntries(
     densities.map((density) => {
-      const rule = rules.find(({ selector }) =>
-        selector.includes(`[data-spark-density='${density}']`),
-      )
+      const rule = rules.find(({ selector }) => selector.includes(`[data-density='${density}']`))
       if (!rule) throw new Error(`Semantic tokens (${theme}): missing density ${density}`)
       return [density, declarations(rule.selector)]
     }),
@@ -100,6 +98,14 @@ const spacing: TokenTable[] = [
       ['--space-field-gap', 'Gap between a field label, control, and supporting text.'],
       ['--space-list-inset', 'Inset around items inside a list.'],
       ['--space-tree-indent', 'Indentation for each nested tree level.'],
+      [
+        '--space-layout-major',
+        'Long padding step of a data-layout box, about half the row height.',
+      ],
+      [
+        '--space-layout-minor',
+        'Short padding step of a data-layout box, about a quarter of the row height.',
+      ],
       ['--space-focus-offset', 'Distance between a control and its focus outline.'],
     ],
   },
@@ -188,6 +194,16 @@ const typography: TokenTable[] = [
       ['--font-family-ui', 'Font stack for interface text.'],
       ['--font-family-mono', 'Font stack for code and JSON.'],
       ['--font-size-caption', 'Small supporting text and captions.'],
+      ['--line-height-caption', 'Line height paired with the caption size.'],
+      ['--font-size-body', 'Running text; every density scope starts at this size.'],
+      ['--line-height-body', 'Line height paired with the body size.'],
+      ...([1, 2, 3, 4, 5, 6] as const).flatMap(
+        (level) =>
+          [
+            [`--font-size-heading-${level}`, `Size of h${level} and .spark-text-h${level}.`],
+            [`--line-height-heading-${level}`, `Line height paired with the h${level} size.`],
+          ] as Token[],
+      ),
       ['--font-size-control', 'Text size inside controls.'],
       ['--line-height-control', 'Line height inside controls.'],
       ['--font-size-description', 'Second line of a list row and its shortcut chip.'],
@@ -195,6 +211,10 @@ const typography: TokenTable[] = [
       ['--font-size-title', 'Section and panel title size.'],
       ['--font-weight-label', 'Emphasis for labels and button text.'],
       ['--font-weight-title', 'Emphasis for titles and headings.'],
+      ['--font-weight-body', 'Weight of running text.'],
+      ['--font-weight-strong', 'Weight of strong, b and dt in running text.'],
+      ['--letter-spacing-heading', 'Tracking of the two largest heading steps.'],
+      ['--letter-spacing-caps', 'Tracking of short uppercase labels.'],
     ],
   },
 ]
@@ -208,7 +228,12 @@ const radii: TokenTable[] = [
   },
 ]
 const elevation: TokenTable[] = [
-  { tokens: [['--shadow-overlay', 'Shadow separating an overlay panel from its backdrop.']] },
+  {
+    tokens: [
+      ['--shadow-overlay', 'Shadow separating an overlay panel from its backdrop.'],
+      ['--blur-surface', 'Backdrop blur of a translucent surface, such as a sticky header.'],
+    ],
+  },
 ]
 const motion: TokenTable[] = [
   {
@@ -241,7 +266,7 @@ const invalid = documented.filter(
     !sourceNames.has(name) ||
     !description.trim() ||
     catalogNames.indexOf(name) !== index ||
-    (profiles.md.has(name)
+    (profiles.default.has(name)
       ? densities.some((density) => !profiles[density].has(name))
       : !base.has(name)),
 )
@@ -263,11 +288,8 @@ function DensityExamples({ children }: { children: (density: Density) => ReactNo
   return (
     <div className="semantic-tokens-densities">
       {densities.map((density) => (
-        <div key={density} data-spark-density={density}>
-          <p className="semantic-tokens-caption">
-            {density}
-            {density === 'md' ? ' (default)' : ''}
-          </p>
+        <div key={density} data-density={density}>
+          <p className="semantic-tokens-caption">{density}</p>
           {children(density)}
         </div>
       ))}
@@ -434,14 +456,14 @@ function NotSet() {
 
 function TokenRows({ tokens, values }: { tokens: Token[]; values: ThemeValues }) {
   const { base, profiles } = values
-  const invariant = tokens.filter(([name]) => !profiles.md.has(name))
-  const varying = tokens.filter(([name]) => profiles.md.has(name))
+  const invariant = tokens.filter(([name]) => !profiles.default.has(name))
+  const varying = tokens.filter(([name]) => profiles.default.has(name))
   return (
     <>
       {[invariant, varying]
         .filter((rows) => rows.length > 0)
         .map((rows) => {
-          const densityDependent = profiles.md.has(rows[0][0])
+          const densityDependent = profiles.default.has(rows[0][0])
           return (
             <div
               className="semantic-tokens-table-scroll"
@@ -558,7 +580,7 @@ function SemanticTokensPage({ theme }: { theme: string }) {
   const unset = catalogNames.filter((name) => !values.names.has(name))
   const extra = [...values.names].filter((name) => !catalogNames.includes(name))
   return (
-    <main className="semantic-tokens" data-spark-layer="0" data-spark-density="md">
+    <main className="semantic-tokens" data-spark-layer="0" data-density="default">
       <header>
         <h1>Semantic tokens</h1>
         <p>
@@ -590,8 +612,8 @@ function SemanticTokensPage({ theme }: { theme: string }) {
           </p>
         )}
         <p>
-          Density-dependent examples and values show sm, md (default), and lg. Show structure
-          outlines all rendered elements and nested component parts in each demo.
+          Density-dependent examples and values show sm, default and lg. Show structure outlines all
+          rendered elements and nested component parts in each demo.
         </p>
       </header>
       <TokenGroup title="Sizing" tables={sizing} values={values}>

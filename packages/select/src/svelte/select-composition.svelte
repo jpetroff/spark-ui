@@ -1,5 +1,7 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import IconCheck from '@tabler/icons-svelte-runes/icons/check'
+  import IconChevronDown from '@tabler/icons-svelte-runes/icons/chevron-down'
   import type { SelectProps } from '../svelte.ts'
   import { Select as ComponentParts } from './ark/index.ts'
   import { createListCollection } from './ark/index.ts'
@@ -24,7 +26,7 @@
     <ComponentParts.Trigger {...parts.trigger}>
       <ListItem {icon}>
         {#snippet label()}<ComponentParts.ValueText {...parts.valueText} {placeholder} />{/snippet}
-        {#snippet indicator()}<ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>{#if triggerIndicator}{@render triggerIndicator()}{:else}▾{/if}</ComponentParts.Indicator>{/snippet}
+        {#snippet indicator()}<ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>{#if triggerIndicator}{@render triggerIndicator()}{:else}<IconChevronDown />{/if}</ComponentParts.Indicator>{/snippet}
       </ListItem>
     </ComponentParts.Trigger>
   </ComponentParts.Control>
@@ -57,5 +59,5 @@
 </ComponentParts.Root>
 
 {#snippet optionIndicator()}
-  <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}✓{/if}</ComponentParts.ItemIndicator>
+  <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}<IconCheck />{/if}</ComponentParts.ItemIndicator>
 {/snippet}

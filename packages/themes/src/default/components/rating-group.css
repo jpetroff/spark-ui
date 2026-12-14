@@ -13,6 +13,9 @@
   :where([data-scope='rating-group'][data-part='root']) {
     display: grid;
     gap: var(--space-field-gap);
+    /* Rows keep their height when a parent stretches the root, such as a form grid
+       row beside a taller field; the label stays next to its control. */
+    align-content: start;
     min-inline-size: 0;
     color: var(--color-text-primary);
   }

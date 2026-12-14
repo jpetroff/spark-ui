@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { Tour as ComponentParts } from './react/ark/index.ts'
+import { IconX } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Tour. Subcomponents remain available as Tour.Root, etc. */
@@ -15,7 +16,7 @@ export interface TourProps {
   tour: ComponentProps<typeof ComponentParts.Root>['tour']
   /** Accessible name of the close button. */
   closeLabel?: string
-  /** Close button icon. Defaults to a text glyph. */
+  /** Close button icon. Defaults to the Tabler `x` icon. */
   closeIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -55,7 +56,7 @@ export interface TourProps {
 export const Tour = Object.assign(function Tour({
   tour,
   closeLabel = 'Close tour',
-  closeIcon = '×',
+  closeIcon = <IconX />,
   parts = {},
 }: TourProps) {
   return (

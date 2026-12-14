@@ -8,6 +8,7 @@ import { createListCollection } from './react/ark/index.ts'
 import { Combobox as ComponentParts } from './react/ark/index.ts'
 import { ListItem, type ListItemData, type ListItemProps } from '@spark/list-item/react.tsx'
 import { Button } from '@spark/button/react.tsx'
+import { IconCheck, IconChevronDown, IconX } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Combobox. Subcomponents remain available as Combobox.Root, etc. */
@@ -26,13 +27,13 @@ export interface ComboboxProps {
   emptyText?: ReactNode
   /** Accessible name of the clear button. */
   clearLabel?: string
-  /** Clear button icon. Defaults to a text cross. */
+  /** Clear button icon. Defaults to the Tabler `x` icon. */
   clearIcon?: ReactNode
   /** Accessible name of the open button. */
   triggerLabel?: string
-  /** Open button content. Defaults to a text caret. */
+  /** Open button content. Defaults to the Tabler `chevron-down` icon. */
   indicator?: ReactNode
-  /** Selected option marker. Defaults to a text check mark. */
+  /** Selected option marker. Defaults to the Tabler `check` icon. */
   itemIndicator?: ReactNode
   /**
    * How options show that they are selected: the trailing `itemIndicator` (default), or a leading
@@ -96,10 +97,10 @@ export const Combobox = Object.assign(function Combobox({
   placeholder = 'Search',
   emptyText = 'No results',
   clearLabel = 'Clear value',
-  clearIcon = '×',
+  clearIcon = <IconX />,
   triggerLabel = 'Show options',
-  indicator = '▾',
-  itemIndicator = '✓',
+  indicator = <IconChevronDown />,
+  itemIndicator = <IconCheck />,
   itemControl = 'indicator',
   parts = {},
 }: ComboboxProps) {

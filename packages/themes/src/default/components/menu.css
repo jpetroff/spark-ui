@@ -33,10 +33,20 @@
     background-color: var(--color-background-neutral-pressed);
   }
 
-  :where([data-scope='menu'][data-part='indicator']) > :where(svg) {
+  /* An icon box, not text: the icon fills --size-icon and the box centers in the row. */
+  :where([data-scope='menu'][data-part='indicator']) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
     inline-size: var(--size-icon);
     block-size: var(--size-icon);
-    flex: none;
+    color: var(--color-icon-default);
+  }
+
+  :where([data-scope='menu'][data-part='indicator']) > :where(svg) {
+    inline-size: 100%;
+    block-size: 100%;
   }
 
   :where([data-scope='menu'][data-part='content']):not(:where([data-spark-layer])) {
@@ -158,10 +168,20 @@
     background-color: var(--color-background-selected-pressed);
   }
 
+  /* An icon box, not text: the icon fills --size-icon and the box centers in the row. */
   :where([data-scope='menu'][data-part='item-indicator']) {
-    min-inline-size: var(--size-icon);
-    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
     color: var(--color-icon-default);
+  }
+
+  :where([data-scope='menu'][data-part='item-indicator']) > :where(svg) {
+    inline-size: 100%;
+    block-size: 100%;
   }
 
   :where([data-scope='menu'][data-part='content']):focus-visible
@@ -183,6 +203,14 @@
   :where([data-scope='menu'][data-part='content']):is(:focus-visible, [data-focus-visible]) {
     outline: var(--size-focus-ring) solid var(--color-outline-focus);
     outline-offset: var(--_focus-offset, var(--space-focus-offset));
+  }
+
+  /* While a row is highlighted it carries the ring; a second one around the whole popup
+     (ours or the browser's) would double it. */
+  :where([data-scope='menu'][data-part='content']):is(:focus-visible, [data-focus-visible]):has(
+      [data-highlighted]
+    ) {
+    outline: none;
   }
 
   :where(

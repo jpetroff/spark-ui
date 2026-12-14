@@ -67,7 +67,7 @@
   /* Shape (section 11). rounded-spark-control matches Button and Field corners. */
   --radius-spark-control: var(--radius-control);
 
-  /* Density (section 15). These follow data-spark-density: h-spark-control matches the
+  /* Density (section 15). These follow data-density: h-spark-control matches the
      height of a Button or Select.Trigger, and gap-spark-gap matches the icon-to-label gap. */
   --spacing-spark-control: var(--size-row-min);
   --spacing-spark-gap: var(--space-content-gap);

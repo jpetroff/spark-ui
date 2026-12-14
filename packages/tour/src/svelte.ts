@@ -14,7 +14,7 @@ export interface TourProps {
   tour: ComponentProps<typeof ComponentParts.Root>['tour']
   /** Accessible name of the close button. */
   closeLabel?: string
-  /** Close button icon. Defaults to a text glyph. */
+  /** Close button icon. Defaults to the Tabler `x` icon. */
   closeIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

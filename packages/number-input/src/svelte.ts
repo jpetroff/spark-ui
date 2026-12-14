@@ -9,9 +9,9 @@ export * from './svelte/ark/index.ts'
 export interface NumberInputProps {
   /** Associated input label. */
   label: Snippet
-  /** Decrease button icon. Defaults to a text minus sign. */
+  /** Decrease button icon. Defaults to the Tabler `minus` icon. */
   decrementIcon?: Snippet
-  /** Increase button icon. Defaults to a text plus sign. */
+  /** Increase button icon. Defaults to the Tabler `plus` icon. */
   incrementIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

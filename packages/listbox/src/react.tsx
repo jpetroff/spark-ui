@@ -7,6 +7,7 @@ import { useMemo } from 'react'
 import { createListCollection } from './react/ark/index.ts'
 import { Listbox as ComponentParts } from './react/ark/index.ts'
 import { ListItem, type ListItemData, type ListItemProps } from '@spark/list-item/react.tsx'
+import { IconCheck } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Listbox. Subcomponents remain available as Listbox.Root, etc. */
@@ -18,7 +19,7 @@ export interface ListboxProps {
    * optional `icon`, `description`, `endIcon` and `shortcut`.
    */
   items: ({ value: string; label: string; disabled?: boolean } & ListItemData)[]
-  /** Selected option marker. Defaults to a text check mark. */
+  /** Selected option marker. Defaults to the Tabler `check` icon. */
   itemIndicator?: ReactNode
   /**
    * How options show that they are selected: the trailing `itemIndicator` (default), or a leading
@@ -56,7 +57,7 @@ export interface ListboxProps {
 export const Listbox = Object.assign(function Listbox({
   label,
   items,
-  itemIndicator = '✓',
+  itemIndicator = <IconCheck />,
   itemControl = 'indicator',
   parts = {},
 }: ListboxProps) {

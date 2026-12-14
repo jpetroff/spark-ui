@@ -1,16 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Pagination } from './react.tsx'
-import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
   title: 'Components/Pagination',
   component: Pagination,
   args: {
-    prevIcon: icons.prev,
-    nextIcon: icons.branch,
-    ellipsisIcon: icons.more,
     parts: { root: { count: 120, pageSize: 10 } },
   },
 } satisfies Meta<typeof Pagination>

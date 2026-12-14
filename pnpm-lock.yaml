@@ -169,6 +169,9 @@ importers:
       '@tabler/icons-react':
         specifier: ^3.55.0
         version: 3.55.0(react@19.3.1)
+      '@tabler/icons-svelte-runes':
+        specifier: ^3.58.0
+        version: 3.58.0(svelte@5.57.2)
       line-awesome:
         specifier: ^2.1.0
         version: 2.1.0(react@19.3.1)
@@ -1096,8 +1099,16 @@ packages:
     peerDependencies:
       react: '>= 16'
 
+  '@tabler/icons-svelte-runes@3.58.0':
+    resolution: {integrity: sha512-5A4WfDjF0+495niv6HPf6OcRtCw9N6zpv/P6AMtcQcUw/Kdf47RbtWIQGfN679MfQEXJjF/E5CYHwwygYl3C/A==}
+    peerDependencies:
+      svelte: ^5.0.0
+
   '@tabler/icons@3.55.0':
     resolution: {integrity: sha512-ngGMQcduaI9os/6YY7tcWaJamGBNSwZXdpPtfuqw+zV42//tb1JFMZNqJoFeXnLQU9EwHqX9UfR9vxUodNKZkg==}
+
+  '@tabler/icons@3.58.0':
+    resolution: {integrity: sha512-EWiT6i4Z5sowYbH843Utt7y3iu0MAwS/KCc0oD5GDh9febJ70BEIEd6SmVrW0GivTT/Zqwa7W2feXy9JDM5FLQ==}
 
   '@tailwindcss/node@4.3.3':
     resolution: {integrity: sha512-/T8IKEsf9VTU6tLjgC7+sv2mOPtQxzE2jMw7u4Tt40Tx+QSZxpzh95/H6cMKoja9XuW7iMdLJYBB0o9G1CaAgg==}
@@ -3247,7 +3258,14 @@ snapshots:
       '@tabler/icons': 3.55.0
       react: 19.3.1
 
+  '@tabler/icons-svelte-runes@3.58.0(svelte@5.57.2)':
+    dependencies:
+      '@tabler/icons': 3.58.0
+      svelte: 5.57.2
+
   '@tabler/icons@3.55.0': {}
+
+  '@tabler/icons@3.58.0': {}
 
   '@tailwindcss/node@4.3.3':
     dependencies:

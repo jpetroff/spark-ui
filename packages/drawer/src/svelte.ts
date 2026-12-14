@@ -17,7 +17,7 @@ export interface DrawerProps {
   children?: Snippet
   /** Accessible name of the close button. */
   closeLabel?: string
-  /** Close button icon. Defaults to a text glyph. */
+  /** Close button icon. Defaults to the Tabler `x` icon. */
   closeIcon?: Snippet
   /** Renders the drag handle at the leading edge. */
   showGrabber?: boolean

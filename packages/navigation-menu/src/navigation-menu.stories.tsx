@@ -43,7 +43,7 @@ const items = [
 const meta = {
   title: 'Components/NavigationMenu',
   component: NavigationMenu,
-  args: { label: 'Main', items, indicator: icons.caret },
+  args: { label: 'Main', items },
   parameters: { layout: 'padded' },
   decorators: [(Story) => <div style={{ minBlockSize: '18rem' }}>{Story()}</div>],
 } satisfies Meta<typeof NavigationMenu>

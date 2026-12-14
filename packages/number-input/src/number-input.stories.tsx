@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { NumberInput } from './react.tsx'
 import { useState } from 'react'
-import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
@@ -9,8 +8,6 @@ const meta = {
   component: NumberInput,
   args: {
     label: 'Quantity',
-    decrementIcon: icons.minus,
-    incrementIcon: icons.plus,
     parts: { root: { defaultValue: '3', min: 0, max: 10 } },
   },
 } satisfies Meta<typeof NumberInput>

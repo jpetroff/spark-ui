@@ -6,6 +6,7 @@ import type { ComponentProps, InputEvent, MouseEvent, ReactNode, Ref } from 'rea
 import { useRef, useState } from 'react'
 import { Field as FieldParts } from './react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
+import { IconX } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /**
@@ -70,7 +71,7 @@ export interface FieldProps {
   clearable?: boolean
   /** Accessible name and tooltip of the clear button. */
   clearLabel?: string
-  /** Clear button icon. Defaults to a text glyph. */
+  /** Clear button icon. Defaults to the Tabler `x` icon. */
   clearIcon?: ReactNode
   /** Extra items after the input inside the control box, such as an action button. */
   endSlot?: ReactNode
@@ -110,7 +111,7 @@ export const Field = Object.assign(
     endIcon,
     clearable = false,
     clearLabel = 'Clear',
-    clearIcon = '×',
+    clearIcon = <IconX />,
     endSlot,
     parts = {},
   }: FieldProps) {

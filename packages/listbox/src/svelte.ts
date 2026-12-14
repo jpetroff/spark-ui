@@ -15,7 +15,7 @@ export interface ListboxProps {
    * optional `icon`, `description`, `endIcon` and `shortcut`.
    */
   items: ({ value: string; label: string; disabled?: boolean } & ListItemData)[]
-  /** Selected option marker. Defaults to a text check mark. */
+  /** Selected option marker. Defaults to the Tabler `check` icon. */
   itemIndicator?: Snippet
   /**
    * How options show that they are selected: the trailing `itemIndicator` (default), or a leading

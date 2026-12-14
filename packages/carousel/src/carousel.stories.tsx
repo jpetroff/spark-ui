@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Carousel } from './react.tsx'
-import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
 const colors = ['#5b6ee1', '#e15b8a', '#3aa881', '#d8a03a', '#8a5be1']
@@ -23,7 +22,7 @@ const slides = colors.map((color, index) => (
 const meta = {
   title: 'Components/Carousel',
   component: Carousel,
-  args: { slides, prevIcon: icons.prev, nextIcon: icons.branch },
+  args: { slides },
   decorators: [(Story) => <div style={{ inlineSize: '36rem' }}>{Story()}</div>],
 } satisfies Meta<typeof Carousel>
 

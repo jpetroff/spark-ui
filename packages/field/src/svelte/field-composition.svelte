@@ -1,5 +1,6 @@
 <!-- Editable composition. See the public component index for its documented prop API and usage. -->
 <script lang="ts">
+  import IconX from '@tabler/icons-svelte-runes/icons/x'
   import type { FieldProps } from '../svelte.ts'
   import { Field } from './ark/index.ts'
   import { Button } from '@spark/button/svelte.ts'
@@ -69,7 +70,7 @@
     {#if endIcon}<span data-slot="icon" aria-hidden="true">{@render endIcon()}</span>{/if}
     {#if clearable && filled && !blocked}
       <Button.Root variant="inline" backdrop data-icon-only="" aria-label={clearLabel} title={clearLabel} onclick={clear}>
-        <span data-slot="icon" aria-hidden="true">{#if clearIcon}{@render clearIcon()}{:else}×{/if}</span>
+        <span data-slot="icon" aria-hidden="true">{#if clearIcon}{@render clearIcon()}{:else}<IconX />{/if}</span>
       </Button.Root>
     {/if}
     {@render endSlot?.()}

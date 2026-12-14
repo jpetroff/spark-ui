@@ -1,5 +1,6 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import IconCheck from '@tabler/icons-svelte-runes/icons/check'
   import type { ListboxProps } from '../svelte.ts'
   import { Listbox as ComponentParts } from './ark/index.ts'
   import { createListCollection } from './ark/index.ts'
@@ -34,5 +35,5 @@
 </ComponentParts.Root>
 
 {#snippet optionIndicator()}
-  <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}✓{/if}</ComponentParts.ItemIndicator>
+  <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}<IconCheck />{/if}</ComponentParts.ItemIndicator>
 {/snippet}

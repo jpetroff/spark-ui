@@ -20,9 +20,9 @@ export interface SelectProps {
   placeholder?: string
   /** Leading trigger icon, rendered in the shared icon slot. */
   icon?: Snippet
-  /** Dropdown caret content. Defaults to a text glyph; pass an icon snippet to replace it. */
+  /** Dropdown caret content. Defaults to the Tabler `chevron-down` icon; pass an icon snippet to replace it. */
   indicator?: Snippet
-  /** Selected option marker content. Defaults to a text check mark. */
+  /** Selected option marker content. Defaults to the Tabler `check` icon. */
   itemIndicator?: Snippet
   /**
    * How options show that they are selected: the trailing `itemIndicator` (default), or a leading

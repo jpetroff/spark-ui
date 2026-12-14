@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { PasswordInput } from './react.tsx'
-import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
@@ -9,8 +8,6 @@ const meta = {
   component: PasswordInput,
   args: {
     label: 'Password',
-    icon: icons.eye,
-    hiddenIcon: icons.eyeOff,
     parts: {
       input: { name: 'password', autoComplete: 'current-password', placeholder: 'Enter password' },
     },
@@ -43,8 +40,8 @@ export const Disabled: Story = { args: { parts: { root: { disabled: true } } } }
 export const InlineButtonDensities: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 16 }}>
-      {(['sm', 'md', 'lg'] as const).map((density) => (
-        <div key={density} data-spark-density={density}>
+      {(['sm', 'default', 'lg'] as const).map((density) => (
+        <div key={density} data-density={density}>
           <PasswordInput {...args} />
         </div>
       ))}

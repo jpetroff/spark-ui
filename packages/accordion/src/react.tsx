@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { Accordion as ComponentParts } from './react/ark/index.ts'
+import { IconChevronDown } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Accordion. Subcomponents remain available as Accordion.Root, etc. */
@@ -16,7 +17,7 @@ export interface AccordionProps {
     disabled?: boolean
     icon?: ReactNode
   }[]
-  /** Open/closed marker beside each trigger label. Defaults to a text caret. */
+  /** Open/closed marker beside each trigger label. Defaults to the Tabler `chevron-down` icon. */
   indicator?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -41,7 +42,7 @@ export interface AccordionProps {
  */
 export const Accordion = Object.assign(function Accordion({
   items,
-  indicator = '▾',
+  indicator = <IconChevronDown />,
   parts = {},
 }: AccordionProps) {
   return (

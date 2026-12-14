@@ -8,10 +8,10 @@ export function HomePage() {
         <div
           key={sample.id}
           className={sampleClassName(sample)}
-          data-spark-density={sample.density}
+          data-density={sample.density}
           {...sample.attributes}
         >
-          {sample.render(sample.density ?? 'md')}
+          {sample.render(sample.density ?? 'default')}
         </div>
       ))}
     </main>

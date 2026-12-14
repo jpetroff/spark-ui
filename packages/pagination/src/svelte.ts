@@ -13,11 +13,11 @@ export interface PaginationProps {
   prevLabel?: string
   /** Accessible name of the next-page button. */
   nextLabel?: string
-  /** Previous-page icon. Defaults to a text glyph. */
+  /** Previous-page icon. Defaults to the Tabler `chevron-left` icon. */
   prevIcon?: Snippet
-  /** Next-page icon. Defaults to a text glyph. */
+  /** Next-page icon. Defaults to the Tabler `chevron-right` icon. */
   nextIcon?: Snippet
-  /** Gap marker between page ranges. Defaults to a text ellipsis. */
+  /** Gap marker between page ranges. Defaults to the Tabler `dots` icon. */
   ellipsisIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

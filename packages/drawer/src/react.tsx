@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { Drawer as ComponentParts } from './react/ark/index.ts'
+import { IconX } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Drawer. Subcomponents remain available as Drawer.Root, etc. */
@@ -18,7 +19,7 @@ export interface DrawerProps {
   children?: ReactNode
   /** Accessible name of the close button. */
   closeLabel?: string
-  /** Close button icon. Defaults to a text glyph. */
+  /** Close button icon. Defaults to the Tabler `x` icon. */
   closeIcon?: ReactNode
   /** Renders the drag handle at the leading edge. */
   showGrabber?: boolean
@@ -57,7 +58,7 @@ export const Drawer = Object.assign(function Drawer({
   trigger = 'Open drawer',
   children,
   closeLabel = 'Close',
-  closeIcon = '×',
+  closeIcon = <IconX />,
   showGrabber = true,
   parts = {},
 }: DrawerProps) {

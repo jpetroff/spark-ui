@@ -26,7 +26,7 @@ export interface NavigationMenuProps {
       current?: boolean
     }[]
   }[]
-  /** Open/closed marker after each panel trigger. Defaults to a text caret. */
+  /** Open/closed marker after each panel trigger. Defaults to the Tabler `chevron-down` icon. */
   indicator?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

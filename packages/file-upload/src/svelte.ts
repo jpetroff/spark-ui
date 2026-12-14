@@ -15,7 +15,7 @@ export interface FileUploadProps {
   triggerLabel?: Snippet
   /** Accessible name of each remove button. */
   deleteLabel?: string
-  /** Remove button icon. Defaults to a text cross. */
+  /** Remove button icon. Defaults to the Tabler `x` icon. */
   deleteIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

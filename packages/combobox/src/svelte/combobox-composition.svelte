@@ -1,5 +1,8 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import IconCheck from '@tabler/icons-svelte-runes/icons/check'
+  import IconChevronDown from '@tabler/icons-svelte-runes/icons/chevron-down'
+  import IconX from '@tabler/icons-svelte-runes/icons/x'
   import type { ComboboxProps } from '../svelte.ts'
   import { Combobox as ComponentParts } from './ark/index.ts'
   import { createListCollection } from './ark/index.ts'
@@ -29,12 +32,12 @@
     <ComponentParts.Input {...parts.input} {placeholder} />
     <ComponentParts.ClearTrigger aria-label={clearLabel} title={clearLabel} {...parts.clearTrigger}>
       {#snippet asChild(props)}
-        <Button.Root variant="inline" backdrop data-icon-only="" {...props()}><span data-slot="icon" aria-hidden="true">{#if clearIcon}{@render clearIcon()}{:else}×{/if}</span></Button.Root>
+        <Button.Root variant="inline" backdrop data-icon-only="" {...props()}><span data-slot="icon" aria-hidden="true">{#if clearIcon}{@render clearIcon()}{:else}<IconX />{/if}</span></Button.Root>
       {/snippet}
     </ComponentParts.ClearTrigger>
     <ComponentParts.Trigger aria-label={triggerLabel} {...parts.trigger}>
       {#snippet asChild(props)}
-        <Button.Root variant="inline" backdrop data-icon-only="" {...props()}><span data-slot="icon" aria-hidden="true">{#if indicator}{@render indicator()}{:else}▾{/if}</span></Button.Root>
+        <Button.Root variant="inline" backdrop data-icon-only="" {...props()}><span data-slot="icon" aria-hidden="true">{#if indicator}{@render indicator()}{:else}<IconChevronDown />{/if}</span></Button.Root>
       {/snippet}
     </ComponentParts.Trigger>
   </ComponentParts.Control>
@@ -67,5 +70,5 @@
 </ComponentParts.Root>
 
 {#snippet optionIndicator()}
-  <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}✓{/if}</ComponentParts.ItemIndicator>
+  <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}<IconCheck />{/if}</ComponentParts.ItemIndicator>
 {/snippet}

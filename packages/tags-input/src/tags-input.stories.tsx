@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { TagsInput } from './react.tsx'
-import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
@@ -9,7 +8,6 @@ const meta = {
   component: TagsInput,
   args: {
     label: 'Topics',
-    deleteIcon: icons.close,
     parts: { root: { defaultValue: ['design', 'react'] } },
   },
   decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
@@ -42,8 +40,8 @@ export const Disabled: Story = {
 export const InlineButtonDensities: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 16 }}>
-      {(['sm', 'md', 'lg'] as const).map((density) => (
-        <div key={density} data-spark-density={density}>
+      {(['sm', 'default', 'lg'] as const).map((density) => (
+        <div key={density} data-density={density}>
           <TagsInput {...args} />
         </div>
       ))}

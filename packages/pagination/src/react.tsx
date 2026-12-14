@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { Pagination as ComponentParts } from './react/ark/index.ts'
+import { IconChevronLeft, IconChevronRight, IconDots } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Pagination. Subcomponents remain available as Pagination.Root, etc. */
@@ -14,11 +15,11 @@ export interface PaginationProps {
   prevLabel?: string
   /** Accessible name of the next-page button. */
   nextLabel?: string
-  /** Previous-page icon. Defaults to a text glyph. */
+  /** Previous-page icon. Defaults to the Tabler `chevron-left` icon. */
   prevIcon?: ReactNode
-  /** Next-page icon. Defaults to a text glyph. */
+  /** Next-page icon. Defaults to the Tabler `chevron-right` icon. */
   nextIcon?: ReactNode
-  /** Gap marker between page ranges. Defaults to a text ellipsis. */
+  /** Gap marker between page ranges. Defaults to the Tabler `dots` icon. */
   ellipsisIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -45,9 +46,9 @@ export const Pagination = Object.assign(function Pagination({
   label = 'Pagination',
   prevLabel = 'Previous page',
   nextLabel = 'Next page',
-  prevIcon = '‹',
-  nextIcon = '›',
-  ellipsisIcon = '…',
+  prevIcon = <IconChevronLeft />,
+  nextIcon = <IconChevronRight />,
+  ellipsisIcon = <IconDots />,
   parts = {},
 }: PaginationProps) {
   return (

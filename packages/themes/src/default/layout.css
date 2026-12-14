@@ -42,6 +42,9 @@
  *   sm           padding, follow this profile
  *   lg
  *
+ * Listbox content and items set a data-layout of their own ("list" or "grid", from Ark), so
+ * the keywords skip [data-scope='listbox']; other Ark parts take them like any element.
+ *
  * Use at most one padding keyword, one of row, column, frame or grid, one cross-axis
  * alignment and one density. Every value is a token, so a box follows the nearest density
  * scope. Rules use :where() in spark.base, so a utility such as gap-spark-list or pr-1.5
@@ -64,28 +67,28 @@
  *   Compact panel   a panel and its controls at sm         outer column sm
  */
 @layer spark.base {
-  :where([data-layout]) {
+  :where([data-layout]:not([data-scope='listbox'])) {
     padding: 0;
   }
 
   /* ─── Padding ──────────────────────────────────────────────────────────────────── */
 
-  :where([data-layout~='wide']) {
+  :where([data-layout~='wide']:not([data-scope='listbox'])) {
     padding-block: var(--space-layout-minor);
     padding-inline: var(--space-layout-major);
   }
 
-  :where([data-layout~='narrow']) {
+  :where([data-layout~='narrow']:not([data-scope='listbox'])) {
     padding-block: var(--space-layout-major);
     padding-inline: var(--space-layout-minor);
   }
 
-  :where([data-layout~='outer']) {
+  :where([data-layout~='outer']:not([data-scope='listbox'])) {
     padding: var(--space-layout-major);
   }
 
   /* After the padding keywords, so a one-line box takes its height from the row. */
-  :where([data-layout~='oneline']) {
+  :where([data-layout~='oneline']:not([data-scope='listbox'])) {
     min-block-size: var(--size-row-min);
     padding-block: 0;
     align-content: center;
@@ -93,27 +96,27 @@
 
   /* ─── Direction ────────────────────────────────────────────────────────────────── */
 
-  :where([data-layout~='row']) {
+  :where([data-layout~='row']:not([data-scope='listbox'])) {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: var(--space-content-gap);
   }
 
-  :where([data-layout~='column']) {
+  :where([data-layout~='column']:not([data-scope='listbox'])) {
     display: flex;
     flex-direction: column;
     gap: var(--space-stack-gap);
   }
 
-  :where([data-layout~='frame']) {
+  :where([data-layout~='frame']:not([data-scope='listbox'])) {
     display: flex;
     flex-direction: column;
     gap: 0;
     overflow: hidden;
   }
 
-  :where([data-layout~='grid']) {
+  :where([data-layout~='grid']:not([data-scope='listbox'])) {
     display: grid;
     grid-template-columns: repeat(
       auto-fit,
@@ -124,35 +127,35 @@
 
   /* ─── Arrangement ──────────────────────────────────────────────────────────────── */
 
-  :where([data-layout~='wrap']) {
+  :where([data-layout~='wrap']:not([data-scope='listbox'])) {
     flex-wrap: wrap;
   }
 
-  :where([data-layout~='start']) {
+  :where([data-layout~='start']:not([data-scope='listbox'])) {
     align-items: start;
   }
 
-  :where([data-layout~='end']) {
+  :where([data-layout~='end']:not([data-scope='listbox'])) {
     align-items: end;
   }
 
-  :where([data-layout~='baseline']) {
+  :where([data-layout~='baseline']:not([data-scope='listbox'])) {
     align-items: baseline;
   }
 
-  :where([data-layout~='between']) {
+  :where([data-layout~='between']:not([data-scope='listbox'])) {
     justify-content: space-between;
   }
 
   /* ─── Children ─────────────────────────────────────────────────────────────────── */
 
-  :where([data-layout~='grow']) {
+  :where([data-layout~='grow']:not([data-scope='listbox'])) {
     flex: 1 1 0%;
     min-inline-size: 0;
     min-block-size: 0;
   }
 
-  :where([data-layout~='push']) {
+  :where([data-layout~='push']:not([data-scope='listbox'])) {
     margin-inline-start: auto;
   }
 }

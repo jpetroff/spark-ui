@@ -11,6 +11,9 @@
   :where([data-scope='combobox'][data-part='root']) {
     display: grid;
     gap: var(--space-field-gap);
+    /* Rows keep their height when a parent stretches the root, such as a form grid
+       row beside a taller field; the label stays next to its control. */
+    align-content: start;
     min-inline-size: 0;
     color: var(--color-text-primary);
   }
@@ -183,9 +186,19 @@
     flex: 1;
   }
 
+  /* An icon box, not text: the icon fills --size-icon and the box centers in the row. */
   :where([data-scope='combobox'][data-part='item-indicator']) {
-    min-inline-size: var(--size-icon);
-    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
     color: var(--color-icon-default);
+  }
+
+  :where([data-scope='combobox'][data-part='item-indicator']) > :where(svg) {
+    inline-size: 100%;
+    block-size: 100%;
   }
 }

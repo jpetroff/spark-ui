@@ -5,6 +5,7 @@ import './styles.css'
 import type { ComponentProps, ReactNode } from 'react'
 import { Clipboard as ComponentParts } from './react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
+import { IconCheck, IconCopy } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Clipboard. Subcomponents remain available as Clipboard.Root, etc. */
@@ -15,9 +16,9 @@ export interface ClipboardProps {
   copyLabel?: string
   /** Text announced and shown after copying. */
   copiedLabel?: string
-  /** Copy button icon. Defaults to a text glyph. */
+  /** Copy button icon. Defaults to the Tabler `copy` icon. */
   icon?: ReactNode
-  /** Icon shown after copying. Defaults to a text check mark. */
+  /** Icon shown after copying. Defaults to the Tabler `check` icon. */
   copiedIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -46,8 +47,8 @@ export const Clipboard = Object.assign(function Clipboard({
   label,
   copyLabel = 'Copy',
   copiedLabel = 'Copied',
-  icon = '⧉',
-  copiedIcon = '✓',
+  icon = <IconCopy />,
+  copiedIcon = <IconCheck />,
   parts = {},
 }: ClipboardProps) {
   return (

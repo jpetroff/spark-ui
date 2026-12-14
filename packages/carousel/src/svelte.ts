@@ -13,9 +13,9 @@ export interface CarouselProps {
   prevLabel?: string
   /** Accessible name of the next button. */
   nextLabel?: string
-  /** Previous button icon. Defaults to a text glyph. */
+  /** Previous button icon. Defaults to the Tabler `chevron-left` icon. */
   prevIcon?: Snippet
-  /** Next button icon. Defaults to a text glyph. */
+  /** Next button icon. Defaults to the Tabler `chevron-right` icon. */
   nextIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

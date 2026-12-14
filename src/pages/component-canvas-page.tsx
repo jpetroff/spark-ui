@@ -2,11 +2,11 @@ import { useEffect } from 'react'
 import { componentEntries } from '../component-registry.tsx'
 import { DraggableCanvas } from '../draggable-canvas.tsx'
 
-export type Density = 'sm' | 'md' | 'lg'
+export type Density = 'sm' | 'default' | 'lg'
 
 const titles: Record<Density, string> = {
   sm: 'All components · small density',
-  md: 'All components · default density',
+  default: 'All components · default density',
   lg: 'All components · large density',
 }
 
@@ -17,10 +17,10 @@ const titles: Record<Density, string> = {
 function useRootDensity(density: Density) {
   useEffect(() => {
     const root = document.documentElement
-    if (density === 'md') return
-    root.dataset.sparkDensity = density
+    if (density === 'default') return
+    root.dataset.density = density
     return () => {
-      delete root.dataset.sparkDensity
+      delete root.dataset.density
     }
   }, [density])
 }
@@ -30,7 +30,8 @@ export function ComponentCanvasPage({ density }: { density: Density }) {
   return (
     <DraggableCanvas
       title={titles[density]}
-      storageKey={`components:${density}`}
+      // Keeps the key from before the md → default rename, so saved positions survive.
+      storageKey={`components:${density === 'default' ? 'md' : density}`}
       entries={componentEntries}
     />
   )

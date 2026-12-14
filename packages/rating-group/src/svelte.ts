@@ -10,7 +10,7 @@ export interface RatingGroupProps {
   /** Visible label for the rating. */
   label: Snippet
   /**
-   * Content of each rating item: a text glyph or an icon element. Defaults to a text star.
+   * Content of each rating item, usually an icon element. Defaults to the Tabler `star-filled` icon.
    * It renders twice, a track layer and a fill layer the theme colors and clips for half values.
    */
   icon?: Snippet

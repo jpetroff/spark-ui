@@ -5,6 +5,7 @@ import './styles.css'
 import type { ComponentProps, ReactNode } from 'react'
 import { TagsInput as ComponentParts } from './react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
+import { IconX } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled TagsInput. Subcomponents remain available as TagsInput.Root, etc. */
@@ -15,7 +16,7 @@ export interface TagsInputProps {
   placeholder?: string
   /** Accessible name of the clear-all button. */
   clearLabel?: string
-  /** Tag delete icon. Defaults to a text glyph. */
+  /** Tag delete icon. Defaults to the Tabler `x` icon. */
   deleteIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -54,7 +55,7 @@ export const TagsInput = Object.assign(function TagsInput({
   label,
   placeholder = 'Add tag',
   clearLabel = 'Clear all',
-  deleteIcon = '×',
+  deleteIcon = <IconX />,
   parts = {},
 }: TagsInputProps) {
   return (

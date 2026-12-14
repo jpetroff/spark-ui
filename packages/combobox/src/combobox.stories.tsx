@@ -18,9 +18,6 @@ const meta = {
   args: {
     label: 'Country',
     items,
-    indicator: icons.caret,
-    clearIcon: icons.close,
-    itemIndicator: icons.check,
   },
   decorators: [
     (Story) => <div style={{ inlineSize: '18rem', minBlockSize: '16rem' }}>{Story()}</div>,
@@ -91,8 +88,8 @@ export const CheckboxItems: Story = {
 export const InlineButtonDensities: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 16 }}>
-      {(['sm', 'md', 'lg'] as const).map((density) => (
-        <div key={density} data-spark-density={density}>
+      {(['sm', 'default', 'lg'] as const).map((density) => (
+        <div key={density} data-density={density}>
           <Combobox {...args} parts={{ root: { defaultValue: ['de'] } }} />
         </div>
       ))}

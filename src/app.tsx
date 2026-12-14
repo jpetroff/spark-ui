@@ -15,8 +15,8 @@ const canvasRoutes: Route[] = [
   { path: '/', label: 'Front page', render: () => <HomePage /> },
   {
     path: '/components',
-    label: 'All · md',
-    render: () => <ComponentCanvasPage key="md" density="md" />,
+    label: 'All · default',
+    render: () => <ComponentCanvasPage key="default" density="default" />,
   },
   {
     path: '/components/sm',

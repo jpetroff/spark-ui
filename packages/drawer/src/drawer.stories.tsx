@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Drawer } from './react.tsx'
-import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
 const meta = {
@@ -12,7 +11,6 @@ const meta = {
     description: 'Narrow the results by status and owner.',
     trigger: 'Show filters',
     children: <p style={{ margin: 0 }}>Filter controls go here.</p>,
-    closeIcon: icons.close,
   },
 } satisfies Meta<typeof Drawer>
 

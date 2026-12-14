@@ -33,7 +33,7 @@ export interface TreeViewProps {
    * share a column because leaf rows reserve the branch indicator's width.
    */
   nodeIcon?: Snippet<[TreeViewSampleNode, TreeViewNodeIconState]>
-  /** Branch expansion arrow content. Defaults to a text glyph that the theme rotates when open. */
+  /** Branch expansion arrow content. Defaults to the Tabler `chevron-right` icon, which the theme rotates when open. */
   branchIndicator?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

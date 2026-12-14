@@ -41,7 +41,7 @@ export interface FieldProps {
   clearable?: boolean
   /** Accessible name and tooltip of the clear button. */
   clearLabel?: string
-  /** Clear button icon. Defaults to a text glyph. */
+  /** Clear button icon. Defaults to the Tabler `x` icon. */
   clearIcon?: Snippet
   /** Extra items after the input inside the control box, such as an action button. */
   endSlot?: Snippet

@@ -6,6 +6,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { useMemo } from 'react'
 import { createTreeCollection } from './react/ark/index.ts'
 import { TreeView as ComponentParts } from './react/ark/index.ts'
+import { IconChevronRight } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Simple editable node model; use the compound API for custom collections or async loading. */
@@ -36,7 +37,7 @@ export interface TreeViewProps {
    * share a column because leaf rows reserve the branch indicator's width.
    */
   nodeIcon?: (node: TreeViewSampleNode, state: TreeViewNodeIconState) => ReactNode
-  /** Branch expansion arrow content. Defaults to a text glyph that the theme rotates when open. */
+  /** Branch expansion arrow content. Defaults to the Tabler `chevron-right` icon, which the theme rotates when open. */
   branchIndicator?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -76,7 +77,7 @@ export const TreeView = Object.assign(function TreeView({
   label,
   nodes,
   nodeIcon,
-  branchIndicator = '▸',
+  branchIndicator = <IconChevronRight />,
   parts = {},
 }: TreeViewProps) {
   const collection = useMemo(

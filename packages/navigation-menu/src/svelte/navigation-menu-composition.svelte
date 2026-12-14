@@ -1,5 +1,6 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import IconChevronDown from '@tabler/icons-svelte-runes/icons/chevron-down'
   import type { NavigationMenuProps } from '../svelte.ts'
   import { NavigationMenu as ComponentParts } from './ark/index.ts'
 
@@ -13,7 +14,7 @@
         {#if item.links}
           <ComponentParts.Trigger {...parts.trigger}>
             <span data-slot="label">{item.label}</span>
-            <span data-slot="indicator" aria-hidden="true">{#if indicator}{@render indicator()}{:else}▾{/if}</span>
+            <span data-slot="indicator" aria-hidden="true">{#if indicator}{@render indicator()}{:else}<IconChevronDown />{/if}</span>
           </ComponentParts.Trigger>
           <ComponentParts.Content {...parts.content}>
             {#each item.links as link (link.href)}

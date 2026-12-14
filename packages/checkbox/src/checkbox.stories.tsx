@@ -43,8 +43,6 @@ export const CustomizedWrapper: Story = {
   render: (args) => (
     <Checkbox
       label="Accept terms and conditions"
-      indicator={icons.check}
-      indeterminateIndicator={icons.minus}
       parts={{ root: args, control: { title: 'Customizable control' } }}
     />
   ),

@@ -22,14 +22,17 @@
   /* ─── Body ───────────────────────────────────────────────────────────────────────────
      The page and every density scope reset to body text, so p, li, td, span and other
      text inherit the size of the nearest density profile. Set on body, not :root, so rem
-     units stay at the browser default. */
+     units stay at the browser default: a density scope on <html> (data-density="sm" on the
+     document) only sets tokens there, or every rem-based size would scale with it. */
   :where(
     body,
-    [data-density],
-    [data-layout~='default'],
-    [data-layout~='sm'],
-    [data-layout~='lg'],
-    .spark-text-body
+    :not(:root):where(
+      [data-density],
+      [data-layout~='default'],
+      [data-layout~='sm'],
+      [data-layout~='lg'],
+      .spark-text-body
+    )
   ) {
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);

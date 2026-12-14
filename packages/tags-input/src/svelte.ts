@@ -13,7 +13,7 @@ export interface TagsInputProps {
   placeholder?: string
   /** Accessible name of the clear-all button. */
   clearLabel?: string
-  /** Tag delete icon. Defaults to a text glyph. */
+  /** Tag delete icon. Defaults to the Tabler `x` icon. */
   deleteIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

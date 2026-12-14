@@ -1,9 +1,9 @@
 import { frontSamples, sampleClassName } from './front-samples.tsx'
 
-const densities = ['sm', 'md', 'lg'] as const
-const densityLabels = { sm: 'Small', md: 'Default', lg: 'Large' }
+const densities = ['sm', 'default', 'lg'] as const
+const densityLabels = { sm: 'Small', default: 'Default', lg: 'Large' }
 
-/** The front-page mix with every sample at sm, md and lg side by side. */
+/** The front-page mix with every sample at sm, default and lg side by side. */
 export function DensitiesPage() {
   // The front page's fixed-density repeats would only duplicate rows here.
   const samples = frontSamples.filter((sample) => !sample.density)
@@ -33,7 +33,7 @@ export function DensitiesPage() {
               <div
                 key={density}
                 className={sampleClassName(sample)}
-                data-spark-density={density}
+                data-density={density}
                 {...sample.attributes}
                 aria-label={`${sample.attributes?.['aria-label'] ?? sample.label} (${density})`}
               >

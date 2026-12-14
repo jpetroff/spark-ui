@@ -14,7 +14,7 @@ const items = [
 const meta = {
   title: 'Components/Listbox',
   component: Listbox,
-  args: { label: 'Plan', items, itemIndicator: icons.check },
+  args: { label: 'Plan', items },
   decorators: [(Story) => <div style={{ inlineSize: '16rem' }}>{Story()}</div>],
 } satisfies Meta<typeof Listbox>
 

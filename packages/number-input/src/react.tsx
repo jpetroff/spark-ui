@@ -4,15 +4,16 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { NumberInput as ComponentParts } from './react/ark/index.ts'
+import { IconMinus, IconPlus } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled NumberInput. Subcomponents remain available as NumberInput.Root, etc. */
 export interface NumberInputProps {
   /** Associated input label. */
   label: ReactNode
-  /** Decrease button icon. Defaults to a text minus sign. */
+  /** Decrease button icon. Defaults to the Tabler `minus` icon. */
   decrementIcon?: ReactNode
-  /** Increase button icon. Defaults to a text plus sign. */
+  /** Increase button icon. Defaults to the Tabler `plus` icon. */
   incrementIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -39,8 +40,8 @@ export interface NumberInputProps {
  */
 export const NumberInput = Object.assign(function NumberInput({
   label,
-  decrementIcon = '−',
-  incrementIcon = '+',
+  decrementIcon = <IconMinus />,
+  incrementIcon = <IconPlus />,
   parts = {},
 }: NumberInputProps) {
   return (

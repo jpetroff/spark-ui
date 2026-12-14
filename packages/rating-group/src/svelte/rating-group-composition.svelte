@@ -1,5 +1,6 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import IconStarFilled from '@tabler/icons-svelte-runes/icons/star-filled'
   import type { RatingGroupProps } from '../svelte.ts'
   import { RatingGroup as ComponentParts } from './ark/index.ts'
 
@@ -14,8 +15,8 @@
         {#each rating().items as index (index)}
           <ComponentParts.Item {...parts.item} {index}>
             <span data-slot="rating-icon" aria-hidden="true">
-              <span data-layer="track">{#if icon}{@render icon()}{:else}★{/if}</span>
-              <span data-layer="fill">{#if icon}{@render icon()}{:else}★{/if}</span>
+              <span data-layer="track">{#if icon}{@render icon()}{:else}<IconStarFilled />{/if}</span>
+              <span data-layer="fill">{#if icon}{@render icon()}{:else}<IconStarFilled />{/if}</span>
             </span>
           </ComponentParts.Item>
         {/each}

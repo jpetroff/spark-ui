@@ -5,6 +5,7 @@ import './styles.css'
 import type { ComponentProps, ReactNode } from 'react'
 import { PasswordInput as ComponentParts } from './react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
+import { IconEye, IconEyeOff } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled PasswordInput. Subcomponents remain available as PasswordInput.Root, etc. */
@@ -13,9 +14,9 @@ export interface PasswordInputProps {
   label: ReactNode
   /** Accessible name of the visibility button. */
   showLabel?: string
-  /** Icon while the password is visible. Defaults to a text glyph. */
+  /** Icon while the password is visible. Defaults to the Tabler `eye` icon. */
   icon?: ReactNode
-  /** Icon while the password is hidden. Defaults to a text glyph. */
+  /** Icon while the password is hidden. Defaults to the Tabler `eye-off` icon. */
   hiddenIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -43,8 +44,8 @@ export interface PasswordInputProps {
 export const PasswordInput = Object.assign(function PasswordInput({
   label,
   showLabel = 'Show password',
-  icon = '◉',
-  hiddenIcon = '◎',
+  icon = <IconEye />,
+  hiddenIcon = <IconEyeOff />,
   parts = {},
 }: PasswordInputProps) {
   return (

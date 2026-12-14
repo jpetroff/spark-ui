@@ -7,6 +7,15 @@
   :where([data-scope='number-input'][data-part='root']) {
     display: grid;
     gap: var(--space-field-gap);
+    /* Rows keep their height when a parent stretches the root, such as a form grid
+       row beside a taller field; the label stays next to its control. */
+    align-content: start;
+  }
+
+  /* Same weight as Field.Label, so stacked form labels match. */
+  :where([data-scope='number-input'][data-part='label']) {
+    font-weight: var(--font-weight-label);
+    color: var(--color-text-primary);
   }
 
   :where([data-scope='number-input'][data-part='control']) {

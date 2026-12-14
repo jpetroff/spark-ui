@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SignaturePad } from './react.tsx'
-import { icons } from '@/icons-tabler.tsx'
 import getStroke from 'perfect-freehand'
 import { getSvgPathFromStroke } from './common/zag/signature-pad/get-svg-path.ts'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -19,7 +18,7 @@ const sampleSignature = getSvgPathFromStroke(
 const meta = {
   title: 'Components/SignaturePad',
   component: SignaturePad,
-  args: { label: 'Sign here', clearIcon: icons.reset },
+  args: { label: 'Sign here' },
   decorators: [(Story) => <div style={{ inlineSize: '24rem' }}>{Story()}</div>],
 } satisfies Meta<typeof SignaturePad>
 

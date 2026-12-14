@@ -75,12 +75,21 @@
     padding-inline-start: var(--space-tree-indent);
   }
 
+  /* An icon box, not a line of text: the arrow centers on the row and rotates about its middle. */
   :where([data-scope='json-tree-view'][data-part='branch-indicator']) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
     inline-size: var(--size-icon);
     block-size: var(--size-icon);
-    flex: none;
-    text-align: center;
     color: var(--color-icon-muted);
+  }
+
+  /* The icon fills the box, so it centers in the row instead of keeping its own 24px size. */
+  :where([data-scope='json-tree-view'][data-part='branch-indicator']) > :where(svg) {
+    inline-size: 100%;
+    block-size: 100%;
   }
 
   :where([data-scope='json-tree-view'][data-part='branch-indicator']):where([data-state='open']) {
