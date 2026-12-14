@@ -5,6 +5,7 @@ import { LocaleProvider } from '@spark/locale/react.tsx'
 import { NumberInput } from '@spark/number-input/react.tsx'
 import { Pagination } from '@spark/pagination/react.tsx'
 import { Case, TestPage } from '../test-page.tsx'
+import { Field } from '@spark/field/react.tsx'
 
 const locales = ['en-US', 'fi-FI', 'de-DE', 'ar-EG', 'he-IL', 'ja-JP'] as const
 const date = parseDate('2026-03-18')
@@ -20,23 +21,26 @@ export default function LocaleTest() {
               <Format value={1234.5} style="currency" currency="EUR" />
             </Case>
             <Case name="number-input" width="14rem">
-              <NumberInput label="Quantity" parts={{ root: { defaultValue: '1234.5' } }} />
+              <Field label="Quantity">
+                <NumberInput parts={{ root: { defaultValue: '1234.5' } }} />
+              </Field>
             </Case>
             <Case name="pagination">
               <Pagination parts={{ root: { count: 120, pageSize: 10, defaultPage: 6 } }} />
             </Case>
             <Case name="date-picker" height="24rem">
-              <DatePicker
-                label="Appointment"
-                parts={{
-                  root: {
-                    defaultOpen: true,
-                    positioning: { flip: false },
-                    defaultValue: [date],
-                    defaultFocusedValue: date,
-                  },
-                }}
-              />
+              <Field label="Appointment">
+                <DatePicker
+                  parts={{
+                    root: {
+                      defaultOpen: true,
+                      positioning: { flip: false },
+                      defaultValue: [date],
+                      defaultFocusedValue: date,
+                    },
+                  }}
+                />
+              </Field>
             </Case>
           </div>
         </LocaleProvider>

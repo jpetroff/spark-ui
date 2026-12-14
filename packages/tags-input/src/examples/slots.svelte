@@ -1,8 +1,11 @@
 <script lang="ts">
   import { TagsInput } from '@spark/tags-input/svelte.ts'
+  import { Field } from '@spark/field/svelte.ts'
 </script>
 
-<TagsInput parts={{ root: { defaultValue: ['bug', 'p1'] } }}>
+<Field>
   {#snippet label()}<span aria-hidden="true">🏷</span> Labels <small>(press Enter to add)</small>{/snippet}
-  {#snippet deleteIcon()}✕{/snippet}
-</TagsInput>
+  <TagsInput parts={{ root: { defaultValue: ['bug', 'p1'] } }}>
+    {#snippet deleteIcon()}✕{/snippet}
+  </TagsInput>
+</Field>

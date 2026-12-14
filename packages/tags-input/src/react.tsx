@@ -10,8 +10,6 @@ export * from './react/ark/index.ts'
 
 /** Editable assembled TagsInput. Subcomponents remain available as TagsInput.Root, etc. */
 export interface TagsInputProps {
-  /** Visible label. */
-  label: ReactNode
   /** Input hint. */
   placeholder?: string
   /** Accessible name of the clear-all button. */
@@ -22,8 +20,6 @@ export interface TagsInputProps {
   parts?: {
     /** value/defaultValue, max, allowDuplicates, delimiter, editable, validate, onValueChange and name. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Box around the tags and input. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Props shared by tags. */
@@ -49,10 +45,9 @@ export interface TagsInputProps {
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/tags-input
  * @example
- * <TagsInput label="Topics" parts={{ root: { defaultValue: ["design", "react"] } }} />
+ * <Field label="Topics"><TagsInput parts={{ root: { defaultValue: ["design", "react"] } }} /></Field>
  */
 export const TagsInput = Object.assign(function TagsInput({
-  label,
   placeholder = 'Add tag',
   clearLabel = 'Clear all',
   deleteIcon = <IconX />,
@@ -60,7 +55,6 @@ export const TagsInput = Object.assign(function TagsInput({
 }: TagsInputProps) {
   return (
     <ComponentParts.Root {...parts.root}>
-      <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       <ComponentParts.Control {...parts.control}>
         <ComponentParts.Context>
           {(tags) =>

@@ -1,19 +1,21 @@
 import './styles.css'
 
-import type { ComponentProps, Snippet } from 'svelte'
+import type { ComponentProps } from 'svelte'
 import { DatePicker as DatePickerParts } from './svelte/ark/index.ts'
 import DatePickerComponent from './svelte/date-picker-composition.svelte'
 export * from './svelte/ark/index.ts'
 
 /**
  * Compound usage (all primitive props and snippets remain available):
- * <DatePicker.Root>
- *   <DatePicker.Label>Appointment</DatePicker.Label>
+ * <Field.Root>
+ *   <Field.Label>Appointment</Field.Label>
+ *   <DatePicker.Root>
  *   <DatePicker.Control><DatePicker.Input /><DatePicker.Trigger>Choose date</DatePicker.Trigger></DatePicker.Control>
  *   <DatePicker.Positioner><DatePicker.Content>
  *     ...View, navigation and Table parts; see svelte/date-picker-composition.svelte...
  *   </DatePicker.Content></DatePicker.Positioner>
  * </DatePicker.Root>
+ * </Field.Root>
  *
  * Editable assembled DatePicker component. Customize its markup and props for your application.
  * DatePicker.Root and the other subcomponents remain available for custom compositions.
@@ -23,8 +25,6 @@ export * from './svelte/ark/index.ts'
  * For ordinary CSS, target the stable .spark-* selectors or install the Spark theme.
  */
 export interface DatePickerProps {
-  /** Associated input label. */
-  label: Snippet
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
     /** Single-date day calendar. value/defaultValue, onValueChange, min, max, locale and name. */
@@ -32,8 +32,6 @@ export interface DatePickerProps {
       ComponentProps<typeof DatePickerParts.Root>,
       'children' | 'selectionMode' | 'minView' | 'maxView' | 'view' | 'defaultView'
     >
-    /** Associated label classes. */
-    label?: Omit<ComponentProps<typeof DatePickerParts.Label>, 'children'>
     /** Input/trigger layout classes. */
     control?: Omit<ComponentProps<typeof DatePickerParts.Control>, 'children'>
     /** Input placeholder, ref, classes and native events. */
@@ -76,9 +74,10 @@ export interface DatePickerProps {
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/date-picker
  * This composition intentionally fixes single selection and day view; use the primitives for ranges or month/year pickers.
  * @example
- * <DatePicker>
+ * <Field>
  *   {#snippet label()}Appointment{/snippet}
- * </DatePicker>
+ *   <DatePicker />
+ * </Field>
  * `parts` forwards controlled values and change callbacks. For bind:ref or
  * bind:value/checked/open on individual primitives, use the compound API directly.
  */

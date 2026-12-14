@@ -1,5 +1,6 @@
 import { Editable } from '@spark/editable/react.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Field } from '@spark/field/react.tsx'
 
 const width = '20rem'
 
@@ -10,37 +11,34 @@ export default function EditableTest() {
         {() => (
           <>
             <Case name="preview" width={width}>
-              <Editable label="Project name" parts={{ root: { defaultValue: 'Spark UI' } }} />
+              <Field label="Project name">
+                <Editable parts={{ root: { defaultValue: 'Spark UI' } }} />
+              </Field>
             </Case>
             <Case name="empty" width={width}>
-              <Editable
-                label="Project name"
-                parts={{ root: { placeholder: 'Untitled project' } }}
-              />
+              <Field label="Project name">
+                <Editable parts={{ root: { placeholder: 'Untitled project' } }} />
+              </Field>
             </Case>
             <Case name="editing" width={width}>
-              <Editable
-                label="Project name"
-                parts={{ root: { defaultValue: 'Spark UI', defaultEdit: true } }}
-              />
+              <Field label="Project name">
+                <Editable parts={{ root: { defaultValue: 'Spark UI', defaultEdit: true } }} />
+              </Field>
             </Case>
             <Case name="invalid" width={width}>
-              <Editable
-                label="Project name"
-                parts={{ root: { defaultValue: 'Spark UI', invalid: true } }}
-              />
+              <Field label="Project name">
+                <Editable parts={{ root: { defaultValue: 'Spark UI', invalid: true } }} />
+              </Field>
             </Case>
             <Case name="read-only" width={width}>
-              <Editable
-                label="Project name"
-                parts={{ root: { defaultValue: 'Spark UI', readOnly: true } }}
-              />
+              <Field label="Project name">
+                <Editable parts={{ root: { defaultValue: 'Spark UI', readOnly: true } }} />
+              </Field>
             </Case>
             <Case name="disabled" width={width}>
-              <Editable
-                label="Project name"
-                parts={{ root: { defaultValue: 'Spark UI', disabled: true } }}
-              />
+              <Field label="Project name">
+                <Editable parts={{ root: { defaultValue: 'Spark UI', disabled: true } }} />
+              </Field>
             </Case>
           </>
         )}

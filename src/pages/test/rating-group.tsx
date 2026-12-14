@@ -1,6 +1,7 @@
 import { RatingGroup } from '@spark/rating-group/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Field } from '@spark/field/react.tsx'
 
 export default function RatingGroupTest() {
   return (
@@ -9,50 +10,44 @@ export default function RatingGroupTest() {
         {() => (
           <>
             <Case name="empty">
-              <RatingGroup label="Rate this recipe" parts={{ root: { count: 5 } }} />
+              <Field label="Rate this recipe">
+                <RatingGroup parts={{ root: { count: 5 } }} />
+              </Field>
             </Case>
             <Case name="value">
-              <RatingGroup
-                label="Rate this recipe"
-                parts={{ root: { count: 5, defaultValue: 3 } }}
-              />
+              <Field label="Rate this recipe">
+                <RatingGroup parts={{ root: { count: 5, defaultValue: 3 } }} />
+              </Field>
             </Case>
             <Case name="full">
-              <RatingGroup
-                label="Rate this recipe"
-                parts={{ root: { count: 5, defaultValue: 5 } }}
-              />
+              <Field label="Rate this recipe">
+                <RatingGroup parts={{ root: { count: 5, defaultValue: 5 } }} />
+              </Field>
             </Case>
             <Case name="half">
-              <RatingGroup
-                label="Rate this recipe"
-                parts={{ root: { count: 5, defaultValue: 2.5, allowHalf: true } }}
-              />
+              <Field label="Rate this recipe">
+                <RatingGroup parts={{ root: { count: 5, defaultValue: 2.5, allowHalf: true } }} />
+              </Field>
             </Case>
             <Case name="ten">
-              <RatingGroup
-                label="Rate this recipe"
-                parts={{ root: { count: 10, defaultValue: 7 } }}
-              />
+              <Field label="Rate this recipe">
+                <RatingGroup parts={{ root: { count: 10, defaultValue: 7 } }} />
+              </Field>
             </Case>
             <Case name="custom-icon">
-              <RatingGroup
-                label="Rate this recipe"
-                icon={icons.fire}
-                parts={{ root: { count: 5, defaultValue: 3 } }}
-              />
+              <Field label="Rate this recipe">
+                <RatingGroup icon={icons.fire} parts={{ root: { count: 5, defaultValue: 3 } }} />
+              </Field>
             </Case>
             <Case name="read-only">
-              <RatingGroup
-                label="Rate this recipe"
-                parts={{ root: { count: 5, defaultValue: 4, readOnly: true } }}
-              />
+              <Field label="Rate this recipe">
+                <RatingGroup parts={{ root: { count: 5, defaultValue: 4, readOnly: true } }} />
+              </Field>
             </Case>
             <Case name="disabled">
-              <RatingGroup
-                label="Rate this recipe"
-                parts={{ root: { count: 5, defaultValue: 2, disabled: true } }}
-              />
+              <Field label="Rate this recipe">
+                <RatingGroup parts={{ root: { count: 5, defaultValue: 2, disabled: true } }} />
+              </Field>
             </Case>
           </>
         )}

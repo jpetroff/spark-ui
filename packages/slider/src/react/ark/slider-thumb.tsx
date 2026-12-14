@@ -7,6 +7,7 @@ import { createSplitProps } from "@spark/shared/react/ark/utils/create-split-pro
 import { type HTMLProps } from "@spark/shared/react/ark/components/factory.ts";
 import { type PolymorphicProps } from "@spark/shared/react/ark/components/factory.ts";
 import { ark } from "@spark/shared/react/ark/components/factory.ts";
+import { useFieldContext } from "@spark/field/react/ark/use-field-context.ts";
 import { useSliderContext } from "./use-slider-context.ts";
 import { SliderThumbPropsProvider } from "./use-slider-thumb-props-context.ts";
 
@@ -18,7 +19,9 @@ const splitThumbProps = createSplitProps<ThumbProps>()
 export const SliderThumb = forwardRef<HTMLDivElement, SliderThumbProps>((props, ref) => {
   const [thumbProps, localProps] = splitThumbProps(props, ['index', 'name'])
   const slider = useSliderContext()
-  const mergedProps = mergeProps(slider.getThumbProps(thumbProps), localProps)
+  // spark: field binding. A surrounding Field's helper and error text describe this part.
+  const field = useFieldContext()
+  const mergedProps = mergeProps({ 'aria-describedby': field?.ariaDescribedby }, slider.getThumbProps(thumbProps), localProps)
 
   return (
     <SliderThumbPropsProvider value={thumbProps}>

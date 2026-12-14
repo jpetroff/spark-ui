@@ -1,8 +1,11 @@
 <script lang="ts">
   import { RatingGroup } from '@spark/rating-group/svelte.ts'
+  import { Field } from '@spark/field/svelte.ts'
 </script>
 
-<RatingGroup parts={{ root: { defaultValue: 4 } }}>
+<Field>
   {#snippet label()}Rate <em>Spark UI</em>{/snippet}
-  {#snippet icon()}✦{/snippet}
-</RatingGroup>
+  <RatingGroup parts={{ root: { defaultValue: 4 } }}>
+    {#snippet icon()}✦{/snippet}
+  </RatingGroup>
+</Field>

@@ -1,5 +1,7 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Select } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import { useState } from 'react'
 import { expect, waitFor } from 'storybook/test'
 import { icons } from '@/icons-tabler.tsx'
@@ -9,11 +11,19 @@ const items = [
   { value: 'svelte', label: 'Svelte' },
   { value: 'vue', label: 'Vue', disabled: true },
 ]
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof Select> & { label: string }
+
 const meta = {
   title: 'Components/Select',
   component: Select,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <Select {...args} />
+    </Field>
+  ),
   args: { label: 'Framework', items },
-} satisfies Meta<typeof Select>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -35,13 +45,15 @@ export const CustomizedWrapper: Story = {
   },
 }
 export const Controlled: Story = {
-  render: function Controlled(args) {
+  render: function Controlled({ label, ...args }) {
     const [value, setValue] = useState<string[]>([])
     return (
-      <Select
-        {...args}
-        parts={{ root: { value, onValueChange: (details) => setValue(details.value) } }}
-      />
+      <Field label={label}>
+        <Select
+          {...args}
+          parts={{ root: { value, onValueChange: (details) => setValue(details.value) } }}
+        />
+      </Field>
     )
   },
 }

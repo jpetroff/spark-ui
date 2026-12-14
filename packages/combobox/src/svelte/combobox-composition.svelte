@@ -9,7 +9,7 @@
   import { ListItem } from '@spark/list-item/svelte.ts'
   import { Button } from '@spark/button/svelte.ts'
 
-  let { label: fieldLabel, items, placeholder = 'Search', emptyText, clearLabel = 'Clear value', clearIcon, triggerLabel = 'Show options', indicator, itemIndicator, itemControl = 'indicator', parts = {} }: ComboboxProps = $props()
+  let { items, placeholder = 'Search', emptyText, clearLabel = 'Clear value', clearIcon, triggerLabel = 'Show options', indicator, itemIndicator, itemControl = 'indicator', parts = {} }: ComboboxProps = $props()
   let query = $state('')
   const collection = $derived.by(() => {
     const needle = query.trim().toLowerCase()
@@ -27,7 +27,6 @@
     parts.root?.onInputValueChange?.(details)
   }}
 >
-  <ComponentParts.Label {...parts.label}>{@render fieldLabel()}</ComponentParts.Label>
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Input {...parts.input} {placeholder} />
     <ComponentParts.ClearTrigger aria-label={clearLabel} title={clearLabel} {...parts.clearTrigger}>

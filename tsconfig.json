@@ -50,6 +50,7 @@
       "@spark/highlight/*": ["./packages/highlight/src/*"],
       "@spark/hover-card/*": ["./packages/hover-card/src/*"],
       "@spark/image-cropper/*": ["./packages/image-cropper/src/*"],
+      "@spark/input/*": ["./packages/input/src/*"],
       "@spark/json-tree-view/*": ["./packages/json-tree-view/src/*"],
       "@spark/list-item/*": ["./packages/list-item/src/*"],
       "@spark/listbox/*": ["./packages/listbox/src/*"],

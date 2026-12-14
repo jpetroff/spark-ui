@@ -5,6 +5,7 @@ import { Button } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
+import { Input } from '@spark/input/react.tsx'
 
 const meta = {
   title: 'Components/Button',
@@ -342,12 +343,12 @@ export const InlineInsideControls: Story = {
           data-testid={density}
           style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}
         >
-          <Field
-            label={`Filled (${density})`}
-            clearable
-            parts={{ input: { defaultValue: 'Spark' } }}
-          />
-          <Field label={`Empty (${density})`} clearable />
+          <Field label={`Filled (${density})`}>
+            <Input defaultValue="Spark" clearable />
+          </Field>
+          <Field label={`Empty (${density})`}>
+            <Input clearable />
+          </Field>
         </div>
       ))}
     </div>

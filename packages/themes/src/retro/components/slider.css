@@ -35,6 +35,8 @@
   }
 
   :where([data-scope='slider'][data-part='value-text']) {
+    /* Ends the header row also when the label lives outside it, in a surrounding Field. */
+    margin-inline-start: auto;
     color: var(--color-text-secondary);
     font-variant-numeric: tabular-nums;
   }

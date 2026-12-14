@@ -10,8 +10,6 @@ export * from './react/ark/index.ts'
 
 /** Editable assembled FileUpload. Subcomponents remain available as FileUpload.Root, etc. */
 export interface FileUploadProps {
-  /** Visible label. */
-  label: ReactNode
   /** Text inside the drop zone, before the browse button. */
   dropzoneText?: ReactNode
   /** Browse button text. */
@@ -24,8 +22,6 @@ export interface FileUploadProps {
   parts?: {
     /** accept, maxFiles, maxFileSize, onFileAccept, onFileReject, directory, disabled and name. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Drop target props. */
     dropzone?: Omit<ComponentProps<typeof ComponentParts.Dropzone>, 'children'>
     /** Browse button props. */
@@ -49,10 +45,9 @@ export interface FileUploadProps {
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/file-upload
  * @example
- * <FileUpload label="Attachments" parts={{ root: { maxFiles: 3, accept: "image/*" } }} />
+ * <Field label="Attachments"><FileUpload parts={{ root: { maxFiles: 3, accept: "image/*" } }} /></Field>
  */
 export const FileUpload = Object.assign(function FileUpload({
-  label,
   dropzoneText = 'Drag files here or',
   triggerLabel = 'Browse files',
   deleteLabel = 'Remove file',
@@ -61,7 +56,6 @@ export const FileUpload = Object.assign(function FileUpload({
 }: FileUploadProps) {
   return (
     <ComponentParts.Root {...parts.root}>
-      <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       <ComponentParts.Dropzone {...parts.dropzone}>
         <span>{dropzoneText}</span>
         <ComponentParts.Trigger {...parts.trigger}>{triggerLabel}</ComponentParts.Trigger>

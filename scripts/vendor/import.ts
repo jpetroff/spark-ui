@@ -378,10 +378,14 @@ export function buildRegistry({ output }: { output?: string } = {}) {
       return relative(installed(file), installed(target))
     }),
   })
-  // Imports of another package's native item (such as Select importing list-item) become a
-  // registry dependency on that item, so installing the importer also installs its files.
+  // Imports of another package's item (such as Select importing list-item, or Input importing
+  // Field's primitives) become a registry dependency on that item, so installing the importer
+  // also installs its files. Generated items count too: their entry pulls every source they need.
   const nativeDependencies = (files: string[], framework: string) => {
-    const names = new Set(native.map((item) => item.name as string))
+    const names = new Set([
+      ...native.map((item) => item.name as string),
+      ...Object.keys(lock.entries),
+    ])
     const found = new Set<string>()
     for (const file of files) {
       const own = /^packages\/([^/]+)\/src\//.exec(file)?.[1]

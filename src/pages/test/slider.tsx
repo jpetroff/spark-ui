@@ -1,5 +1,6 @@
 import { Slider } from '@spark/slider/react.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Field } from '@spark/field/react.tsx'
 
 const width = '18rem'
 const marks = [
@@ -15,59 +16,73 @@ export default function SliderTest() {
         {() => (
           <>
             <Case name="min" width={width}>
-              <Slider label="Volume" parts={{ root: { defaultValue: [0] } }} />
+              <Field label="Volume">
+                <Slider parts={{ root: { defaultValue: [0] } }} />
+              </Field>
             </Case>
             <Case name="value" width={width}>
-              <Slider label="Volume" parts={{ root: { defaultValue: [40] } }} />
+              <Field label="Volume">
+                <Slider parts={{ root: { defaultValue: [40] } }} />
+              </Field>
             </Case>
             <Case name="max" width={width}>
-              <Slider label="Volume" parts={{ root: { defaultValue: [100] } }} />
+              <Field label="Volume">
+                <Slider parts={{ root: { defaultValue: [100] } }} />
+              </Field>
             </Case>
             <Case name="no-value" width={width}>
-              <Slider label="Volume" showValue={false} parts={{ root: { defaultValue: [40] } }} />
+              <Field label="Volume">
+                <Slider showValue={false} parts={{ root: { defaultValue: [40] } }} />
+              </Field>
             </Case>
             <Case name="range" width={width}>
-              <Slider
-                label="Price"
-                thumbs={2}
-                parts={{ root: { defaultValue: [20, 80], minStepsBetweenThumbs: 5 } }}
-              />
+              <Field label="Price">
+                <Slider
+                  thumbs={2}
+                  parts={{ root: { defaultValue: [20, 80], minStepsBetweenThumbs: 5 } }}
+                />
+              </Field>
             </Case>
             <Case name="marks" width={width}>
-              <Slider
-                label="Quality"
-                marks={marks}
-                parts={{ root: { defaultValue: [50], step: 50 } }}
-              />
+              <Field label="Quality">
+                <Slider marks={marks} parts={{ root: { defaultValue: [50], step: 50 } }} />
+              </Field>
             </Case>
             <Case name="invalid" width={width}>
-              <Slider label="Volume" parts={{ root: { defaultValue: [90], invalid: true } }} />
+              <Field label="Volume">
+                <Slider parts={{ root: { defaultValue: [90], invalid: true } }} />
+              </Field>
             </Case>
             <Case name="read-only" width={width}>
-              <Slider label="Volume" parts={{ root: { defaultValue: [40], readOnly: true } }} />
+              <Field label="Volume">
+                <Slider parts={{ root: { defaultValue: [40], readOnly: true } }} />
+              </Field>
             </Case>
             <Case name="disabled" width={width}>
-              <Slider label="Volume" parts={{ root: { defaultValue: [40], disabled: true } }} />
+              <Field label="Volume">
+                <Slider parts={{ root: { defaultValue: [40], disabled: true } }} />
+              </Field>
             </Case>
             <Case name="vertical" height="14rem">
-              <Slider
-                label="Volume"
-                parts={{ root: { defaultValue: [60], orientation: 'vertical' } }}
-              />
+              <Field label="Volume">
+                <Slider parts={{ root: { defaultValue: [60], orientation: 'vertical' } }} />
+              </Field>
             </Case>
             <Case name="vertical-range" height="14rem">
-              <Slider
-                label="Price"
-                thumbs={2}
-                parts={{ root: { defaultValue: [20, 80], orientation: 'vertical' } }}
-              />
+              <Field label="Price">
+                <Slider
+                  thumbs={2}
+                  parts={{ root: { defaultValue: [20, 80], orientation: 'vertical' } }}
+                />
+              </Field>
             </Case>
             <Case name="vertical-marks" height="14rem">
-              <Slider
-                label="Quality"
-                marks={marks}
-                parts={{ root: { defaultValue: [50], step: 50, orientation: 'vertical' } }}
-              />
+              <Field label="Quality">
+                <Slider
+                  marks={marks}
+                  parts={{ root: { defaultValue: [50], step: 50, orientation: 'vertical' } }}
+                />
+              </Field>
             </Case>
           </>
         )}

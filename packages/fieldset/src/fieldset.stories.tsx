@@ -3,6 +3,7 @@ import { Fieldset } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { Checkbox } from '@spark/checkbox/react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
+import { Input } from '@spark/input/react.tsx'
 
 const meta = {
   title: 'Components/Fieldset',
@@ -12,8 +13,12 @@ const meta = {
     helperText: 'We only use these for order updates.',
     children: (
       <>
-        <Field label="Email" />
-        <Field label="Phone" />
+        <Field label="Email">
+          <Input />
+        </Field>
+        <Field label="Phone">
+          <Input />
+        </Field>
       </>
     ),
   },
@@ -34,8 +39,8 @@ export const Checkboxes: Story = {
     helperText: undefined,
     children: (
       <>
-        <Checkbox label="Order updates" />
-        <Checkbox label="Product news" />
+        <Checkbox>Order updates</Checkbox>
+        <Checkbox>Product news</Checkbox>
       </>
     ),
   },

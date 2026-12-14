@@ -1,13 +1,23 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { parseDate } from '@internationalized/date'
 import { DateInput } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
+
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof DateInput> & { label: string }
 
 const meta = {
   title: 'Components/DateInput',
   component: DateInput,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <DateInput {...args} />
+    </Field>
+  ),
   args: { label: 'Birth date' },
-} satisfies Meta<typeof DateInput>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

@@ -1,13 +1,29 @@
 import { IconArrowLeft, IconArrowRight } from '@tabler/icons-react'
 import { Field } from '@/components/ui/field'
 import { Steps } from '@/components/ui/steps'
+import { Input } from '@/components/ui/input'
 
 export default function StepsSlots() {
   return (
     <Steps
       items={[
-        { title: 'Account', content: <Field label="Email" parts={{ input: { type: 'email' } }} /> },
-        { title: 'Profile', description: 'Optional', content: <Field label="Display name" /> },
+        {
+          title: 'Account',
+          content: (
+            <Field label="Email">
+              <Input type="email" />
+            </Field>
+          ),
+        },
+        {
+          title: 'Profile',
+          description: 'Optional',
+          content: (
+            <Field label="Display name">
+              <Input />
+            </Field>
+          ),
+        },
       ]}
       completed={
         <p>

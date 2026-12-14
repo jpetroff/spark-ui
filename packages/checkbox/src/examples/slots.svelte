@@ -3,7 +3,7 @@
 </script>
 
 <Checkbox>
-  {#snippet label()}I agree to the <a href="#terms">terms of service</a>{/snippet}
+  I agree to the <a href="#terms">terms of service</a>
   {#snippet indicator()}✔{/snippet}
   {#snippet indeterminateIndicator()}➖{/snippet}
 </Checkbox>

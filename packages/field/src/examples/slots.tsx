@@ -1,20 +1,20 @@
-import { IconMail } from '@tabler/icons-react'
-import { Button } from '@/components/ui/button'
+import { Combobox } from '@/components/ui/combobox'
 import { Field } from '@/components/ui/field'
+
+const countries = ['Austria', 'Belgium', 'Finland', 'France', 'Germany']
 
 export default function FieldSlots() {
   return (
     <Field
-      label="Email"
-      startIcon={<IconMail />}
-      clearable
-      endSlot={<Button parts={{ button: { variant: 'inline' } }}>Verify</Button>}
+      label="Country"
+      labelEnd={<small>Optional</small>}
       helperText={
         <>
-          We never share it. <a href="#privacy">Privacy policy</a>
+          Used for shipping. <a href="#privacy">Privacy policy</a>
         </>
       }
-      parts={{ input: { type: 'email' } }}
-    />
+    >
+      <Combobox items={countries.map((name) => ({ value: name.toLowerCase(), label: name }))} />
+    </Field>
   )
 }

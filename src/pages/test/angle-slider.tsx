@@ -1,5 +1,6 @@
 import { AngleSlider } from '@spark/angle-slider/react.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Field } from '@spark/field/react.tsx'
 
 export default function AngleSliderTest() {
   return (
@@ -8,38 +9,44 @@ export default function AngleSliderTest() {
         {() => (
           <>
             <Case name="zero">
-              <AngleSlider label="Rotation" parts={{ root: { defaultValue: 0 } }} />
+              <Field label="Rotation">
+                <AngleSlider parts={{ root: { defaultValue: 0 } }} />
+              </Field>
             </Case>
             <Case name="default">
-              <AngleSlider label="Rotation" parts={{ root: { defaultValue: 45 } }} />
+              <Field label="Rotation">
+                <AngleSlider parts={{ root: { defaultValue: 45 } }} />
+              </Field>
             </Case>
             <Case name="stepped">
-              <AngleSlider label="Rotation" parts={{ root: { defaultValue: 90, step: 15 } }} />
+              <Field label="Rotation">
+                <AngleSlider parts={{ root: { defaultValue: 90, step: 15 } }} />
+              </Field>
             </Case>
             <Case name="max">
-              <AngleSlider label="Rotation" parts={{ root: { defaultValue: 315 } }} />
+              <Field label="Rotation">
+                <AngleSlider parts={{ root: { defaultValue: 315 } }} />
+              </Field>
             </Case>
             <Case name="custom-marks">
-              <AngleSlider
-                label="Rotation"
-                marks={[0, 90, 180, 270]}
-                parts={{ root: { defaultValue: 270 } }}
-              />
+              <Field label="Rotation">
+                <AngleSlider marks={[0, 90, 180, 270]} parts={{ root: { defaultValue: 270 } }} />
+              </Field>
             </Case>
             <Case name="no-marks">
-              <AngleSlider label="Rotation" marks={[]} parts={{ root: { defaultValue: 135 } }} />
+              <Field label="Rotation">
+                <AngleSlider marks={[]} parts={{ root: { defaultValue: 135 } }} />
+              </Field>
             </Case>
             <Case name="read-only">
-              <AngleSlider
-                label="Rotation"
-                parts={{ root: { defaultValue: 225, readOnly: true } }}
-              />
+              <Field label="Rotation">
+                <AngleSlider parts={{ root: { defaultValue: 225, readOnly: true } }} />
+              </Field>
             </Case>
             <Case name="disabled">
-              <AngleSlider
-                label="Rotation"
-                parts={{ root: { defaultValue: 180, disabled: true } }}
-              />
+              <Field label="Rotation">
+                <AngleSlider parts={{ root: { defaultValue: 180, disabled: true } }} />
+              </Field>
             </Case>
           </>
         )}

@@ -1,4 +1,5 @@
 import { RadioGroup } from '@/components/ui/radio-group'
+import { Fieldset } from '@/components/ui/fieldset'
 
 const plans = [
   { value: 'monthly', label: 'Monthly', price: '€12 / month' },
@@ -7,18 +8,20 @@ const plans = [
 
 export default function RadioGroupParts() {
   return (
-    <RadioGroup.Root defaultValue="yearly" name="billing">
-      <RadioGroup.Label>Billing cycle</RadioGroup.Label>
-      {plans.map((plan) => (
-        <RadioGroup.Item key={plan.value} value={plan.value}>
-          <RadioGroup.ItemControl />
-          <RadioGroup.ItemText>
-            {plan.label} <small>{plan.price}</small>
-          </RadioGroup.ItemText>
-          {plan.badge && <mark>{plan.badge}</mark>}
-          <RadioGroup.ItemHiddenInput />
-        </RadioGroup.Item>
-      ))}
-    </RadioGroup.Root>
+    <Fieldset.Root>
+      <Fieldset.Legend>Billing cycle</Fieldset.Legend>
+      <RadioGroup.Root defaultValue="yearly" name="billing">
+        {plans.map((plan) => (
+          <RadioGroup.Item key={plan.value} value={plan.value}>
+            <RadioGroup.ItemControl />
+            <RadioGroup.ItemText>
+              {plan.label} <small>{plan.price}</small>
+            </RadioGroup.ItemText>
+            {plan.badge && <mark>{plan.badge}</mark>}
+            <RadioGroup.ItemHiddenInput />
+          </RadioGroup.Item>
+        ))}
+      </RadioGroup.Root>
+    </Fieldset.Root>
   )
 }

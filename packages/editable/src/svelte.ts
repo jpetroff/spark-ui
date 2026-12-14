@@ -1,14 +1,12 @@
 import './styles.css'
 
-import type { ComponentProps, Snippet } from 'svelte'
+import type { ComponentProps } from 'svelte'
 import { Editable as ComponentParts } from './svelte/ark/index.ts'
 import AssembledComponent from './svelte/editable-composition.svelte'
 export * from './svelte/ark/index.ts'
 
 /** Editable assembled Editable. Subcomponents remain available as Editable.Root, etc. */
 export interface EditableProps {
-  /** Visible label. */
-  label: Snippet
   /** Edit button text, also its accessible name. */
   editLabel?: string
   /** Save button text, also its accessible name. */
@@ -19,8 +17,6 @@ export interface EditableProps {
   parts?: {
     /** value/defaultValue, placeholder, activationMode, submitMode, onValueCommit, disabled and maxLength. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Area that holds the preview and the input. */
     area?: Omit<ComponentProps<typeof ComponentParts.Area>, 'children'>
     /** Input props while editing. */
@@ -44,6 +40,6 @@ export interface EditableProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/editable
  * @example
- * <Editable parts={{ root: { defaultValue: "Spark" } }}>{#snippet label()}Project name{/snippet}</Editable>
+ * <Field>{#snippet label()}Project name{/snippet}<Editable parts={{ root: { defaultValue: "Spark" } }} /></Field>
  */
 export const Editable = Object.assign(AssembledComponent, ComponentParts)

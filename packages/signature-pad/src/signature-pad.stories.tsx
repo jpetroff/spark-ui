@@ -1,5 +1,7 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SignaturePad } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import getStroke from 'perfect-freehand'
 import { getSvgPathFromStroke } from './common/zag/signature-pad/get-svg-path.ts'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -15,12 +17,20 @@ const sampleSignature = getSvgPathFromStroke(
   ),
 )
 
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof SignaturePad> & { label: string }
+
 const meta = {
   title: 'Components/SignaturePad',
   component: SignaturePad,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <SignaturePad {...args} />
+    </Field>
+  ),
   args: { label: 'Sign here' },
   decorators: [(Story) => <div style={{ inlineSize: '24rem' }}>{Story()}</div>],
-} satisfies Meta<typeof SignaturePad>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

@@ -6,27 +6,31 @@ import {
   IconX,
 } from '@tabler/icons-react'
 import { Combobox } from '@/components/ui/combobox'
+import { Field } from '@/components/ui/field'
 
 export default function ComboboxSlots() {
   return (
-    <Combobox
+    <Field
       label={
         <>
           Framework <small>(required)</small>
         </>
       }
-      items={[
-        { value: 'react', label: 'React', icon: <IconBrandReact />, description: 'UI library' },
-        { value: 'svelte', label: 'Svelte', icon: <IconBrandSvelte />, description: 'Compiler' },
-      ]}
-      emptyText={
-        <>
-          No match. <a href="#request">Request a framework</a>
-        </>
-      }
-      clearIcon={<IconX />}
-      indicator={<IconSelector />}
-      itemIndicator={<IconCheck />}
-    />
+    >
+      <Combobox
+        items={[
+          { value: 'react', label: 'React', icon: <IconBrandReact />, description: 'UI library' },
+          { value: 'svelte', label: 'Svelte', icon: <IconBrandSvelte />, description: 'Compiler' },
+        ]}
+        emptyText={
+          <>
+            No match. <a href="#request">Request a framework</a>
+          </>
+        }
+        clearIcon={<IconX />}
+        indicator={<IconSelector />}
+        itemIndicator={<IconCheck />}
+      />
+    </Field>
   )
 }

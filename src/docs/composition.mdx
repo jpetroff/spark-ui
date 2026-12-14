@@ -148,7 +148,9 @@ composed tree into a slot, or add a `parts` object next to slot props:
   <Dialog.Positioner>
     <Dialog.Content>
       <Dialog.Title>Invite people</Dialog.Title>
-      <Field label="Email" startIcon={<IconMail />} parts={{ input: { type: 'email' } }} />
+      <Field label="Email">
+        <Input type="email" startIcon={<IconMail />} />
+      </Field>
       <Dialog.CloseTrigger>Done</Dialog.CloseTrigger>
     </Dialog.Content>
   </Dialog.Positioner>

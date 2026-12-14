@@ -1,19 +1,22 @@
 <script lang="ts">
   import { Combobox } from '@spark/combobox/svelte.ts'
+  import { Field } from '@spark/field/svelte.ts'
 </script>
 
 {#snippet atom()}⚛{/snippet}
 {#snippet flame()}🔥{/snippet}
 
-<Combobox
-  items={[
-    { value: 'react', label: 'React', icon: atom, description: 'UI library' },
-    { value: 'svelte', label: 'Svelte', icon: flame, description: 'Compiler' },
-  ]}
->
+<Field>
   {#snippet label()}Framework <small>(required)</small>{/snippet}
-  {#snippet emptyText()}No match. <a href="#request">Request a framework</a>{/snippet}
-  {#snippet clearIcon()}✕{/snippet}
-  {#snippet indicator()}⇅{/snippet}
-  {#snippet itemIndicator()}✔{/snippet}
-</Combobox>
+  <Combobox
+    items={[
+      { value: 'react', label: 'React', icon: atom, description: 'UI library' },
+      { value: 'svelte', label: 'Svelte', icon: flame, description: 'Compiler' },
+    ]}
+  >
+    {#snippet emptyText()}No match. <a href="#request">Request a framework</a>{/snippet}
+    {#snippet clearIcon()}✕{/snippet}
+    {#snippet indicator()}⇅{/snippet}
+    {#snippet itemIndicator()}✔{/snippet}
+  </Combobox>
+</Field>

@@ -8,8 +8,11 @@ export * from './react/ark/index.ts'
 
 /** Editable assembled Switch. Subcomponents remain available as Switch.Root, etc. */
 export interface SwitchProps {
-  /** Accessible label next to the control. */
-  label: ReactNode
+  /**
+   * Text beside the control; it is the click target and the accessible name. Leave it out when
+   * a surrounding Field labels the control.
+   */
+  children?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Checked/defaultChecked, onCheckedChange, disabled, name and value. */
@@ -29,15 +32,15 @@ export interface SwitchProps {
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/switch
  * @example
- * <Switch label="Email notifications" parts={{ root: { defaultChecked: true } }} />
+ * <Switch parts={{ root: { defaultChecked: true } }}>Email notifications</Switch>
  */
-export const Switch = Object.assign(function Switch({ label, parts = {} }: SwitchProps) {
+export const Switch = Object.assign(function Switch({ children, parts = {} }: SwitchProps) {
   return (
     <ComponentParts.Root {...parts.root}>
       <ComponentParts.Control {...parts.control}>
         <ComponentParts.Thumb {...parts.thumb} />
       </ComponentParts.Control>
-      <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
+      {children != null && <ComponentParts.Label {...parts.label}>{children}</ComponentParts.Label>}
       <ComponentParts.HiddenInput {...parts.hiddenInput} />
     </ComponentParts.Root>
   )

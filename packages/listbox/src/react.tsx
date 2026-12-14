@@ -12,8 +12,6 @@ export * from './react/ark/index.ts'
 
 /** Editable assembled Listbox. Subcomponents remain available as Listbox.Root, etc. */
 export interface ListboxProps {
-  /** Visible label. */
-  label: ReactNode
   /**
    * Options; this wrapper builds the list collection. Each option renders as a ListItem with
    * optional `icon`, `description`, `endIcon` and `shortcut`.
@@ -30,8 +28,6 @@ export interface ListboxProps {
   parts?: {
     /** value/defaultValue, selectionMode, onValueChange, orientation, loopFocus and disabled. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children' | 'collection'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Listbox props. */
     content?: Omit<ComponentProps<typeof ComponentParts.Content>, 'children'>
     /** Props shared by options; item data comes from items. Merged onto each option's ListItem. */
@@ -52,10 +48,9 @@ export interface ListboxProps {
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/listbox
  * @example
- * <Listbox label="Plan" items={[{ value: "free", label: "Free" }, { value: "pro", label: "Pro" }]} />
+ * <Field label="Plan"><Listbox items={[{ value: "free", label: "Free" }, { value: "pro", label: "Pro" }]} /></Field>
  */
 export const Listbox = Object.assign(function Listbox({
-  label,
   items,
   itemIndicator = <IconCheck />,
   itemControl = 'indicator',
@@ -64,7 +59,6 @@ export const Listbox = Object.assign(function Listbox({
   const collection = useMemo(() => createListCollection({ items }), [items])
   return (
     <ComponentParts.Root {...parts.root} collection={collection}>
-      <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       <ComponentParts.Content {...parts.content}>
         {collection.items.map((item) => (
           <ComponentParts.Item {...parts.item} key={item.value} item={item} asChild>

@@ -6,12 +6,11 @@
   import { createListCollection } from './ark/index.ts'
   import { ListItem } from '@spark/list-item/svelte.ts'
 
-  let { label: fieldLabel, items, itemIndicator, itemControl = 'indicator', parts = {} }: ListboxProps = $props()
+  let { items, itemIndicator, itemControl = 'indicator', parts = {} }: ListboxProps = $props()
   const collection = $derived(createListCollection({ items }))
 </script>
 
 <ComponentParts.Root {...parts.root} {collection}>
-  <ComponentParts.Label {...parts.label}>{@render fieldLabel()}</ComponentParts.Label>
   <ComponentParts.Content {...parts.content}>
     {#each collection.items as item (item.value)}
       <ComponentParts.Item {...parts.item} {item}>

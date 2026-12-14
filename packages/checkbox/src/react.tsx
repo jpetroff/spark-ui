@@ -16,8 +16,11 @@ export * from './react/ark/index.ts'
  * For ordinary CSS, target the stable .spark-* selectors or install the Spark theme.
  */
 export interface CheckboxProps {
-  /** Accessible label shown next to the control. */
-  label: ReactNode
+  /**
+   * Text beside the control; it is the click target and the accessible name. Leave it out when
+   * a surrounding Field labels the control.
+   */
+  children?: ReactNode
   /** Checked mark content. Defaults to the Tabler `check` icon; pass an icon element to replace it. */
   indicator?: ReactNode
   /** Mixed-state mark content. Defaults to the Tabler `minus` icon. */
@@ -46,10 +49,10 @@ export interface CheckboxProps {
  * Assembled component with attached subcomponents. Customize it freely.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/checkbox
  * @example
- * <Checkbox label="Accept terms" parts={{ root: { defaultChecked: true, name: "terms" } }} />
+ * <Checkbox parts={{ root: { defaultChecked: true, name: "terms" } }}>Accept terms</Checkbox>
  */
 export const Checkbox = Object.assign(function Checkbox({
-  label,
+  children,
   indicator = <IconCheck />,
   indeterminateIndicator = <IconMinus />,
   parts = {},
@@ -64,7 +67,7 @@ export const Checkbox = Object.assign(function Checkbox({
           {indeterminateIndicator}
         </CheckboxParts.Indicator>
       </CheckboxParts.Control>
-      <CheckboxParts.Label {...parts.label}>{label}</CheckboxParts.Label>
+      {children != null && <CheckboxParts.Label {...parts.label}>{children}</CheckboxParts.Label>}
       <CheckboxParts.HiddenInput {...parts.hiddenInput} />
     </CheckboxParts.Root>
   )

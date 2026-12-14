@@ -5,7 +5,7 @@
   import type { CheckboxProps } from '../svelte.ts'
   import { Checkbox } from './ark/index.ts'
 
-  let { label, indicator, indeterminateIndicator, parts = {} }: CheckboxProps = $props()
+  let { children, indicator, indeterminateIndicator, parts = {} }: CheckboxProps = $props()
 </script>
 
 <Checkbox.Root {...parts.root}>
@@ -13,6 +13,6 @@
     <Checkbox.Indicator aria-hidden="true" {...parts.indicator}>{#if indicator}{@render indicator()}{:else}<IconCheck />{/if}</Checkbox.Indicator>
     <Checkbox.Indicator aria-hidden="true" {...parts.indeterminateIndicator} indeterminate>{#if indeterminateIndicator}{@render indeterminateIndicator()}{:else}<IconMinus />{/if}</Checkbox.Indicator>
   </Checkbox.Control>
-  <Checkbox.Label {...parts.label}>{@render label()}</Checkbox.Label>
+  {#if children}<Checkbox.Label {...parts.label}>{@render children()}</Checkbox.Label>{/if}
   <Checkbox.HiddenInput {...parts.hiddenInput} />
 </Checkbox.Root>

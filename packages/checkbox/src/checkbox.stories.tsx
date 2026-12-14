@@ -41,10 +41,9 @@ export const CustomizedWrapper: Story = {
     },
   },
   render: (args) => (
-    <Checkbox
-      label="Accept terms and conditions"
-      parts={{ root: args, control: { title: 'Customizable control' } }}
-    />
+    <Checkbox parts={{ root: args, control: { title: 'Customizable control' } }}>
+      Accept terms and conditions
+    </Checkbox>
   ),
 }
 

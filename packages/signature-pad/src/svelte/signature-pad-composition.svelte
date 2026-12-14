@@ -5,11 +5,10 @@
   import { SignaturePad as ComponentParts } from './ark/index.ts'
   import { Button } from '@spark/button/svelte.ts'
 
-  let { label, clearLabel = 'Clear signature', clearIcon, parts = {} }: SignaturePadProps = $props()
+  let { clearLabel = 'Clear signature', clearIcon, parts = {} }: SignaturePadProps = $props()
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Segment {...parts.segment} />
     <ComponentParts.Guide {...parts.guide} />

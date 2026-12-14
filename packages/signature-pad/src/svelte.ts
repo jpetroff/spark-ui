@@ -7,8 +7,6 @@ export * from './svelte/ark/index.ts'
 
 /** Editable assembled SignaturePad. Subcomponents remain available as SignaturePad.Root, etc. */
 export interface SignaturePadProps {
-  /** Visible label. */
-  label: Snippet
   /** Accessible name of the clear button. */
   clearLabel?: string
   /** Clear button icon. Defaults to the Tabler `rotate` icon. */
@@ -17,8 +15,6 @@ export interface SignaturePadProps {
   parts?: {
     /** paths/defaultPaths, onDraw, onDrawEnd, drawing options, disabled, readOnly and name. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Drawing surface props. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Stroke layer props. */
@@ -36,6 +32,6 @@ export interface SignaturePadProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/signature-pad
  * @example
- * <SignaturePad>{#snippet label()}Sign here{/snippet}</SignaturePad>
+ * <Field>{#snippet label()}Sign here{/snippet}<SignaturePad /></Field>
  */
 export const SignaturePad = Object.assign(AssembledComponent, ComponentParts)

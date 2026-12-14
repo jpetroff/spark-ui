@@ -9,21 +9,24 @@
       { value: 'later', label: 'Later', group: 'Labels' },
     ],
   })
+  import { Field } from '@spark/field/svelte.ts'
 </script>
 
-<Listbox.Root {collection} defaultValue={['inbox']}>
-  <Listbox.Label>Folder</Listbox.Label>
-  <Listbox.Content>
-    {#each ['Mail', 'Labels'] as group (group)}
-      <Listbox.ItemGroup>
-        <Listbox.ItemGroupLabel>{group}</Listbox.ItemGroupLabel>
-        {#each collection.items.filter((item) => item.group === group) as item (item.value)}
-          <Listbox.Item {item}>
-            <Listbox.ItemText>{item.label}</Listbox.ItemText>
-            <Listbox.ItemIndicator>✓</Listbox.ItemIndicator>
-          </Listbox.Item>
-        {/each}
-      </Listbox.ItemGroup>
-    {/each}
-  </Listbox.Content>
-</Listbox.Root>
+<Field.Root>
+  <Field.Label>Folder</Field.Label>
+  <Listbox.Root {collection} defaultValue={['inbox']}>
+    <Listbox.Content>
+      {#each ['Mail', 'Labels'] as group (group)}
+        <Listbox.ItemGroup>
+          <Listbox.ItemGroupLabel>{group}</Listbox.ItemGroupLabel>
+          {#each collection.items.filter((item) => item.group === group) as item (item.value)}
+            <Listbox.Item {item}>
+              <Listbox.ItemText>{item.label}</Listbox.ItemText>
+              <Listbox.ItemIndicator>✓</Listbox.ItemIndicator>
+            </Listbox.Item>
+          {/each}
+        </Listbox.ItemGroup>
+      {/each}
+    </Listbox.Content>
+  </Listbox.Root>
+</Field.Root>

@@ -5,7 +5,7 @@
 {#snippet updates()}Email me product updates{/snippet}
 
 <Checkbox
-  label={updates}
+  children={updates}
   parts={{
     root: {
       name: 'updates',

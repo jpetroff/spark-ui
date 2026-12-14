@@ -3,7 +3,6 @@ import { Switch } from '@/components/ui/switch'
 export default function SwitchObject() {
   return (
     <Switch
-      label="Email notifications"
       parts={{
         root: {
           name: 'notifications',
@@ -12,6 +11,8 @@ export default function SwitchObject() {
         },
         control: { className: 'notification-toggle' },
       }}
-    />
+    >
+      Email notifications
+    </Switch>
   )
 }

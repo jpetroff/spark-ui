@@ -1,17 +1,27 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Editable } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
+
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof Editable> & { label: string }
 
 const meta = {
   title: 'Components/Editable',
   component: Editable,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <Editable {...args} />
+    </Field>
+  ),
   args: {
     label: 'Project name',
     parts: { root: { defaultValue: 'Spark UI', placeholder: 'Untitled' } },
   },
   decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
-} satisfies Meta<typeof Editable>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

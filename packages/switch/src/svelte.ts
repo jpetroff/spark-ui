@@ -7,8 +7,11 @@ export * from './svelte/ark/index.ts'
 
 /** Editable assembled Switch. Subcomponents remain available as Switch.Root, etc. */
 export interface SwitchProps {
-  /** Accessible label next to the control. */
-  label: Snippet
+  /**
+   * Text beside the control; it is the click target and the accessible name. Leave it out when
+   * a surrounding Field labels the control.
+   */
+  children?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Checked/defaultChecked, onCheckedChange, disabled, name and value. */
@@ -30,6 +33,6 @@ export interface SwitchProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/switch
  * @example
- * <Switch parts={{ root: { name: "updates" } }}>{#snippet label()}Email updates{/snippet}</Switch>
+ * <Switch parts={{ root: { name: "updates" } }}>Email updates</Switch>
  */
 export const Switch = Object.assign(AssembledComponent, ComponentParts)

@@ -1,5 +1,6 @@
 import { IconCheck } from '@tabler/icons-react'
 import { Listbox, createListCollection } from '@/components/ui/listbox'
+import { Field } from '@/components/ui/field'
 
 const collection = createListCollection({
   items: [
@@ -12,25 +13,27 @@ const collection = createListCollection({
 
 export default function ListboxParts() {
   return (
-    <Listbox.Root collection={collection} defaultValue={['inbox']}>
-      <Listbox.Label>Folder</Listbox.Label>
-      <Listbox.Content>
-        {['Mail', 'Labels'].map((group) => (
-          <Listbox.ItemGroup key={group}>
-            <Listbox.ItemGroupLabel>{group}</Listbox.ItemGroupLabel>
-            {collection.items
-              .filter((item) => item.group === group)
-              .map((item) => (
-                <Listbox.Item key={item.value} item={item}>
-                  <Listbox.ItemText>{item.label}</Listbox.ItemText>
-                  <Listbox.ItemIndicator>
-                    <IconCheck />
-                  </Listbox.ItemIndicator>
-                </Listbox.Item>
-              ))}
-          </Listbox.ItemGroup>
-        ))}
-      </Listbox.Content>
-    </Listbox.Root>
+    <Field.Root>
+      <Field.Label>Folder</Field.Label>
+      <Listbox.Root collection={collection} defaultValue={['inbox']}>
+        <Listbox.Content>
+          {['Mail', 'Labels'].map((group) => (
+            <Listbox.ItemGroup key={group}>
+              <Listbox.ItemGroupLabel>{group}</Listbox.ItemGroupLabel>
+              {collection.items
+                .filter((item) => item.group === group)
+                .map((item) => (
+                  <Listbox.Item key={item.value} item={item}>
+                    <Listbox.ItemText>{item.label}</Listbox.ItemText>
+                    <Listbox.ItemIndicator>
+                      <IconCheck />
+                    </Listbox.ItemIndicator>
+                  </Listbox.Item>
+                ))}
+            </Listbox.ItemGroup>
+          ))}
+        </Listbox.Content>
+      </Listbox.Root>
+    </Field.Root>
   )
 }

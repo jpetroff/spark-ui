@@ -10,8 +10,6 @@ export * from './react/ark/index.ts'
 
 /** Editable assembled PasswordInput. Subcomponents remain available as PasswordInput.Root, etc. */
 export interface PasswordInputProps {
-  /** Visible label. */
-  label: ReactNode
   /** Accessible name of the visibility button. */
   showLabel?: string
   /** Icon while the password is visible. Defaults to the Tabler `eye` icon. */
@@ -22,8 +20,6 @@ export interface PasswordInputProps {
   parts?: {
     /** visible/defaultVisible, onVisibilityChange, disabled, invalid, readOnly and autoComplete. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Box around the input and button. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Password input props, such as name and placeholder. */
@@ -39,10 +35,9 @@ export interface PasswordInputProps {
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/password-input
  * @example
- * <PasswordInput label="Password" parts={{ input: { name: "password", autoComplete: "current-password" } }} />
+ * <Field label="Password"><PasswordInput parts={{ input: { name: "password", autoComplete: "current-password" } }} /></Field>
  */
 export const PasswordInput = Object.assign(function PasswordInput({
-  label,
   showLabel = 'Show password',
   icon = <IconEye />,
   hiddenIcon = <IconEyeOff />,
@@ -50,7 +45,6 @@ export const PasswordInput = Object.assign(function PasswordInput({
 }: PasswordInputProps) {
   return (
     <ComponentParts.Root {...parts.root}>
-      <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       <ComponentParts.Control {...parts.control}>
         <ComponentParts.Input {...parts.input} />
         <ComponentParts.VisibilityTrigger

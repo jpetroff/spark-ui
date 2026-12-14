@@ -3,14 +3,13 @@
   import type { SliderProps } from '../svelte.ts'
   import { Slider as ComponentParts } from './ark/index.ts'
 
-  let { label, thumbs = 1, marks, showValue = true, parts = {} }: SliderProps = $props()
+  let { thumbs = 1, marks, showValue = true, parts = {} }: SliderProps = $props()
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <div data-scope="slider" data-part="header">
-    <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
-    {#if showValue}<ComponentParts.ValueText {...parts.valueText} />{/if}
-  </div>
+  {#if showValue}
+    <div data-scope="slider" data-part="header"><ComponentParts.ValueText {...parts.valueText} /></div>
+  {/if}
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Track {...parts.track}><ComponentParts.Range {...parts.range} /></ComponentParts.Track>
     {#each Array.from({ length: thumbs }, (_, index) => index) as index (index)}

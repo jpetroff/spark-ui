@@ -7,8 +7,6 @@ export * from './svelte/ark/index.ts'
 
 /** Editable assembled PasswordInput. Subcomponents remain available as PasswordInput.Root, etc. */
 export interface PasswordInputProps {
-  /** Visible label. */
-  label: Snippet
   /** Accessible name of the visibility button. */
   showLabel?: string
   /** Icon while the password is visible. Defaults to the Tabler `eye` icon. */
@@ -19,8 +17,6 @@ export interface PasswordInputProps {
   parts?: {
     /** visible/defaultVisible, onVisibilityChange, disabled, invalid, readOnly and autoComplete. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Box around the input and button. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Password input props, such as name and placeholder. */
@@ -38,6 +34,6 @@ export interface PasswordInputProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/password-input
  * @example
- * <PasswordInput parts={{ input: { name: "password" } }}>{#snippet label()}Password{/snippet}</PasswordInput>
+ * <Field>{#snippet label()}Password{/snippet}<PasswordInput parts={{ input: { name: "password" } }} /></Field>
  */
 export const PasswordInput = Object.assign(AssembledComponent, ComponentParts)

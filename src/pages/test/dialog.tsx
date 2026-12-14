@@ -2,6 +2,7 @@ import { Button } from '@spark/button/react.tsx'
 import { Dialog } from '@spark/dialog/react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Input } from '@spark/input/react.tsx'
 
 const trigger = <Button.Root>Open dialog</Button.Root>
 
@@ -45,7 +46,9 @@ export default function DialogTest() {
           trigger={trigger}
           parts={{ root: { defaultOpen: true }, trigger: { asChild: true } }}
         >
-          <Field label="Display name" parts={{ input: { defaultValue: 'Ada Lovelace' } }} />
+          <Field label="Display name">
+            <Input defaultValue="Ada Lovelace" />
+          </Field>
         </Dialog>
       </Case>
     </TestPage>

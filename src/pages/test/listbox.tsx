@@ -1,6 +1,7 @@
 import { Listbox } from '@spark/listbox/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Field } from '@spark/field/react.tsx'
 
 const items = [
   { value: 'free', label: 'Free' },
@@ -27,50 +28,58 @@ export default function ListboxTest() {
         {() => (
           <>
             <Case name="empty" width={width}>
-              <Listbox label="Plan" items={items} />
+              <Field label="Plan">
+                <Listbox items={items} />
+              </Field>
             </Case>
             <Case name="selected" width={width}>
-              <Listbox label="Plan" items={items} parts={{ root: { defaultValue: ['team'] } }} />
+              <Field label="Plan">
+                <Listbox items={items} parts={{ root: { defaultValue: ['team'] } }} />
+              </Field>
             </Case>
             <Case name="multiple" width={width}>
-              <Listbox
-                label="Plan"
-                items={items}
-                parts={{ root: { selectionMode: 'multiple', defaultValue: ['free', 'pro'] } }}
-              />
+              <Field label="Plan">
+                <Listbox
+                  items={items}
+                  parts={{ root: { selectionMode: 'multiple', defaultValue: ['free', 'pro'] } }}
+                />
+              </Field>
             </Case>
             <Case name="disabled" width={width}>
-              <Listbox
-                label="Plan"
-                items={items}
-                parts={{ root: { disabled: true, defaultValue: ['pro'] } }}
-              />
+              <Field label="Plan">
+                <Listbox
+                  items={items}
+                  parts={{ root: { disabled: true, defaultValue: ['pro'] } }}
+                />
+              </Field>
             </Case>
             <Case name="icons" width={width}>
-              <Listbox
-                label="View"
-                items={iconItems}
-                parts={{ root: { defaultValue: ['grid'] } }}
-              />
+              <Field label="View">
+                <Listbox items={iconItems} parts={{ root: { defaultValue: ['grid'] } }} />
+              </Field>
             </Case>
             <Case name="description" width={width}>
-              <Listbox label="Plan" items={plans} parts={{ root: { defaultValue: ['pro'] } }} />
+              <Field label="Plan">
+                <Listbox items={plans} parts={{ root: { defaultValue: ['pro'] } }} />
+              </Field>
             </Case>
             <Case name="checkbox-items" width={width}>
-              <Listbox
-                label="Plan"
-                items={plans}
-                itemControl="checkbox"
-                parts={{ root: { selectionMode: 'multiple', defaultValue: ['free', 'team'] } }}
-              />
+              <Field label="Plan">
+                <Listbox
+                  items={plans}
+                  itemControl="checkbox"
+                  parts={{ root: { selectionMode: 'multiple', defaultValue: ['free', 'team'] } }}
+                />
+              </Field>
             </Case>
             <Case name="custom-indicator" width={width}>
-              <Listbox
-                label="Plan"
-                items={items}
-                itemIndicator={icons.star}
-                parts={{ root: { defaultValue: ['pro'] } }}
-              />
+              <Field label="Plan">
+                <Listbox
+                  items={items}
+                  itemIndicator={icons.star}
+                  parts={{ root: { defaultValue: ['pro'] } }}
+                />
+              </Field>
             </Case>
           </>
         )}

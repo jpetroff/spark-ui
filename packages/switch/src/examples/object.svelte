@@ -2,10 +2,10 @@
   import { Switch } from '@spark/switch/svelte.ts'
 </script>
 
-{#snippet label()}Email notifications{/snippet}
+{#snippet text()}Email notifications{/snippet}
 
 <Switch
-  {label}
+  children={text}
   parts={{
     root: {
       name: 'notifications',

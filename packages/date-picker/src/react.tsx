@@ -2,7 +2,7 @@
 
 import './styles.css'
 
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps } from 'react'
 import { DatePicker as DatePickerParts } from './react/ark/index.ts'
 export * from './react/ark/index.ts'
 
@@ -15,8 +15,6 @@ export * from './react/ark/index.ts'
  * For ordinary CSS, target the stable .spark-* selectors or install the Spark theme.
  */
 export interface DatePickerProps {
-  /** Associated input label. */
-  label: ReactNode
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
     /** Single-date day calendar. value/defaultValue, onValueChange, min, max, locale and name. */
@@ -24,8 +22,6 @@ export interface DatePickerProps {
       ComponentProps<typeof DatePickerParts.Root>,
       'children' | 'selectionMode' | 'minView' | 'maxView' | 'view' | 'defaultView'
     >
-    /** Associated label classes. */
-    label?: Omit<ComponentProps<typeof DatePickerParts.Label>, 'children'>
     /** Input/trigger layout classes. */
     control?: Omit<ComponentProps<typeof DatePickerParts.Control>, 'children'>
     /** Input placeholder, ref, classes and native events. */
@@ -68,12 +64,9 @@ export interface DatePickerProps {
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/date-picker
  * This composition intentionally fixes single selection and day view; use the primitives for ranges or month/year pickers.
  * @example
- * <DatePicker label="Appointment" parts={{ root: { name: "appointment", closeOnSelect: true } }} />
+ * <Field label="Appointment"><DatePicker parts={{ root: { name: "appointment", closeOnSelect: true } }} /></Field>
  */
-export const DatePicker = Object.assign(function DatePicker({
-  label,
-  parts = {},
-}: DatePickerProps) {
+export const DatePicker = Object.assign(function DatePicker({ parts = {} }: DatePickerProps) {
   return (
     <DatePickerParts.Root
       {...parts.root}
@@ -82,7 +75,6 @@ export const DatePicker = Object.assign(function DatePicker({
       maxView="day"
       view="day"
     >
-      <DatePickerParts.Label {...parts.label}>{label}</DatePickerParts.Label>
       <DatePickerParts.Control {...parts.control}>
         <DatePickerParts.Input {...parts.input} />
         <DatePickerParts.Trigger {...parts.trigger}>Choose date</DatePickerParts.Trigger>

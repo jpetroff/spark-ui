@@ -8,7 +8,6 @@
   import { ListItem } from '@spark/list-item/svelte.ts'
 
   let {
-    label: fieldLabel,
     items,
     placeholder = 'Select an option',
     icon,
@@ -21,7 +20,6 @@
 </script>
 
 <ComponentParts.Root {...parts.root} {collection}>
-  <ComponentParts.Label {...parts.label}>{@render fieldLabel()}</ComponentParts.Label>
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Trigger {...parts.trigger}>
       <ListItem {icon}>

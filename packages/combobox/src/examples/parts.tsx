@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { IconCheck, IconChevronDown, IconX } from '@tabler/icons-react'
 import { Combobox, createListCollection } from '@/components/ui/combobox'
+import { Field } from '@/components/ui/field'
 
 const frameworks = [
   { value: 'react', label: 'React', group: 'Libraries' },
@@ -20,43 +21,45 @@ export default function ComboboxParts() {
   )
   const groups = [...new Set(collection.items.map((item) => item.group))]
   return (
-    <Combobox.Root
-      collection={collection}
-      onInputValueChange={({ inputValue, reason }) =>
-        setQuery(reason === 'input-change' ? inputValue : '')
-      }
-    >
-      <Combobox.Label>Framework</Combobox.Label>
-      <Combobox.Control>
-        <Combobox.Input placeholder="Type to filter" />
-        <Combobox.ClearTrigger aria-label="Clear value">
-          <IconX />
-        </Combobox.ClearTrigger>
-        <Combobox.Trigger aria-label="Show frameworks">
-          <IconChevronDown />
-        </Combobox.Trigger>
-      </Combobox.Control>
-      <Combobox.Positioner>
-        <Combobox.Content>
-          <Combobox.Empty>Nothing matches “{query}”</Combobox.Empty>
-          {/* Grouped options: markup the assembled Combobox does not render. */}
-          {groups.map((group) => (
-            <Combobox.ItemGroup key={group}>
-              <Combobox.ItemGroupLabel>{group}</Combobox.ItemGroupLabel>
-              {collection.items
-                .filter((item) => item.group === group)
-                .map((item) => (
-                  <Combobox.Item key={item.value} item={item}>
-                    <Combobox.ItemText>{item.label}</Combobox.ItemText>
-                    <Combobox.ItemIndicator>
-                      <IconCheck />
-                    </Combobox.ItemIndicator>
-                  </Combobox.Item>
-                ))}
-            </Combobox.ItemGroup>
-          ))}
-        </Combobox.Content>
-      </Combobox.Positioner>
-    </Combobox.Root>
+    <Field.Root>
+      <Field.Label>Framework</Field.Label>
+      <Combobox.Root
+        collection={collection}
+        onInputValueChange={({ inputValue, reason }) =>
+          setQuery(reason === 'input-change' ? inputValue : '')
+        }
+      >
+        <Combobox.Control>
+          <Combobox.Input placeholder="Type to filter" />
+          <Combobox.ClearTrigger aria-label="Clear value">
+            <IconX />
+          </Combobox.ClearTrigger>
+          <Combobox.Trigger aria-label="Show frameworks">
+            <IconChevronDown />
+          </Combobox.Trigger>
+        </Combobox.Control>
+        <Combobox.Positioner>
+          <Combobox.Content>
+            <Combobox.Empty>Nothing matches “{query}”</Combobox.Empty>
+            {/* Grouped options: markup the assembled Combobox does not render. */}
+            {groups.map((group) => (
+              <Combobox.ItemGroup key={group}>
+                <Combobox.ItemGroupLabel>{group}</Combobox.ItemGroupLabel>
+                {collection.items
+                  .filter((item) => item.group === group)
+                  .map((item) => (
+                    <Combobox.Item key={item.value} item={item}>
+                      <Combobox.ItemText>{item.label}</Combobox.ItemText>
+                      <Combobox.ItemIndicator>
+                        <IconCheck />
+                      </Combobox.ItemIndicator>
+                    </Combobox.Item>
+                  ))}
+              </Combobox.ItemGroup>
+            ))}
+          </Combobox.Content>
+        </Combobox.Positioner>
+      </Combobox.Root>
+    </Field.Root>
   )
 }

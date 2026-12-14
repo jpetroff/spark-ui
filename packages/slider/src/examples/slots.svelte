@@ -1,7 +1,9 @@
 <script lang="ts">
   import { Slider } from '@spark/slider/svelte.ts'
+  import { Field } from '@spark/field/svelte.ts'
 </script>
 
-<Slider parts={{ root: { defaultValue: [60] } }}>
+<Field>
   {#snippet label()}<span aria-hidden="true">🔊</span> Volume{/snippet}
-</Slider>
+  <Slider parts={{ root: { defaultValue: [60] } }} />
+</Field>

@@ -1,6 +1,7 @@
 import { SegmentGroup } from '@spark/segment-group/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Fieldset } from '@spark/fieldset/react.tsx'
 
 const items = [
   { value: 'starter', label: 'Starter' },
@@ -23,35 +24,41 @@ export default function SegmentGroupTest() {
           orientations.map((orientation) => (
             <div key={orientation} style={{ display: 'contents' }}>
               <Case name={`${orientation}-empty`}>
-                <SegmentGroup label="Plan" items={items} parts={{ root: { orientation } }} />
+                <Fieldset legend="Plan">
+                  <SegmentGroup items={items} parts={{ root: { orientation } }} />
+                </Fieldset>
               </Case>
               <Case name={`${orientation}-selected`}>
-                <SegmentGroup
-                  label="Plan"
-                  items={items}
-                  parts={{ root: { orientation, defaultValue: 'starter' } }}
-                />
+                <Fieldset legend="Plan">
+                  <SegmentGroup
+                    items={items}
+                    parts={{ root: { orientation, defaultValue: 'starter' } }}
+                  />
+                </Fieldset>
               </Case>
               <Case name={`${orientation}-icons`}>
-                <SegmentGroup
-                  label="View"
-                  items={viewItems}
-                  parts={{ root: { orientation, defaultValue: 'list' } }}
-                />
+                <Fieldset legend="View">
+                  <SegmentGroup
+                    items={viewItems}
+                    parts={{ root: { orientation, defaultValue: 'list' } }}
+                  />
+                </Fieldset>
               </Case>
               <Case name={`${orientation}-icon-only`}>
-                <SegmentGroup
-                  label="View"
-                  items={iconOnly}
-                  parts={{ root: { orientation, defaultValue: 'grid' } }}
-                />
+                <Fieldset legend="View">
+                  <SegmentGroup
+                    items={iconOnly}
+                    parts={{ root: { orientation, defaultValue: 'grid' } }}
+                  />
+                </Fieldset>
               </Case>
               <Case name={`${orientation}-disabled`}>
-                <SegmentGroup
-                  label="Plan"
-                  items={items}
-                  parts={{ root: { orientation, disabled: true, defaultValue: 'starter' } }}
-                />
+                <Fieldset legend="Plan">
+                  <SegmentGroup
+                    items={items}
+                    parts={{ root: { orientation, disabled: true, defaultValue: 'starter' } }}
+                  />
+                </Fieldset>
               </Case>
             </div>
           ))
