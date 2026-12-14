@@ -31,6 +31,7 @@ import {
   lasFolder,
   lasFolderOpen,
   lasGlobe,
+  lasGripVertical,
   lasHome,
   lasItalic,
   lasLeaf,
@@ -70,6 +71,7 @@ export const icons = {
   reset: <LaIcon icon={lasUndo} />,
   eye: <LaIcon icon={lasEye} />,
   eyeOff: <LaIcon icon={lasEyeSlash} />,
+  grip: <LaIcon icon={lasGripVertical} />,
   // Objects
   mail: <LaIcon icon={lasEnvelope} />,
   comment: <LaIcon icon={lasComment} />,

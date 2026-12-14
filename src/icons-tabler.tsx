@@ -27,6 +27,7 @@ import {
   IconFlame,
   IconFolder,
   IconFolderOpen,
+  IconGripVertical,
   IconHome,
   IconItalic,
   IconLayoutColumns,
@@ -70,6 +71,7 @@ export const icons = {
   reset: <IconRotate stroke={STROKE} />, // la-undo
   eye: <IconEye stroke={STROKE} />,
   eyeOff: <IconEyeOff stroke={STROKE} />, // la-eye-slash
+  grip: <IconGripVertical stroke={STROKE} />, // la-grip-vertical
   // Objects
   mail: <IconMail stroke={STROKE} />, // la-envelope
   comment: <IconMessageCircle stroke={STROKE} />, // la-comment (round bubble)
