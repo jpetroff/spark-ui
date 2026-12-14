@@ -3,12 +3,11 @@
   import type { SegmentGroupProps } from '../svelte.ts'
   import { SegmentGroup as ComponentParts } from './ark/index.ts'
 
-  let { label, items, parts = {} }: SegmentGroupProps = $props()
+  let { items, parts = {} }: SegmentGroupProps = $props()
 
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
   {#each items as item (item.value)}
     {@const iconOnly = !!item.iconOnly && !!item.icon}
     <ComponentParts.Item

@@ -1,48 +1,51 @@
 <script lang="ts">
   import { DatePicker, parseDate } from '@spark/date-picker/svelte.ts'
+  import { Field } from '@spark/field/svelte.ts'
 </script>
 
-<DatePicker.Root defaultValue={[parseDate('2026-03-14')]}>
-  <DatePicker.Label>Delivery date</DatePicker.Label>
-  <DatePicker.Control>
-    <DatePicker.Input />
-    <DatePicker.Trigger aria-label="Open calendar">📅</DatePicker.Trigger>
-  </DatePicker.Control>
-  <DatePicker.Positioner>
-    <DatePicker.Content>
-      <DatePicker.View view="day">
-        <DatePicker.ViewControl>
-          <DatePicker.PrevTrigger aria-label="Previous month">‹</DatePicker.PrevTrigger>
-          <DatePicker.RangeText />
-          <DatePicker.NextTrigger aria-label="Next month">›</DatePicker.NextTrigger>
-        </DatePicker.ViewControl>
-        <DatePicker.Context>
-          {#snippet render(context)}
-            {@const api = context()}
-            <DatePicker.Table>
-              <DatePicker.TableHead>
-                <DatePicker.TableRow>
-                  {#each api.weekDays as day (day.long)}
-                    <DatePicker.TableHeader>{day.narrow}</DatePicker.TableHeader>
-                  {/each}
-                </DatePicker.TableRow>
-              </DatePicker.TableHead>
-              <DatePicker.TableBody>
-                {#each api.weeks as week, index (index)}
+<Field.Root>
+  <Field.Label>Delivery date</Field.Label>
+  <DatePicker.Root defaultValue={[parseDate('2026-03-14')]}>
+    <DatePicker.Control>
+      <DatePicker.Input />
+      <DatePicker.Trigger aria-label="Open calendar">📅</DatePicker.Trigger>
+    </DatePicker.Control>
+    <DatePicker.Positioner>
+      <DatePicker.Content>
+        <DatePicker.View view="day">
+          <DatePicker.ViewControl>
+            <DatePicker.PrevTrigger aria-label="Previous month">‹</DatePicker.PrevTrigger>
+            <DatePicker.RangeText />
+            <DatePicker.NextTrigger aria-label="Next month">›</DatePicker.NextTrigger>
+          </DatePicker.ViewControl>
+          <DatePicker.Context>
+            {#snippet render(context)}
+              {@const api = context()}
+              <DatePicker.Table>
+                <DatePicker.TableHead>
                   <DatePicker.TableRow>
-                    {#each week as day (day.toString())}
-                      <DatePicker.TableCell value={day}>
-                        <DatePicker.TableCellTrigger>{day.day}</DatePicker.TableCellTrigger>
-                      </DatePicker.TableCell>
+                    {#each api.weekDays as day (day.long)}
+                      <DatePicker.TableHeader>{day.narrow}</DatePicker.TableHeader>
                     {/each}
                   </DatePicker.TableRow>
-                {/each}
-              </DatePicker.TableBody>
-            </DatePicker.Table>
-          {/snippet}
-        </DatePicker.Context>
-        <p>Deliveries arrive between 9:00 and 17:00.</p>
-      </DatePicker.View>
-    </DatePicker.Content>
-  </DatePicker.Positioner>
-</DatePicker.Root>
+                </DatePicker.TableHead>
+                <DatePicker.TableBody>
+                  {#each api.weeks as week, index (index)}
+                    <DatePicker.TableRow>
+                      {#each week as day (day.toString())}
+                        <DatePicker.TableCell value={day}>
+                          <DatePicker.TableCellTrigger>{day.day}</DatePicker.TableCellTrigger>
+                        </DatePicker.TableCell>
+                      {/each}
+                    </DatePicker.TableRow>
+                  {/each}
+                </DatePicker.TableBody>
+              </DatePicker.Table>
+            {/snippet}
+          </DatePicker.Context>
+          <p>Deliveries arrive between 9:00 and 17:00.</p>
+        </DatePicker.View>
+      </DatePicker.Content>
+    </DatePicker.Positioner>
+  </DatePicker.Root>
+</Field.Root>

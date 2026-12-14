@@ -1,7 +1,9 @@
 <script lang="ts">
   import { Editable } from '@spark/editable/svelte.ts'
+  import { Field } from '@spark/field/svelte.ts'
 </script>
 
-<Editable parts={{ root: { defaultValue: 'Quarterly report' } }}>
+<Field>
   {#snippet label()}<span aria-hidden="true">📄</span> Document title{/snippet}
-</Editable>
+  <Editable parts={{ root: { defaultValue: 'Quarterly report' } }} />
+</Field>

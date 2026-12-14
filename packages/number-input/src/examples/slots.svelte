@@ -1,9 +1,12 @@
 <script lang="ts">
   import { NumberInput } from '@spark/number-input/svelte.ts'
+  import { Field } from '@spark/field/svelte.ts'
 </script>
 
-<NumberInput>
+<Field>
   {#snippet label()}Quantity <small>(in stock: 12)</small>{/snippet}
-  {#snippet decrementIcon()}▾{/snippet}
-  {#snippet incrementIcon()}▴{/snippet}
-</NumberInput>
+  <NumberInput>
+    {#snippet decrementIcon()}▾{/snippet}
+    {#snippet incrementIcon()}▴{/snippet}
+  </NumberInput>
+</Field>

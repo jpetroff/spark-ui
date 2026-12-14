@@ -4,11 +4,10 @@
   import type { RatingGroupProps } from '../svelte.ts'
   import { RatingGroup as ComponentParts } from './ark/index.ts'
 
-  let { label, icon, parts = {} }: RatingGroupProps = $props()
+  let { icon, parts = {} }: RatingGroupProps = $props()
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Context>
       {#snippet render(rating)}

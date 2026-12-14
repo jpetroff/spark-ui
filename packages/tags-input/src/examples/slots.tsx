@@ -1,16 +1,17 @@
 import { IconTags, IconX } from '@tabler/icons-react'
 import { TagsInput } from '@/components/ui/tags-input'
+import { Field } from '@/components/ui/field'
 
 export default function TagsInputSlots() {
   return (
-    <TagsInput
+    <Field
       label={
         <>
           <IconTags aria-hidden="true" size="1em" /> Labels <small>(press Enter to add)</small>
         </>
       }
-      deleteIcon={<IconX />}
-      parts={{ root: { defaultValue: ['bug', 'p1'] } }}
-    />
+    >
+      <TagsInput deleteIcon={<IconX />} parts={{ root: { defaultValue: ['bug', 'p1'] } }} />
+    </Field>
   )
 }

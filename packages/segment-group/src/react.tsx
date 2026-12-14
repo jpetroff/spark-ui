@@ -8,8 +8,6 @@ export * from './react/ark/index.ts'
 
 /** Editable assembled SegmentGroup. Subcomponents remain available as SegmentGroup.Root, etc. */
 export interface SegmentGroupProps {
-  /** Accessible group label. */
-  label: ReactNode
   /**
    * Unique values with display labels and optional disabled states. `icon` renders in the shared
    * icon slot; `iconOnly` hides the label visually (it stays the option's accessible name and
@@ -26,8 +24,6 @@ export interface SegmentGroupProps {
   parts?: {
     /** Value/defaultValue, onValueChange, disabled, name and orientation. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Group label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Props shared by items; value and disabled come from items. */
     item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'value' | 'disabled'>
     /** Visual selection control. */
@@ -43,16 +39,14 @@ export interface SegmentGroupProps {
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/segment-group
  * @example
- * <SegmentGroup label="Plan" items={[{ value: "free", label: "Free" }, { value: "pro", label: "Pro" }]} parts={{ root: { defaultValue: "free" } }} />
+ * <Fieldset legend="Plan"><SegmentGroup items={[{ value: "free", label: "Free" }, { value: "pro", label: "Pro" }]} parts={{ root: { defaultValue: "free" } }} /></Fieldset>
  */
 export const SegmentGroup = Object.assign(function SegmentGroup({
-  label,
   items,
   parts = {},
 }: SegmentGroupProps) {
   return (
     <ComponentParts.Root {...parts.root}>
-      <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       {items.map((item) => {
         const iconOnly = !!item.iconOnly && item.icon != null
         return (

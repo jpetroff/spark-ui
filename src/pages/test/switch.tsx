@@ -14,25 +14,22 @@ export default function SwitchTest() {
           states.map(([state, checked]) => (
             <div key={state} style={{ display: 'contents' }}>
               <Case name={state}>
-                <Switch label="Email notifications" parts={{ root: { defaultChecked: checked } }} />
+                <Switch parts={{ root: { defaultChecked: checked } }}>Email notifications</Switch>
               </Case>
               <Case name={`${state}-invalid`}>
-                <Switch
-                  label="Email notifications"
-                  parts={{ root: { defaultChecked: checked, invalid: true } }}
-                />
+                <Switch parts={{ root: { defaultChecked: checked, invalid: true } }}>
+                  Email notifications
+                </Switch>
               </Case>
               <Case name={`${state}-read-only`}>
-                <Switch
-                  label="Email notifications"
-                  parts={{ root: { defaultChecked: checked, readOnly: true } }}
-                />
+                <Switch parts={{ root: { defaultChecked: checked, readOnly: true } }}>
+                  Email notifications
+                </Switch>
               </Case>
               <Case name={`${state}-disabled`}>
-                <Switch
-                  label="Email notifications"
-                  parts={{ root: { defaultChecked: checked, disabled: true } }}
-                />
+                <Switch parts={{ root: { defaultChecked: checked, disabled: true } }}>
+                  Email notifications
+                </Switch>
               </Case>
             </div>
           ))

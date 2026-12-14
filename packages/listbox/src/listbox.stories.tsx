@@ -1,6 +1,8 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Listbox } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
@@ -11,12 +13,20 @@ const items = [
   { value: 'enterprise', label: 'Enterprise', disabled: true },
 ]
 
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof Listbox> & { label: string }
+
 const meta = {
   title: 'Components/Listbox',
   component: Listbox,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <Listbox {...args} />
+    </Field>
+  ),
   args: { label: 'Plan', items },
   decorators: [(Story) => <div style={{ inlineSize: '16rem' }}>{Story()}</div>],
-} satisfies Meta<typeof Listbox>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

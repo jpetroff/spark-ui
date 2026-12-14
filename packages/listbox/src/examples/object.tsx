@@ -1,4 +1,5 @@
 import { Listbox } from '@/components/ui/listbox'
+import { Field } from '@/components/ui/field'
 
 const plans = [
   { value: 'free', label: 'Free', description: '1 project' },
@@ -8,18 +9,19 @@ const plans = [
 
 export default function ListboxObject() {
   return (
-    <Listbox
-      label="Plans"
-      items={plans}
-      itemControl="checkbox"
-      parts={{
-        root: {
-          selectionMode: 'multiple',
-          defaultValue: ['pro'],
-          onValueChange: ({ value }) => console.log(value),
-        },
-        content: { className: 'plan-list' },
-      }}
-    />
+    <Field label="Plans">
+      <Listbox
+        items={plans}
+        itemControl="checkbox"
+        parts={{
+          root: {
+            selectionMode: 'multiple',
+            defaultValue: ['pro'],
+            onValueChange: ({ value }) => console.log(value),
+          },
+          content: { className: 'plan-list' },
+        }}
+      />
+    </Field>
   )
 }

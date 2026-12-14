@@ -1,5 +1,7 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SegmentGroup } from './react.tsx'
+import { Fieldset } from '@spark/fieldset/react.tsx'
 import { useState } from 'react'
 import { expect } from 'storybook/test'
 import { icons } from '@/icons-tabler.tsx'
@@ -9,11 +11,19 @@ const items = [
   { value: 'pro', label: 'Pro' },
   { value: 'enterprise', label: 'Enterprise', disabled: true },
 ]
+/** The group sits in a Fieldset, whose legend names it. `label` is the story's Fieldset legend. */
+type StoryArgs = ComponentProps<typeof SegmentGroup> & { label: string }
+
 const meta = {
   title: 'Components/Segment Group',
   component: SegmentGroup,
+  render: ({ label, ...args }) => (
+    <Fieldset legend={label}>
+      <SegmentGroup {...args} />
+    </Fieldset>
+  ),
   args: { label: 'Plan', items, parts: { root: { defaultValue: 'starter' } } },
-} satisfies Meta<typeof SegmentGroup>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -27,18 +37,19 @@ export const CustomizedWrapper: Story = {
   args: {
     parts: {
       root: { defaultValue: 'pro', name: 'plan', orientation: 'horizontal' },
-      label: { title: 'Choose a plan' },
     },
   },
 }
 export const Controlled: Story = {
-  render: function Controlled(args) {
+  render: function Controlled({ label, ...args }) {
     const [value, setValue] = useState<string | null>('starter')
     return (
-      <SegmentGroup
-        {...args}
-        parts={{ root: { value, onValueChange: (details) => setValue(details.value) } }}
-      />
+      <Fieldset legend={label}>
+        <SegmentGroup
+          {...args}
+          parts={{ root: { value, onValueChange: (details) => setValue(details.value) } }}
+        />
+      </Fieldset>
     )
   },
 }

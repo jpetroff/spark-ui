@@ -6,11 +6,10 @@
   import { PasswordInput as ComponentParts } from './ark/index.ts'
   import { Button } from '@spark/button/svelte.ts'
 
-  let { label, showLabel = 'Show password', icon, hiddenIcon, parts = {} }: PasswordInputProps = $props()
+  let { showLabel = 'Show password', icon, hiddenIcon, parts = {} }: PasswordInputProps = $props()
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Input {...parts.input} />
     <ComponentParts.VisibilityTrigger aria-label={showLabel} title={showLabel} {...parts.visibilityTrigger}>

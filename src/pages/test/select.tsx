@@ -1,6 +1,7 @@
 import { Select } from '@spark/select/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Field } from '@spark/field/react.tsx'
 
 const items = [
   { value: 'react', label: 'React' },
@@ -27,99 +28,111 @@ export default function SelectTest() {
         {() => (
           <>
             <Case name="empty" width={width}>
-              <Select label="Framework" items={items} />
+              <Field label="Framework">
+                <Select items={items} />
+              </Field>
             </Case>
             <Case name="placeholder" width={width}>
-              <Select label="Framework" items={items} placeholder="Choose your framework" />
+              <Field label="Framework">
+                <Select items={items} placeholder="Choose your framework" />
+              </Field>
             </Case>
             <Case name="selected" width={width}>
-              <Select
-                label="Framework"
-                items={items}
-                parts={{ root: { defaultValue: ['react'] } }}
-              />
+              <Field label="Framework">
+                <Select items={items} parts={{ root: { defaultValue: ['react'] } }} />
+              </Field>
             </Case>
             <Case name="multiple" width={width}>
-              <Select
-                label="Framework"
-                items={items}
-                parts={{ root: { multiple: true, defaultValue: ['react', 'svelte'] } }}
-              />
+              <Field label="Framework">
+                <Select
+                  items={items}
+                  parts={{ root: { multiple: true, defaultValue: ['react', 'svelte'] } }}
+                />
+              </Field>
             </Case>
             <Case name="icons" width={width}>
-              <Select
-                label="Framework"
-                icon={icons.code}
-                items={iconItems}
-                parts={{ root: { defaultValue: ['react'] } }}
-              />
+              <Field label="Framework">
+                <Select
+                  icon={icons.code}
+                  items={iconItems}
+                  parts={{ root: { defaultValue: ['react'] } }}
+                />
+              </Field>
             </Case>
             <Case name="invalid" width={width}>
-              <Select label="Framework" items={items} parts={{ root: { invalid: true } }} />
+              <Field label="Framework">
+                <Select items={items} parts={{ root: { invalid: true } }} />
+              </Field>
             </Case>
             <Case name="read-only" width={width}>
-              <Select
-                label="Framework"
-                items={items}
-                parts={{ root: { readOnly: true, defaultValue: ['svelte'] } }}
-              />
+              <Field label="Framework">
+                <Select
+                  items={items}
+                  parts={{ root: { readOnly: true, defaultValue: ['svelte'] } }}
+                />
+              </Field>
             </Case>
             <Case name="disabled" width={width}>
-              <Select
-                label="Framework"
-                items={items}
-                parts={{ root: { disabled: true, defaultValue: ['react'] } }}
-              />
+              <Field label="Framework">
+                <Select
+                  items={items}
+                  parts={{ root: { disabled: true, defaultValue: ['react'] } }}
+                />
+              </Field>
             </Case>
             <Case name="open" width={width} height={height}>
-              <Select
-                label="Framework"
-                items={items}
-                parts={{
-                  root: {
-                    defaultOpen: true,
-                    positioning: { flip: false },
-                    defaultValue: ['react'],
-                  },
-                }}
-              />
+              <Field label="Framework">
+                <Select
+                  items={items}
+                  parts={{
+                    root: {
+                      defaultOpen: true,
+                      positioning: { flip: false },
+                      defaultValue: ['react'],
+                    },
+                  }}
+                />
+              </Field>
             </Case>
             <Case name="open-icons" width={width} height={height}>
-              <Select
-                label="Framework"
-                icon={icons.code}
-                items={iconItems}
-                parts={{
-                  root: {
-                    defaultOpen: true,
-                    positioning: { flip: false },
-                    defaultValue: ['svelte'],
-                  },
-                }}
-              />
+              <Field label="Framework">
+                <Select
+                  icon={icons.code}
+                  items={iconItems}
+                  parts={{
+                    root: {
+                      defaultOpen: true,
+                      positioning: { flip: false },
+                      defaultValue: ['svelte'],
+                    },
+                  }}
+                />
+              </Field>
             </Case>
             <Case name="open-description" width={width} height={height}>
-              <Select
-                label="Framework"
-                icon={icons.code}
-                items={describedItems}
-                parts={{ root: { defaultOpen: true, positioning: { flip: false } } }}
-              />
+              <Field label="Framework">
+                <Select
+                  icon={icons.code}
+                  items={describedItems}
+                  parts={{ root: { defaultOpen: true, positioning: { flip: false } } }}
+                />
+              </Field>
             </Case>
             <Case name="open-checkbox-items" width={width} height={height}>
-              <Select
-                label="Framework"
-                items={describedItems}
-                itemControl="checkbox"
-                parts={{
-                  root: {
-                    defaultOpen: true,
-                    positioning: { flip: false },
-                    multiple: true,
-                    defaultValue: ['react'],
-                  },
-                }}
-              />
+              <Field label="Framework">
+                <Select
+                  items={describedItems}
+                  itemControl="checkbox"
+                  parts={{
+                    root: {
+                      defaultOpen: true,
+                      positioning: { flip: false },
+                      multiple: true,
+                      defaultValue: ['react'],
+                    },
+                  }}
+                />
+              </Field>
             </Case>
           </>
         )}

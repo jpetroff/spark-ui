@@ -1,20 +1,30 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { ColorPicker, parseColor } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
 const swatches = ['#e11d48', '#f59e0b', '#10b981', '#2563eb', '#7c3aed', '#0f172a']
 
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof ColorPicker> & { label: string }
+
 const meta = {
   title: 'Components/ColorPicker',
   component: ColorPicker,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <ColorPicker {...args} />
+    </Field>
+  ),
   args: {
     label: 'Brand color',
     swatches,
     parts: { root: { defaultValue: parseColor('#2563eb') } },
   },
   decorators: [(Story) => <div style={{ minBlockSize: '22rem' }}>{Story()}</div>],
-} satisfies Meta<typeof ColorPicker>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

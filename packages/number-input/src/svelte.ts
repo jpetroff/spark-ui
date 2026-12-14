@@ -7,8 +7,6 @@ export * from './svelte/ark/index.ts'
 
 /** Editable assembled NumberInput. Subcomponents remain available as NumberInput.Root, etc. */
 export interface NumberInputProps {
-  /** Associated input label. */
-  label: Snippet
   /** Decrease button icon. Defaults to the Tabler `minus` icon. */
   decrementIcon?: Snippet
   /** Increase button icon. Defaults to the Tabler `plus` icon. */
@@ -17,8 +15,6 @@ export interface NumberInputProps {
   parts?: {
     /** Value/defaultValue, min, max, step, disabled, name and change callbacks. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Associated label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Layout around the input and step buttons. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Input classes, placeholder, ref and events. */
@@ -36,6 +32,6 @@ export interface NumberInputProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/number-input
  * @example
- * <NumberInput parts={{ root: { defaultValue: "1", min: 0 } }}>{#snippet label()}Quantity{/snippet}</NumberInput>
+ * <Field>{#snippet label()}Quantity{/snippet}<NumberInput parts={{ root: { defaultValue: "1", min: 0 } }} /></Field>
  */
 export const NumberInput = Object.assign(AssembledComponent, ComponentParts)

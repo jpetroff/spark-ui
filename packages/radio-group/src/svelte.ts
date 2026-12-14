@@ -1,22 +1,18 @@
 import './styles.css'
 
-import type { ComponentProps, Snippet } from 'svelte'
+import type { ComponentProps } from 'svelte'
 import { RadioGroup as ComponentParts } from './svelte/ark/index.ts'
 import AssembledComponent from './svelte/radio-group-composition.svelte'
 export * from './svelte/ark/index.ts'
 
 /** Editable assembled RadioGroup. Subcomponents remain available as RadioGroup.Root, etc. */
 export interface RadioGroupProps {
-  /** Accessible group label. */
-  label: Snippet
   /** Unique values with display labels and optional disabled states. */
   items: { value: string; label: string; disabled?: boolean }[]
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, onValueChange, disabled, name and orientation. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Group label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Props shared by items; value and disabled come from items. */
     item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'value' | 'disabled'>
     /** Visual selection control. */
@@ -34,6 +30,6 @@ export interface RadioGroupProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/radio-group
  * @example
- * <RadioGroup items={[{ value: "pro", label: "Pro" }]}>{#snippet label()}Plan{/snippet}</RadioGroup>
+ * <Fieldset>{#snippet legend()}Plan{/snippet}<RadioGroup items={[{ value: "pro", label: "Pro" }]} /></Fieldset>
  */
 export const RadioGroup = Object.assign(AssembledComponent, ComponentParts)

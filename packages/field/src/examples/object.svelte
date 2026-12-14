@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Field } from '@spark/field/svelte.ts'
+  import { Input } from '@spark/input/svelte.ts'
 </script>
 
 {#snippet label()}Username{/snippet}
@@ -12,11 +13,14 @@
   {errorText}
   parts={{
     root: { required: true, invalid: true },
-    input: {
-      name: 'username',
-      value: 'ada',
-      autocomplete: 'username',
-      oninput: (event) => console.log(event.currentTarget.value),
-    },
+    label: { class: 'username-label' },
+    errorText: { class: 'username-error' },
   }}
-/>
+>
+  <Input
+    name="username"
+    value="ada"
+    autocomplete="username"
+    oninput={(event) => console.log(event.currentTarget.value)}
+  />
+</Field>

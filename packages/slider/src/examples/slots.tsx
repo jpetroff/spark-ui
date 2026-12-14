@@ -1,15 +1,17 @@
 import { IconVolume } from '@tabler/icons-react'
 import { Slider } from '@/components/ui/slider'
+import { Field } from '@/components/ui/field'
 
 export default function SliderSlots() {
   return (
-    <Slider
+    <Field
       label={
         <>
           <IconVolume aria-hidden="true" size="1em" /> Volume
         </>
       }
-      parts={{ root: { defaultValue: [60] } }}
-    />
+    >
+      <Slider parts={{ root: { defaultValue: [60] } }} />
+    </Field>
   )
 }

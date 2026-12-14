@@ -13,7 +13,7 @@ export interface FieldsetProps {
   helperText?: Snippet
   /** Message shown while parts.root.invalid is true. */
   errorText?: Snippet
-  /** Controls in the group, such as Field, Checkbox or RadioGroup. */
+  /** Controls in the group, such as Field, Checkbox or RadioGroup. The legend names a RadioGroup or SegmentGroup inside. */
   children?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {

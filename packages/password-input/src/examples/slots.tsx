@@ -1,16 +1,17 @@
 import { IconEye, IconEyeOff, IconLock } from '@tabler/icons-react'
 import { PasswordInput } from '@/components/ui/password-input'
+import { Field } from '@/components/ui/field'
 
 export default function PasswordInputSlots() {
   return (
-    <PasswordInput
+    <Field
       label={
         <>
           <IconLock aria-hidden="true" size="1em" /> Password
         </>
       }
-      icon={<IconEye />}
-      hiddenIcon={<IconEyeOff />}
-    />
+    >
+      <PasswordInput icon={<IconEye />} hiddenIcon={<IconEyeOff />} />
+    </Field>
   )
 }

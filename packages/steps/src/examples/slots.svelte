@@ -1,12 +1,13 @@
 <script lang="ts">
   import { Field } from '@spark/field/svelte.ts'
+  import { Input } from '@spark/input/svelte.ts'
   import { Steps } from '@spark/steps/svelte.ts'
 </script>
 
 {#snippet emailLabel()}Email{/snippet}
 {#snippet nameLabel()}Display name{/snippet}
-{#snippet account()}<Field label={emailLabel} parts={{ input: { type: 'email' } }} />{/snippet}
-{#snippet profile()}<Field label={nameLabel} />{/snippet}
+{#snippet account()}<Field label={emailLabel}><Input type="email" /></Field>{/snippet}
+{#snippet profile()}<Field label={nameLabel}><Input /></Field>{/snippet}
 
 <Steps
   items={[

@@ -3,11 +3,10 @@
   import type { ColorPickerProps } from '../svelte.ts'
   import { ColorPicker as ComponentParts } from './ark/index.ts'
 
-  let { label, swatches, showAlpha = true, parts = {} }: ColorPickerProps = $props()
+  let { swatches, showAlpha = true, parts = {} }: ColorPickerProps = $props()
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.ChannelInput {...parts.channelInput} channel="hex" />
     {#if showAlpha}<ComponentParts.ChannelInput {...parts.channelInput} channel="alpha" />{/if}

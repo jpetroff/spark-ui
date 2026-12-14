@@ -1,14 +1,12 @@
 import './styles.css'
 
-import type { ComponentProps, Snippet } from 'svelte'
+import type { ComponentProps } from 'svelte'
 import { ColorPicker as ComponentParts } from './svelte/ark/index.ts'
 import AssembledComponent from './svelte/color-picker-composition.svelte'
 export * from './svelte/ark/index.ts'
 
 /** Editable assembled ColorPicker. Subcomponents remain available as ColorPicker.Root, etc. */
 export interface ColorPickerProps {
-  /** Visible label; it also names the swatch button that opens the panel. */
-  label: Snippet
   /** Preset colors, as CSS color strings, shown under the sliders. */
   swatches?: string[]
   /** Adds the opacity slider and input. */
@@ -17,8 +15,6 @@ export interface ColorPickerProps {
   parts?: {
     /** value/defaultValue (parseColor), format, onValueChange, open/defaultOpen, inline, disabled and name. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Row with the inputs and the trigger. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Props shared by the hex and alpha inputs. */
@@ -49,6 +45,6 @@ export interface ColorPickerProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/color-picker
  * @example
- * <ColorPicker parts={{ root: { defaultValue: parseColor("#2563eb") } }}>{#snippet label()}Brand color{/snippet}</ColorPicker>
+ * <Field>{#snippet label()}Brand color{/snippet}<ColorPicker parts={{ root: { defaultValue: parseColor("#2563eb") } }} /></Field>
  */
 export const ColorPicker = Object.assign(AssembledComponent, ComponentParts)

@@ -1,13 +1,23 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { AngleSlider } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
+
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof AngleSlider> & { label: string }
 
 const meta = {
   title: 'Components/AngleSlider',
   component: AngleSlider,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <AngleSlider {...args} />
+    </Field>
+  ),
   args: { label: 'Rotation', parts: { root: { defaultValue: 45 } } },
-} satisfies Meta<typeof AngleSlider>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

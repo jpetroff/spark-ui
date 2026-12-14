@@ -8,8 +8,6 @@ export * from './svelte/ark/index.ts'
 
 /** Editable assembled Combobox. Subcomponents remain available as Combobox.Root, etc. */
 export interface ComboboxProps {
-  /** Visible label. */
-  label: Snippet
   /**
    * Options. The wrapper filters them by the typed text (case-insensitive substring) and builds the
    * list collection. Each option renders as a ListItem with optional `icon`, `description`,
@@ -39,8 +37,6 @@ export interface ComboboxProps {
   parts?: {
     /** value/defaultValue, multiple, onValueChange, onInputValueChange, openOnClick, allowCustomValue and name. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children' | 'collection'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Box around the input and buttons. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Text input props. */
@@ -77,6 +73,6 @@ export interface ComboboxProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/combobox
  * @example
- * <Combobox items={[{ value: "fr", label: "France" }]}>{#snippet label()}Country{/snippet}</Combobox>
+ * <Field>{#snippet label()}Country{/snippet}<Combobox items={[{ value: "fr", label: "France" }]} /></Field>
  */
 export const Combobox = Object.assign(AssembledComponent, ComponentParts)

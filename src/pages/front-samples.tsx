@@ -24,6 +24,8 @@ import { Toast, createToaster } from '@spark/toast/react.tsx'
 import { Toggle } from '@spark/toggle/react.tsx'
 import { TreeView } from '@spark/tree-view/react.tsx'
 import { icons } from '../icons-tabler.tsx'
+import { Fieldset } from '@spark/fieldset/react.tsx'
+import { Input } from '@spark/input/react.tsx'
 
 const checkboxIcons = { indicator: icons.check, indeterminateIndicator: icons.minus }
 const selectIcons = { indicator: icons.caret, itemIndicator: icons.check }
@@ -111,33 +113,30 @@ function NotificationSample() {
 function ClearableSearch() {
   const [query, setQuery] = useState('')
   return (
-    <Field
-      label="Search projects"
-      startIcon={icons.search}
-      endSlot={
-        query ? (
-          <Button
-            icon={icons.close}
-            parts={{
-              button: {
-                variant: 'ghost',
-                size: 'sm',
-                'aria-label': 'Clear search',
-                onClick: () => setQuery(''),
-              },
-            }}
-          />
-        ) : null
-      }
-      parts={{
-        input: {
-          type: 'search',
-          placeholder: 'Type to search',
-          value: query,
-          onChange: (event) => setQuery(event.currentTarget.value),
-        },
-      }}
-    />
+    <Field label="Search projects">
+      <Input
+        type="search"
+        placeholder="Type to search"
+        value={query}
+        onChange={(event) => setQuery(event.currentTarget.value)}
+        startIcon={icons.search}
+        endSlot={
+          query ? (
+            <Button
+              icon={icons.close}
+              parts={{
+                button: {
+                  variant: 'ghost',
+                  size: 'sm',
+                  'aria-label': 'Clear search',
+                  onClick: () => setQuery(''),
+                },
+              }}
+            />
+          ) : null
+        }
+      />
+    </Field>
   )
 }
 
@@ -146,18 +145,17 @@ function IconControls({ idPrefix }: { idPrefix: string }) {
   return (
     <>
       <ClearableSearch />
-      <Select
-        label="Framework"
-        icon={icons.code}
-        items={iconFrameworks}
-        {...selectIcons}
-        parts={{ root: { defaultValue: ['react'], name: `${idPrefix}-framework` } }}
-      />
-      <Field
-        label="Email"
-        endIcon={icons.mail}
-        parts={{ input: { type: 'email', placeholder: 'you@example.com' } }}
-      />
+      <Field label="Framework">
+        <Select
+          icon={icons.code}
+          items={iconFrameworks}
+          {...selectIcons}
+          parts={{ root: { defaultValue: ['react'], name: `${idPrefix}-framework` } }}
+        />
+      </Field>
+      <Field label="Email">
+        <Input type="email" placeholder="you@example.com" endIcon={icons.mail} />
+      </Field>
       <div className="canvas-row">
         <Menu triggerIcon={icons.pen} trigger="Edit" items={menuItems} />
         <Menu
@@ -306,21 +304,24 @@ export const frontSamples: FrontSample[] = [
     className: 'canvas-stack',
     render: () => (
       <>
-        <SegmentGroup
-          label="View"
-          items={viewItems}
-          parts={{ root: { defaultValue: 'list', orientation: 'horizontal' } }}
-        />
-        <SegmentGroup
-          label="Layout"
-          items={viewItems.map((item) => ({ ...item, iconOnly: true }))}
-          parts={{ root: { defaultValue: 'grid', orientation: 'horizontal' } }}
-        />
-        <SegmentGroup
-          label="Format"
-          items={formatItems}
-          parts={{ root: { defaultValue: 'bold', orientation: 'horizontal' } }}
-        />
+        <Fieldset legend="View">
+          <SegmentGroup
+            items={viewItems}
+            parts={{ root: { defaultValue: 'list', orientation: 'horizontal' } }}
+          />
+        </Fieldset>
+        <Fieldset legend="Layout">
+          <SegmentGroup
+            items={viewItems.map((item) => ({ ...item, iconOnly: true }))}
+            parts={{ root: { defaultValue: 'grid', orientation: 'horizontal' } }}
+          />
+        </Fieldset>
+        <Fieldset legend="Format">
+          <SegmentGroup
+            items={formatItems}
+            parts={{ root: { defaultValue: 'bold', orientation: 'horizontal' } }}
+          />
+        </Fieldset>
       </>
     ),
   },
@@ -344,9 +345,11 @@ export const frontSamples: FrontSample[] = [
     className: 'canvas-stack',
     render: () => (
       <>
-        <Field label="Email" parts={{ input: { type: 'email', placeholder: 'you@example.com' } }} />
-        <Checkbox label="Accept terms" {...checkboxIcons} />
-        <Switch label="Email notifications" />
+        <Field label="Email">
+          <Input type="email" placeholder="you@example.com" />
+        </Field>
+        <Checkbox {...checkboxIcons}>Accept terms</Checkbox>
+        <Switch>Email notifications</Switch>
       </>
     ),
   },
@@ -355,7 +358,9 @@ export const frontSamples: FrontSample[] = [
     label: 'Radio group',
     className: 'canvas-sample--small',
     render: () => (
-      <RadioGroup label="Plan" items={plans} parts={{ root: { defaultValue: 'free' } }} />
+      <Fieldset legend="Plan">
+        <RadioGroup items={plans} parts={{ root: { defaultValue: 'free' } }} />
+      </Fieldset>
     ),
   },
   {
@@ -364,9 +369,15 @@ export const frontSamples: FrontSample[] = [
     className: 'canvas-stack',
     render: () => (
       <>
-        <Select label="Framework" items={frameworks} {...selectIcons} />
-        <NumberInput label="Quantity" parts={{ root: { defaultValue: '3', min: 0, max: 10 } }} />
-        <DatePicker label="Appointment" />
+        <Field label="Framework">
+          <Select items={frameworks} {...selectIcons} />
+        </Field>
+        <Field label="Quantity">
+          <NumberInput parts={{ root: { defaultValue: '3', min: 0, max: 10 } }} />
+        </Field>
+        <Field label="Appointment">
+          <DatePicker />
+        </Field>
       </>
     ),
   },
@@ -376,14 +387,15 @@ export const frontSamples: FrontSample[] = [
     className: 'canvas-sample--small canvas-stack',
     render: () => (
       <>
-        <SegmentGroup
-          label="Billing"
-          items={[
-            { value: 'monthly', label: 'Monthly' },
-            { value: 'yearly', label: 'Yearly' },
-          ]}
-          parts={{ root: { defaultValue: 'monthly' } }}
-        />
+        <Fieldset legend="Billing">
+          <SegmentGroup
+            items={[
+              { value: 'monthly', label: 'Monthly' },
+              { value: 'yearly', label: 'Yearly' },
+            ]}
+            parts={{ root: { defaultValue: 'monthly' } }}
+          />
+        </Fieldset>
         <div className="canvas-row">
           <Toggle>Bold</Toggle>
           <SwapSample />
@@ -405,18 +417,19 @@ export const frontSamples: FrontSample[] = [
             label: 'Profile',
             content: (
               <form className="canvas-stack" onSubmit={(event) => event.preventDefault()}>
-                <Field label="Display name" parts={{ input: { defaultValue: 'Alex Morgan' } }} />
-                <Select
-                  label="Preferred framework"
-                  items={frameworks}
-                  {...selectIcons}
-                  parts={{ root: { defaultValue: ['react'] } }}
-                />
-                <Checkbox
-                  label="Share profile"
-                  {...checkboxIcons}
-                  parts={{ root: { defaultChecked: true } }}
-                />
+                <Field label="Display name">
+                  <Input defaultValue="Alex Morgan" />
+                </Field>
+                <Field label="Preferred framework">
+                  <Select
+                    items={frameworks}
+                    {...selectIcons}
+                    parts={{ root: { defaultValue: ['react'] } }}
+                  />
+                </Field>
+                <Checkbox {...checkboxIcons} parts={{ root: { defaultChecked: true } }}>
+                  Share profile
+                </Checkbox>
                 <div>
                   <Button parts={{ button: { type: 'submit' } }}>Update profile</Button>
                 </div>
@@ -426,7 +439,7 @@ export const frontSamples: FrontSample[] = [
           {
             value: 'preferences',
             label: 'Preferences',
-            content: <Switch label="Product updates" />,
+            content: <Switch>Product updates</Switch>,
           },
         ]}
       />
@@ -440,7 +453,9 @@ export const frontSamples: FrontSample[] = [
       <>
         <Dialog title="Edit project" trigger="Edit project">
           <form className="canvas-stack" onSubmit={(event) => event.preventDefault()}>
-            <Field label="Project name" parts={{ input: { defaultValue: 'Spark UI' } }} />
+            <Field label="Project name">
+              <Input defaultValue="Spark UI" />
+            </Field>
             <div className="canvas-row">
               <Button parts={{ button: { type: 'submit' } }}>Save project</Button>
               <Button parts={{ button: { type: 'reset', variant: 'secondary' } }}>Reset</Button>
@@ -448,7 +463,7 @@ export const frontSamples: FrontSample[] = [
           </form>
         </Dialog>
         <Popover title="Notifications" trigger="Notification preferences">
-          <Switch label="Desktop notifications" />
+          <Switch>Desktop notifications</Switch>
         </Popover>
         <Menu
           trigger="Project actions"
@@ -471,7 +486,9 @@ export const frontSamples: FrontSample[] = [
             },
           }}
         >
-          <Field label="Note" parts={{ input: { placeholder: 'Add a note' } }} />
+          <Field label="Note">
+            <Input placeholder="Add a note" />
+          </Field>
         </FloatingPanel>
       </>
     ),

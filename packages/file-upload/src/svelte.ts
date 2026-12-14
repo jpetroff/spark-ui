@@ -7,8 +7,6 @@ export * from './svelte/ark/index.ts'
 
 /** Editable assembled FileUpload. Subcomponents remain available as FileUpload.Root, etc. */
 export interface FileUploadProps {
-  /** Visible label. */
-  label: Snippet
   /** Text inside the drop zone, before the browse button. */
   dropzoneText?: Snippet
   /** Browse button text. */
@@ -21,8 +19,6 @@ export interface FileUploadProps {
   parts?: {
     /** accept, maxFiles, maxFileSize, onFileAccept, onFileReject, directory, disabled and name. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Drop target props. */
     dropzone?: Omit<ComponentProps<typeof ComponentParts.Dropzone>, 'children'>
     /** Browse button props. */
@@ -48,6 +44,6 @@ export interface FileUploadProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/file-upload
  * @example
- * <FileUpload parts={{ root: { maxFiles: 3 } }}>{#snippet label()}Attachments{/snippet}</FileUpload>
+ * <Field>{#snippet label()}Attachments{/snippet}<FileUpload parts={{ root: { maxFiles: 3 } }} /></Field>
  */
 export const FileUpload = Object.assign(AssembledComponent, ComponentParts)

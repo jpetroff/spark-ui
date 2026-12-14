@@ -14,7 +14,7 @@ export interface FieldsetProps {
   helperText?: ReactNode
   /** Message shown while parts.root.invalid is true. */
   errorText?: ReactNode
-  /** Controls in the group, such as Field, Checkbox or RadioGroup. */
+  /** Controls in the group, such as Field, Checkbox or RadioGroup. The legend names a RadioGroup or SegmentGroup inside. */
   children?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -33,7 +33,7 @@ export interface FieldsetProps {
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/fieldset
  * @example
- * <Fieldset legend="Contact" helperText="We only use this for receipts."><Field label="Email" /></Fieldset>
+ * <Fieldset legend="Contact" helperText="We only use this for receipts."><Field label="Email"><Input type="email" /></Field></Fieldset>
  */
 export const Fieldset = Object.assign(function Fieldset({
   legend,

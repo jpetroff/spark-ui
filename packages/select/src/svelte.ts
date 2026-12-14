@@ -8,8 +8,6 @@ export * from './svelte/ark/index.ts'
 
 /** Editable assembled Select. Subcomponents remain available as Select.Root, etc. */
 export interface SelectProps {
-  /** Associated label. */
-  label: Snippet
   /**
    * Unique values and labels; this wrapper builds a list collection for you. Each option renders
    * as a ListItem: `icon` sits in the same column as the trigger `icon`, `description` adds a
@@ -33,8 +31,6 @@ export interface SelectProps {
   parts?: {
     /** Value/defaultValue, multiple, onValueChange, disabled, name and positioning. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children' | 'collection'>
-    /** Associated label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Control layout props. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Select trigger button props. */
@@ -71,6 +67,6 @@ export interface SelectProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/select
  * @example
- * <Select items={[{ value: "react", label: "React" }]}>{#snippet label()}Framework{/snippet}</Select>
+ * <Field>{#snippet label()}Framework{/snippet}<Select items={[{ value: "react", label: "React" }]} /></Field>
  */
 export const Select = Object.assign(AssembledComponent, ComponentParts)

@@ -1,4 +1,5 @@
 import { Field } from '@/components/ui/field'
+import { Textarea } from '@/components/ui/input'
 
 export default function FieldParts() {
   return (
@@ -9,9 +10,7 @@ export default function FieldParts() {
         </Field.Label>
         <small>Markdown supported</small>
       </div>
-      <Field.Control>
-        <Field.Textarea rows={3} placeholder="Tell us about yourself" />
-      </Field.Control>
+      <Textarea rows={3} placeholder="Tell us about yourself" />
       <Field.HelperText>Shown on your public profile.</Field.HelperText>
       <Field.ErrorText>A bio is required.</Field.ErrorText>
     </Field.Root>

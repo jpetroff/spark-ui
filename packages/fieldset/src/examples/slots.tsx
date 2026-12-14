@@ -15,8 +15,8 @@ export default function FieldsetSlots() {
         </>
       }
     >
-      <Checkbox label="Product updates" />
-      <Checkbox label="Security alerts" parts={{ root: { defaultChecked: true } }} />
+      <Checkbox>Product updates</Checkbox>
+      <Checkbox parts={{ root: { defaultChecked: true } }}>Security alerts</Checkbox>
     </Fieldset>
   )
 }

@@ -2,14 +2,12 @@
 
 import './styles.css'
 
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps } from 'react'
 import { Editable as ComponentParts } from './react/ark/index.ts'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Editable. Subcomponents remain available as Editable.Root, etc. */
 export interface EditableProps {
-  /** Visible label. */
-  label: ReactNode
   /** Edit button text, also its accessible name. */
   editLabel?: string
   /** Save button text, also its accessible name. */
@@ -20,8 +18,6 @@ export interface EditableProps {
   parts?: {
     /** value/defaultValue, placeholder, activationMode, submitMode, onValueCommit, disabled and maxLength. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Area that holds the preview and the input. */
     area?: Omit<ComponentProps<typeof ComponentParts.Area>, 'children'>
     /** Input props while editing. */
@@ -43,10 +39,9 @@ export interface EditableProps {
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/editable
  * @example
- * <Editable label="Project name" parts={{ root: { defaultValue: "Spark", placeholder: "Untitled" } }} />
+ * <Field label="Project name"><Editable parts={{ root: { defaultValue: "Spark", placeholder: "Untitled" } }} /></Field>
  */
 export const Editable = Object.assign(function Editable({
-  label,
   editLabel = 'Edit',
   submitLabel = 'Save',
   cancelLabel = 'Cancel',
@@ -54,7 +49,6 @@ export const Editable = Object.assign(function Editable({
 }: EditableProps) {
   return (
     <ComponentParts.Root {...parts.root}>
-      <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       <ComponentParts.Area {...parts.area}>
         <ComponentParts.Input {...parts.input} />
         <ComponentParts.Preview {...parts.preview} />

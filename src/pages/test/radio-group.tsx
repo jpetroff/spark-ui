@@ -1,5 +1,6 @@
 import { RadioGroup } from '@spark/radio-group/react.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Fieldset } from '@spark/fieldset/react.tsx'
 
 const items = [
   { value: 'starter', label: 'Starter' },
@@ -14,38 +15,43 @@ export default function RadioGroupTest() {
         {() => (
           <>
             <Case name="empty">
-              <RadioGroup label="Plan" items={items} />
+              <Fieldset legend="Plan">
+                <RadioGroup items={items} />
+              </Fieldset>
             </Case>
             <Case name="selected">
-              <RadioGroup
-                label="Plan"
-                items={items}
-                parts={{ root: { defaultValue: 'starter' } }}
-              />
+              <Fieldset legend="Plan">
+                <RadioGroup items={items} parts={{ root: { defaultValue: 'starter' } }} />
+              </Fieldset>
             </Case>
             <Case name="horizontal">
-              <RadioGroup
-                label="Plan"
-                items={items}
-                parts={{ root: { defaultValue: 'pro', orientation: 'horizontal' } }}
-              />
+              <Fieldset legend="Plan">
+                <RadioGroup
+                  items={items}
+                  parts={{ root: { defaultValue: 'pro', orientation: 'horizontal' } }}
+                />
+              </Fieldset>
             </Case>
             <Case name="invalid">
-              <RadioGroup label="Plan" items={items} parts={{ root: { invalid: true } }} />
+              <Fieldset legend="Plan">
+                <RadioGroup items={items} parts={{ root: { invalid: true } }} />
+              </Fieldset>
             </Case>
             <Case name="read-only">
-              <RadioGroup
-                label="Plan"
-                items={items}
-                parts={{ root: { readOnly: true, defaultValue: 'pro' } }}
-              />
+              <Fieldset legend="Plan">
+                <RadioGroup
+                  items={items}
+                  parts={{ root: { readOnly: true, defaultValue: 'pro' } }}
+                />
+              </Fieldset>
             </Case>
             <Case name="disabled">
-              <RadioGroup
-                label="Plan"
-                items={items}
-                parts={{ root: { disabled: true, defaultValue: 'starter' } }}
-              />
+              <Fieldset legend="Plan">
+                <RadioGroup
+                  items={items}
+                  parts={{ root: { disabled: true, defaultValue: 'starter' } }}
+                />
+              </Fieldset>
             </Case>
           </>
         )}

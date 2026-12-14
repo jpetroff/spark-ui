@@ -1,5 +1,6 @@
 import { PinInput } from '@spark/pin-input/react.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Field } from '@spark/field/react.tsx'
 
 export default function PinInputTest() {
   return (
@@ -8,46 +9,51 @@ export default function PinInputTest() {
         {() => (
           <>
             <Case name="empty">
-              <PinInput label="Verification code" />
+              <Field label="Verification code">
+                <PinInput />
+              </Field>
             </Case>
             <Case name="partial">
-              <PinInput label="Verification code" parts={{ root: { defaultValue: ['4', '2'] } }} />
+              <Field label="Verification code">
+                <PinInput parts={{ root: { defaultValue: ['4', '2'] } }} />
+              </Field>
             </Case>
             <Case name="filled">
-              <PinInput
-                label="Verification code"
-                parts={{ root: { defaultValue: ['4', '2', '7', '1'] } }}
-              />
+              <Field label="Verification code">
+                <PinInput parts={{ root: { defaultValue: ['4', '2', '7', '1'] } }} />
+              </Field>
             </Case>
             <Case name="six-digits">
-              <PinInput label="Verification code" length={6} parts={{ root: { otp: true } }} />
+              <Field label="Verification code">
+                <PinInput length={6} parts={{ root: { otp: true } }} />
+              </Field>
             </Case>
             <Case name="placeholder">
-              <PinInput label="Verification code" parts={{ root: { placeholder: '•' } }} />
+              <Field label="Verification code">
+                <PinInput parts={{ root: { placeholder: '•' } }} />
+              </Field>
             </Case>
             <Case name="masked">
-              <PinInput
-                label="Verification code"
-                parts={{ root: { mask: true, defaultValue: ['1', '2', '3', '4'] } }}
-              />
+              <Field label="Verification code">
+                <PinInput parts={{ root: { mask: true, defaultValue: ['1', '2', '3', '4'] } }} />
+              </Field>
             </Case>
             <Case name="invalid">
-              <PinInput
-                label="Verification code"
-                parts={{ root: { invalid: true, defaultValue: ['9', '9'] } }}
-              />
+              <Field label="Verification code">
+                <PinInput parts={{ root: { invalid: true, defaultValue: ['9', '9'] } }} />
+              </Field>
             </Case>
             <Case name="read-only">
-              <PinInput
-                label="Verification code"
-                parts={{ root: { readOnly: true, defaultValue: ['4', '2', '7', '1'] } }}
-              />
+              <Field label="Verification code">
+                <PinInput
+                  parts={{ root: { readOnly: true, defaultValue: ['4', '2', '7', '1'] } }}
+                />
+              </Field>
             </Case>
             <Case name="disabled">
-              <PinInput
-                label="Verification code"
-                parts={{ root: { disabled: true, defaultValue: ['4', '2'] } }}
-              />
+              <Field label="Verification code">
+                <PinInput parts={{ root: { disabled: true, defaultValue: ['4', '2'] } }} />
+              </Field>
             </Case>
           </>
         )}

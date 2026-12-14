@@ -35,44 +35,45 @@ If your project enabled individual `recipe.css` imports, install the theme first
 
 Each visual index exports an assembled component under its actual name, with matching props such as `DatePickerProps`. Add or remove props and markup to fit your application. The TypeScript interfaces document every nested part. The same export exposes its subcomponents, such as `DatePicker.Root` and `DatePicker.Input`, for custom compositions. The native Button primitive is available as `Button.Root`, with `ButtonRootProps` for its props.
 
-| Component    | Composition and deliberate limits                                                                                                            |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`     | Native Button with `parts.button` for events, refs, disabled, variant, and size; `variant="inline"` for in-component use                     |
-| `Checkbox`   | Label, control, checked/mixed indicators, and native hidden input                                                                            |
-| `Field`      | Label, required marker, Control box with Input, icons and optional `clearable` button, hint, and error; replace Input for Textarea or Select |
-| `Dialog`     | Trigger, backdrop, positioner, titled/described content, body, and close button                                                              |
-| `Popover`    | Trigger, positioner, titled/described content, body, and close button                                                                        |
-| `DatePicker` | Single-date day calendar with navigation, weekdays, and selectable cells; use primitives for range or month/year views                       |
+| Component    | Composition and deliberate limits                                                                                                |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`     | Native Button with `parts.button` for events, refs, disabled, variant, and size; `variant="inline"` for in-component use         |
+| `Checkbox`   | Control, checked/mixed indicators, inline text from `children`, and native hidden input                                          |
+| `Field`      | Wrapper for any input: label, required marker, optional `labelEnd`, hint and error; passes ids and state to its child            |
+| `Input`      | Native input in a control box with optional icons, `endSlot` and `clearable` button; `Textarea` and `NativeSelect` share the box |
+| `Dialog`     | Trigger, backdrop, positioner, titled/described content, body, and close button                                                  |
+| `Popover`    | Trigger, positioner, titled/described content, body, and close button                                                            |
+| `DatePicker` | Single-date day calendar with navigation, weekdays, and selectable cells; use primitives for range or month/year views           |
 
 ### Icon slots
 
-Button, Field, Select, Menu, Tabs, SegmentGroup and TreeView accept icons through their assembled props: `icon`/`endIcon` (Button), `startIcon`/`endIcon`/`endSlot` (Field), `icon` plus item `icon` (Select), `triggerIcon` plus item `icon` (Menu), item `icon`/`iconOnly` (Tabs, SegmentGroup), and node `icon` or `nodeIcon` (TreeView). React takes nodes; Svelte takes snippets. Each icon is wrapped in `<span data-slot="icon" aria-hidden="true">`, which the theme sizes to `--size-icon` for SVG and icon fonts alike. In compound markup, use the same wrapper.
+Button, Field, Select, Menu, Tabs, SegmentGroup and TreeView accept icons through their assembled props: `icon`/`endIcon` (Button), `startIcon`/`endIcon`/`endSlot` (Input), `icon` plus item `icon` (Select), `triggerIcon` plus item `icon` (Menu), item `icon`/`iconOnly` (Tabs, SegmentGroup), and node `icon` or `nodeIcon` (TreeView). React takes nodes; Svelte takes snippets. Each icon is wrapped in `<span data-slot="icon" aria-hidden="true">`, which the theme sizes to `--size-icon` for SVG and icon fonts alike. In compound markup, use the same wrapper.
 
 - **Alignment.** A leading icon starts `--space-row-inline` inside the control border. Menu and Select rows subtract their list inset, so trigger, input and dropdown-row icons share one column at every density.
 - **Icon-only.** Elements with only an icon get `data-icon-only` and become squares of `--size-row-min`. Name them with `aria-label` (Button, Menu trigger). For Tabs and SegmentGroup items, `iconOnly` keeps the label as visually hidden text and as the tooltip.
 - **List rows.** Button, Menu, Select, Combobox and Listbox lay out their content with `ListItem` (`.spark-list-item`): `[checkbox] [icon] label / description [shortcut] [endIcon] [indicator]`. Dropdown rows render the Ark item _as_ the ListItem (`<Select.Item asChild>`), so each row is one element; triggers and Button nest it inside the native button. ListItem owns the gaps and the block padding, `(--size-row-min − --line-height-control) / 2` (`--space-row-block`), so a one-line row is exactly `--size-row-min` and a row with a `description` grows by one line with the same top and bottom margins. Label and description each clip with an ellipsis, and the leading and trailing columns center on the label line. Items accept `description`, `endIcon` and `shortcut`; Select, Combobox and Listbox take `itemControl="checkbox"` for a leading checkbox mark, and Menu items with `checked` become checkbox items. ListItem is display-only: the host supplies roles, state and events. In compound markup, use it the same way.
-- **Inline button.** `variant="inline"` is the Button for places where a row-size button does not fit: inputs (clear, show password, copy), tags, list rows with extra actions, tabs, menu rows, and running text as a pseudolink. It keeps every Button slot and prop, has no fill, padding or border, and is exactly one icon (`--size-icon`, square) or one text line tall, never narrower than it is tall, so it never changes its host's height. It ignores `size` and follows the host's density. Hover and press change only the foreground: `--color-text-link`/`-hover`/`-pressed` with a label, `--color-icon-default`/`-hover`/`-pressed` when icon-only (`data-icon-only`). `backdrop` also paints a `::before` plate on hover and press. The plate reaches `--button-inline-inset` (one `--space-unit` by default) past the button and is absolutely positioned, so it never moves the host's content; it also widens the hit area and frames the focus ring. Hosts with tight padding lower the inset, as TagsInput does for its delete button. Combobox, PasswordInput, TagsInput, Clipboard, FileUpload and SignaturePad render their small buttons this way (Ark part `asChild` around `Button.Root`), Field draws one with `clearable`, and Menu items take `actions`.
-- **Field control.** The assembled Field wraps its input in `Field.Control` (`.spark-field-control`). That box draws the border, invalid and disabled states, and the `:focus-within` ring, so focus looks the same when an icon or extra item such as a clear button sits beside the input. Clicking the box or an icon focuses the input. A standalone `Field.Input` keeps its own input styling.
+- **Inline button.** `variant="inline"` is the Button for places where a row-size button does not fit: inputs (clear, show password, copy), tags, list rows with extra actions, tabs, menu rows, and running text as a pseudolink. It keeps every Button slot and prop, has no fill, padding or border, and is exactly one icon (`--size-icon`, square) or one text line tall, never narrower than it is tall, so it never changes its host's height. It ignores `size` and follows the host's density. Hover and press change only the foreground: `--color-text-link`/`-hover`/`-pressed` with a label, `--color-icon-default`/`-hover`/`-pressed` when icon-only (`data-icon-only`). `backdrop` also paints a `::before` plate on hover and press. The plate reaches `--button-inline-inset` (one `--space-unit` by default) past the button and is absolutely positioned, so it never moves the host's content; it also widens the hit area and frames the focus ring. Hosts with tight padding lower the inset, as TagsInput does for its delete button. Combobox, PasswordInput, TagsInput, Clipboard, FileUpload and SignaturePad render their small buttons this way (Ark part `asChild` around `Button.Root`), Input draws one with `clearable`, and Menu items take `actions`.
+- **Input control.** The assembled Input, Textarea and NativeSelect wrap their native element in `Input.Control` (`.spark-input-control`). That box draws the border, invalid and disabled states, and the `:focus-within` ring, so focus looks the same when an icon or extra item such as a clear button sits beside the input. Clicking the box or an icon focuses the input. A bare `Input.Native` keeps its own input styling. Labels come from a surrounding `Field` (or `Fieldset` for groups); inputs take no `label` prop.
 
 The additional imported samples cover:
 
-| Component                    | Editable composition                                                                                        |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `NumberInput`                | Label, input, and increment/decrement controls                                                              |
-| `Switch`                     | Track, thumb, label, and hidden input                                                                       |
-| `RadioGroup`, `SegmentGroup` | Labeled choices with native hidden inputs                                                                   |
-| `Select`                     | Labeled list collection, trigger, options, and hidden select; supports multiple selection and checkbox rows |
-| `Menu`                       | Trigger, action items and `checked` checkbox items; use primitives for submenus and radio actions           |
-| `Tabs`                       | Named tab list and matching panels from item data                                                           |
-| `HoverCard`                  | Trigger and supplementary hover content                                                                     |
-| `FloatingPanel`              | Trigger, draggable titled header, body, close button, and resize handle                                     |
-| `ScrollArea`                 | Dimensioned viewport with both scrollbars; supply dimensions through part props                             |
-| `TreeView`                   | Recursive `id`/`name` nodes; use primitives for custom collections and async loading                        |
-| `JsonTreeView`               | Accessible JSON tree with expansion and display options                                                     |
-| `ListItem`                   | Display-only row layout used by Button, Menu, Select, Combobox and Listbox; three density profiles          |
-| `Toggle`, `Swap`             | Toggle button content, or two controlled display states                                                     |
-| `Toast`                      | Notification region backed by a stable `createToaster()` store                                              |
-| `Format`                     | Callable number formatter with attached byte, time, and relative-time formatters                            |
+| Component                    | Editable composition                                                                                |
+| ---------------------------- | --------------------------------------------------------------------------------------------------- |
+| `NumberInput`                | Input and increment/decrement controls; label from `Field`                                          |
+| `Switch`                     | Track, thumb, inline text from `children`, and hidden input                                         |
+| `RadioGroup`, `SegmentGroup` | Choices with native hidden inputs; group label from a `Fieldset` legend                             |
+| `Select`                     | List collection, trigger, options, and hidden select; supports multiple selection and checkbox rows |
+| `Menu`                       | Trigger, action items and `checked` checkbox items; use primitives for submenus and radio actions   |
+| `Tabs`                       | Named tab list and matching panels from item data                                                   |
+| `HoverCard`                  | Trigger and supplementary hover content                                                             |
+| `FloatingPanel`              | Trigger, draggable titled header, body, close button, and resize handle                             |
+| `ScrollArea`                 | Dimensioned viewport with both scrollbars; supply dimensions through part props                     |
+| `TreeView`                   | Recursive `id`/`name` nodes; use primitives for custom collections and async loading                |
+| `JsonTreeView`               | Accessible JSON tree with expansion and display options                                             |
+| `ListItem`                   | Display-only row layout used by Button, Menu, Select, Combobox and Listbox; three density profiles  |
+| `Toggle`, `Swap`             | Toggle button content, or two controlled display states                                             |
+| `Toast`                      | Notification region backed by a stable `createToaster()` store                                      |
+| `Format`                     | Callable number formatter with attached byte, time, and relative-time formatters                    |
 
 The visual components have Storybook stories using their public indexes. Format, Highlight, and Portal use their existing primitive presentation. Highlight and Portal indexes include usage examples without an extra assembly. Toast stores should be created once per region; React content uses nodes and Svelte content uses snippets.
 

@@ -13,8 +13,6 @@ export * from './react/ark/index.ts'
 
 /** Editable assembled Combobox. Subcomponents remain available as Combobox.Root, etc. */
 export interface ComboboxProps {
-  /** Visible label. */
-  label: ReactNode
   /**
    * Options. The wrapper filters them by the typed text (case-insensitive substring) and builds the
    * list collection. Each option renders as a ListItem with optional `icon`, `description`,
@@ -44,8 +42,6 @@ export interface ComboboxProps {
   parts?: {
     /** value/defaultValue, multiple, onValueChange, onInputValueChange, openOnClick, allowCustomValue and name. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children' | 'collection'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Box around the input and buttons. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Text input props. */
@@ -89,10 +85,9 @@ const unlabelledList = { 'aria-labelledby': null } as unknown as ComponentProps<
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/combobox
  * @example
- * <Combobox label="Country" items={[{ value: "fr", label: "France" }, { value: "de", label: "Germany" }]} />
+ * <Field label="Country"><Combobox items={[{ value: "fr", label: "France" }, { value: "de", label: "Germany" }]} /></Field>
  */
 export const Combobox = Object.assign(function Combobox({
-  label,
   items,
   placeholder = 'Search',
   emptyText = 'No results',
@@ -120,7 +115,6 @@ export const Combobox = Object.assign(function Combobox({
         parts.root?.onInputValueChange?.(details)
       }}
     >
-      <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       <ComponentParts.Control {...parts.control}>
         <ComponentParts.Input {...parts.input} placeholder={placeholder} />
         <ComponentParts.ClearTrigger

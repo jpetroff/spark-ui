@@ -12,8 +12,6 @@ export * from './react/ark/index.ts'
 
 /** Editable assembled Select. Subcomponents remain available as Select.Root, etc. */
 export interface SelectProps {
-  /** Associated label. */
-  label: ReactNode
   /**
    * Unique values and labels; this wrapper builds a list collection for you. Each option renders
    * as a ListItem: `icon` sits in the same column as the trigger `icon`, `description` adds a
@@ -37,8 +35,6 @@ export interface SelectProps {
   parts?: {
     /** Value/defaultValue, multiple, onValueChange, disabled, name and positioning. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children' | 'collection'>
-    /** Associated label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Control layout props. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Select trigger button props. */
@@ -83,12 +79,11 @@ const plainList = { 'aria-labelledby': null, tabIndex: null } as unknown as Comp
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/select
  * @example
- * <Select label="Framework" items={[{ value: "react", label: "React" }, { value: "svelte", label: "Svelte" }]} />
- * <Select label="View" icon={<EyeIcon />} items={[{ value: "grid", label: "Grid", icon: <GridIcon /> }]} />
- * <Select label="Tags" itemControl="checkbox" parts={{ root: { multiple: true } }} items={[{ value: "a", label: "Alpha", description: "First tag" }]} />
+ * <Field label="Framework"><Select items={[{ value: "react", label: "React" }, { value: "svelte", label: "Svelte" }]} /></Field>
+ * <Field label="View"><Select icon={<EyeIcon />} items={[{ value: "grid", label: "Grid", icon: <GridIcon /> }]} /></Field>
+ * <Field label="Tags"><Select itemControl="checkbox" parts={{ root: { multiple: true } }} items={[{ value: "a", label: "Alpha", description: "First tag" }]} /></Field>
  */
 export const Select = Object.assign(function Select({
-  label,
   items,
   placeholder = 'Select an option',
   icon,
@@ -100,7 +95,6 @@ export const Select = Object.assign(function Select({
   const collection = useMemo(() => createListCollection({ items }), [items])
   return (
     <ComponentParts.Root {...parts.root} collection={collection}>
-      <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       <ComponentParts.Control {...parts.control}>
         <ComponentParts.Trigger {...parts.trigger}>
           <ListItem

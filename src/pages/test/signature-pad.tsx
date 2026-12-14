@@ -2,6 +2,7 @@ import getStroke from 'perfect-freehand'
 import { SignaturePad } from '@spark/signature-pad/react.tsx'
 import { getSvgPathFromStroke } from '@spark/signature-pad/common/zag/signature-pad/get-svg-path.ts'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Field } from '@spark/field/react.tsx'
 
 const signature = getSvgPathFromStroke(
   getStroke(
@@ -21,22 +22,24 @@ export default function SignaturePadTest() {
         {() => (
           <>
             <Case name="empty" width={width}>
-              <SignaturePad label="Sign here" />
+              <Field label="Sign here">
+                <SignaturePad />
+              </Field>
             </Case>
             <Case name="signed" width={width}>
-              <SignaturePad label="Sign here" parts={{ root: { defaultPaths: [signature] } }} />
+              <Field label="Sign here">
+                <SignaturePad parts={{ root: { defaultPaths: [signature] } }} />
+              </Field>
             </Case>
             <Case name="read-only" width={width}>
-              <SignaturePad
-                label="Sign here"
-                parts={{ root: { readOnly: true, defaultPaths: [signature] } }}
-              />
+              <Field label="Sign here">
+                <SignaturePad parts={{ root: { readOnly: true, defaultPaths: [signature] } }} />
+              </Field>
             </Case>
             <Case name="disabled" width={width}>
-              <SignaturePad
-                label="Sign here"
-                parts={{ root: { disabled: true, defaultPaths: [signature] } }}
-              />
+              <Field label="Sign here">
+                <SignaturePad parts={{ root: { disabled: true, defaultPaths: [signature] } }} />
+              </Field>
             </Case>
           </>
         )}

@@ -5,11 +5,10 @@
   import { FileUpload as ComponentParts } from './ark/index.ts'
   import { Button } from '@spark/button/svelte.ts'
 
-  let { label, dropzoneText, triggerLabel, deleteLabel = 'Remove file', deleteIcon, parts = {} }: FileUploadProps = $props()
+  let { dropzoneText, triggerLabel, deleteLabel = 'Remove file', deleteIcon, parts = {} }: FileUploadProps = $props()
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
   <ComponentParts.Dropzone {...parts.dropzone}>
     <span>{#if dropzoneText}{@render dropzoneText()}{:else}Drag files here or{/if}</span>
     <ComponentParts.Trigger {...parts.trigger}>{#if triggerLabel}{@render triggerLabel()}{:else}Browse files{/if}</ComponentParts.Trigger>

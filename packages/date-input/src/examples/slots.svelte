@@ -1,7 +1,9 @@
 <script lang="ts">
   import { DateInput } from '@spark/date-input/svelte.ts'
+  import { Field } from '@spark/field/svelte.ts'
 </script>
 
-<DateInput>
+<Field>
   {#snippet label()}Start date <abbr title="required">*</abbr>{/snippet}
-</DateInput>
+  <DateInput />
+</Field>

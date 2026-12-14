@@ -3,7 +3,6 @@ import { Checkbox } from '@/components/ui/checkbox'
 export default function CheckboxObject() {
   return (
     <Checkbox
-      label="Email me product updates"
       parts={{
         root: {
           name: 'updates',
@@ -12,6 +11,8 @@ export default function CheckboxObject() {
         },
         label: { className: 'newsletter-label' },
       }}
-    />
+    >
+      Email me product updates
+    </Checkbox>
   )
 }

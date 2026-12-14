@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { Button } from '@spark/button/svelte.ts'
+  import { Combobox } from '@spark/combobox/svelte.ts'
   import { Field } from '@spark/field/svelte.ts'
+
+  const countries = ['Austria', 'Belgium', 'Finland', 'France', 'Germany']
 </script>
 
-<Field clearable parts={{ input: { type: 'email' } }}>
-  {#snippet label()}Email{/snippet}
-  {#snippet startIcon()}✉{/snippet}
-  {#snippet endSlot()}
-    <Button parts={{ button: { variant: 'inline' } }}>Verify</Button>
-  {/snippet}
-  {#snippet helperText()}We never share it. <a href="#privacy">Privacy policy</a>{/snippet}
+<Field>
+  {#snippet label()}Country{/snippet}
+  {#snippet labelEnd()}<small>Optional</small>{/snippet}
+  {#snippet helperText()}Used for shipping. <a href="#privacy">Privacy policy</a>{/snippet}
+  <Combobox items={countries.map((name) => ({ value: name.toLowerCase(), label: name }))} />
 </Field>

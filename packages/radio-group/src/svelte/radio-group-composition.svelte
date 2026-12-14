@@ -3,12 +3,11 @@
   import type { RadioGroupProps } from '../svelte.ts'
   import { RadioGroup as ComponentParts } from './ark/index.ts'
 
-  let { label, items, parts = {} }: RadioGroupProps = $props()
+  let { items, parts = {} }: RadioGroupProps = $props()
 
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
   {#each items as item (item.value)}
     <ComponentParts.Item {...parts.item} value={item.value} disabled={item.disabled}>
       <ComponentParts.ItemControl {...parts.itemControl} />

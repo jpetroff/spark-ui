@@ -1,6 +1,7 @@
 import { TagsInput } from '@spark/tags-input/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Field } from '@spark/field/react.tsx'
 
 const width = '20rem'
 
@@ -11,61 +12,65 @@ export default function TagsInputTest() {
         {() => (
           <>
             <Case name="empty" width={width}>
-              <TagsInput label="Topics" />
+              <Field label="Topics">
+                <TagsInput />
+              </Field>
             </Case>
             <Case name="placeholder" width={width}>
-              <TagsInput label="Topics" placeholder="Add a topic" />
+              <Field label="Topics">
+                <TagsInput placeholder="Add a topic" />
+              </Field>
             </Case>
             <Case name="tags" width={width}>
-              <TagsInput label="Topics" parts={{ root: { defaultValue: ['design', 'react'] } }} />
+              <Field label="Topics">
+                <TagsInput parts={{ root: { defaultValue: ['design', 'react'] } }} />
+              </Field>
             </Case>
             <Case name="wrapping" width={width}>
-              <TagsInput
-                label="Topics"
-                parts={{
-                  root: {
-                    defaultValue: [
-                      'design',
-                      'react',
-                      'svelte',
-                      'accessibility',
-                      'tokens',
-                      'themes',
-                    ],
-                  },
-                }}
-              />
+              <Field label="Topics">
+                <TagsInput
+                  parts={{
+                    root: {
+                      defaultValue: [
+                        'design',
+                        'react',
+                        'svelte',
+                        'accessibility',
+                        'tokens',
+                        'themes',
+                      ],
+                    },
+                  }}
+                />
+              </Field>
             </Case>
             <Case name="max-tags" width={width}>
-              <TagsInput
-                label="Topics"
-                parts={{ root: { defaultValue: ['one', 'two', 'three'], max: 3 } }}
-              />
+              <Field label="Topics">
+                <TagsInput parts={{ root: { defaultValue: ['one', 'two', 'three'], max: 3 } }} />
+              </Field>
             </Case>
             <Case name="custom-delete-icon" width={width}>
-              <TagsInput
-                label="Topics"
-                deleteIcon={icons.trash}
-                parts={{ root: { defaultValue: ['design', 'react'] } }}
-              />
+              <Field label="Topics">
+                <TagsInput
+                  deleteIcon={icons.trash}
+                  parts={{ root: { defaultValue: ['design', 'react'] } }}
+                />
+              </Field>
             </Case>
             <Case name="invalid" width={width}>
-              <TagsInput
-                label="Topics"
-                parts={{ root: { defaultValue: ['design'], invalid: true } }}
-              />
+              <Field label="Topics">
+                <TagsInput parts={{ root: { defaultValue: ['design'], invalid: true } }} />
+              </Field>
             </Case>
             <Case name="read-only" width={width}>
-              <TagsInput
-                label="Topics"
-                parts={{ root: { defaultValue: ['design'], readOnly: true } }}
-              />
+              <Field label="Topics">
+                <TagsInput parts={{ root: { defaultValue: ['design'], readOnly: true } }} />
+              </Field>
             </Case>
             <Case name="disabled" width={width}>
-              <TagsInput
-                label="Topics"
-                parts={{ root: { defaultValue: ['design'], disabled: true } }}
-              />
+              <Field label="Topics">
+                <TagsInput parts={{ root: { defaultValue: ['design'], disabled: true } }} />
+              </Field>
             </Case>
           </>
         )}

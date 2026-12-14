@@ -1,6 +1,8 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Combobox } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
@@ -12,9 +14,17 @@ const items = [
   { value: 'pt', label: 'Portugal', disabled: true },
 ]
 
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof Combobox> & { label: string }
+
 const meta = {
   title: 'Components/Combobox',
   component: Combobox,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <Combobox {...args} />
+    </Field>
+  ),
   args: {
     label: 'Country',
     items,
@@ -22,7 +32,7 @@ const meta = {
   decorators: [
     (Story) => <div style={{ inlineSize: '18rem', minBlockSize: '16rem' }}>{Story()}</div>,
   ],
-} satisfies Meta<typeof Combobox>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -86,11 +96,13 @@ export const CheckboxItems: Story = {
  * so the control stays exactly --size-row-min tall.
  */
 export const InlineButtonDensities: Story = {
-  render: (args) => (
+  render: ({ label, ...args }) => (
     <div style={{ display: 'grid', gap: 16 }}>
       {(['sm', 'default', 'lg'] as const).map((density) => (
         <div key={density} data-density={density}>
-          <Combobox {...args} parts={{ root: { defaultValue: ['de'] } }} />
+          <Field label={label}>
+            <Combobox {...args} parts={{ root: { defaultValue: ['de'] } }} />
+          </Field>
         </div>
       ))}
     </div>

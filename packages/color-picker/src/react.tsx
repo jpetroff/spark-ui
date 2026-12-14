@@ -2,14 +2,12 @@
 
 import './styles.css'
 
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps } from 'react'
 import { ColorPicker as ComponentParts } from './react/ark/index.ts'
 export * from './react/ark/index.ts'
 
 /** Editable assembled ColorPicker. Subcomponents remain available as ColorPicker.Root, etc. */
 export interface ColorPickerProps {
-  /** Visible label; it also names the swatch button that opens the panel. */
-  label: ReactNode
   /** Preset colors, as CSS color strings, shown under the sliders. */
   swatches?: string[]
   /** Adds the opacity slider and input. */
@@ -18,8 +16,6 @@ export interface ColorPickerProps {
   parts?: {
     /** value/defaultValue (parseColor), format, onValueChange, open/defaultOpen, inline, disabled and name. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Row with the inputs and the trigger. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Props shared by the hex and alpha inputs. */
@@ -48,17 +44,15 @@ export interface ColorPickerProps {
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/color-picker
  * @example
- * <ColorPicker label="Brand color" swatches={["#e11d48", "#2563eb"]} parts={{ root: { defaultValue: parseColor("#2563eb") } }} />
+ * <Field label="Brand color"><ColorPicker swatches={["#e11d48", "#2563eb"]} parts={{ root: { defaultValue: parseColor("#2563eb") } }} /></Field>
  */
 export const ColorPicker = Object.assign(function ColorPicker({
-  label,
   swatches,
   showAlpha = true,
   parts = {},
 }: ColorPickerProps) {
   return (
     <ComponentParts.Root {...parts.root}>
-      <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
       <ComponentParts.Control {...parts.control}>
         <ComponentParts.ChannelInput {...parts.channelInput} channel="hex" />
         {showAlpha && <ComponentParts.ChannelInput {...parts.channelInput} channel="alpha" />}

@@ -1,16 +1,17 @@
 import { IconStarFilled } from '@tabler/icons-react'
 import { RatingGroup } from '@/components/ui/rating-group'
+import { Field } from '@/components/ui/field'
 
 export default function RatingGroupSlots() {
   return (
-    <RatingGroup
+    <Field
       label={
         <>
           Rate <em>Spark UI</em>
         </>
       }
-      icon={<IconStarFilled />}
-      parts={{ root: { defaultValue: 4 } }}
-    />
+    >
+      <RatingGroup icon={<IconStarFilled />} parts={{ root: { defaultValue: 4 } }} />
+    </Field>
   )
 }

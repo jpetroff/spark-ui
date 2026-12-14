@@ -3,5 +3,5 @@
 </script>
 
 <Switch>
-  {#snippet label()}<span aria-hidden="true">📶</span> Wi-Fi <small>(Home network)</small>{/snippet}
+  <span aria-hidden="true">📶</span> Wi-Fi <small>(Home network)</small>
 </Switch>

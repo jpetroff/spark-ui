@@ -1,16 +1,26 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { RatingGroup } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
+
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof RatingGroup> & { label: string }
 
 const meta = {
   title: 'Components/RatingGroup',
   component: RatingGroup,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <RatingGroup {...args} />
+    </Field>
+  ),
   args: {
     label: 'Rate this recipe',
     parts: { root: { count: 5, defaultValue: 3 } },
   },
-} satisfies Meta<typeof RatingGroup>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

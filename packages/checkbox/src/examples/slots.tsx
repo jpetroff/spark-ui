@@ -3,14 +3,12 @@ import { Checkbox } from '@/components/ui/checkbox'
 
 export default function CheckboxSlots() {
   return (
-    <Checkbox
-      label={
+    <Checkbox indicator={<IconCheck />} indeterminateIndicator={<IconMinus />}>
+      {
         <>
           I agree to the <a href="#terms">terms of service</a>
         </>
       }
-      indicator={<IconCheck />}
-      indeterminateIndicator={<IconMinus />}
-    />
+    </Checkbox>
   )
 }

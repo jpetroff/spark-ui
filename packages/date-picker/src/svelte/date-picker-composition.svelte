@@ -3,11 +3,10 @@
   import type { DatePickerProps } from '../svelte.ts'
   import { DatePicker } from './ark/index.ts'
 
-  let { label, parts = {} }: DatePickerProps = $props()
+  let { parts = {} }: DatePickerProps = $props()
 </script>
 
 <DatePicker.Root {...parts.root} selectionMode="single" minView="day" maxView="day" view="day">
-  <DatePicker.Label {...parts.label}>{@render label()}</DatePicker.Label>
   <DatePicker.Control {...parts.control}>
     <DatePicker.Input {...parts.input} />
     <DatePicker.Trigger {...parts.trigger}>Choose date</DatePicker.Trigger>

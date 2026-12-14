@@ -5,12 +5,11 @@
   import { TagsInput as ComponentParts } from './ark/index.ts'
   import { Button } from '@spark/button/svelte.ts'
 
-  let { label, placeholder = 'Add tag', clearLabel = 'Clear all', deleteIcon, parts = {} }: TagsInputProps = $props()
+  let { placeholder = 'Add tag', clearLabel = 'Clear all', deleteIcon, parts = {} }: TagsInputProps = $props()
 </script>
 
 {#snippet glyph()}<span data-slot="icon" aria-hidden="true">{#if deleteIcon}{@render deleteIcon()}{:else}<IconX />{/if}</span>{/snippet}
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Context>
       {#snippet render(tags)}

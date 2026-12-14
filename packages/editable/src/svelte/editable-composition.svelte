@@ -3,11 +3,10 @@
   import type { EditableProps } from '../svelte.ts'
   import { Editable as ComponentParts } from './ark/index.ts'
 
-  let { label, editLabel = 'Edit', submitLabel = 'Save', cancelLabel = 'Cancel', parts = {} }: EditableProps = $props()
+  let { editLabel = 'Edit', submitLabel = 'Save', cancelLabel = 'Cancel', parts = {} }: EditableProps = $props()
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
   <ComponentParts.Area {...parts.area}>
     <ComponentParts.Input {...parts.input} />
     <ComponentParts.Preview {...parts.preview} />

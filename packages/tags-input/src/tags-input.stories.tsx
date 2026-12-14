@@ -1,17 +1,27 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { TagsInput } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
+
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof TagsInput> & { label: string }
 
 const meta = {
   title: 'Components/TagsInput',
   component: TagsInput,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <TagsInput {...args} />
+    </Field>
+  ),
   args: {
     label: 'Topics',
     parts: { root: { defaultValue: ['design', 'react'] } },
   },
   decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
-} satisfies Meta<typeof TagsInput>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -38,11 +48,13 @@ export const Disabled: Story = {
  * so the control stays exactly --size-row-min tall.
  */
 export const InlineButtonDensities: Story = {
-  render: (args) => (
+  render: ({ label, ...args }) => (
     <div style={{ display: 'grid', gap: 16 }}>
       {(['sm', 'default', 'lg'] as const).map((density) => (
         <div key={density} data-density={density}>
-          <TagsInput {...args} />
+          <Field label={label}>
+            <TagsInput {...args} />
+          </Field>
         </div>
       ))}
     </div>

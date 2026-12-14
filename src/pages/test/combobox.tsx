@@ -1,6 +1,7 @@
 import { Combobox } from '@spark/combobox/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Field } from '@spark/field/react.tsx'
 
 const items = [
   { value: 'fr', label: 'France' },
@@ -25,92 +26,106 @@ export default function ComboboxTest() {
         {() => (
           <>
             <Case name="empty" width={width}>
-              <Combobox label="Country" items={items} />
+              <Field label="Country">
+                <Combobox items={items} />
+              </Field>
             </Case>
             <Case name="placeholder" width={width}>
-              <Combobox label="Country" items={items} placeholder="Search countries" />
+              <Field label="Country">
+                <Combobox items={items} placeholder="Search countries" />
+              </Field>
             </Case>
             <Case name="selected" width={width}>
-              <Combobox label="Country" items={items} parts={{ root: { defaultValue: ['it'] } }} />
+              <Field label="Country">
+                <Combobox items={items} parts={{ root: { defaultValue: ['it'] } }} />
+              </Field>
             </Case>
             <Case name="multiple" width={width}>
-              <Combobox
-                label="Country"
-                items={items}
-                parts={{ root: { multiple: true, defaultValue: ['fr', 'es'] } }}
-              />
+              <Field label="Country">
+                <Combobox
+                  items={items}
+                  parts={{ root: { multiple: true, defaultValue: ['fr', 'es'] } }}
+                />
+              </Field>
             </Case>
             <Case name="invalid" width={width}>
-              <Combobox label="Country" items={items} parts={{ root: { invalid: true } }} />
+              <Field label="Country">
+                <Combobox items={items} parts={{ root: { invalid: true } }} />
+              </Field>
             </Case>
             <Case name="disabled" width={width}>
-              <Combobox
-                label="Country"
-                items={items}
-                parts={{ root: { disabled: true, defaultValue: ['de'] } }}
-              />
+              <Field label="Country">
+                <Combobox
+                  items={items}
+                  parts={{ root: { disabled: true, defaultValue: ['de'] } }}
+                />
+              </Field>
             </Case>
             <Case name="read-only" width={width}>
-              <Combobox
-                label="Country"
-                items={items}
-                parts={{ root: { readOnly: true, defaultValue: ['de'] } }}
-              />
+              <Field label="Country">
+                <Combobox
+                  items={items}
+                  parts={{ root: { readOnly: true, defaultValue: ['de'] } }}
+                />
+              </Field>
             </Case>
             <Case name="icons" width={width}>
-              <Combobox
-                label="Country"
-                items={iconItems}
-                parts={{ root: { defaultValue: ['it'] } }}
-              />
+              <Field label="Country">
+                <Combobox items={iconItems} parts={{ root: { defaultValue: ['it'] } }} />
+              </Field>
             </Case>
             <Case name="open" width={width} height={open}>
-              <Combobox
-                label="Country"
-                items={items}
-                parts={{
-                  root: { defaultOpen: true, positioning: { flip: false }, defaultValue: ['de'] },
-                }}
-              />
+              <Field label="Country">
+                <Combobox
+                  items={items}
+                  parts={{
+                    root: { defaultOpen: true, positioning: { flip: false }, defaultValue: ['de'] },
+                  }}
+                />
+              </Field>
             </Case>
             <Case name="open-icons" width={width} height={open}>
-              <Combobox
-                label="Country"
-                items={iconItems}
-                parts={{
-                  root: { defaultOpen: true, positioning: { flip: false }, defaultValue: ['it'] },
-                }}
-              />
+              <Field label="Country">
+                <Combobox
+                  items={iconItems}
+                  parts={{
+                    root: { defaultOpen: true, positioning: { flip: false }, defaultValue: ['it'] },
+                  }}
+                />
+              </Field>
             </Case>
             <Case name="open-description" width={width} height={open}>
-              <Combobox
-                label="Country"
-                items={describedItems}
-                parts={{ root: { defaultOpen: true, positioning: { flip: false } } }}
-              />
+              <Field label="Country">
+                <Combobox
+                  items={describedItems}
+                  parts={{ root: { defaultOpen: true, positioning: { flip: false } } }}
+                />
+              </Field>
             </Case>
             <Case name="open-checkbox-items" width={width} height={open}>
-              <Combobox
-                label="Country"
-                items={describedItems}
-                itemControl="checkbox"
-                parts={{
-                  root: {
-                    multiple: true,
-                    defaultOpen: true,
-                    positioning: { flip: false },
-                    defaultValue: ['de'],
-                  },
-                }}
-              />
+              <Field label="Country">
+                <Combobox
+                  items={describedItems}
+                  itemControl="checkbox"
+                  parts={{
+                    root: {
+                      multiple: true,
+                      defaultOpen: true,
+                      positioning: { flip: false },
+                      defaultValue: ['de'],
+                    },
+                  }}
+                />
+              </Field>
             </Case>
             <Case name="open-empty-results" width={width} height="8rem">
-              <Combobox
-                label="Country"
-                items={[]}
-                emptyText="No countries found"
-                parts={{ root: { defaultOpen: true, positioning: { flip: false } } }}
-              />
+              <Field label="Country">
+                <Combobox
+                  items={[]}
+                  emptyText="No countries found"
+                  parts={{ root: { defaultOpen: true, positioning: { flip: false } } }}
+                />
+              </Field>
             </Case>
           </>
         )}

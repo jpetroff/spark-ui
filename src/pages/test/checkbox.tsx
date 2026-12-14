@@ -15,35 +15,32 @@ export default function CheckboxTest() {
           <>
             {states.map(([state, checked]) => (
               <Case key={state} name={state}>
-                <Checkbox label="Accept terms" parts={{ root: { defaultChecked: checked } }} />
+                <Checkbox parts={{ root: { defaultChecked: checked } }}>Accept terms</Checkbox>
               </Case>
             ))}
             {states.map(([state, checked]) => (
               <Case key={`${state}-disabled`} name={`${state}-disabled`}>
-                <Checkbox
-                  label="Accept terms"
-                  parts={{ root: { defaultChecked: checked, disabled: true } }}
-                />
+                <Checkbox parts={{ root: { defaultChecked: checked, disabled: true } }}>
+                  Accept terms
+                </Checkbox>
               </Case>
             ))}
             {states.map(([state, checked]) => (
               <Case key={`${state}-read-only`} name={`${state}-read-only`}>
-                <Checkbox
-                  label="Accept terms"
-                  parts={{ root: { defaultChecked: checked, readOnly: true } }}
-                />
+                <Checkbox parts={{ root: { defaultChecked: checked, readOnly: true } }}>
+                  Accept terms
+                </Checkbox>
               </Case>
             ))}
             {states.map(([state, checked]) => (
               <Case key={`${state}-invalid`} name={`${state}-invalid`}>
-                <Checkbox
-                  label="Accept terms"
-                  parts={{ root: { defaultChecked: checked, invalid: true } }}
-                />
+                <Checkbox parts={{ root: { defaultChecked: checked, invalid: true } }}>
+                  Accept terms
+                </Checkbox>
               </Case>
             ))}
             <Case name="required">
-              <Checkbox label="Accept terms" parts={{ root: { required: true } }} />
+              <Checkbox parts={{ root: { required: true } }}>Accept terms</Checkbox>
             </Case>
           </>
         )}

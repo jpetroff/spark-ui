@@ -1,10 +1,20 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { DatePicker } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
+
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof DatePicker> & { label: string }
 
 const meta = {
   title: 'Components/Date Picker',
   component: DatePicker,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <DatePicker {...args} />
+    </Field>
+  ),
   args: { label: 'Appointment' },
   parameters: {
     docs: {
@@ -14,7 +24,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof DatePicker>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

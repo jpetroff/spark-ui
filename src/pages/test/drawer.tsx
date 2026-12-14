@@ -1,12 +1,17 @@
 import { Drawer } from '@spark/drawer/react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
+import { Input } from '@spark/input/react.tsx'
 
 const props = {
   title: 'Filters',
   description: 'Narrow the results by status and owner.',
   trigger: 'Show filters',
-  children: <Field label="Owner" />,
+  children: (
+    <Field label="Owner">
+      <Input />
+    </Field>
+  ),
 }
 
 /** Closed drawers from every side at every density, then one open drawer over the page. */

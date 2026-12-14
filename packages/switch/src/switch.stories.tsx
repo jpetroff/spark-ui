@@ -6,7 +6,7 @@ import { compositionStories } from '@/docs/composition.tsx'
 const meta = {
   title: 'Components/Switch',
   component: Switch,
-  args: { label: 'Email notifications' },
+  args: { children: 'Email notifications' },
 } satisfies Meta<typeof Switch>
 
 export default meta
@@ -20,7 +20,7 @@ export const Disabled: Story = {
 }
 export const CustomizedWrapper: Story = {
   args: {
-    label: 'Product updates',
+    children: 'Product updates',
     parts: { root: { name: 'updates' }, control: { title: 'Toggle product updates' } },
   },
 }

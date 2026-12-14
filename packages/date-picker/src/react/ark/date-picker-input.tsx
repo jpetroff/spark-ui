@@ -7,6 +7,7 @@ import { createSplitProps } from "@spark/shared/react/ark/utils/create-split-pro
 import { type HTMLProps } from "@spark/shared/react/ark/components/factory.ts";
 import { type PolymorphicProps } from "@spark/shared/react/ark/components/factory.ts";
 import { ark } from "@spark/shared/react/ark/components/factory.ts";
+import { useFieldContext } from "@spark/field/react/ark/use-field-context.ts";
 import { useDatePickerContext } from "./use-date-picker-context.ts";
 
 export interface DatePickerInputBaseProps extends InputProps, PolymorphicProps {}
@@ -17,7 +18,9 @@ const splitInputProps = createSplitProps<InputProps>()
 export const DatePickerInput = forwardRef<HTMLInputElement, DatePickerInputProps>((props, ref) => {
   const [inputProps, localProps] = splitInputProps(props, ['index', 'fixOnBlur'])
   const datePicker = useDatePickerContext()
-  const mergedProps = mergeProps({ className: 'spark-date-picker-input' }, datePicker.getInputProps(inputProps), localProps)
+  // spark: field binding. A surrounding Field's helper and error text describe this part.
+  const field = useFieldContext()
+  const mergedProps = mergeProps({ className: 'spark-date-picker-input', 'aria-describedby': field?.ariaDescribedby }, datePicker.getInputProps(inputProps), localProps)
 
   return <ark.input {...mergedProps} ref={ref} />
 })

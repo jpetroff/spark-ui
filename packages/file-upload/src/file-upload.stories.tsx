@@ -1,15 +1,25 @@
+import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { FileUpload } from './react.tsx'
+import { Field } from '@spark/field/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
+
+/** The control sits in a Field, which labels it. `label` is the story's Field label. */
+type StoryArgs = ComponentProps<typeof FileUpload> & { label: string }
 
 const meta = {
   title: 'Components/FileUpload',
   component: FileUpload,
+  render: ({ label, ...args }) => (
+    <Field label={label}>
+      <FileUpload {...args} />
+    </Field>
+  ),
   args: { label: 'Attachments', deleteIcon: icons.trash, parts: { root: { maxFiles: 3 } } },
   decorators: [(Story) => <div style={{ inlineSize: '24rem' }}>{Story()}</div>],
-} satisfies Meta<typeof FileUpload>
+} satisfies Meta<StoryArgs>
 
 export default meta
 type Story = StoryObj<typeof meta>

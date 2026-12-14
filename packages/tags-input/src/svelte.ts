@@ -7,8 +7,6 @@ export * from './svelte/ark/index.ts'
 
 /** Editable assembled TagsInput. Subcomponents remain available as TagsInput.Root, etc. */
 export interface TagsInputProps {
-  /** Visible label. */
-  label: Snippet
   /** Input hint. */
   placeholder?: string
   /** Accessible name of the clear-all button. */
@@ -19,8 +17,6 @@ export interface TagsInputProps {
   parts?: {
     /** value/defaultValue, max, allowDuplicates, delimiter, editable, validate, onValueChange and name. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Label props. */
-    label?: Omit<ComponentProps<typeof ComponentParts.Label>, 'children'>
     /** Box around the tags and input. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Props shared by tags. */
@@ -48,6 +44,6 @@ export interface TagsInputProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/tags-input
  * @example
- * <TagsInput parts={{ root: { defaultValue: ["design"] } }}>{#snippet label()}Topics{/snippet}</TagsInput>
+ * <Field>{#snippet label()}Topics{/snippet}<TagsInput parts={{ root: { defaultValue: ["design"] } }} /></Field>
  */
 export const TagsInput = Object.assign(AssembledComponent, ComponentParts)

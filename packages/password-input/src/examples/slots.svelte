@@ -1,9 +1,12 @@
 <script lang="ts">
   import { PasswordInput } from '@spark/password-input/svelte.ts'
+  import { Field } from '@spark/field/svelte.ts'
 </script>
 
-<PasswordInput>
+<Field>
   {#snippet label()}<span aria-hidden="true">🔒</span> Password{/snippet}
-  {#snippet icon()}👁{/snippet}
-  {#snippet hiddenIcon()}🙈{/snippet}
-</PasswordInput>
+  <PasswordInput>
+    {#snippet icon()}👁{/snippet}
+    {#snippet hiddenIcon()}🙈{/snippet}
+  </PasswordInput>
+</Field>
