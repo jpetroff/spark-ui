@@ -2,6 +2,7 @@
 <script lang="ts">
   import type { SignaturePadProps } from '../svelte.ts'
   import { SignaturePad as ComponentParts } from './ark/index.ts'
+  import { Button } from '@spark/button/svelte.ts'
 
   let { label, clearLabel = 'Clear signature', clearIcon, parts = {} }: SignaturePadProps = $props()
 </script>
@@ -11,6 +12,10 @@
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Segment {...parts.segment} />
     <ComponentParts.Guide {...parts.guide} />
-    <ComponentParts.ClearTrigger aria-label={clearLabel} title={clearLabel} {...parts.clearTrigger}><span data-slot="icon" aria-hidden="true">{#if clearIcon}{@render clearIcon()}{:else}↺{/if}</span></ComponentParts.ClearTrigger>
+    <ComponentParts.ClearTrigger aria-label={clearLabel} title={clearLabel} {...parts.clearTrigger}>
+      {#snippet asChild(props)}
+        <Button.Root variant="inline" backdrop data-icon-only="" {...props()}><span data-slot="icon" aria-hidden="true">{#if clearIcon}{@render clearIcon()}{:else}↺{/if}</span></Button.Root>
+      {/snippet}
+    </ComponentParts.ClearTrigger>
   </ComponentParts.Control>
 </ComponentParts.Root>

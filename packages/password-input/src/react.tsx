@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { PasswordInput as ComponentParts } from './react/ark/index.ts'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled PasswordInput. Subcomponents remain available as PasswordInput.Root, etc. */
@@ -26,7 +27,7 @@ export interface PasswordInputProps {
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Password input props, such as name and placeholder. */
     input?: Omit<ComponentProps<typeof ComponentParts.Input>, 'children'>
-    /** Visibility button props. */
+    /** Visibility button props; it renders Button variant="inline" through asChild. */
     visibilityTrigger?: Omit<ComponentProps<typeof ComponentParts.VisibilityTrigger>, 'children'>
     /** Icon swap props. */
     indicator?: Omit<ComponentProps<typeof ComponentParts.Indicator>, 'children' | 'fallback'>
@@ -55,19 +56,22 @@ export const PasswordInput = Object.assign(function PasswordInput({
           aria-label={showLabel}
           title={showLabel}
           {...parts.visibilityTrigger}
+          asChild
         >
-          <ComponentParts.Indicator
-            {...parts.indicator}
-            fallback={
+          <Button.Root variant="inline" backdrop data-icon-only="">
+            <ComponentParts.Indicator
+              {...parts.indicator}
+              fallback={
+                <span data-slot="icon" aria-hidden="true">
+                  {hiddenIcon}
+                </span>
+              }
+            >
               <span data-slot="icon" aria-hidden="true">
-                {hiddenIcon}
+                {icon}
               </span>
-            }
-          >
-            <span data-slot="icon" aria-hidden="true">
-              {icon}
-            </span>
-          </ComponentParts.Indicator>
+            </ComponentParts.Indicator>
+          </Button.Root>
         </ComponentParts.VisibilityTrigger>
       </ComponentParts.Control>
     </ComponentParts.Root>

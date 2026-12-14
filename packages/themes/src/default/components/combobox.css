@@ -59,11 +59,6 @@
     cursor: not-allowed;
   }
 
-  :where([data-scope='combobox'][data-part='control']) {
-    padding-inline-end: var(--space-unit);
-    gap: 0;
-  }
-
   :where([data-scope='combobox'][data-part='input']) {
     flex: 1;
     align-self: stretch;
@@ -87,53 +82,12 @@
     cursor: not-allowed;
   }
 
-  :where(
-    [data-scope='combobox'][data-part='trigger'],
-    [data-scope='combobox'][data-part='clear-trigger']
-  ) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    inline-size: calc(var(--size-icon) + 2 * var(--space-unit));
-    block-size: calc(var(--size-icon) + 2 * var(--space-unit));
-    padding: 0;
-    border: 0;
-    border-radius: calc(var(--radius-control) - var(--space-unit) / 2);
-    background-color: transparent;
-    color: var(--color-icon-default);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  :where(
-      [data-scope='combobox'][data-part='trigger'],
-      [data-scope='combobox'][data-part='clear-trigger']
-    ):where(:hover):not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
-    background-color: var(--color-background-neutral-hover);
-  }
-
-  :where(
-      [data-scope='combobox'][data-part='trigger'],
-      [data-scope='combobox'][data-part='clear-trigger']
-    ):where(:active):not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
-    background-color: var(--color-background-neutral-pressed);
-  }
-
-  :where(
-    [data-scope='combobox'][data-part='trigger'],
-    [data-scope='combobox'][data-part='clear-trigger']
-  ):is(:focus-visible, [data-focus-visible]) {
-    outline: var(--size-focus-ring) solid var(--color-outline-focus);
-    outline-offset: 0;
-  }
-
-  :where(
-    [data-scope='combobox'][data-part='trigger'],
-    [data-scope='combobox'][data-part='clear-trigger']
-  ):where(:disabled, [data-disabled], [aria-disabled='true']) {
-    color: var(--color-icon-disabled);
-    cursor: not-allowed;
+  /*
+   * Trigger and ClearTrigger render Button variant="inline" with a backdrop (button.css): one
+   * icon tall, so they never change the control height. Adjacent plates meet in the gap.
+   */
+  :where([data-scope='combobox'][data-part='control']) {
+    --button-inline-inset: min(var(--space-unit), calc(var(--space-content-gap) / 2));
   }
 
   :where([data-scope='combobox'][data-part='trigger']) > :where([data-slot='icon']) {

@@ -7,6 +7,7 @@ import { useMemo, useState } from 'react'
 import { createListCollection } from './react/ark/index.ts'
 import { Combobox as ComponentParts } from './react/ark/index.ts'
 import { ListItem, type ListItemData, type ListItemProps } from '@spark/list-item/react.tsx'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Combobox. Subcomponents remain available as Combobox.Root, etc. */
@@ -125,15 +126,20 @@ export const Combobox = Object.assign(function Combobox({
           aria-label={clearLabel}
           title={clearLabel}
           {...parts.clearTrigger}
+          asChild
         >
-          <span data-slot="icon" aria-hidden="true">
-            {clearIcon}
-          </span>
+          <Button.Root variant="inline" backdrop data-icon-only="">
+            <span data-slot="icon" aria-hidden="true">
+              {clearIcon}
+            </span>
+          </Button.Root>
         </ComponentParts.ClearTrigger>
-        <ComponentParts.Trigger aria-label={triggerLabel} {...parts.trigger}>
-          <span data-slot="icon" aria-hidden="true">
-            {indicator}
-          </span>
+        <ComponentParts.Trigger aria-label={triggerLabel} {...parts.trigger} asChild>
+          <Button.Root variant="inline" backdrop data-icon-only="">
+            <span data-slot="icon" aria-hidden="true">
+              {indicator}
+            </span>
+          </Button.Root>
         </ComponentParts.Trigger>
       </ComponentParts.Control>
       <ComponentParts.Positioner {...parts.positioner}>

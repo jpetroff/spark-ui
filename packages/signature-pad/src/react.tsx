@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { SignaturePad as ComponentParts } from './react/ark/index.ts'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled SignaturePad. Subcomponents remain available as SignaturePad.Root, etc. */
@@ -53,10 +54,13 @@ export const SignaturePad = Object.assign(function SignaturePad({
           aria-label={clearLabel}
           title={clearLabel}
           {...parts.clearTrigger}
+          asChild
         >
-          <span data-slot="icon" aria-hidden="true">
-            {clearIcon}
-          </span>
+          <Button.Root variant="inline" backdrop data-icon-only="">
+            <span data-slot="icon" aria-hidden="true">
+              {clearIcon}
+            </span>
+          </Button.Root>
         </ComponentParts.ClearTrigger>
       </ComponentParts.Control>
     </ComponentParts.Root>

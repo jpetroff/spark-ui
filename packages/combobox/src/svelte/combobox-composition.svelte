@@ -4,6 +4,7 @@
   import { Combobox as ComponentParts } from './ark/index.ts'
   import { createListCollection } from './ark/index.ts'
   import { ListItem } from '@spark/list-item/svelte.ts'
+  import { Button } from '@spark/button/svelte.ts'
 
   let { label: fieldLabel, items, placeholder = 'Search', emptyText, clearLabel = 'Clear value', clearIcon, triggerLabel = 'Show options', indicator, itemIndicator, itemControl = 'indicator', parts = {} }: ComboboxProps = $props()
   let query = $state('')
@@ -26,8 +27,16 @@
   <ComponentParts.Label {...parts.label}>{@render fieldLabel()}</ComponentParts.Label>
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Input {...parts.input} {placeholder} />
-    <ComponentParts.ClearTrigger aria-label={clearLabel} title={clearLabel} {...parts.clearTrigger}><span data-slot="icon" aria-hidden="true">{#if clearIcon}{@render clearIcon()}{:else}×{/if}</span></ComponentParts.ClearTrigger>
-    <ComponentParts.Trigger aria-label={triggerLabel} {...parts.trigger}><span data-slot="icon" aria-hidden="true">{#if indicator}{@render indicator()}{:else}▾{/if}</span></ComponentParts.Trigger>
+    <ComponentParts.ClearTrigger aria-label={clearLabel} title={clearLabel} {...parts.clearTrigger}>
+      {#snippet asChild(props)}
+        <Button.Root variant="inline" backdrop data-icon-only="" {...props()}><span data-slot="icon" aria-hidden="true">{#if clearIcon}{@render clearIcon()}{:else}×{/if}</span></Button.Root>
+      {/snippet}
+    </ComponentParts.ClearTrigger>
+    <ComponentParts.Trigger aria-label={triggerLabel} {...parts.trigger}>
+      {#snippet asChild(props)}
+        <Button.Root variant="inline" backdrop data-icon-only="" {...props()}><span data-slot="icon" aria-hidden="true">{#if indicator}{@render indicator()}{:else}▾{/if}</span></Button.Root>
+      {/snippet}
+    </ComponentParts.Trigger>
   </ComponentParts.Control>
   <ComponentParts.Positioner {...parts.positioner}>
     <ComponentParts.Content {...parts.content}>

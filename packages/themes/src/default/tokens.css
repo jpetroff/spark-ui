@@ -82,14 +82,23 @@
        Used by: Field.HelperText, Dialog.Description, Menu.ItemGroupLabel. */
     --color-text-secondary: var(--color-stone-neutral-175);
     /* Inline link text.
-       Used by: HoverCard.Trigger. */
+       Used by: HoverCard.Trigger, Button variant="inline" with a label. */
     --color-text-link: var(--color-primary-125);
     /* Link text under the pointer.
-       Used by: HoverCard.Trigger on hover. */
+       Used by: HoverCard.Trigger on hover, Button variant="inline" with a label on hover. */
     --color-text-link-hover: var(--color-primary-75);
+    /* Link text while pressed.
+       Used by: Button variant="inline" with a label on press. */
+    --color-text-link-pressed: var(--color-primary-25);
     /* Standard icon color, applied to every data-slot="icon" element.
        Used by: icons in Button and Field (base.css), Menu.ItemIndicator, Switch.Control. */
     --color-icon-default: var(--color-stone-neutral-175);
+    /* An icon-only control's icon under the pointer, when hover only changes the foreground.
+       Used by: icon-only Button variant="inline", such as clear and visibility buttons. */
+    --color-icon-hover: var(--color-stone-neutral-75);
+    /* The same icon while pressed.
+       Used by: icon-only Button variant="inline" on press. */
+    --color-icon-pressed: var(--color-stone-neutral-25);
     /* Lower-emphasis icons and decorative chrome.
        Used by: TreeView.BranchIndicator, JsonTreeView.BranchIndicator, ScrollArea.Thumb. */
     --color-icon-muted: var(--color-stone-neutral-275);
@@ -347,7 +356,7 @@
    * Sizes and spacing that scale together. Set data-spark-density="sm", "md" or "lg" on any
    * element to scope a profile to its subtree; md also applies at the root. Button's size
    * prop adds the .spark-button-sm or .spark-button-lg class, which loads the same profile
-   * for that Button only.
+   * for that Button only. Button variant="inline" ignores size and follows its host's profile.
    *
    * The md rule describes each token. Keep the three rules in this order and give each
    * one every token. The Storybook token page checks this.

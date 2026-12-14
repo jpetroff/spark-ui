@@ -2,8 +2,10 @@
 
 import './styles.css'
 
-import type { ComponentProps, MouseEvent, ReactNode } from 'react'
+import type { ComponentProps, InputEvent, MouseEvent, ReactNode, Ref } from 'react'
+import { useRef, useState } from 'react'
 import { Field as FieldParts } from './react/ark/index.ts'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /**
@@ -60,7 +62,17 @@ export interface FieldProps {
   startIcon?: ReactNode
   /** Trailing icon inside the control box, rendered in the shared icon slot. */
   endIcon?: ReactNode
-  /** Extra items after the input inside the control box, such as a clear button. */
+  /**
+   * Show an inline clear button while the input has a value. It sets the value to '' through
+   * the native setter and dispatches an `input` event, so controlled inputs and form libraries
+   * see an ordinary edit, then focuses the input. Hidden while disabled or read-only.
+   */
+  clearable?: boolean
+  /** Accessible name and tooltip of the clear button. */
+  clearLabel?: string
+  /** Clear button icon. Defaults to a text glyph. */
+  clearIcon?: ReactNode
+  /** Extra items after the input inside the control box, such as an action button. */
   endSlot?: ReactNode
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
@@ -87,7 +99,7 @@ export interface FieldProps {
  * This version renders an input; replace Input with Textarea/Select and update parts.input when needed.
  * @example
  * <Field label="Email" helperText="Use your work email." parts={{ root: { required: true }, input: { type: "email", name: "email" } }} />
- * <Field label="Search" startIcon={<SearchIcon />} parts={{ input: { type: "search" } }} />
+ * <Field label="Search" startIcon={<SearchIcon />} clearable parts={{ input: { type: "search" } }} />
  */
 export const Field = Object.assign(
   function Field({
@@ -96,26 +108,69 @@ export const Field = Object.assign(
     errorText,
     startIcon,
     endIcon,
+    clearable = false,
+    clearLabel = 'Clear',
+    clearIcon = '×',
     endSlot,
     parts = {},
   }: FieldProps) {
+    const inputRef = useRef<HTMLInputElement | null>(null)
+    const controlledValue = parts.input?.value
+    const [typed, setTyped] = useState(() => hasValue(parts.input?.defaultValue))
+    const filled = controlledValue !== undefined ? hasValue(controlledValue) : typed
+    const blocked =
+      parts.root?.disabled || parts.root?.readOnly || parts.input?.disabled || parts.input?.readOnly
+    const inputProps = clearable
+      ? {
+          ...parts.input,
+          ref: mergeRefs(inputRef, parts.input?.ref),
+          onInput: (event: InputEvent<HTMLInputElement>) => {
+            setTyped(event.currentTarget.value !== '')
+            parts.input?.onInput?.(event)
+          },
+        }
+      : parts.input
+
+    function clear() {
+      const input = inputRef.current
+      if (!input) return
+      // The native setter keeps React's value tracker in step, so onChange fires for the event.
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, '')
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+      input.focus()
+    }
+
     return (
       <FieldParts.Root {...parts.root}>
         <FieldParts.Label {...parts.label}>
           {label}
           <FieldParts.RequiredIndicator {...parts.requiredIndicator} />
         </FieldParts.Label>
-        <FieldControl {...parts.control}>
+        <FieldControl data-clearable={clearable ? '' : undefined} {...parts.control}>
           {startIcon != null && (
             <span data-slot="icon" aria-hidden="true">
               {startIcon}
             </span>
           )}
-          <FieldParts.Input {...parts.input} />
+          <FieldParts.Input {...inputProps} />
           {endIcon != null && (
             <span data-slot="icon" aria-hidden="true">
               {endIcon}
             </span>
+          )}
+          {clearable && filled && !blocked && (
+            <Button.Root
+              variant="inline"
+              backdrop
+              data-icon-only=""
+              aria-label={clearLabel}
+              title={clearLabel}
+              onClick={clear}
+            >
+              <span data-slot="icon" aria-hidden="true">
+                {clearIcon}
+              </span>
+            </Button.Root>
           )}
           {endSlot}
         </FieldControl>
@@ -133,3 +188,16 @@ export const Field = Object.assign(
     Control: FieldControl,
   },
 )
+
+function hasValue(value: unknown) {
+  return value != null && String(value) !== ''
+}
+
+function mergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
+  return (node: T | null) => {
+    for (const ref of refs) {
+      if (typeof ref === 'function') ref(node)
+      else if (ref) ref.current = node
+    }
+  }
+}

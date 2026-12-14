@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { FileUpload as ComponentParts } from './react/ark/index.ts'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled FileUpload. Subcomponents remain available as FileUpload.Root, etc. */
@@ -75,10 +76,13 @@ export const FileUpload = Object.assign(function FileUpload({
                   aria-label={deleteLabel}
                   title={deleteLabel}
                   {...parts.itemDeleteTrigger}
+                  asChild
                 >
-                  <span data-slot="icon" aria-hidden="true">
-                    {deleteIcon}
-                  </span>
+                  <Button.Root variant="inline" backdrop data-icon-only="">
+                    <span data-slot="icon" aria-hidden="true">
+                      {deleteIcon}
+                    </span>
+                  </Button.Root>
                 </ComponentParts.ItemDeleteTrigger>
               </ComponentParts.Item>
             ))

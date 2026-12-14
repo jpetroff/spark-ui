@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { TagsInput as ComponentParts } from './react/ark/index.ts'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled TagsInput. Subcomponents remain available as TagsInput.Root, etc. */
@@ -66,10 +67,12 @@ export const TagsInput = Object.assign(function TagsInput({
               <ComponentParts.Item {...parts.item} key={index} index={index} value={value}>
                 <ComponentParts.ItemPreview {...parts.itemPreview}>
                   <ComponentParts.ItemText {...parts.itemText}>{value}</ComponentParts.ItemText>
-                  <ComponentParts.ItemDeleteTrigger {...parts.itemDeleteTrigger}>
-                    <span data-slot="icon" aria-hidden="true">
-                      {deleteIcon}
-                    </span>
+                  <ComponentParts.ItemDeleteTrigger {...parts.itemDeleteTrigger} asChild>
+                    <Button.Root variant="inline" data-icon-only="">
+                      <span data-slot="icon" aria-hidden="true">
+                        {deleteIcon}
+                      </span>
+                    </Button.Root>
                   </ComponentParts.ItemDeleteTrigger>
                 </ComponentParts.ItemPreview>
                 <ComponentParts.ItemInput {...parts.itemInput} />
@@ -82,10 +85,13 @@ export const TagsInput = Object.assign(function TagsInput({
           aria-label={clearLabel}
           title={clearLabel}
           {...parts.clearTrigger}
+          asChild
         >
-          <span data-slot="icon" aria-hidden="true">
-            {deleteIcon}
-          </span>
+          <Button.Root variant="inline" backdrop data-icon-only="">
+            <span data-slot="icon" aria-hidden="true">
+              {deleteIcon}
+            </span>
+          </Button.Root>
         </ComponentParts.ClearTrigger>
       </ComponentParts.Control>
       <ComponentParts.HiddenInput {...parts.hiddenInput} />

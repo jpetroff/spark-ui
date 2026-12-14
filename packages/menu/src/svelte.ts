@@ -6,6 +6,25 @@ import type { ListItemData, ListItemProps } from '@spark/list-item/svelte.ts'
 import AssembledComponent from './svelte/menu-composition.svelte'
 export * from './svelte/ark/index.ts'
 
+/**
+ * A secondary action on a menu row, such as Rename or Delete. It renders as an inline icon
+ * Button at the end of the row. A menu row is a single menuitem and cannot hold focusable
+ * controls, so the button is a pointer target only; give it a `key` to make it reachable from
+ * the keyboard while its row is highlighted.
+ */
+export interface MenuItemAction {
+  /** Reported to `onAction` with the row's value. */
+  value: string
+  /** Accessible name and tooltip. */
+  label: string
+  /** Icon, rendered in the shared icon slot. */
+  icon: Snippet
+  /** Non-printable key that runs the action on the highlighted row, such as "Delete". */
+  key?: string
+  /** Disable this action only. A disabled row disables all of its actions. */
+  disabled?: boolean
+}
+
 /** Editable assembled Menu. Subcomponents remain available as Menu.Root, etc. */
 export interface MenuProps {
   /**
@@ -19,11 +38,23 @@ export interface MenuProps {
    * Action values are reported through parts.root.onSelect. Each item renders as a ListItem: `icon`
    * sits in the same column as the trigger icon, `description` adds a second line, and `shortcut`
    * and `endIcon` go to the end of the row. Give an item `checked` to make it a checkbox item with
-   * a leading checkbox mark; changes are reported through `onCheckedChange`.
+   * a leading checkbox mark; changes are reported through `onCheckedChange`. `actions` adds
+   * inline action buttons at the end of the row, reported through `onAction`.
    */
-  items: ({ value: string; label: string; disabled?: boolean; checked?: boolean } & ListItemData)[]
+  items: ({
+    value: string
+    label: string
+    disabled?: boolean
+    checked?: boolean
+    actions?: MenuItemAction[]
+  } & ListItemData)[]
   /** Called when a checkbox item (one with `checked`) is toggled. */
   onCheckedChange?: (value: string, checked: boolean) => void
+  /**
+   * Called when a row action runs, by pointer or by its `key` on the highlighted row. The row
+   * itself is not selected and the menu stays open.
+   */
+  onAction?: (itemValue: string, actionValue: string) => void
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Open/defaultOpen, onSelect, positioning and dismissal options. */

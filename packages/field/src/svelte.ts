@@ -33,7 +33,17 @@ export interface FieldProps {
   startIcon?: Snippet
   /** Trailing icon inside the control box, rendered in the shared icon slot. */
   endIcon?: Snippet
-  /** Extra items after the input inside the control box, such as a clear button. */
+  /**
+   * Show an inline clear button while the input has a value. It sets the value to '' through
+   * the native setter and dispatches an `input` event, so bound values and form libraries see
+   * an ordinary edit, then focuses the input. Hidden while disabled or read-only.
+   */
+  clearable?: boolean
+  /** Accessible name and tooltip of the clear button. */
+  clearLabel?: string
+  /** Clear button icon. Defaults to a text glyph. */
+  clearIcon?: Snippet
+  /** Extra items after the input inside the control box, such as an action button. */
   endSlot?: Snippet
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {

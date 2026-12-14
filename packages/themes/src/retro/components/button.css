@@ -31,14 +31,24 @@
   }
 
   :where(.spark-button):not(
-    :where(.spark-button-secondary, .spark-button-outline, .spark-button-ghost)
+    :where(
+      .spark-button-secondary,
+      .spark-button-outline,
+      .spark-button-ghost,
+      .spark-button-inline
+    )
   ) {
     background-color: var(--color-background-action);
     color: var(--color-text-on-strong);
   }
 
   :where(.spark-button):not(
-      :where(.spark-button-secondary, .spark-button-outline, .spark-button-ghost)
+      :where(
+        .spark-button-secondary,
+        .spark-button-outline,
+        .spark-button-ghost,
+        .spark-button-inline
+      )
     )
     :where(svg, [data-slot='icon']) {
     color: var(--color-icon-on-strong);
@@ -50,19 +60,34 @@
   }
 
   :where(.spark-button):not(
-      :where(.spark-button-secondary, .spark-button-outline, .spark-button-ghost)
+      :where(
+        .spark-button-secondary,
+        .spark-button-outline,
+        .spark-button-ghost,
+        .spark-button-inline
+      )
     ):where([data-scope='scroll-area'][data-part='viewport'] *) {
     --_focus-color: var(--color-outline-focus-on-strong);
   }
 
   :where(.spark-button):not(
-      :where(.spark-button-secondary, .spark-button-outline, .spark-button-ghost)
+      :where(
+        .spark-button-secondary,
+        .spark-button-outline,
+        .spark-button-ghost,
+        .spark-button-inline
+      )
     ):where(:hover) {
     background-color: var(--color-background-action-hover);
   }
 
   :where(.spark-button):not(
-      :where(.spark-button-secondary, .spark-button-outline, .spark-button-ghost)
+      :where(
+        .spark-button-secondary,
+        .spark-button-outline,
+        .spark-button-ghost,
+        .spark-button-inline
+      )
     ):where(:active) {
     background-color: var(--color-background-action-pressed);
   }
@@ -119,5 +144,136 @@
 
   :where(.spark-button) > :where(.spark-list-item) > :where(.spark-list-item-content) {
     flex-grow: 0;
+  }
+
+  /*
+   * Inline variant: a button that fits inside other components (inputs, tags, list rows, tabs)
+   * and running text. Its box is exactly one icon or one text line, with no padding, border or
+   * fill, so adding it never changes its host's height. It ignores the size prop and follows the
+   * host's density through --size-icon. Hover and press change only the foreground color.
+   *
+   * --button-inline-inset (default one space unit) is how far the ::before plate reaches past
+   * the box. The plate always widens the hit area and frames the focus ring; with
+   * data-backdrop it is also painted on hover and press. It is absolutely positioned, so it
+   * never moves the host's content. Hosts with tight padding, such as a tag, lower the inset.
+   */
+  :where(.spark-button-inline) {
+    --_inline-inset: var(--button-inline-inset, var(--space-unit));
+    --_list-item-edge: 0px;
+    position: relative;
+    isolation: isolate;
+    /* Exactly one line tall, so top alignment puts its label on the line's baseline even when
+       a leading icon (which has no baseline) comes first. */
+    vertical-align: top;
+    gap: var(--space-unit);
+    min-block-size: 0;
+    /* At least square: one line wide for a short label such as "+". */
+    min-inline-size: 1lh;
+    padding: 0;
+    border: 0;
+    /* The ring is offset by the inset, which adds the inset back to its corner radius; browsers
+       only round an outline whose box has some radius, hence the 1px floor. */
+    border-radius: max(
+      1px,
+      calc(var(--radius-control) - var(--space-unit) / 2 - var(--_inline-inset))
+    );
+    background-color: transparent;
+    color: var(--color-text-link);
+    font: inherit;
+    text-align: inherit;
+    transition: color var(--duration-interaction) var(--ease-interaction);
+  }
+
+  :where(.spark-button-inline)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--_inline-inset));
+    border-radius: calc(var(--radius-control) - var(--space-unit) / 2);
+    background-color: transparent;
+    transition: background-color var(--duration-interaction) var(--ease-interaction);
+  }
+
+  /* Next to a label, icons take the link color. */
+  :where(.spark-button-inline) :where(svg, [data-slot='icon']) {
+    color: inherit;
+  }
+
+  :where(.spark-button-inline):where(:hover):not(
+      :where(:disabled, [data-disabled], [aria-disabled='true'])
+    ) {
+    color: var(--color-text-link-hover);
+  }
+
+  :where(.spark-button-inline):where(:active):not(
+      :where(:disabled, [data-disabled], [aria-disabled='true'])
+    ) {
+    color: var(--color-text-link-pressed);
+  }
+
+  /* Icon-only: a square of the host's icon size, colored as an icon. */
+  :where(.spark-button-inline):where([data-icon-only]) {
+    min-inline-size: var(--size-icon);
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
+    vertical-align: middle;
+    color: var(--color-icon-default);
+  }
+
+  :where(.spark-button-inline):where([data-icon-only]):where(:hover):not(
+      :where(:disabled, [data-disabled], [aria-disabled='true'])
+    ) {
+    color: var(--color-icon-hover);
+  }
+
+  :where(.spark-button-inline):where([data-icon-only]):where(:active):not(
+      :where(:disabled, [data-disabled], [aria-disabled='true'])
+    ) {
+    color: var(--color-icon-pressed);
+  }
+
+  :where(.spark-button-inline[data-backdrop]):where(:hover):not(
+      :where(:disabled, [data-disabled], [aria-disabled='true'])
+    )::before {
+    background-color: var(--color-background-neutral-hover);
+  }
+
+  :where(.spark-button-inline[data-backdrop]):where(:active):not(
+      :where(:disabled, [data-disabled], [aria-disabled='true'])
+    )::before {
+    background-color: var(--color-background-neutral-pressed);
+  }
+
+  :where(.spark-button-inline):is(:focus-visible, [data-focus-visible]) {
+    outline-offset: var(--_inline-inset);
+  }
+
+  :where(.spark-button-inline):where(:disabled, [data-disabled], [aria-disabled='true']) {
+    color: var(--color-text-disabled);
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  :where(.spark-button-inline):where([data-icon-only]):where(
+      :disabled,
+      [data-disabled],
+      [aria-disabled='true']
+    ) {
+    color: var(--color-icon-disabled);
+  }
+
+  /* The nested ListItem takes the host's text metrics and adds no block padding. */
+  :where(.spark-button-inline) > :where(.spark-list-item) {
+    padding-block: 0;
+    gap: inherit;
+    font: inherit;
+  }
+
+  :where(.spark-button-inline)
+    > :where(.spark-list-item)
+    > :where(.spark-list-item-leading, .spark-list-item-trailing) {
+    block-size: auto;
+    gap: inherit;
+    color: inherit;
   }
 }

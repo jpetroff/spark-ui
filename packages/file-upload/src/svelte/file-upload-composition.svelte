@@ -2,6 +2,7 @@
 <script lang="ts">
   import type { FileUploadProps } from '../svelte.ts'
   import { FileUpload as ComponentParts } from './ark/index.ts'
+  import { Button } from '@spark/button/svelte.ts'
 
   let { label, dropzoneText, triggerLabel, deleteLabel = 'Remove file', deleteIcon, parts = {} }: FileUploadProps = $props()
 </script>
@@ -19,7 +20,11 @@
           <ComponentParts.Item {...parts.item} {file}>
             <ComponentParts.ItemName {...parts.itemName} />
             <ComponentParts.ItemSizeText {...parts.itemSizeText} />
-            <ComponentParts.ItemDeleteTrigger aria-label={deleteLabel} title={deleteLabel} {...parts.itemDeleteTrigger}><span data-slot="icon" aria-hidden="true">{#if deleteIcon}{@render deleteIcon()}{:else}×{/if}</span></ComponentParts.ItemDeleteTrigger>
+            <ComponentParts.ItemDeleteTrigger aria-label={deleteLabel} title={deleteLabel} {...parts.itemDeleteTrigger}>
+              {#snippet asChild(props)}
+                <Button.Root variant="inline" backdrop data-icon-only="" {...props()}><span data-slot="icon" aria-hidden="true">{#if deleteIcon}{@render deleteIcon()}{:else}×{/if}</span></Button.Root>
+              {/snippet}
+            </ComponentParts.ItemDeleteTrigger>
           </ComponentParts.Item>
         {/each}
       {/snippet}

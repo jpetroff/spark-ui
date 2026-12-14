@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { Clipboard as ComponentParts } from './react/ark/index.ts'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Clipboard. Subcomponents remain available as Clipboard.Root, etc. */
@@ -60,19 +61,22 @@ export const Clipboard = Object.assign(function Clipboard({
               aria-label={clipboard.copied ? copiedLabel : copyLabel}
               title={clipboard.copied ? copiedLabel : copyLabel}
               {...parts.trigger}
+              asChild
             >
-              <ComponentParts.Indicator
-                {...parts.indicator}
-                copied={
+              <Button.Root variant="inline" backdrop data-icon-only="">
+                <ComponentParts.Indicator
+                  {...parts.indicator}
+                  copied={
+                    <span data-slot="icon" aria-hidden="true">
+                      {copiedIcon}
+                    </span>
+                  }
+                >
                   <span data-slot="icon" aria-hidden="true">
-                    {copiedIcon}
+                    {icon}
                   </span>
-                }
-              >
-                <span data-slot="icon" aria-hidden="true">
-                  {icon}
-                </span>
-              </ComponentParts.Indicator>
+                </ComponentParts.Indicator>
+              </Button.Root>
             </ComponentParts.Trigger>
           )}
         </ComponentParts.Context>

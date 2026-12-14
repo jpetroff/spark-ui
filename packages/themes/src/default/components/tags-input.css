@@ -118,62 +118,18 @@
     white-space: nowrap;
   }
 
-  :where(
-    [data-scope='tags-input'][data-part='item-delete-trigger'],
-    [data-scope='tags-input'][data-part='clear-trigger']
-  ) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    inline-size: calc(var(--size-icon) + 2 * var(--space-unit));
-    block-size: calc(var(--size-icon) + 2 * var(--space-unit));
-    padding: 0;
-    border: 0;
-    border-radius: calc(var(--radius-control) - var(--space-unit) / 2);
-    background-color: transparent;
-    color: var(--color-icon-default);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  :where(
-      [data-scope='tags-input'][data-part='item-delete-trigger'],
-      [data-scope='tags-input'][data-part='clear-trigger']
-    ):where(:hover):not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
-    background-color: var(--color-background-neutral-hover);
-  }
-
-  :where(
-      [data-scope='tags-input'][data-part='item-delete-trigger'],
-      [data-scope='tags-input'][data-part='clear-trigger']
-    ):where(:active):not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
-    background-color: var(--color-background-neutral-pressed);
-  }
-
-  :where(
-    [data-scope='tags-input'][data-part='item-delete-trigger'],
-    [data-scope='tags-input'][data-part='clear-trigger']
-  ):is(:focus-visible, [data-focus-visible]) {
-    outline: var(--size-focus-ring) solid var(--color-outline-focus);
-    outline-offset: 0;
-  }
-
-  :where(
-    [data-scope='tags-input'][data-part='item-delete-trigger'],
-    [data-scope='tags-input'][data-part='clear-trigger']
-  ):where(:disabled, [data-disabled], [aria-disabled='true']) {
-    color: var(--color-icon-disabled);
-    cursor: not-allowed;
-  }
-
+  /*
+   * ItemDeleteTrigger and ClearTrigger render Button variant="inline" (button.css): one icon
+   * tall, so neither changes the chip or control height. The delete button has no backdrop and
+   * a half-unit inset, so its hit area and focus ring stay inside the chip at every density.
+   */
   :where([data-scope='tags-input'][data-part='item-delete-trigger']) {
-    inline-size: var(--size-icon);
-    block-size: var(--size-icon);
+    --button-inline-inset: calc(var(--space-unit) / 2);
   }
 
+  /* The plate keeps one unit clear of the control border. */
   :where([data-scope='tags-input'][data-part='clear-trigger']) {
-    margin-inline-start: auto;
+    margin-inline: auto var(--space-unit);
   }
 
   :where([data-scope='tags-input'][data-part='item-input']) {

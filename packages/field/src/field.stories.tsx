@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
-import { Button } from '@spark/button/react.tsx'
 import { Field } from './react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -78,33 +77,46 @@ const mail = icons.mail
 const close = icons.close
 
 /**
- * Icons and extra items sit inside the control box. The box draws the focus ring with
- * :focus-within, and clicking an icon focuses the input.
+ * Icons and the clear button sit inside the control box. The box draws the focus ring with
+ * :focus-within, and clicking an icon focuses the input. `clearable` adds an inline Button
+ * (variant="inline") while the input has a value; it never changes the control height.
  */
 export const WithIcons: Story = {
   render: (args) => (
     <Field
       label="Search"
       startIcon={search}
-      endSlot={
-        <Button
-          icon={close}
-          parts={{ button: { variant: 'ghost', size: 'sm', 'aria-label': 'Clear search' } }}
-        />
-      }
-      parts={{ root: args, input: { type: 'search', placeholder: 'Search projects' } }}
+      clearable
+      clearLabel="Clear search"
+      clearIcon={close}
+      parts={{
+        root: args,
+        input: { type: 'search', placeholder: 'Search projects', defaultValue: 'Spark' },
+      }}
     />
   ),
   play: async ({ canvas, userEvent, canvasElement }) => {
     const input = canvas.getByRole('searchbox', { name: 'Search' })
-    const control = canvasElement.querySelector('.spark-field-control')!
+    const control = canvasElement.querySelector<HTMLElement>('.spark-field-control')!
+    const height = control.getBoundingClientRect().height
     // Icons ignore pointer events, so a click on one lands on the box, which focuses the input.
     await userEvent.click(control)
     await expect(input).toHaveFocus()
     await expect(control).toHaveStyle({ outlineStyle: 'solid' })
     await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Clear search' })).toHaveFocus()
+    const clear = canvas.getByRole('button', { name: 'Clear search' })
+    await expect(clear).toHaveFocus()
     await expect(control).toHaveStyle({ outlineStyle: 'solid' })
+    // Clearing empties the input, returns focus to it and removes the button.
+    await userEvent.click(clear)
+    await expect(input).toHaveValue('')
+    await expect(input).toHaveFocus()
+    await expect(canvas.queryByRole('button', { name: 'Clear search' })).toBeNull()
+    await expect(control.getBoundingClientRect().height).toBe(height)
+    // Typing brings it back.
+    await userEvent.type(input, 'ui')
+    await expect(canvas.getByRole('button', { name: 'Clear search' })).toBeVisible()
+    await expect(control.getBoundingClientRect().height).toBe(height)
   },
 }
 

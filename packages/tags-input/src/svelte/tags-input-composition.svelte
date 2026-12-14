@@ -2,6 +2,7 @@
 <script lang="ts">
   import type { TagsInputProps } from '../svelte.ts'
   import { TagsInput as ComponentParts } from './ark/index.ts'
+  import { Button } from '@spark/button/svelte.ts'
 
   let { label, placeholder = 'Add tag', clearLabel = 'Clear all', deleteIcon, parts = {} }: TagsInputProps = $props()
 </script>
@@ -16,7 +17,11 @@
           <ComponentParts.Item {...parts.item} {index} {value}>
             <ComponentParts.ItemPreview {...parts.itemPreview}>
               <ComponentParts.ItemText {...parts.itemText}>{value}</ComponentParts.ItemText>
-              <ComponentParts.ItemDeleteTrigger {...parts.itemDeleteTrigger}>{@render glyph()}</ComponentParts.ItemDeleteTrigger>
+              <ComponentParts.ItemDeleteTrigger {...parts.itemDeleteTrigger}>
+                {#snippet asChild(props)}
+                  <Button.Root variant="inline" data-icon-only="" {...props()}>{@render glyph()}</Button.Root>
+                {/snippet}
+              </ComponentParts.ItemDeleteTrigger>
             </ComponentParts.ItemPreview>
             <ComponentParts.ItemInput {...parts.itemInput} />
           </ComponentParts.Item>
@@ -24,7 +29,11 @@
       {/snippet}
     </ComponentParts.Context>
     <ComponentParts.Input {...parts.input} {placeholder} />
-    <ComponentParts.ClearTrigger aria-label={clearLabel} title={clearLabel} {...parts.clearTrigger}>{@render glyph()}</ComponentParts.ClearTrigger>
+    <ComponentParts.ClearTrigger aria-label={clearLabel} title={clearLabel} {...parts.clearTrigger}>
+      {#snippet asChild(props)}
+        <Button.Root variant="inline" backdrop data-icon-only="" {...props()}>{@render glyph()}</Button.Root>
+      {/snippet}
+    </ComponentParts.ClearTrigger>
   </ComponentParts.Control>
   <ComponentParts.HiddenInput {...parts.hiddenInput} />
 </ComponentParts.Root>

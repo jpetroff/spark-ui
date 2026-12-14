@@ -161,4 +161,11 @@
   :where(.spark-field-control):where(:has(> .spark-field-textarea)) > :where([data-slot='icon']) {
     margin-block-start: calc((var(--line-height-control) - var(--size-icon)) / 2);
   }
+
+  /* A clearable Field draws its own inline clear button; hide the native search one. */
+  :where(.spark-field-control[data-clearable])
+    > :where(.spark-field-input)::-webkit-search-cancel-button {
+    appearance: none;
+    display: none;
+  }
 }

@@ -7,7 +7,8 @@ export default function FieldSlots() {
     <Field
       label="Email"
       startIcon={<IconMail />}
-      endSlot={<Button parts={{ button: { size: 'sm', variant: 'ghost' } }}>Verify</Button>}
+      clearable
+      endSlot={<Button parts={{ button: { variant: 'inline' } }}>Verify</Button>}
       helperText={
         <>
           We never share it. <a href="#privacy">Privacy policy</a>

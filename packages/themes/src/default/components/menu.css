@@ -260,4 +260,19 @@
     > :where([data-slot='icon']) {
     color: var(--color-icon-disabled);
   }
+
+  /*
+   * Row actions: inline icon Buttons (button.css) at the end of a row. They are one icon tall,
+   * so the row keeps its height, and stay muted until their row is highlighted.
+   */
+  :where(.spark-menu-item-actions) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-content-gap);
+  }
+
+  :where(:not([data-highlighted]) > .spark-list-item-trailing > .spark-menu-item-actions)
+    > :where(.spark-button-inline:not(:disabled)) {
+    color: var(--color-icon-muted);
+  }
 }

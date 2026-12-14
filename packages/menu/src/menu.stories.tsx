@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Menu } from './react.tsx'
 import { useState } from 'react'
-import { expect } from 'storybook/test'
+import { expect, within } from 'storybook/test'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 const items = [
@@ -117,6 +117,80 @@ export const CheckboxItems: Story = {
       'aria-checked',
       'true',
     )
+  },
+}
+
+/**
+ * Rows take secondary `actions`: inline icon Buttons at the end of the row that never change
+ * its height. A menu row is one menuitem, so the buttons are pointer targets; an action's
+ * `key` runs it on the highlighted row and is announced through aria-keyshortcuts. Running an
+ * action does not select the row or close the menu.
+ */
+export const WithItemActions: Story = {
+  args: {
+    trigger: 'Recent files',
+    triggerIcon: icons.folder,
+    items: [
+      {
+        value: 'report.pdf',
+        label: 'report.pdf',
+        icon: icons.file,
+        actions: [
+          { value: 'rename', label: 'Rename', icon: icons.pen, key: 'F2' },
+          { value: 'remove', label: 'Remove from recent', icon: icons.close, key: 'Delete' },
+        ],
+      },
+      {
+        value: 'notes.md',
+        label: 'notes.md',
+        icon: icons.file,
+        description: 'Edited 2 hours ago',
+        actions: [
+          { value: 'rename', label: 'Rename', icon: icons.pen, key: 'F2' },
+          { value: 'remove', label: 'Remove from recent', icon: icons.close, key: 'Delete' },
+        ],
+      },
+      { value: 'clear', label: 'Clear recent files', icon: icons.trash },
+    ],
+  },
+  render: function WithItemActions(args) {
+    const [log, setLog] = useState('None')
+    return (
+      <div>
+        <Menu
+          {...args}
+          onAction={(item, action) => setLog(`${action} ${item}`)}
+          parts={{ root: { onSelect: (details) => setLog(`open ${details.value}`) } }}
+        />
+        <p role="status">Last action: {log}</p>
+      </div>
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    const body = within(document.body)
+    await userEvent.click(canvas.getByRole('button', { name: 'Recent files' }))
+    const report = await body.findByRole('menuitem', { name: /report\.pdf/ })
+    const plain = body.getByRole('menuitem', { name: 'Clear recent files' })
+    await expect(report).toHaveAttribute('aria-keyshortcuts', 'F2 Delete')
+    // The inline actions leave the row exactly as tall as a row without them.
+    await expect(report.getBoundingClientRect().height).toBeCloseTo(
+      plain.getBoundingClientRect().height,
+      0,
+    )
+    const remove = report.querySelector<HTMLButtonElement>('[aria-label="Remove from recent"]')!
+    await userEvent.click(remove)
+    await expect(canvas.getByRole('status')).toHaveTextContent('remove report.pdf')
+    await expect(report).toBeVisible()
+    // Keyboard: highlight the second row and press its action key.
+    await userEvent.keyboard('{ArrowDown}')
+    await expect(body.getByRole('menuitem', { name: /notes\.md/ })).toHaveAttribute(
+      'data-highlighted',
+    )
+    await userEvent.keyboard('{F2}')
+    await expect(canvas.getByRole('status')).toHaveTextContent('rename notes.md')
+    // Selecting the row itself still works.
+    await userEvent.keyboard('{Enter}')
+    await expect(canvas.getByRole('status')).toHaveTextContent('open notes.md')
   },
 }
 
