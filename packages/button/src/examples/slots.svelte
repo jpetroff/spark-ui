@@ -11,6 +11,10 @@
     Continue to <strong>checkout</strong>
     {#snippet endIcon()}→{/snippet}
   </Button>
+  <Button shortcut="⌘E" parts={{ button: { variant: 'outline' } }}>
+    {#snippet icon()}⇩{/snippet}
+    Export
+  </Button>
   <Button parts={{ button: { 'aria-label': 'Delete' } }}>
     {#snippet icon()}🗑{/snippet}
   </Button>

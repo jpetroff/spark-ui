@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react'
 import { cn } from '@spark/utils/spark-utils.ts'
 import {
   baseClass,
+  classes,
   variants,
   sizeClass,
   type ButtonVariant,
@@ -44,4 +45,26 @@ export function Button({
       className={cn(baseClass, variants[variant], sizeClass(variant, size), className)}
     />
   )
+}
+
+/** Icon slot: one icon, sized by --button-icon-size. Decorative; name icon-only buttons with aria-label. */
+export function ButtonIcon({ className, ...props }: ComponentProps<'span'>) {
+  return (
+    <span
+      aria-hidden="true"
+      {...props}
+      data-slot="icon"
+      className={cn(classes.icon, className)}
+    />
+  )
+}
+
+/** Label text: one line, clipped with an ellipsis when the button is narrower than its content. */
+export function ButtonLabel({ className, ...props }: ComponentProps<'span'>) {
+  return <span {...props} className={cn(classes.label, className)} />
+}
+
+/** Keyboard shortcut chip, such as "⌘E". */
+export function ButtonShortcut({ className, ...props }: ComponentProps<'kbd'>) {
+  return <kbd {...props} className={cn(classes.shortcut, className)} />
 }

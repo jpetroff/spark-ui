@@ -1,7 +1,7 @@
 /*
- * ListItem: the inside of every list row and of the triggers and buttons that match them.
+ * ListItem: the inside of every list row and of the triggers that match them.
  * Menu, Select, Combobox and Listbox render it as their item element (asChild); Select and
- * Menu triggers and Button nest it inside the native button. The host keeps the inline
+ * Menu triggers nest it inside the native button. The host keeps the inline
  * padding, border, fill and states; ListItem owns the gaps, block padding and text lines.
  *
  * Block padding is (--size-row-min - --line-height-control) / 2, minus the host border that
@@ -75,7 +75,7 @@
     border-color: var(--color-border-selected);
   }
 
-  /* Square icon-only hosts (Button, Menu trigger) center their single icon. */
+  /* Square icon-only hosts (Menu trigger) center their single icon. */
   :where([data-icon-only]) > :where(.spark-list-item) {
     justify-content: center;
   }

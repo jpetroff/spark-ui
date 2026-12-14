@@ -6,7 +6,17 @@ export const variants = {
   inline: 'spark-button-inline',
 }
 export const sizes = { default: 'spark-button-md', sm: 'spark-button-sm', lg: 'spark-button-lg', icon: 'spark-button-icon' }
-export const baseClass = 'spark-button'
+/**
+ * Button anatomy. Parts sit directly inside the native button, which is the flex row itself.
+ * The icon part is `-icon-slot` because `.spark-button-icon` is the square size class.
+ */
+export const classes = {
+  root: 'spark-button',
+  icon: 'spark-button-icon-slot',
+  label: 'spark-button-label',
+  shortcut: 'spark-button-shortcut',
+} as const
+export const baseClass = classes.root
 export type ButtonVariant = keyof typeof variants
 export type ButtonSize = keyof typeof sizes
 

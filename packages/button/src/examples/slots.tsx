@@ -1,4 +1,4 @@
-import { IconArrowRight, IconPlus, IconTrash } from '@tabler/icons-react'
+import { IconArrowRight, IconDownload, IconPlus, IconTrash } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 
 export default function ButtonSlots() {
@@ -7,6 +7,9 @@ export default function ButtonSlots() {
       <Button icon={<IconPlus />}>Add item</Button>
       <Button endIcon={<IconArrowRight />}>
         Continue to <strong>checkout</strong>
+      </Button>
+      <Button icon={<IconDownload />} shortcut="⌘E" parts={{ button: { variant: 'outline' } }}>
+        Export
       </Button>
       <Button icon={<IconTrash />} parts={{ button: { 'aria-label': 'Delete' } }} />
     </div>

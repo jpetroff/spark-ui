@@ -1,6 +1,5 @@
 import { IconDownload } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
-import { ListItem } from '@/components/ui/list-item'
 
 export default function ButtonParts() {
   return (
@@ -10,9 +9,13 @@ export default function ButtonParts() {
         <span>Draft</span>
         <kbd>⌘S</kbd>
       </Button.Root>
-      {/* Or reuse the ListItem row layout the assembled Button uses. */}
+      {/* Or compose Button's own parts, the same markup the assembled Button renders. */}
       <Button.Root>
-        <ListItem icon={<IconDownload />} label="Export" shortcut="⌘E" />
+        <Button.Icon>
+          <IconDownload />
+        </Button.Icon>
+        <Button.Label>Export</Button.Label>
+        <Button.Shortcut>⌘E</Button.Shortcut>
       </Button.Root>
     </div>
   )

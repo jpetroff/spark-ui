@@ -3,8 +3,12 @@
 import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
-import { Button as ButtonPrimitive } from './react/button.tsx'
-import { ListItem } from '@spark/list-item/react.tsx'
+import {
+  Button as ButtonPrimitive,
+  ButtonIcon,
+  ButtonLabel,
+  ButtonShortcut,
+} from './react/button.tsx'
 export type { ButtonProps as ButtonRootProps } from './react/button.tsx'
 
 /**
@@ -19,19 +23,31 @@ export interface ButtonProps {
   /** Button label. Leave it out with `icon` for a square icon-only button. */
   children?: ReactNode
   /**
-   * Leading icon, rendered in the shared icon slot. Icon-only buttons need
-   * parts.button['aria-label']. The content is laid out by ListItem, the same row layout as Menu
-   * and Select, so a Button beside them shares their spacing at every density.
+   * Leading icon, rendered in Button.Icon. Icon-only buttons need parts.button['aria-label'].
+   * Spacing follows the same density tokens as Menu and Select rows, so a Button beside them
+   * lines up at every density.
    */
   icon?: ReactNode
-  /** Trailing icon, rendered in the shared icon slot. */
+  /** Trailing icon, rendered in Button.Icon after the label and shortcut. */
   endIcon?: ReactNode
+  /** Keyboard shortcut chip after the label, such as "⌘E". */
+  shortcut?: ReactNode
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
     /** Native button events, ref, disabled, type, variant and size. */
     button?: Omit<ComponentProps<typeof ButtonPrimitive>, 'children'>
+    /** Leading icon slot. */
+    icon?: Omit<ComponentProps<typeof ButtonIcon>, 'children'>
+    /** Label text. */
+    label?: Omit<ComponentProps<typeof ButtonLabel>, 'children'>
+    /** Shortcut chip. */
+    shortcut?: Omit<ComponentProps<typeof ButtonShortcut>, 'children'>
+    /** Trailing icon slot. */
+    endIcon?: Omit<ComponentProps<typeof ButtonIcon>, 'children'>
   }
 }
+
+const present = (node: ReactNode) => node != null && node !== false && node !== ''
 
 /**
  * Assembled component with attached subcomponents. Customize it freely.
@@ -40,16 +56,25 @@ export interface ButtonProps {
  * <Button parts={{ button: { variant: "outline", disabled: false } }}>Save</Button>
  * <Button icon={<PlusIcon />}>Add</Button>
  * <Button icon={<TrashIcon />} parts={{ button: { "aria-label": "Delete" } }} />
+ * <Button.Root variant="outline">
+ *   <Button.Icon><DownloadIcon /></Button.Icon>
+ *   <Button.Label>Export</Button.Label>
+ *   <Button.Shortcut>⌘E</Button.Shortcut>
+ * </Button.Root>
  */
 export const Button = Object.assign(
-  function Button({ children, icon, endIcon, parts = {} }: ButtonProps) {
-    const hasLabel = children != null && children !== false && children !== ''
-    const iconOnly = !hasLabel && (icon != null || endIcon != null)
+  function Button({ children, icon, endIcon, shortcut, parts = {} }: ButtonProps) {
+    const hasLabel = present(children)
+    const hasShortcut = present(shortcut)
+    const iconOnly = !hasLabel && !hasShortcut && (present(icon) || present(endIcon))
     return (
       <ButtonPrimitive data-icon-only={iconOnly ? '' : undefined} {...parts.button}>
-        <ListItem icon={icon} label={hasLabel ? children : undefined} endIcon={endIcon} />
+        {present(icon) && <ButtonIcon {...parts.icon}>{icon}</ButtonIcon>}
+        {hasLabel && <ButtonLabel {...parts.label}>{children}</ButtonLabel>}
+        {hasShortcut && <ButtonShortcut {...parts.shortcut}>{shortcut}</ButtonShortcut>}
+        {present(endIcon) && <ButtonIcon {...parts.endIcon}>{endIcon}</ButtonIcon>}
       </ButtonPrimitive>
     )
   },
-  { Root: ButtonPrimitive },
+  { Root: ButtonPrimitive, Icon: ButtonIcon, Label: ButtonLabel, Shortcut: ButtonShortcut },
 )

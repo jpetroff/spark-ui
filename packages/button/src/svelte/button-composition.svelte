@@ -2,12 +2,18 @@
 <script lang="ts">
   import type { ButtonProps } from '../svelte.ts'
   import Button from './button.svelte'
-  import { ListItem } from '@spark/list-item/svelte.ts'
+  import Icon from './button-icon.svelte'
+  import Label from './button-label.svelte'
+  import Shortcut from './button-shortcut.svelte'
 
-  let { children, icon, endIcon, parts = {} }: ButtonProps = $props()
-  const iconOnly = $derived(!children && (!!icon || !!endIcon))
+  let { children, icon, endIcon, shortcut, parts = {} }: ButtonProps = $props()
+  const hasShortcut = $derived(shortcut != null && shortcut !== '')
+  const iconOnly = $derived(!children && !hasShortcut && (!!icon || !!endIcon))
 </script>
 
 <Button data-icon-only={iconOnly ? '' : undefined} {...parts.button}>
-  <ListItem {icon} {endIcon} label={children} />
+  {#if icon}<Icon {...parts.icon}>{@render icon()}</Icon>{/if}
+  {#if children}<Label {...parts.label}>{@render children()}</Label>{/if}
+  {#if hasShortcut}<Shortcut {...parts.shortcut}>{shortcut}</Shortcut>{/if}
+  {#if endIcon}<Icon {...parts.endIcon}>{@render endIcon()}</Icon>{/if}
 </Button>

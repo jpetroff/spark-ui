@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Button } from './react.tsx'
@@ -47,6 +48,10 @@ export const CustomizedWrapper: Story = {
 const plus = icons.plus
 const arrow = icons.arrow
 const trash = icons.trash
+const densities = ['sm', 'default', 'lg'] as const
+const remOf = (element: Element, token: string) =>
+  parseFloat(getComputedStyle(element).getPropertyValue(token)) *
+  parseFloat(getComputedStyle(document.documentElement).fontSize)
 
 /** A leading icon renders in the shared icon slot, before the label. */
 export const WithIcon: Story = {
@@ -87,7 +92,7 @@ export const IconOnly: Story = {
   },
 }
 
-/** Leading and trailing icons: the content is a ListItem, like Menu and Select rows. */
+/** Leading and trailing icons render in Button.Icon, directly inside the native button. */
 export const WithStartAndEndIcons: Story = {
   render: () => (
     <Button icon={icons.folder} endIcon={icons.caret} parts={{ button: { variant: 'outline' } }}>
@@ -96,11 +101,103 @@ export const WithStartAndEndIcons: Story = {
   ),
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Projects' })
-    await expect(button.querySelectorAll('.spark-list-item [data-slot="icon"]')).toHaveLength(2)
-    // The ListItem block padding makes the button exactly one row tall, border included.
+    await expect(button.querySelectorAll(':scope > .spark-button-icon-slot')).toHaveLength(2)
+    await expect(button.querySelector('.spark-list-item')).toBeNull()
+    // The button's own block padding makes it exactly one row tall, border included.
     const rowMin = getComputedStyle(button).getPropertyValue('--size-row-min')
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
     await expect(button.getBoundingClientRect().height).toBeCloseTo(parseFloat(rowMin) * rem, 0)
+  },
+}
+
+/** A shortcut chip after the label; it sits in the label line and never grows the button. */
+export const WithShortcut: Story = {
+  render: () => (
+    <Button icon={icons.file} shortcut="⌘E" parts={{ button: { variant: 'outline' } }}>
+      Export
+    </Button>
+  ),
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: /Export/ })
+    await expect(button.querySelector(':scope > kbd.spark-button-shortcut')).not.toBeNull()
+    await expect(button.getBoundingClientRect().height).toBeCloseTo(
+      remOf(button, '--size-row-min'),
+      0,
+    )
+  },
+}
+
+/**
+ * Button.Root composed by hand from Button.Icon, Button.Label and Button.Shortcut renders the
+ * same markup as the assembled Button, so both are the same size at every density.
+ */
+export const Parts: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 12 }}>
+      {densities.map((size) => (
+        <div key={size} data-testid={size} style={{ display: 'flex', gap: 12 }}>
+          <Button.Root variant="outline" size={size}>
+            <Button.Icon>{icons.file}</Button.Icon>
+            <Button.Label>Export</Button.Label>
+            <Button.Shortcut>⌘E</Button.Shortcut>
+          </Button.Root>
+          <Button icon={icons.file} shortcut="⌘E" parts={{ button: { variant: 'outline', size } }}>
+            Export
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const size of densities) {
+      const [composed, assembled] = canvas.getByTestId(size).querySelectorAll('button')
+      await expect(composed.innerHTML).toBe(assembled.innerHTML)
+      const a = composed.getBoundingClientRect()
+      const b = assembled.getBoundingClientRect()
+      await expect(a.width).toBe(b.width)
+      await expect(a.height).toBe(b.height)
+      await expect(a.height).toBeCloseTo(remOf(composed, '--size-row-min'), 0)
+    }
+  },
+}
+
+/**
+ * Spacing and alignment are variables: set --button-gap, --button-padding-inline,
+ * --button-padding-block, --button-border-width, --button-min-block-size,
+ * --button-min-inline-size, --button-inline-size, --button-block-size, --button-icon-size,
+ * --button-justify or --button-align on the button or any ancestor. Unset, they follow the
+ * density tokens.
+ */
+export const CustomSpacing: Story = {
+  render: () => (
+    <div
+      style={
+        {
+          display: 'flex',
+          gap: 12,
+          '--button-gap': '1rem',
+          '--button-padding-inline': '2rem',
+          '--button-justify': 'flex-start',
+        } as CSSProperties
+      }
+    >
+      <Button icon={icons.plus} parts={{ button: { style: { inlineSize: '16rem' } } }}>
+        Add item
+      </Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Add item' })
+    const style = getComputedStyle(button)
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+    await expect(parseFloat(style.columnGap)).toBeCloseTo(rem, 0)
+    await expect(parseFloat(style.paddingInlineStart)).toBeCloseTo(2 * rem, 0)
+    await expect(style.justifyContent).toBe('flex-start')
+    const icon = button.querySelector('.spark-button-icon-slot')!.getBoundingClientRect()
+    await expect(icon.left - button.getBoundingClientRect().left).toBeCloseTo(
+      2 * rem + parseFloat(style.borderLeftWidth),
+      0,
+    )
   },
 }
 
@@ -111,11 +208,6 @@ export const DisabledWithIcon: Story = {
     </Button>
   ),
 }
-
-const densities = ['sm', 'default', 'lg'] as const
-const remOf = (element: Element, token: string) =>
-  parseFloat(getComputedStyle(element).getPropertyValue(token)) *
-  parseFloat(getComputedStyle(document.documentElement).fontSize)
 
 /**
  * variant="inline" fits inside running text and other components. It has no fill, padding or
@@ -179,9 +271,7 @@ export const InlineBackdrop: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
       <Button.Root variant="inline" backdrop data-icon-only="" aria-label="Copy">
-        <span data-slot="icon" aria-hidden="true">
-          {icons.copy}
-        </span>
+        <Button.Icon>{icons.copy}</Button.Icon>
       </Button.Root>
       <Button.Root
         variant="inline"
@@ -190,9 +280,7 @@ export const InlineBackdrop: Story = {
         aria-label="Copy (disabled)"
         disabled
       >
-        <span data-slot="icon" aria-hidden="true">
-          {icons.copy}
-        </span>
+        <Button.Icon>{icons.copy}</Button.Icon>
       </Button.Root>
       <Button icon={icons.reset} parts={{ button: { variant: 'inline', backdrop: true } }}>
         Reset

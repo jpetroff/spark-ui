@@ -1,6 +1,5 @@
 <script lang="ts">
   import { Button } from '@spark/button/svelte.ts'
-  import { ListItem } from '@spark/list-item/svelte.ts'
 </script>
 
 <div style="display: flex; gap: 0.5rem">
@@ -9,10 +8,10 @@
     <span>Draft</span>
     <kbd>⌘S</kbd>
   </Button.Root>
-  <!-- Or reuse the ListItem row layout the assembled Button uses. -->
+  <!-- Or compose Button's own parts, the same markup the assembled Button renders. -->
   <Button.Root>
-    <ListItem label="Export" shortcut="⌘E">
-      {#snippet icon()}⇩{/snippet}
-    </ListItem>
+    <Button.Icon>⇩</Button.Icon>
+    <Button.Label>Export</Button.Label>
+    <Button.Shortcut>⌘E</Button.Shortcut>
   </Button.Root>
 </div>
