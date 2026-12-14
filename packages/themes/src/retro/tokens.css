@@ -94,6 +94,12 @@
     /* Standard icon color, applied to every data-slot="icon" element.
        Used by: icons in Button and Field (base.css), Menu.ItemIndicator, Switch.Control. */
     --color-icon-default: var(--color-stone-neutral-225);
+    /* An icon-only control's icon under the pointer, when hover only changes the foreground.
+       Used by: icon-only Button variant="inline", such as clear and visibility buttons. */
+    --color-icon-hover: var(--color-stone-neutral-75);
+    /* The same icon while pressed.
+       Used by: icon-only Button variant="inline" on press. */
+    --color-icon-pressed: var(--color-stone-neutral-25);
     /* Lower-emphasis icons and decorative chrome.
        Used by: TreeView.BranchIndicator, JsonTreeView.BranchIndicator, ScrollArea.Thumb. */
     --color-icon-muted: var(--color-stone-neutral-375);
