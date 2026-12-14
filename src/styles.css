@@ -334,3 +334,25 @@ div[data-canvas-outline]:not(:focus-visible, [data-focus-visible]) {
     grid-column: auto;
   }
 }
+
+/* Component test pages (/test/{component}): every variant, no chrome */
+
+.test-page {
+  box-sizing: border-box;
+  display: grid;
+  gap: 3rem;
+  min-block-size: 100vh;
+  padding: 2rem;
+}
+
+.test-density {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.test-case {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}

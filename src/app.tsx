@@ -6,6 +6,7 @@ import { ComponentCanvasPage } from './pages/component-canvas-page.tsx'
 import { DemoStubPage, demoStubs } from './pages/demo-stub-page.tsx'
 import { DensitiesPage } from './pages/densities-page.tsx'
 import { HomePage } from './pages/home-page.tsx'
+import { testPageFor } from './pages/test-routes.ts'
 import { href, useHashPath } from './router.ts'
 import { useStructureOutlines } from './use-structure-outlines'
 
@@ -64,6 +65,17 @@ export function App() {
   useStructureOutlines(outlines)
   const path = useHashPath()
   const current = routes.find((route) => route.path === path) ?? routes[0]!
+  const TestPage = testPageFor(path)
+
+  if (TestPage) {
+    return (
+      <EnvironmentProvider>
+        <LocaleProvider locale="en-GB">
+          <TestPage key={path} />
+        </LocaleProvider>
+      </EnvironmentProvider>
+    )
+  }
 
   return (
     <EnvironmentProvider>
