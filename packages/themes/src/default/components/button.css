@@ -168,4 +168,11 @@
   :where(.spark-button-inline):where(:disabled, [data-disabled], [aria-disabled='true'])::before {
     background-color: transparent;
   }
+
+  :where(.spark-button-label:first-child):where(:not(.spark-button-label:last-child)) {
+    padding-left: var(--space-content-gap);
+  }
+  :where(.spark-button-label:last-child):where(:not(.spark-button-label:first-child)) {
+    padding-right: var(--space-content-gap);
+  }
 }
