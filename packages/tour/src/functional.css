@@ -10,13 +10,13 @@
       [data-part='positioner']
     )
   ) {
-    --tour-z-index: var(--spark-overlay-base);
+    --tour-z-index: var(--s-overlay--base);
   }
   [data-scope='tour']:is([data-part='backdrop'], [data-part='spotlight']) {
-    z-index: calc(var(--spark-overlay-base) + var(--tour-layer, 0));
+    z-index: calc(var(--s-overlay--base) + var(--tour-layer, 0));
   }
   [data-scope='tour'][data-part='positioner'] {
-    z-index: calc(var(--spark-overlay-base) + var(--tour-layer, 2));
+    z-index: calc(var(--s-overlay--base) + var(--tour-layer, 2));
   }
   /* Dialog steps center in the viewport; floating steps pin to the placement corner. */
   [data-scope='tour'][data-part='positioner'][data-type='dialog'] {
@@ -30,16 +30,16 @@
     position: fixed;
   }
   [data-scope='tour'][data-part='positioner'][data-type='floating'][data-placement*='bottom'] {
-    inset-block-end: var(--spark-tour-floating-offset, 1.5rem);
+    inset-block-end: var(--s-tour--floating-offset, 1.5rem);
   }
   [data-scope='tour'][data-part='positioner'][data-type='floating'][data-placement*='top'] {
-    inset-block-start: var(--spark-tour-floating-offset, 1.5rem);
+    inset-block-start: var(--s-tour--floating-offset, 1.5rem);
   }
   [data-scope='tour'][data-part='positioner'][data-type='floating'][data-placement*='end'] {
-    inset-inline-end: var(--spark-tour-floating-offset, 1.5rem);
+    inset-inline-end: var(--s-tour--floating-offset, 1.5rem);
   }
   [data-scope='tour'][data-part='positioner'][data-type='floating'][data-placement*='start'] {
-    inset-inline-start: var(--spark-tour-floating-offset, 1.5rem);
+    inset-inline-start: var(--s-tour--floating-offset, 1.5rem);
   }
   :where([data-scope='tour'][data-part='content']) {
     position: relative;

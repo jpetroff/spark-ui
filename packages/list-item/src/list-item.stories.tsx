@@ -4,7 +4,7 @@ import { ListItem } from './react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 
-/** A row needs a width to clip against; hosts such as Menu.Content give it one. */
+/** A row needs a width to clip against. */
 const frame = { inlineSize: '18rem' }
 
 const meta = {
@@ -35,8 +35,8 @@ const part = (root: Element, name: string) =>
 
 export const LabelOnly: Story = {
   play: async ({ canvasElement }) => {
-    const root = canvasElement.querySelector('.spark-list-item')!
-    // One line: (row - line) / 2 above and below makes the row exactly --size-row-min.
+    const root = canvasElement.querySelector('[data-combo~="block"]')!
+    // One line: padding plus the transparent border edge makes the row exactly --size-row-min.
     await expect(root.getBoundingClientRect().height).toBeCloseTo(token(root, '--size-row-min'), 0)
   },
 }
@@ -58,12 +58,13 @@ export const WithDescription: Story = {
     description: '12 unread messages',
   },
   play: async ({ canvasElement }) => {
-    const root = canvasElement.querySelector('.spark-list-item')!
+    const root = canvasElement.querySelector('[data-combo~="block"]')!
     const rowMin = token(root, '--size-row-min')
     const line = token(root, '--line-height-control')
+    const edge = token(root, '--size-border')
     const style = getComputedStyle(root)
-    await expect(parseFloat(style.paddingTop)).toBeCloseTo((rowMin - line) / 2, 1)
-    await expect(parseFloat(style.paddingBottom)).toBeCloseTo((rowMin - line) / 2, 1)
+    await expect(parseFloat(style.paddingTop)).toBeCloseTo((rowMin - line) / 2 - edge, 1)
+    await expect(parseFloat(style.paddingBottom)).toBeCloseTo((rowMin - line) / 2 - edge, 1)
     await expect(root.getBoundingClientRect().height).toBeGreaterThan(rowMin)
     const icon = root.querySelector('[data-slot="icon"]')!.getBoundingClientRect()
     const label = part(root, 'label').getBoundingClientRect()
@@ -85,7 +86,7 @@ export const Truncated: Story = {
     shortcut: '⌘O',
   },
   play: async ({ canvasElement }) => {
-    const root = canvasElement.querySelector('.spark-list-item')!
+    const root = canvasElement.querySelector('[data-combo~="block"]')!
     for (const name of ['label', 'description']) {
       const line = part(root, name)
       await expect(getComputedStyle(line).textOverflow).toBe('ellipsis')
@@ -95,8 +96,8 @@ export const Truncated: Story = {
 }
 
 /**
- * A display-only checkbox mark in the icon column. `checked` sets a static state; inside a
- * Menu, Select, Combobox or Listbox item it follows the item's own state instead.
+ * A display-only checkbox mark in the icon column. `checked` sets a static state; without it the
+ * mark follows the data-state of the row it sits in.
  */
 export const Checkbox: Story = {
   render: () => (
@@ -107,7 +108,7 @@ export const Checkbox: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const marks = [...canvasElement.querySelectorAll('.spark-list-item-checkbox')]
+    const marks = [...canvasElement.querySelectorAll('[data-slot="checkmark"]')]
     const visible = (mark: Element, name: string) =>
       getComputedStyle(mark.querySelector(`[data-mark="${name}"]`)!).visibility
     await expect(visible(marks[0], 'check')).toBe('hidden')
@@ -120,7 +121,7 @@ export const Checkbox: Story = {
   },
 }
 
-/** Disabled hosts mark the row with aria-disabled or data-disabled. */
+/** Mark a disabled row with aria-disabled or data-disabled. */
 export const Disabled: Story = {
   args: {
     icon: icons.trash,
@@ -151,7 +152,7 @@ export const Densities: Story = {
   ),
   play: async ({ canvas }) => {
     for (const density of ['sm', 'default', 'lg']) {
-      const row = canvas.getByTestId(density).querySelector('.spark-list-item')!
+      const row = canvas.getByTestId(density).querySelector('[data-combo~="block"]')!
       await expect(row.getBoundingClientRect().height).toBeCloseTo(token(row, '--size-row-min'), 0)
     }
   },

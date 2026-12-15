@@ -3,13 +3,13 @@ import { ListItem } from '@/components/ui/list-item'
 
 export default function ListItemParts() {
   return (
-    <ListItem.Root data-multiline="">
+    <ListItem.Root>
       <ListItem.Leading>
         <span data-slot="icon" aria-hidden="true">
           <IconFile />
         </span>
       </ListItem.Leading>
-      <ListItem.Content>
+      <ListItem.Content multiline>
         <ListItem.Label>
           report.pdf <mark>new</mark>
         </ListItem.Label>

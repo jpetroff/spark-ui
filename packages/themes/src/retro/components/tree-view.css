@@ -1,9 +1,9 @@
+/*
+ * TreeView: nested rows. BranchControl and Item are data-combo blocks: the branch indicator
+ * and row icon in the leading slot, the text in the mid slot. Font, focus ring, disabled text,
+ * disabled icons and the indicator's icon box come from patterns.css, combo.css and base.css.
+ */
 @layer spark.components {
-  :where([data-scope='tree-view']) {
-    box-sizing: border-box;
-    font: var(--font-size-control)/var(--line-height-control) var(--font-family-ui);
-  }
-
   :where([data-scope='tree-view'][data-part='root']) {
     min-inline-size: 0;
   }
@@ -14,115 +14,32 @@
     margin-block-end: var(--space-list-inset);
   }
 
-  :where(
-    [data-scope='tree-view'][data-part='branch-control'],
-    [data-scope='tree-view'][data-part='item']
-  ) {
-    display: flex;
-    align-items: center;
-    gap: var(--space-content-gap);
-    min-block-size: var(--size-row-min);
-    padding-inline: var(--space-row-inline);
-    border: var(--size-border) solid transparent;
-    border-radius: var(--radius-control);
-    cursor: pointer;
-  }
-
-  :where([data-scope='tree-view'][data-part='item']) {
-    padding-inline-start: calc(
-      var(--space-row-inline) + var(--size-icon) + var(--space-content-gap)
-    );
-  }
-
-  :where(
-    [data-scope='tree-view'][data-part='branch-control'],
-    [data-scope='tree-view'][data-part='item']
-  ):where(:hover) {
-    background-color: var(--color-background-neutral-hover);
-  }
-
-  :where(
-    [data-scope='tree-view'][data-part='branch-control'],
-    [data-scope='tree-view'][data-part='item']
-  ):where(:active) {
-    background-color: var(--color-background-neutral-pressed);
-  }
-
+  /* Rows are interactive rows (patterns.css); a selected one is set in the title weight. */
   :where(
     [data-scope='tree-view'][data-part='branch-control'],
     [data-scope='tree-view'][data-part='item']
   ):where([data-selected]) {
-    background-color: var(--color-background-selected);
-    border-color: var(--color-border-selected);
     font-weight: var(--font-weight-title);
   }
 
-  :where(
-      [data-scope='tree-view'][data-part='branch-control'],
-      [data-scope='tree-view'][data-part='item']
-    ):where([data-selected]):where(:hover) {
-    background-color: var(--color-background-selected-hover);
+  /* A leaf reserves the branch indicator's width, so branch and leaf icons share a column. */
+  :where([data-scope='tree-view'][data-part='item']) {
+    padding-inline-start: calc(
+      var(--s-combo--padding-inline, var(--space-row-inline)) + var(--size-icon) +
+        var(--s-combo--gap, var(--space-content-gap))
+    );
   }
 
-  :where(
-      [data-scope='tree-view'][data-part='branch-control'],
-      [data-scope='tree-view'][data-part='item']
-    ):where([data-selected]):where(:active) {
-    background-color: var(--color-background-selected-pressed);
-  }
-
+  /* Each level indents by one indicator column. */
   :where([data-scope='tree-view'][data-part='branch-content']) {
     padding-inline-start: var(--space-tree-indent);
   }
 
-  /* An icon box, not a line of text: the arrow centers on the row and rotates about its middle. */
   :where([data-scope='tree-view'][data-part='branch-indicator']) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    inline-size: var(--size-icon);
-    block-size: var(--size-icon);
     color: var(--color-icon-muted);
-  }
-
-  /* The icon fills the box, so it centers in the row instead of keeping its own 24px size. */
-  :where([data-scope='tree-view'][data-part='branch-indicator']) > :where(svg) {
-    inline-size: 100%;
-    block-size: 100%;
   }
 
   :where([data-scope='tree-view'][data-part='branch-indicator']):where([data-state='open']) {
     transform: rotate(90deg);
-  }
-
-  :where(
-    [data-scope='tree-view'][data-part='branch-control'],
-    [data-scope='tree-view'][data-part='item']
-  ):is(:focus-visible, [data-focus-visible]) {
-    outline: var(--size-focus-ring) solid var(--color-outline-focus);
-    outline-offset: var(--space-focus-offset);
-  }
-
-  :where(
-    [data-scope='tree-view'][data-part='branch-control'],
-    [data-scope='tree-view'][data-part='item']
-  ):where(:disabled, [data-disabled], [aria-disabled='true']) {
-    color: var(--color-text-disabled);
-    background-color: var(--color-background-disabled);
-    border-color: var(--color-border-disabled);
-    cursor: not-allowed;
-  }
-
-  /*
-   * Row icons follow the branch indicator. Leaf rows reserve the indicator's width
-   * (--size-icon + --space-content-gap), so branch and leaf icons share a column.
-   */
-  :where(
-      [data-scope='tree-view'][data-part='branch-control'],
-      [data-scope='tree-view'][data-part='item']
-    ):where(:disabled, [data-disabled], [aria-disabled='true'])
-    > :where([data-slot='icon']) {
-    color: var(--color-icon-disabled);
   }
 }

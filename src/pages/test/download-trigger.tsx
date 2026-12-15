@@ -17,7 +17,8 @@ export default function DownloadTriggerTest() {
             data={csv}
             fileName="team.csv"
             mimeType="text/csv"
-            className={`spark-button spark-button-${variant} spark-button-md`}
+            className={`spark-button spark-button-${variant}`}
+            data-combo="block"
           >
             Download CSV
           </DownloadTrigger>

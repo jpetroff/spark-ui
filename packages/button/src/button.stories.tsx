@@ -87,13 +87,19 @@ export const IconOnly: Story = {
     const buttons = canvas.getAllByRole('button', { name: /^Delete/ })
     await expect(buttons).toHaveLength(12)
     for (const button of buttons) {
+      // The size's density keyword plus square; data-icon-only stays for the inline variant.
+      await expect(button.getAttribute('data-combo')).toMatch(/^block( sm| lg)? square$/)
+      await expect(button).not.toHaveAttribute('data-icon-only')
       const { width, height } = button.getBoundingClientRect()
       await expect(width).toBeCloseTo(height, 0)
     }
   },
 }
 
-/** Leading and trailing icons render in Button.Icon, directly inside the native button. */
+/**
+ * Leading and trailing icons render in Button.Icon, directly inside the native button, which is
+ * the combo block: the icons are its leading and trailing slots and the label its mid column.
+ */
 export const WithStartAndEndIcons: Story = {
   render: () => (
     <Button icon={icons.folder} endIcon={icons.caret} parts={{ button: { variant: 'outline' } }}>
@@ -102,7 +108,15 @@ export const WithStartAndEndIcons: Story = {
   ),
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Projects' })
-    await expect(button.querySelectorAll(':scope > .spark-button-icon-slot')).toHaveLength(2)
+    await expect(button).toHaveAttribute('data-combo', 'block')
+    const slots = button.querySelectorAll(':scope > .spark-button-icon-slot')
+    await expect(slots).toHaveLength(2)
+    await expect(slots[0]).toHaveAttribute('data-combo', 'leading')
+    await expect(slots[1]).toHaveAttribute('data-combo', 'trailing')
+    await expect(button.querySelector(':scope > .spark-button-label')).toHaveAttribute(
+      'data-combo',
+      'mid oneline',
+    )
     await expect(button.querySelector('.spark-list-item')).toBeNull()
     // The button's own block padding makes it exactly one row tall, border included.
     const rowMin = getComputedStyle(button).getPropertyValue('--size-row-min')
@@ -163,11 +177,9 @@ export const Parts: Story = {
 }
 
 /**
- * Spacing and alignment are variables: set --button-gap, --button-padding-inline,
- * --button-padding-block, --button-border-width, --button-min-block-size,
- * --button-min-inline-size, --button-inline-size, --button-block-size, --button-icon-size,
- * --button-justify or --button-align on the button or any ancestor. Unset, they follow the
- * density tokens.
+ * The root is a data-combo block, so the combo variables tune its box: set --s-combo--gap,
+ * --s-combo--padding-inline or --s-combo--padding-block on the button or any ancestor. Unset,
+ * they follow the density tokens. A wider button keeps its content centered.
  */
 export const CustomSpacing: Story = {
   render: () => (
@@ -176,26 +188,30 @@ export const CustomSpacing: Story = {
         {
           display: 'flex',
           gap: 12,
-          '--button-gap': '1rem',
-          '--button-padding-inline': '2rem',
-          '--button-justify': 'flex-start',
+          '--s-combo--gap': '1rem',
+          '--s-combo--padding-inline': '2rem',
         } as CSSProperties
       }
     >
       <Button icon={icons.plus} parts={{ button: { style: { inlineSize: '16rem' } } }}>
         Add item
       </Button>
+      <Button icon={icons.plus}>Add item</Button>
     </div>
   ),
   play: async ({ canvas }) => {
-    const button = canvas.getByRole('button', { name: 'Add item' })
-    const style = getComputedStyle(button)
+    const [wide, fit] = canvas.getAllByRole('button', { name: 'Add item' })
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
-    await expect(parseFloat(style.columnGap)).toBeCloseTo(rem, 0)
-    await expect(parseFloat(style.paddingInlineStart)).toBeCloseTo(2 * rem, 0)
-    await expect(style.justifyContent).toBe('flex-start')
-    const icon = button.querySelector('.spark-button-icon-slot')!.getBoundingClientRect()
-    await expect(icon.left - button.getBoundingClientRect().left).toBeCloseTo(
+    for (const button of [wide, fit]) {
+      const style = getComputedStyle(button)
+      await expect(parseFloat(style.columnGap)).toBeCloseTo(rem, 0)
+      await expect(parseFloat(style.paddingInlineStart)).toBeCloseTo(2 * rem, 0)
+      await expect(style.justifyContent).toBe('center')
+    }
+    // Content fits exactly: the icon starts right after the padding and the border.
+    const style = getComputedStyle(fit)
+    const icon = fit.querySelector('.spark-button-icon-slot')!.getBoundingClientRect()
+    await expect(icon.left - fit.getBoundingClientRect().left).toBeCloseTo(
       2 * rem + parseFloat(style.borderLeftWidth),
       0,
     )
@@ -265,7 +281,7 @@ export const InlineIconOnly: Story = {
 }
 
 /**
- * backdrop paints a plate on hover and press. It reaches --button-inline-inset (one space unit
+ * backdrop paints a plate on hover and press. It reaches --s-button--inline-inset (one space unit
  * by default) past the button without taking layout space, so the host's layout is unchanged.
  */
 export const InlineBackdrop: Story = {
@@ -321,7 +337,7 @@ export const InlineIgnoresSize: Story = {
     const buttons = canvas.getAllByRole('button', { name: /^Delete/ })
     const first = buttons[0].getBoundingClientRect()
     for (const button of buttons) {
-      await expect(button.className).not.toMatch(/spark-button-(sm|md|lg|icon)\b/)
+      await expect(button).not.toHaveAttribute('data-combo')
       const { width, height } = button.getBoundingClientRect()
       await expect(width).toBe(first.width)
       await expect(height).toBe(first.height)

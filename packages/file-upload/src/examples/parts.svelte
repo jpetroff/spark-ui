@@ -9,19 +9,25 @@
     <FileUpload.Dropzone>
       <span aria-hidden="true">⇪</span>
       <p>Drop up to 3 images</p>
-      <FileUpload.Trigger>Choose images</FileUpload.Trigger>
+      <FileUpload.Trigger data-combo="block"><span data-combo="mid"><span>Choose images</span></span></FileUpload.Trigger>
     </FileUpload.Dropzone>
     <FileUpload.ItemGroup>
       <FileUpload.Context>
         {#snippet render(upload)}
           {#each upload().acceptedFiles as file (file.name)}
-            <FileUpload.Item {file}>
-              <FileUpload.ItemPreview type="image/*">
-                <FileUpload.ItemPreviewImage />
-              </FileUpload.ItemPreview>
-              <FileUpload.ItemName />
-              <FileUpload.ItemSizeText />
-              <FileUpload.ItemDeleteTrigger aria-label={`Remove ${file.name}`}>🗑</FileUpload.ItemDeleteTrigger>
+            <FileUpload.Item data-combo="block" {file}>
+              <span data-combo="leading">
+                <FileUpload.ItemPreview type="image/*">
+                  <FileUpload.ItemPreviewImage />
+                </FileUpload.ItemPreview>
+              </span>
+              <span data-combo="mid multiline">
+                <FileUpload.ItemName />
+                <FileUpload.ItemSizeText />
+              </span>
+              <span data-combo="trailing">
+                <FileUpload.ItemDeleteTrigger aria-label={`Remove ${file.name}`}>🗑</FileUpload.ItemDeleteTrigger>
+              </span>
             </FileUpload.Item>
           {/each}
         {/snippet}

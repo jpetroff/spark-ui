@@ -4,9 +4,24 @@ import './styles.css'
 
 import type { ComponentProps, KeyboardEvent, ReactNode, SyntheticEvent } from 'react'
 import { Menu as ComponentParts } from './react/ark/index.ts'
-import { ListItem, type ListItemData, type ListItemProps } from '@spark/list-item/react.tsx'
 import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
+
+const present = (node: ReactNode) => node != null && node !== false && node !== ''
+
+/** Decorative checkbox mark; it follows the data-state of the row around it. */
+function Checkmark() {
+  return (
+    <span data-slot="checkmark" aria-hidden="true">
+      <svg viewBox="0 0 16 16" data-mark="check" focusable="false">
+        <path d="M3.5 8.5l3 3 6-7" />
+      </svg>
+      <svg viewBox="0 0 16 16" data-mark="indeterminate" focusable="false">
+        <path d="M4 8h8" />
+      </svg>
+    </span>
+  )
+}
 
 /**
  * A secondary action on a menu row, such as Rename or Delete. It renders as an inline icon
@@ -27,6 +42,33 @@ export interface MenuItemAction {
   disabled?: boolean
 }
 
+/**
+ * One menu row. `icon` sits in the same column as the trigger icon, `description` adds a second
+ * line, and `shortcut`, `endIcon` and `actions` go to the end of the row.
+ */
+export interface MenuItemData {
+  /** Reported through parts.root.onSelect, or onCheckedChange for a checkbox item. */
+  value: string
+  /** First line, rendered in Menu.ItemText. */
+  label: string
+  /** Second line under the label, clipped with an ellipsis. */
+  description?: string
+  /** Leading icon, rendered in the shared icon slot. */
+  icon?: ReactNode
+  /** Trailing icon, rendered in the shared icon slot. */
+  endIcon?: ReactNode
+  /** Keyboard shortcut shown as a chip, such as "⌘K". */
+  shortcut?: string
+  disabled?: boolean
+  /** Makes the row a checkbox item with a leading checkbox mark. */
+  checked?: boolean
+  /** Inline action buttons at the end of the row, reported through `onAction`. */
+  actions?: MenuItemAction[]
+}
+
+/** Props of one row slot (a `data-combo` part); content comes from the item. */
+type MenuSlotProps = Omit<ComponentProps<'span'>, 'children'>
+
 /** Editable assembled Menu. Subcomponents remain available as Menu.Root, etc. */
 export interface MenuProps {
   /**
@@ -37,19 +79,17 @@ export interface MenuProps {
   /** Leading trigger icon, rendered in the shared icon slot. */
   triggerIcon?: ReactNode
   /**
-   * Action values are reported through parts.root.onSelect. Each item renders as a ListItem: `icon`
-   * sits in the same column as the trigger icon, `description` adds a second line, and `shortcut`
-   * and `endIcon` go to the end of the row. Give an item `checked` to make it a checkbox item with
-   * a leading checkbox mark; changes are reported through `onCheckedChange`. `actions` adds
-   * inline action buttons at the end of the row, reported through `onAction`.
+   * Trailing trigger indicator, such as a caret. It renders in Menu.Indicator, which carries
+   * data-state="open" while the menu is open.
    */
-  items: ({
-    value: string
-    label: string
-    disabled?: boolean
-    checked?: boolean
-    actions?: MenuItemAction[]
-  } & ListItemData)[]
+  indicator?: ReactNode
+  /**
+   * Action values are reported through parts.root.onSelect. Each item is a `data-combo` row: a
+   * leading slot (checkbox mark and icon), a mid slot (label and description) and a trailing slot
+   * (shortcut, end icon and actions). Give an item `checked` to make it a checkbox item;
+   * changes are reported through `onCheckedChange`.
+   */
+  items: MenuItemData[]
   /** Called when a checkbox item (one with `checked`) is toggled. */
   onCheckedChange?: (value: string, checked: boolean) => void
   /**
@@ -77,11 +117,12 @@ export interface MenuProps {
       ComponentProps<typeof ComponentParts.CheckboxItem>,
       'children' | 'value' | 'disabled' | 'valueText' | 'asChild' | 'checked' | 'onCheckedChange'
     >
-    /** Row layout props shared by every item; content comes from items. */
-    listItem?: Omit<
-      ListItemProps,
-      'label' | 'description' | 'icon' | 'endIcon' | 'shortcut' | 'checkbox' | 'indicator'
-    >
+    /** Leading slot of every row, around the checkbox mark and icon. */
+    leading?: MenuSlotProps
+    /** Text slot of every row, around Menu.ItemText and the description. */
+    mid?: MenuSlotProps
+    /** Trailing slot of every row, around the shortcut, end icon and actions. */
+    trailing?: MenuSlotProps
     /** Action text props. */
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
   }
@@ -101,10 +142,12 @@ export const Menu = Object.assign(function Menu({
   triggerIcon,
   items,
   onCheckedChange,
+  indicator,
   onAction,
   parts = {},
 }: MenuProps) {
-  const iconOnly = (trigger == null || trigger === '') && triggerIcon != null
+  const hasLabel = present(trigger)
+  const iconOnly = !hasLabel && present(triggerIcon) && !present(indicator)
 
   // Row actions keep the pointer to themselves, so the row is not selected under them.
   const stop = (event: SyntheticEvent) => event.stopPropagation()
@@ -123,82 +166,109 @@ export const Menu = Object.assign(function Menu({
   }
   return (
     <ComponentParts.Root {...parts.root}>
-      <ComponentParts.Trigger data-icon-only={iconOnly ? '' : undefined} {...parts.trigger}>
-        <ListItem icon={triggerIcon} label={trigger} />
+      <ComponentParts.Trigger data-combo={iconOnly ? 'block square' : 'block'} {...parts.trigger}>
+        {present(triggerIcon) && (
+          <span data-combo="leading">
+            <span data-slot="icon" aria-hidden="true">
+              {triggerIcon}
+            </span>
+          </span>
+        )}
+        {hasLabel && (
+          <span data-combo="mid">
+            <span>{trigger}</span>
+          </span>
+        )}
+        {present(indicator) && (
+          <span data-combo="trailing">
+            <ComponentParts.Indicator>{indicator}</ComponentParts.Indicator>
+          </span>
+        )}
       </ComponentParts.Trigger>
       <ComponentParts.Positioner {...parts.positioner}>
         <ComponentParts.Content {...parts.content} onKeyDown={runActionKey}>
           {items.map((item) => {
             const keys = item.actions?.flatMap((action) => (action.key ? [action.key] : []))
-            // Hidden from assistive technology: the row is one menuitem, and its keyboard
-            // path is announced through aria-keyshortcuts instead.
-            const actions = item.actions?.length ? (
-              <span className="spark-menu-item-actions" aria-hidden="true">
-                {item.actions.map((action) => (
-                  <Button.Root
-                    key={action.value}
-                    variant="inline"
-                    data-icon-only=""
-                    tabIndex={-1}
-                    aria-label={action.label}
-                    title={action.key ? `${action.label} (${action.key})` : action.label}
-                    disabled={item.disabled || action.disabled}
-                    onPointerDown={stop}
-                    // Keep focus on the menu, so arrow keys keep working after a click.
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={(event) => {
-                      stop(event)
-                      onAction?.(item.value, action.value)
-                    }}
-                  >
-                    <span data-slot="icon" aria-hidden="true">
-                      {action.icon}
-                    </span>
-                  </Button.Root>
-                ))}
-              </span>
-            ) : undefined
+            const checkbox = item.checked !== undefined
+            const hasDescription = present(item.description)
+            const hasEnd = present(item.shortcut) || present(item.endIcon) || !!item.actions?.length
             const row = (
-              <ListItem
-                {...parts.listItem}
-                aria-keyshortcuts={keys?.length ? keys.join(' ') : undefined}
-                icon={item.icon}
-                endIcon={item.endIcon}
-                description={item.description}
-                shortcut={item.shortcut}
-                indicator={actions}
-                checkbox={item.checked !== undefined}
-                label={
+              <>
+                {(checkbox || present(item.icon)) && (
+                  <span data-combo="leading" {...parts.leading}>
+                    {checkbox && <Checkmark />}
+                    {present(item.icon) && (
+                      <span data-slot="icon" aria-hidden="true">
+                        {item.icon}
+                      </span>
+                    )}
+                  </span>
+                )}
+                <span data-combo={hasDescription ? 'mid multiline' : 'mid'} {...parts.mid}>
                   <ComponentParts.ItemText {...parts.itemText}>
                     {item.label}
                   </ComponentParts.ItemText>
-                }
-              />
+                  {hasDescription && <span>{item.description}</span>}
+                </span>
+                {hasEnd && (
+                  <span data-combo="trailing" {...parts.trailing}>
+                    {present(item.shortcut) && <kbd>{item.shortcut}</kbd>}
+                    {present(item.endIcon) && (
+                      <span data-slot="icon" aria-hidden="true">
+                        {item.endIcon}
+                      </span>
+                    )}
+                    {/* Hidden from assistive technology: the row is one menuitem, and its
+                        keyboard path is announced through aria-keyshortcuts instead. */}
+                    {item.actions?.map((action) => (
+                      <Button.Root
+                        key={action.value}
+                        variant="inline"
+                        className="spark-menu-item-action"
+                        data-icon-only=""
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        aria-label={action.label}
+                        title={action.key ? `${action.label} (${action.key})` : action.label}
+                        disabled={item.disabled || action.disabled}
+                        onPointerDown={stop}
+                        // Keep focus on the menu, so arrow keys keep working after a click.
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={(event) => {
+                          stop(event)
+                          onAction?.(item.value, action.value)
+                        }}
+                      >
+                        <span data-slot="icon" aria-hidden="true">
+                          {action.icon}
+                        </span>
+                      </Button.Root>
+                    ))}
+                  </span>
+                )}
+              </>
             )
-            return item.checked === undefined ? (
-              <ComponentParts.Item
-                {...parts.item}
-                key={item.value}
-                value={item.value}
-                valueText={item.label}
-                disabled={item.disabled}
-                asChild
-              >
-                {row}
-              </ComponentParts.Item>
-            ) : (
+            const shared = {
+              value: item.value,
+              valueText: item.label,
+              disabled: item.disabled,
+              'data-combo': 'block',
+              'aria-keyshortcuts': keys?.length ? keys.join(' ') : undefined,
+            }
+            return checkbox ? (
               <ComponentParts.CheckboxItem
                 {...parts.checkboxItem}
+                {...shared}
                 key={item.value}
-                value={item.value}
-                valueText={item.label}
-                disabled={item.disabled}
-                checked={item.checked}
+                checked={item.checked === true}
                 onCheckedChange={(checked) => onCheckedChange?.(item.value, checked)}
-                asChild
               >
                 {row}
               </ComponentParts.CheckboxItem>
+            ) : (
+              <ComponentParts.Item {...parts.item} {...shared} key={item.value}>
+                {row}
+              </ComponentParts.Item>
             )
           })}
         </ComponentParts.Content>

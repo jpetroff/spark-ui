@@ -15,6 +15,8 @@ export interface FileUploadProps {
   deleteLabel?: string
   /** Remove button icon. Defaults to the Tabler `x` icon. */
   deleteIcon?: Snippet
+  /** Icon before each file name. Defaults to the Tabler `file` icon. */
+  itemIcon?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** accept, maxFiles, maxFileSize, onFileAccept, onFileReject, directory, disabled and name. */

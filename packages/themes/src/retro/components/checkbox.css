@@ -1,9 +1,9 @@
+/*
+ * Checkbox: a box with a check or dash mark beside its label.
+ * Parts: Root, Control, Indicator, Label, HiddenInput
+ * Focus ring and the disabled control come from patterns.css.
+ */
 @layer spark.components {
-  :where([class*='spark-checkbox-']) {
-    box-sizing: border-box;
-    font: var(--font-size-control)/var(--line-height-control) var(--font-family-ui);
-  }
-
   :where(.spark-checkbox-root) {
     display: inline-flex;
     align-items: center;
@@ -11,6 +11,11 @@
     min-block-size: var(--size-row-min);
     color: var(--color-text-primary);
     cursor: pointer;
+
+    &:where(:disabled, [data-disabled], [aria-disabled='true']) {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
   }
 
   :where(.spark-checkbox-control) {
@@ -19,76 +24,58 @@
     flex: none;
     inline-size: var(--size-indicator);
     block-size: var(--size-indicator);
-    border: var(--size-border) solid var(--color-border-control);
+    border-width: var(--size-border);
+    border-style: solid;
     border-radius: var(--radius-control);
-    background-color: var(--color-background-field);
-    color: var(--color-text-primary);
+
+    /* Disabled colors come from disabled control (patterns.css), whatever the state. */
+    &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
+      border-color: var(--color-border-control);
+      background-color: var(--color-background-field);
+      color: var(--color-text-primary);
+
+      &:where([data-state='checked'], [data-state='indeterminate']) {
+        background-color: var(--color-background-selected);
+        border-color: var(--color-border-selected);
+      }
+
+      &:where([data-invalid]) {
+        border-color: var(--color-border-danger);
+      }
+    }
   }
 
-  :where(.spark-checkbox-root):where(:hover):not(
-      :where([readonly], [data-readonly], [aria-readonly='true'])
+  /* Hover and press anywhere on the row show on the box. */
+  :where(.spark-checkbox-root):not(
+    :where(
+      :disabled,
+      [data-disabled],
+      [aria-disabled='true'],
+      [readonly],
+      [data-readonly],
+      [aria-readonly='true']
     )
-    :where(.spark-checkbox-control) {
-    background-color: var(--color-background-neutral-hover);
-  }
+  ) {
+    &:where(:hover) :where(.spark-checkbox-control) {
+      background-color: var(--color-background-neutral-hover);
 
-  :where(.spark-checkbox-root):where(:active):not(
-      :where([readonly], [data-readonly], [aria-readonly='true'])
-    )
-    :where(.spark-checkbox-control) {
-    background-color: var(--color-background-neutral-pressed);
-  }
+      &:where([data-state='checked'], [data-state='indeterminate']) {
+        background-color: var(--color-background-selected-hover);
+      }
+    }
 
-  :where(.spark-checkbox-control):where([data-state='checked'], [data-state='indeterminate']) {
-    background-color: var(--color-background-selected);
-    border-color: var(--color-border-selected);
-  }
+    &:where(:active) :where(.spark-checkbox-control) {
+      background-color: var(--color-background-neutral-pressed);
 
-  :where(.spark-checkbox-root):where(:hover):not(
-      :where([readonly], [data-readonly], [aria-readonly='true'])
-    )
-    :where(.spark-checkbox-control):where([data-state='checked'], [data-state='indeterminate']) {
-    background-color: var(--color-background-selected-hover);
-  }
-
-  :where(.spark-checkbox-root):where(:active):not(
-      :where([readonly], [data-readonly], [aria-readonly='true'])
-    )
-    :where(.spark-checkbox-control):where([data-state='checked'], [data-state='indeterminate']) {
-    background-color: var(--color-background-selected-pressed);
+      &:where([data-state='checked'], [data-state='indeterminate']) {
+        background-color: var(--color-background-selected-pressed);
+      }
+    }
   }
 
   :where(.spark-checkbox-indicator) > :where(svg) {
     display: block;
     inline-size: calc(var(--size-indicator) - 2 * var(--size-border));
     block-size: calc(var(--size-indicator) - 2 * var(--size-border));
-  }
-
-  :where(.spark-checkbox-control):where([data-invalid]) {
-    border-color: var(--color-border-danger);
-  }
-
-  :where(.spark-checkbox-control):is(:focus-visible, [data-focus-visible]) {
-    outline: var(--size-focus-ring) solid var(--color-outline-focus);
-    outline-offset: var(--space-focus-offset);
-  }
-
-  :where(.spark-checkbox-root):where(:disabled, [data-disabled], [aria-disabled='true']) {
-    color: var(--color-text-disabled);
-    cursor: not-allowed;
-  }
-
-  :where(.spark-checkbox-control):where(:disabled, [data-disabled], [aria-disabled='true']) {
-    color: var(--color-text-disabled);
-    background-color: var(--color-background-disabled);
-    border-color: var(--color-border-disabled);
-    cursor: not-allowed;
-  }
-
-  :where(.spark-checkbox-root):where(:disabled, [data-disabled], [aria-disabled='true'])
-    :where(.spark-checkbox-control) {
-    background-color: var(--color-background-disabled);
-    color: var(--color-text-disabled);
-    border-color: var(--color-border-disabled);
   }
 }

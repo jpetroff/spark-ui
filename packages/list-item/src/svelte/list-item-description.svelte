@@ -4,7 +4,7 @@
   export type ListItemDescriptionProps = HTMLAttributes<HTMLSpanElement> & { ref?: HTMLSpanElement | null }
 </script>
 
-<!-- Optional second line, clipped with an ellipsis. -->
+<!-- Optional second line, clipped with an ellipsis; needs a multiline Content. -->
 <script lang="ts">
   import { cn } from '@spark/utils/spark-utils.ts'
   import { classes } from '../common/anatomy.ts'

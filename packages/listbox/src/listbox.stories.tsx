@@ -60,7 +60,7 @@ const plans = [
   { value: 'team', label: 'Team', description: 'Shared workspaces and roles' },
 ]
 
-/** Options render as ListItem with a second description line. */
+/** Options are data-combo rows with a second description line. */
 export const WithDescription: Story = {
   args: { items: plans, parts: { root: { defaultValue: ['pro'] } } },
 }
@@ -77,7 +77,7 @@ export const CheckboxItems: Story = {
     await userEvent.click(team)
     await expect(team).toHaveAttribute('aria-selected', 'true')
     await expect(
-      getComputedStyle(team.querySelector('.spark-list-item-checkbox [data-mark="check"]')!)
+      getComputedStyle(team.querySelector('[data-slot="checkmark"] [data-mark="check"]')!)
         .visibility,
     ).toBe('visible')
   },

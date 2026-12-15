@@ -6,6 +6,9 @@
  *   colors.css               primitive palette; edit to shift a hue everywhere
  *   tokens.css               semantic tokens; edit to retheme a role, density or layer
  *   base.css                 page surface, fonts and the shared icon slot
+ *   layout.css               data-layout keywords for wrapper boxes
+ *   combo.css                data-combo keywords for rows: leading, text and trailing slots
+ *   patterns.css             looks shared by many components, as grouped selectors
  *   components/<name>.css    look of one component; edit to restyle it alone
  *   tailwind.css             optional Tailwind v4 utilities, imported separately
  *
@@ -20,7 +23,8 @@
 @import './base.css';
 @import './typography.css';
 @import './layout.css';
-@import './components/list-item.css';
+@import './combo.css';
+@import './patterns.css';
 @import './components/fieldset.css';
 @import './components/button.css';
 @import './components/checkbox.css';

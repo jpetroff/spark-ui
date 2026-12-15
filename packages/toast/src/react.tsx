@@ -36,16 +36,24 @@ function AssembledComponent({ toaster, parts = {} }: ToastProps) {
   return (
     <Toaster {...parts.toaster} toaster={toaster}>
       {(toast) => (
-        <ComponentParts.Root {...parts.root}>
-          {toast.title != null && (
-            <ComponentParts.Title {...parts.title}>{toast.title}</ComponentParts.Title>
-          )}
-          {toast.description != null && (
-            <ComponentParts.Description {...parts.description}>
-              {toast.description}
-            </ComponentParts.Description>
-          )}
-          <ComponentParts.CloseTrigger {...parts.closeTrigger}>Dismiss</ComponentParts.CloseTrigger>
+        <ComponentParts.Root data-combo="block" {...parts.root}>
+          <div data-combo={toast.description != null ? 'mid multiline' : 'mid'}>
+            {toast.title != null && (
+              <ComponentParts.Title {...parts.title}>{toast.title}</ComponentParts.Title>
+            )}
+            {toast.description != null && (
+              <ComponentParts.Description {...parts.description}>
+                {toast.description}
+              </ComponentParts.Description>
+            )}
+          </div>
+          <div data-combo="trailing">
+            <ComponentParts.CloseTrigger data-combo="block" {...parts.closeTrigger}>
+              <span data-combo="mid">
+                <span>Dismiss</span>
+              </span>
+            </ComponentParts.CloseTrigger>
+          </div>
         </ComponentParts.Root>
       )}
     </Toaster>

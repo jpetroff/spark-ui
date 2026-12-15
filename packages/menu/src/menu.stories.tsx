@@ -52,6 +52,18 @@ export const WithIcons: Story = {
   args: { triggerIcon: icons.file, items: iconItems },
 }
 
+/** A trailing `indicator` sits at the end of the trigger and turns while the menu is open. */
+export const WithIndicator: Story = {
+  args: { triggerIcon: icons.file, indicator: icons.caret, items: iconItems },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Document actions' }))
+    const indicator = canvas
+      .getByRole('button', { name: 'Document actions' })
+      .querySelector('[data-part="indicator"]')
+    await expect(indicator).toHaveAttribute('data-state', 'open')
+  },
+}
+
 /** Without trigger text the trigger is square; aria-label names it. */
 export const IconOnlyTrigger: Story = {
   args: {

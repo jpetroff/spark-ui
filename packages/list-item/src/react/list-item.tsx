@@ -10,16 +10,17 @@ import {
 type SpanProps = ComponentProps<'span'>
 
 /**
- * Row container. Spreads every prop, including ref, so an Ark Item (or Trigger) can merge its
- * role, ids, ARIA, data-* state and handlers onto it with asChild.
+ * Row container: a `data-combo="block"` row. Spreads every prop, including ref, so a host can
+ * merge its role, ids, ARIA, data-* state and handlers onto it, and a `data-combo` prop such as
+ * "block sm" replaces the default.
  */
 export function ListItemRoot({ className, ...props }: SpanProps) {
-  return <span {...props} className={cn(classes.root, className)} />
+  return <span data-combo="block" {...props} className={cn(classes.root, className)} />
 }
 
 /** Leading column: checkbox mark and icon, centered on the label line. */
 export function ListItemLeading({ className, ...props }: SpanProps) {
-  return <span {...props} className={cn(classes.leading, className)} />
+  return <span data-combo="leading" {...props} className={cn(classes.leading, className)} />
 }
 
 export type ListItemCheckboxProps = Omit<SpanProps, 'children'> & {
@@ -31,6 +32,7 @@ export type ListItemCheckboxProps = Omit<SpanProps, 'children'> & {
 export function ListItemCheckbox({ className, checked, ...props }: ListItemCheckboxProps) {
   return (
     <span
+      data-slot="checkmark"
       aria-hidden="true"
       data-state={checkboxState(checked)}
       {...props}
@@ -46,9 +48,20 @@ export function ListItemCheckbox({ className, checked, ...props }: ListItemCheck
   )
 }
 
-/** Text column; takes the remaining inline space. */
-export function ListItemContent({ className, ...props }: SpanProps) {
-  return <span {...props} className={cn(classes.content, className)} />
+export type ListItemContentProps = SpanProps & {
+  /** Style every line after the first as a description: smaller and secondary. */
+  multiline?: boolean
+}
+
+/** Text column; takes the remaining inline space. Each child is one clipped line. */
+export function ListItemContent({ className, multiline = false, ...props }: ListItemContentProps) {
+  return (
+    <span
+      data-combo={multiline ? 'mid multiline' : 'mid'}
+      {...props}
+      className={cn(classes.content, className)}
+    />
+  )
 }
 
 /** First line, clipped with an ellipsis. */
@@ -56,7 +69,7 @@ export function ListItemLabel({ className, ...props }: SpanProps) {
   return <span {...props} className={cn(classes.label, className)} />
 }
 
-/** Optional second line, clipped with an ellipsis. */
+/** Optional second line, clipped with an ellipsis; needs a `multiline` Content. */
 export function ListItemDescription({ className, ...props }: SpanProps) {
   return <span {...props} className={cn(classes.description, className)} />
 }
@@ -68,5 +81,5 @@ export function ListItemShortcut({ className, ...props }: ComponentProps<'kbd'>)
 
 /** Trailing column: shortcut, end icon and the host's indicator, centered on the label line. */
 export function ListItemTrailing({ className, ...props }: SpanProps) {
-  return <span {...props} className={cn(classes.trailing, className)} />
+  return <span data-combo="trailing" {...props} className={cn(classes.trailing, className)} />
 }

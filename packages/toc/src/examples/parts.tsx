@@ -26,7 +26,11 @@ export default function TocParts() {
             <Toc.Indicator />
             {headings.map((item) => (
               <Toc.Item key={item.value} item={item}>
-                <Toc.Link href={`#${item.value}`}>{item.label}</Toc.Link>
+                <Toc.Link data-combo="block" href={`#${item.value}`}>
+                  <span data-combo="mid">
+                    <span>{item.label}</span>
+                  </span>
+                </Toc.Link>
               </Toc.Item>
             ))}
           </Toc.List>

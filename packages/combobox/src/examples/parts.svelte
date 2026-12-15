@@ -37,9 +37,9 @@
           <Combobox.ItemGroup>
             <Combobox.ItemGroupLabel>{group}</Combobox.ItemGroupLabel>
             {#each collection.items.filter((item) => item.group === group) as item (item.value)}
-              <Combobox.Item {item}>
-                <Combobox.ItemText>{item.label}</Combobox.ItemText>
-                <Combobox.ItemIndicator>✓</Combobox.ItemIndicator>
+              <Combobox.Item {item} data-combo="block">
+                <span data-combo="mid"><Combobox.ItemText>{item.label}</Combobox.ItemText></span>
+                <span data-combo="trailing"><Combobox.ItemIndicator>✓</Combobox.ItemIndicator></span>
               </Combobox.Item>
             {/each}
           </Combobox.ItemGroup>

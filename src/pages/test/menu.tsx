@@ -103,6 +103,49 @@ export default function MenuTest() {
                 parts={open}
               />
             </Case>
+            <Case name="trigger-indicator">
+              <Menu
+                trigger="Document actions"
+                triggerIcon={icons.file}
+                indicator={icons.caret}
+                items={iconItems}
+              />
+            </Case>
+            <Case name="open-groups" width={width} height={height}>
+              <Menu.Root defaultOpen positioning={{ flip: false }}>
+                <Menu.Trigger data-combo="block">
+                  <span data-combo="mid">
+                    <span>View</span>
+                  </span>
+                </Menu.Trigger>
+                <Menu.Positioner>
+                  <Menu.Content>
+                    <Menu.ItemGroup>
+                      <Menu.ItemGroupLabel>File</Menu.ItemGroupLabel>
+                      <Menu.Item value="rename" data-combo="block">
+                        <span data-combo="mid">
+                          <Menu.ItemText>Rename…</Menu.ItemText>
+                        </span>
+                      </Menu.Item>
+                    </Menu.ItemGroup>
+                    <Menu.Separator />
+                    <Menu.RadioItemGroup value="comfortable">
+                      <Menu.ItemGroupLabel>Density</Menu.ItemGroupLabel>
+                      {['compact', 'comfortable'].map((density) => (
+                        <Menu.RadioItem key={density} value={density} data-combo="block">
+                          <span data-combo="mid">
+                            <Menu.ItemText>{density}</Menu.ItemText>
+                          </span>
+                          <span data-combo="trailing">
+                            <Menu.ItemIndicator>{icons.check}</Menu.ItemIndicator>
+                          </span>
+                        </Menu.RadioItem>
+                      ))}
+                    </Menu.RadioItemGroup>
+                  </Menu.Content>
+                </Menu.Positioner>
+              </Menu.Root>
+            </Case>
           </>
         )}
       </Densities>

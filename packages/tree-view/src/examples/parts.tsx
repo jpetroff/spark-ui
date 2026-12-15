@@ -25,12 +25,18 @@ function TreeNode({ node, indexPath }: { node: Node; indexPath: number[] }) {
     <TreeView.NodeProvider node={node} indexPath={indexPath}>
       {node.children ? (
         <TreeView.Branch>
-          <TreeView.BranchControl>
-            <TreeView.BranchIndicator>
-              <IconChevronRight />
-            </TreeView.BranchIndicator>
-            <IconFolder aria-hidden="true" />
-            <TreeView.BranchText>{node.name}</TreeView.BranchText>
+          <TreeView.BranchControl data-combo="block">
+            <span data-combo="leading">
+              <TreeView.BranchIndicator aria-hidden="true">
+                <IconChevronRight />
+              </TreeView.BranchIndicator>
+              <span data-slot="icon" aria-hidden="true">
+                <IconFolder />
+              </span>
+            </span>
+            <span data-combo="mid">
+              <TreeView.BranchText>{node.name}</TreeView.BranchText>
+            </span>
           </TreeView.BranchControl>
           <TreeView.BranchContent>
             {node.children.map((child, index) => (
@@ -39,9 +45,15 @@ function TreeNode({ node, indexPath }: { node: Node; indexPath: number[] }) {
           </TreeView.BranchContent>
         </TreeView.Branch>
       ) : (
-        <TreeView.Item>
-          <IconFile aria-hidden="true" />
-          <TreeView.ItemText>{node.name}</TreeView.ItemText>
+        <TreeView.Item data-combo="block">
+          <span data-combo="leading">
+            <span data-slot="icon" aria-hidden="true">
+              <IconFile />
+            </span>
+          </span>
+          <span data-combo="mid">
+            <TreeView.ItemText>{node.name}</TreeView.ItemText>
+          </span>
         </TreeView.Item>
       )}
     </TreeView.NodeProvider>

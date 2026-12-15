@@ -16,23 +16,32 @@ export default function SelectParts() {
       <Field.Label>Time zone</Field.Label>
       <Select.Root collection={timezones} defaultValue={['Europe/Berlin']}>
         <Select.Control>
-          <Select.Trigger>
-            <Select.ValueText placeholder="Choose a time zone" />
-            <Select.Indicator>
-              <IconSelector />
-            </Select.Indicator>
+          {/* Trigger and options are data-combo rows: leading, mid and trailing slots. */}
+          <Select.Trigger data-combo="block">
+            <span data-combo="mid">
+              <Select.ValueText placeholder="Choose a time zone" />
+            </span>
+            <span data-combo="trailing">
+              <Select.Indicator>
+                <IconSelector />
+              </Select.Indicator>
+            </span>
           </Select.Trigger>
         </Select.Control>
         <Select.Positioner>
           <Select.Content>
             {timezones.items.map((zone) => (
-              <Select.Item key={zone.value} item={zone}>
-                <Select.ItemText>{zone.label}</Select.ItemText>
-                {/* Extra markup per option: the UTC offset. */}
-                <small>{zone.offset}</small>
-                <Select.ItemIndicator>
-                  <IconCheck />
-                </Select.ItemIndicator>
+              <Select.Item key={zone.value} item={zone} data-combo="block">
+                <span data-combo="mid">
+                  <Select.ItemText>{zone.label}</Select.ItemText>
+                </span>
+                <span data-combo="trailing">
+                  {/* Extra markup per option: the UTC offset. */}
+                  <small>{zone.offset}</small>
+                  <Select.ItemIndicator>
+                    <IconCheck />
+                  </Select.ItemIndicator>
+                </span>
               </Select.Item>
             ))}
           </Select.Content>

@@ -20,14 +20,14 @@
 </Button>
 <Toaster {toaster} label="Notifications">
   {#snippet children(toast)}
-    <Toast.Root>
-      <div style="display: flex; gap: 0.75rem; align-items: start">
-        <div>
-          <Toast.Title>{@render toast().title?.()}</Toast.Title>
-          <Toast.Description>{@render toast().description?.()}</Toast.Description>
-        </div>
+    <Toast.Root data-combo="block">
+      <div data-combo="mid multiline">
+        <Toast.Title>{@render toast().title?.()}</Toast.Title>
+        <Toast.Description>{@render toast().description?.()}</Toast.Description>
+      </div>
+      <div data-combo="trailing">
         {#if toast().action}<Toast.ActionTrigger>{toast().action?.label}</Toast.ActionTrigger>{/if}
-        <Toast.CloseTrigger aria-label="Dismiss">✕</Toast.CloseTrigger>
+        <Toast.CloseTrigger data-combo="block square" aria-label="Dismiss"><span data-slot="icon" aria-hidden="true">✕</span></Toast.CloseTrigger>
       </div>
     </Toast.Root>
   {/snippet}

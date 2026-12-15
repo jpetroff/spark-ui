@@ -76,6 +76,22 @@ export default function ButtonTest() {
                 </Button>
               </Case>
             ))}
+            {variants.map((variant) => (
+              <Case key={`${variant}-shortcut`} name={`${variant}-shortcut`}>
+                <Button icon={icons.file} shortcut="⌘E" parts={{ button: { variant } }}>
+                  Export
+                </Button>
+              </Case>
+            ))}
+            <Case name="shortcut-disabled">
+              <Button
+                icon={icons.file}
+                shortcut="⌘E"
+                parts={{ button: { variant: 'outline', disabled: true } }}
+              >
+                Export
+              </Button>
+            </Case>
             <Case name="inline">
               <Button parts={{ button: { variant: 'inline' } }}>Upgrade now</Button>
             </Case>

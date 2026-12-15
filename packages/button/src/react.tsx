@@ -28,7 +28,7 @@ export interface ButtonProps {
    * lines up at every density.
    */
   icon?: ReactNode
-  /** Trailing icon, rendered in Button.Icon after the label and shortcut. */
+  /** Trailing icon, rendered in Button.Icon trailing after the label and shortcut. */
   endIcon?: ReactNode
   /** Keyboard shortcut chip after the label, such as "⌘E". */
   shortcut?: ReactNode
@@ -72,7 +72,11 @@ export const Button = Object.assign(
         {present(icon) && <ButtonIcon {...parts.icon}>{icon}</ButtonIcon>}
         {hasLabel && <ButtonLabel {...parts.label}>{children}</ButtonLabel>}
         {hasShortcut && <ButtonShortcut {...parts.shortcut}>{shortcut}</ButtonShortcut>}
-        {present(endIcon) && <ButtonIcon {...parts.endIcon}>{endIcon}</ButtonIcon>}
+        {present(endIcon) && (
+          <ButtonIcon trailing {...parts.endIcon}>
+            {endIcon}
+          </ButtonIcon>
+        )}
       </ButtonPrimitive>
     )
   },

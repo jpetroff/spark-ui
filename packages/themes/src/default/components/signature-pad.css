@@ -3,11 +3,6 @@
  * Parts: Root, Label, Control, Segment, Guide, ClearTrigger
  */
 @layer spark.components {
-  :where([data-scope='signature-pad']) {
-    box-sizing: border-box;
-    font: var(--font-size-control)/var(--line-height-control) var(--font-family-ui);
-  }
-
   :where([data-scope='signature-pad'][data-part='root']) {
     display: grid;
     gap: var(--space-field-gap);
@@ -36,14 +31,6 @@
   :where([data-scope='signature-pad'][data-part='control']):where([data-disabled]) {
     border-color: var(--color-border-disabled);
     cursor: not-allowed;
-  }
-
-  :where([data-scope='signature-pad'][data-part='control']):is(
-    :focus-visible,
-    [data-focus-visible]
-  ) {
-    outline: var(--size-focus-ring) solid var(--color-outline-focus);
-    outline-offset: var(--space-focus-offset);
   }
 
   :where([data-scope='signature-pad'][data-part='segment']) {

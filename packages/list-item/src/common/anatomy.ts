@@ -1,7 +1,7 @@
 /**
- * ListItem anatomy, shared by the React and Svelte primitives. Parts are identified by class,
- * not data-scope/data-part, so an Ark Item can merge its own data-scope/data-part onto the
- * root through asChild without a collision.
+ * ListItem anatomy, shared by the React and Svelte primitives. Layout and styling come from the
+ * theme's data-combo attributes and data-slot="checkmark"; these classes are hooks for your own
+ * CSS only, and no Spark stylesheet depends on them.
  */
 export const classes = {
   root: 'spark-list-item',

@@ -12,23 +12,29 @@
     {#each items as item (item.value)}
       <ComponentParts.Item {...parts.item} value={item.value} disabled={item.disabled}>
         {#if item.links}
-          <ComponentParts.Trigger {...parts.trigger}>
-            <span data-slot="label">{item.label}</span>
-            <span data-slot="indicator" aria-hidden="true">{#if indicator}{@render indicator()}{:else}<IconChevronDown />{/if}</span>
+          <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
+            <span data-combo="mid"><span>{item.label}</span></span>
+            <span data-combo="trailing">
+              <span data-slot="icon" aria-hidden="true">{#if indicator}{@render indicator()}{:else}<IconChevronDown />{/if}</span>
+            </span>
           </ComponentParts.Trigger>
           <ComponentParts.Content {...parts.content}>
             {#each item.links as link (link.href)}
-              <ComponentParts.Link {...parts.link} href={link.href} current={link.current}>
-                {#if link.icon}<span data-slot="icon" aria-hidden="true">{@render link.icon()}</span>{/if}
-                <span data-slot="label">
-                  <span data-slot="title">{link.label}</span>
-                  {#if link.description}<span data-slot="description">{link.description}</span>{/if}
+              <ComponentParts.Link data-combo="block" {...parts.link} href={link.href} current={link.current}>
+                {#if link.icon}
+                  <span data-combo="leading"><span data-slot="icon" aria-hidden="true">{@render link.icon()}</span></span>
+                {/if}
+                <span data-combo={link.description ? 'mid multiline' : 'mid'}>
+                  <span>{link.label}</span>
+                  {#if link.description}<span>{link.description}</span>{/if}
                 </span>
               </ComponentParts.Link>
             {/each}
           </ComponentParts.Content>
         {:else}
-          <ComponentParts.Link {...parts.link} href={item.href}>{item.label}</ComponentParts.Link>
+          <ComponentParts.Link data-combo="block" {...parts.link} href={item.href}>
+            <span data-combo="mid"><span>{item.label}</span></span>
+          </ComponentParts.Link>
         {/if}
       </ComponentParts.Item>
     {/each}

@@ -42,11 +42,15 @@ export const Collapsible = Object.assign(function Collapsible({
 }: CollapsibleProps) {
   return (
     <ComponentParts.Root {...parts.root}>
-      <ComponentParts.Trigger {...parts.trigger}>
-        <span data-slot="label">{trigger}</span>
-        <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>
-          {indicator}
-        </ComponentParts.Indicator>
+      <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
+        <span data-combo="mid">
+          <span>{trigger}</span>
+        </span>
+        <span data-combo="trailing">
+          <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>
+            {indicator}
+          </ComponentParts.Indicator>
+        </span>
       </ComponentParts.Trigger>
       <ComponentParts.Content {...parts.content}>{children}</ComponentParts.Content>
     </ComponentParts.Root>

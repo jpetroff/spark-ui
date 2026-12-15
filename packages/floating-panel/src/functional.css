@@ -3,7 +3,7 @@
     display: none !important;
   }
   [data-scope='floating-panel'][data-part='positioner'] {
-    z-index: calc(var(--spark-overlay-base) + var(--z-index, 0));
+    z-index: calc(var(--s-overlay--base) + var(--z-index, 0));
   }
   [data-scope='floating-panel'][data-part='content'] {
     box-sizing: border-box;

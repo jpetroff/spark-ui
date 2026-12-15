@@ -71,38 +71,45 @@ export const NavigationMenu = Object.assign(function NavigationMenu({
           >
             {item.links != null ? (
               <>
-                <ComponentParts.Trigger {...parts.trigger}>
-                  <span data-slot="label">{item.label}</span>
-                  <span data-slot="indicator" aria-hidden="true">
-                    {indicator}
+                <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
+                  <span data-combo="mid">
+                    <span>{item.label}</span>
+                  </span>
+                  <span data-combo="trailing">
+                    <span data-slot="icon" aria-hidden="true">
+                      {indicator}
+                    </span>
                   </span>
                 </ComponentParts.Trigger>
                 <ComponentParts.Content {...parts.content}>
                   {item.links.map((link) => (
                     <ComponentParts.Link
+                      data-combo="block"
                       {...parts.link}
                       key={link.href}
                       href={link.href}
                       current={link.current}
                     >
                       {link.icon != null && (
-                        <span data-slot="icon" aria-hidden="true">
-                          {link.icon}
+                        <span data-combo="leading">
+                          <span data-slot="icon" aria-hidden="true">
+                            {link.icon}
+                          </span>
                         </span>
                       )}
-                      <span data-slot="label">
-                        <span data-slot="title">{link.label}</span>
-                        {link.description != null && (
-                          <span data-slot="description">{link.description}</span>
-                        )}
+                      <span data-combo={link.description != null ? 'mid multiline' : 'mid'}>
+                        <span>{link.label}</span>
+                        {link.description != null && <span>{link.description}</span>}
                       </span>
                     </ComponentParts.Link>
                   ))}
                 </ComponentParts.Content>
               </>
             ) : (
-              <ComponentParts.Link {...parts.link} href={item.href}>
-                {item.label}
+              <ComponentParts.Link data-combo="block" {...parts.link} href={item.href}>
+                <span data-combo="mid">
+                  <span>{item.label}</span>
+                </span>
               </ComponentParts.Link>
             )}
           </ComponentParts.Item>

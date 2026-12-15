@@ -23,11 +23,15 @@ export default function ListboxParts() {
               {collection.items
                 .filter((item) => item.group === group)
                 .map((item) => (
-                  <Listbox.Item key={item.value} item={item}>
-                    <Listbox.ItemText>{item.label}</Listbox.ItemText>
-                    <Listbox.ItemIndicator>
-                      <IconCheck />
-                    </Listbox.ItemIndicator>
+                  <Listbox.Item key={item.value} item={item} data-combo="block">
+                    <span data-combo="mid">
+                      <Listbox.ItemText>{item.label}</Listbox.ItemText>
+                    </span>
+                    <span data-combo="trailing">
+                      <Listbox.ItemIndicator>
+                        <IconCheck />
+                      </Listbox.ItemIndicator>
+                    </span>
                   </Listbox.Item>
                 ))}
             </Listbox.ItemGroup>

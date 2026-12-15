@@ -48,11 +48,15 @@ export default function ComboboxParts() {
                 {collection.items
                   .filter((item) => item.group === group)
                   .map((item) => (
-                    <Combobox.Item key={item.value} item={item}>
-                      <Combobox.ItemText>{item.label}</Combobox.ItemText>
-                      <Combobox.ItemIndicator>
-                        <IconCheck />
-                      </Combobox.ItemIndicator>
+                    <Combobox.Item key={item.value} item={item} data-combo="block">
+                      <span data-combo="mid">
+                        <Combobox.ItemText>{item.label}</Combobox.ItemText>
+                      </span>
+                      <span data-combo="trailing">
+                        <Combobox.ItemIndicator>
+                          <IconCheck />
+                        </Combobox.ItemIndicator>
+                      </span>
                     </Combobox.Item>
                   ))}
               </Combobox.ItemGroup>

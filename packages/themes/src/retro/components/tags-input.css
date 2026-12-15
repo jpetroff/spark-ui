@@ -3,11 +3,6 @@
  * Parts: Root, Label, Control, Item, ItemPreview, ItemText, ItemDeleteTrigger, ItemInput, Input, ClearTrigger
  */
 @layer spark.components {
-  :where([data-scope='tags-input']) {
-    box-sizing: border-box;
-    font: var(--font-size-control)/var(--line-height-control) var(--font-family-ui);
-  }
-
   :where([data-scope='tags-input'][data-part='root']) {
     display: grid;
     gap: var(--space-field-gap);
@@ -23,79 +18,39 @@
     color: var(--color-text-primary);
   }
 
+  /* Field surface, its focus ring and disabled control come from patterns.css. Chips sit one
+     list inset from the edge; the text cursor stays also when disabled. */
   :where([data-scope='tags-input'][data-part='control']) {
     display: flex;
-    align-items: center;
-    gap: var(--space-content-gap);
-    min-block-size: var(--size-row-min);
-    padding-inline: var(--space-row-inline);
-    border: var(--size-border) solid var(--color-border-control);
-    border-radius: var(--radius-control);
-    background-color: var(--color-background-field);
-    color: var(--color-text-primary);
-    min-inline-size: 0;
-  }
-
-  :where([data-scope='tags-input'][data-part='control']):where(:hover):not(
-      :where([data-disabled], [data-readonly])
-    ) {
-    background-color: var(--color-background-field-hover);
-  }
-
-  :where([data-scope='tags-input'][data-part='control']):where([data-invalid]) {
-    border-color: var(--color-border-danger);
-  }
-
-  :where([data-scope='tags-input'][data-part='control']):focus-within {
-    outline: var(--size-focus-ring) solid var(--color-outline-focus);
-    outline-offset: var(--space-focus-offset);
-  }
-
-  :where([data-scope='tags-input'][data-part='control']):where(
-    :disabled,
-    [data-disabled],
-    [aria-disabled='true']
-  ) {
-    color: var(--color-text-disabled);
-    background-color: var(--color-background-disabled);
-    border-color: var(--color-border-disabled);
-    cursor: not-allowed;
-  }
-
-  :where([data-scope='tags-input'][data-part='control']) {
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-list-inset);
-    padding-block: var(--space-list-inset);
-    padding-inline: var(--space-list-inset);
+    padding: var(--space-list-inset);
+    min-inline-size: 0;
     cursor: text;
   }
 
+  /* The input is bare: the control draws the box and the ring. */
   :where([data-scope='tags-input'][data-part='input']) {
     flex: 1;
     align-self: stretch;
-    min-inline-size: 0;
+    min-inline-size: 6rem;
     margin: 0;
-    padding: 0;
+    padding: 0 calc(var(--space-row-inline) - var(--space-list-inset));
     border: 0;
     background-color: transparent;
     color: inherit;
-    font: inherit;
     outline: none;
-  }
 
-  :where([data-scope='tags-input'][data-part='input'])::placeholder {
-    color: var(--color-text-placeholder);
-    opacity: 1;
-  }
+    &::placeholder {
+      color: var(--color-text-placeholder);
+      opacity: 1;
+    }
 
-  :where([data-scope='tags-input'][data-part='input']):where(:disabled) {
-    color: var(--color-text-disabled);
-    cursor: not-allowed;
-  }
-
-  :where([data-scope='tags-input'][data-part='input']) {
-    min-inline-size: 6rem;
-    padding-inline: calc(var(--space-row-inline) - var(--space-list-inset));
+    &:where(:disabled) {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
   }
 
   :where([data-scope='tags-input'][data-part='item-preview']) {
@@ -127,7 +82,7 @@
    * a half-unit inset, so its hit area and focus ring stay inside the chip at every density.
    */
   :where([data-scope='tags-input'][data-part='item-delete-trigger']) {
-    --button-inline-inset: calc(var(--space-unit) / 2);
+    --s-button--inline-inset: calc(var(--space-unit) / 2);
   }
 
   /* The plate keeps one unit clear of the control border. */
@@ -142,7 +97,6 @@
     border-radius: var(--radius-control);
     background-color: var(--color-background-field);
     color: inherit;
-    font: inherit;
     outline: none;
   }
 }

@@ -12,4 +12,4 @@
   let { class: className, ref = $bindable(null), children, ...props }: ListItemLeadingProps = $props()
 </script>
 
-<span {...props} bind:this={ref} class={cn(classes.leading, className)}>{@render children?.()}</span>
+<span data-combo="leading" {...props} bind:this={ref} class={cn(classes.leading, className)}>{@render children?.()}</span>

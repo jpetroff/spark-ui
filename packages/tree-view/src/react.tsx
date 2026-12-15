@@ -100,29 +100,38 @@ export const TreeView = Object.assign(function TreeView({
   }
 
   function renderNode(node: TreeViewSampleNode, indexPath: number[]): ReactNode {
+    const leafIcon = node.children?.length
+      ? null
+      : renderIcon(node, { branch: false, expanded: false })
     return (
       <ComponentParts.NodeProvider key={node.id} node={node} indexPath={indexPath}>
         {node.children?.length ? (
           <ComponentParts.Branch {...parts.branch}>
-            <ComponentParts.BranchControl {...parts.branchControl}>
-              <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>
-                {branchIndicator}
-              </ComponentParts.BranchIndicator>
-              <ComponentParts.NodeContext>
-                {(state) => renderIcon(node, { branch: true, expanded: state.expanded })}
-              </ComponentParts.NodeContext>
-              <ComponentParts.BranchText {...parts.branchText}>
-                {node.name}
-              </ComponentParts.BranchText>
+            <ComponentParts.BranchControl data-combo="block" {...parts.branchControl}>
+              <span data-combo="leading">
+                <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>
+                  {branchIndicator}
+                </ComponentParts.BranchIndicator>
+                <ComponentParts.NodeContext>
+                  {(state) => renderIcon(node, { branch: true, expanded: state.expanded })}
+                </ComponentParts.NodeContext>
+              </span>
+              <span data-combo="mid">
+                <ComponentParts.BranchText {...parts.branchText}>
+                  {node.name}
+                </ComponentParts.BranchText>
+              </span>
             </ComponentParts.BranchControl>
             <ComponentParts.BranchContent {...parts.branchContent}>
               {node.children.map((child, index) => renderNode(child, [...indexPath, index]))}
             </ComponentParts.BranchContent>
           </ComponentParts.Branch>
         ) : (
-          <ComponentParts.Item {...parts.item}>
-            {renderIcon(node, { branch: false, expanded: false })}
-            <ComponentParts.ItemText {...parts.itemText}>{node.name}</ComponentParts.ItemText>
+          <ComponentParts.Item data-combo="block" {...parts.item}>
+            {leafIcon != null && <span data-combo="leading">{leafIcon}</span>}
+            <span data-combo="mid">
+              <ComponentParts.ItemText {...parts.itemText}>{node.name}</ComponentParts.ItemText>
+            </span>
           </ComponentParts.Item>
         )}
       </ComponentParts.NodeProvider>

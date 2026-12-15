@@ -33,8 +33,24 @@
    * <span data-slot="icon" aria-hidden="true">. Icons render at --size-icon and sit in
    * a column that starts --space-row-inline inside the control edge, so a trigger icon,
    * an input icon and the icons of its dropdown rows line up.
+   *
+   * Indicator parts are icon boxes too, so an SVG never sits on a line box's baseline:
+   * Select, Menu, Combobox and Listbox indicators, Accordion and Collapsible indicators and
+   * the TreeView and JsonTreeView branch indicators. Their component files add color and rotation.
    */
-  :where([data-slot='icon']) {
+  :where(
+    [data-slot='icon'],
+    [data-scope='select'][data-part='indicator'],
+    [data-scope='select'][data-part='item-indicator'],
+    [data-scope='menu'][data-part='indicator'],
+    [data-scope='menu'][data-part='item-indicator'],
+    [data-scope='combobox'][data-part='item-indicator'],
+    [data-scope='listbox'][data-part='item-indicator'],
+    [data-scope='accordion'][data-part='item-indicator'],
+    [data-scope='collapsible'][data-part='indicator'],
+    [data-scope='tree-view'][data-part='branch-indicator'],
+    [data-scope='json-tree-view'][data-part='branch-indicator']
+  ) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -47,7 +63,20 @@
     pointer-events: none;
   }
 
-  :where([data-slot='icon']) > :where(svg) {
+  :where(
+      [data-slot='icon'],
+      [data-scope='select'][data-part='indicator'],
+      [data-scope='select'][data-part='item-indicator'],
+      [data-scope='menu'][data-part='indicator'],
+      [data-scope='menu'][data-part='item-indicator'],
+      [data-scope='combobox'][data-part='item-indicator'],
+      [data-scope='listbox'][data-part='item-indicator'],
+      [data-scope='accordion'][data-part='item-indicator'],
+      [data-scope='collapsible'][data-part='indicator'],
+      [data-scope='tree-view'][data-part='branch-indicator'],
+      [data-scope='json-tree-view'][data-part='branch-indicator']
+    )
+    > :where(svg) {
     inline-size: 100%;
     block-size: 100%;
   }

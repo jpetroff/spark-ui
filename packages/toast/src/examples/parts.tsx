@@ -23,15 +23,17 @@ export default function ToastParts() {
       </Button>
       <Toaster toaster={toaster} label="Notifications">
         {(toast) => (
-          <Toast.Root>
-            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'start' }}>
-              <div>
-                <Toast.Title>{toast.title}</Toast.Title>
-                <Toast.Description>{toast.description}</Toast.Description>
-              </div>
+          <Toast.Root data-combo="block">
+            <div data-combo="mid multiline">
+              <Toast.Title>{toast.title}</Toast.Title>
+              <Toast.Description>{toast.description}</Toast.Description>
+            </div>
+            <div data-combo="trailing">
               {toast.action && <Toast.ActionTrigger>{toast.action.label}</Toast.ActionTrigger>}
-              <Toast.CloseTrigger aria-label="Dismiss">
-                <IconX />
+              <Toast.CloseTrigger data-combo="block square" aria-label="Dismiss">
+                <span data-slot="icon" aria-hidden="true">
+                  <IconX />
+                </span>
               </Toast.CloseTrigger>
             </div>
           </Toast.Root>

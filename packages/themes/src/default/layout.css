@@ -22,8 +22,8 @@
  *   row        flex row, items centered, gap --space-content-gap
  *   column     flex column, gap --space-stack-gap
  *   frame      flex column, no gap, clips overflow: a shell of stacked bars and strips
- *   grid       as many equal columns as fit, each at least --layout-column-min (16rem
- *              unless set, such as style="--layout-column-min: 22rem"), gap
+ *   grid       as many equal columns as fit, each at least --s-layout--column-min (16rem
+ *              unless set, such as style="--s-layout--column-min: 22rem"), gap
  *              --space-stack-gap; one column when the box is narrower than that
  *
  *   Arrangement
@@ -120,7 +120,7 @@
     display: grid;
     grid-template-columns: repeat(
       auto-fit,
-      minmax(min(var(--layout-column-min, 16rem), 100%), 1fr)
+      minmax(min(var(--s-layout--column-min, 16rem), 100%), 1fr)
     );
     gap: var(--space-stack-gap);
   }

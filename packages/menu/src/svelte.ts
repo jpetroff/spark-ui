@@ -2,7 +2,7 @@ import './styles.css'
 
 import type { ComponentProps, Snippet } from 'svelte'
 import { Menu as ComponentParts } from './svelte/ark/index.ts'
-import type { ListItemData, ListItemProps } from '@spark/list-item/svelte.ts'
+import type { HTMLAttributes } from 'svelte/elements'
 import AssembledComponent from './svelte/menu-composition.svelte'
 export * from './svelte/ark/index.ts'
 
@@ -25,6 +25,33 @@ export interface MenuItemAction {
   disabled?: boolean
 }
 
+/**
+ * One menu row. `icon` sits in the same column as the trigger icon, `description` adds a second
+ * line, and `shortcut`, `endIcon` and `actions` go to the end of the row.
+ */
+export interface MenuItemData {
+  /** Reported through parts.root.onSelect, or onCheckedChange for a checkbox item. */
+  value: string
+  /** First line, rendered in Menu.ItemText. */
+  label: string
+  /** Second line under the label, clipped with an ellipsis. */
+  description?: string
+  /** Leading icon, rendered in the shared icon slot. */
+  icon?: Snippet
+  /** Trailing icon, rendered in the shared icon slot. */
+  endIcon?: Snippet
+  /** Keyboard shortcut shown as a chip, such as "⌘K". */
+  shortcut?: string
+  disabled?: boolean
+  /** Makes the row a checkbox item with a leading checkbox mark. */
+  checked?: boolean
+  /** Inline action buttons at the end of the row, reported through `onAction`. */
+  actions?: MenuItemAction[]
+}
+
+/** Props of one row slot (a `data-combo` part); content comes from the item. */
+type MenuSlotProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'>
+
 /** Editable assembled Menu. Subcomponents remain available as Menu.Root, etc. */
 export interface MenuProps {
   /**
@@ -35,19 +62,17 @@ export interface MenuProps {
   /** Leading trigger icon, rendered in the shared icon slot. */
   triggerIcon?: Snippet
   /**
-   * Action values are reported through parts.root.onSelect. Each item renders as a ListItem: `icon`
-   * sits in the same column as the trigger icon, `description` adds a second line, and `shortcut`
-   * and `endIcon` go to the end of the row. Give an item `checked` to make it a checkbox item with
-   * a leading checkbox mark; changes are reported through `onCheckedChange`. `actions` adds
-   * inline action buttons at the end of the row, reported through `onAction`.
+   * Trailing trigger indicator, such as a caret. It renders in Menu.Indicator, which carries
+   * data-state="open" while the menu is open.
    */
-  items: ({
-    value: string
-    label: string
-    disabled?: boolean
-    checked?: boolean
-    actions?: MenuItemAction[]
-  } & ListItemData)[]
+  indicator?: Snippet
+  /**
+   * Action values are reported through parts.root.onSelect. Each item is a `data-combo` row: a
+   * leading slot (checkbox mark and icon), a mid slot (label and description) and a trailing slot
+   * (shortcut, end icon and actions). Give an item `checked` to make it a checkbox item;
+   * changes are reported through `onCheckedChange`.
+   */
+  items: MenuItemData[]
   /** Called when a checkbox item (one with `checked`) is toggled. */
   onCheckedChange?: (value: string, checked: boolean) => void
   /**
@@ -75,11 +100,12 @@ export interface MenuProps {
       ComponentProps<typeof ComponentParts.CheckboxItem>,
       'children' | 'value' | 'disabled' | 'valueText' | 'asChild' | 'checked' | 'onCheckedChange'
     >
-    /** Row layout props shared by every item; content comes from items. */
-    listItem?: Omit<
-      ListItemProps,
-      'label' | 'description' | 'icon' | 'endIcon' | 'shortcut' | 'checkbox' | 'indicator'
-    >
+    /** Leading slot of every row, around the checkbox mark and icon. */
+    leading?: MenuSlotProps
+    /** Text slot of every row, around Menu.ItemText and the description. */
+    mid?: MenuSlotProps
+    /** Trailing slot of every row, around the shortcut, end icon and actions. */
+    trailing?: MenuSlotProps
     /** Action text props. */
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
   }

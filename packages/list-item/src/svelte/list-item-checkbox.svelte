@@ -18,6 +18,7 @@
 </script>
 
 <span
+  data-slot="checkmark"
   aria-hidden="true"
   data-state={checkboxState(checked)}
   {...props}

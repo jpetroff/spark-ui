@@ -72,8 +72,10 @@ export const Toc = Object.assign(function Toc({
           <ComponentParts.Indicator {...parts.indicator} />
           {items.map((item) => (
             <ComponentParts.Item {...parts.item} key={item.value} item={item}>
-              <ComponentParts.Link {...parts.link} href={`#${item.value}`}>
-                {item.label}
+              <ComponentParts.Link data-combo="block" {...parts.link} href={`#${item.value}`}>
+                <span data-combo="mid">
+                  <span>{item.label}</span>
+                </span>
               </ComponentParts.Link>
             </ComponentParts.Item>
           ))}

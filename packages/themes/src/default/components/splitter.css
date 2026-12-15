@@ -3,11 +3,6 @@
  * Parts: Root, Panel, ResizeTrigger, ResizeTriggerIndicator
  */
 @layer spark.components {
-  :where([data-scope='splitter']) {
-    box-sizing: border-box;
-    font: var(--font-size-control)/var(--line-height-control) var(--font-family-ui);
-  }
-
   :where([data-scope='splitter'][data-part='root']) {
     min-block-size: 12rem;
     border: var(--size-border) solid var(--color-border-divider);

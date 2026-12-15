@@ -75,7 +75,7 @@ try {
         await expect(nativeButton).toHaveAttribute('data-slot', 'button')
         await expect(nativeButton).toHaveAttribute('data-ref-ready', 'true')
         await expect(nativeButton).toHaveClass(/spark-button-secondary/)
-        await expect(nativeButton).toHaveClass(/spark-button-lg/)
+        await expect(nativeButton).toHaveAttribute('data-combo', /\blg\b/)
         if (mode !== 'functional') await expect(nativeButton).toHaveCSS('height', '48px')
         await expect(nativeButton).toHaveCSS('padding-inline-start', '24px')
         await expect(

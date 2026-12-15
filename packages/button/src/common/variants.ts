@@ -5,10 +5,16 @@ export const variants = {
   ghost: 'spark-button-ghost',
   inline: 'spark-button-inline',
 }
-export const sizes = { default: 'spark-button-md', sm: 'spark-button-sm', lg: 'spark-button-lg', icon: 'spark-button-icon' }
+/** Sizes are data-combo keywords on the root: the block loads that density profile itself. */
+export const sizes = {
+  default: 'block',
+  sm: 'block sm',
+  lg: 'block lg',
+  icon: 'block square',
+}
 /**
- * Button anatomy. Parts sit directly inside the native button, which is the flex row itself.
- * The icon part is `-icon-slot` because `.spark-button-icon` is the square size class.
+ * Button anatomy. Parts sit directly inside the native button, which is the combo block itself:
+ * the icon is a leading (or trailing) slot, the label the mid column, the shortcut a trailing slot.
  */
 export const classes = {
   root: 'spark-button',
@@ -21,9 +27,15 @@ export type ButtonVariant = keyof typeof variants
 export type ButtonSize = keyof typeof sizes
 
 /**
- * Size class for a variant. The inline variant has no size of its own: it is one icon or one text
- * line tall and follows the density of its host, so `size` is ignored for it.
+ * data-combo value for a variant and size; `square` (icon-only) keeps the size's density. The
+ * inline variant is no block: it is one icon or one text line tall and follows the density of
+ * its host, so `size` is ignored for it.
  */
-export function sizeClass(variant: ButtonVariant, size: ButtonSize): string | undefined {
-  return variant === 'inline' ? undefined : sizes[size]
+export function comboFor(
+  variant: ButtonVariant,
+  size: ButtonSize,
+  square = false,
+): string | undefined {
+  if (variant === 'inline') return undefined
+  return square && size !== 'icon' ? `${sizes[size]} square` : sizes[size]
 }

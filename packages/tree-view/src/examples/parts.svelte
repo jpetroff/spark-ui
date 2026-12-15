@@ -25,10 +25,12 @@
   <TreeView.NodeProvider {node} {indexPath}>
     {#if node.children}
       <TreeView.Branch>
-        <TreeView.BranchControl>
-          <TreeView.BranchIndicator>›</TreeView.BranchIndicator>
-          <span aria-hidden="true">📁</span>
-          <TreeView.BranchText>{node.name}</TreeView.BranchText>
+        <TreeView.BranchControl data-combo="block">
+          <span data-combo="leading">
+            <TreeView.BranchIndicator aria-hidden="true">›</TreeView.BranchIndicator>
+            <span data-slot="icon" aria-hidden="true">📁</span>
+          </span>
+          <span data-combo="mid"><TreeView.BranchText>{node.name}</TreeView.BranchText></span>
         </TreeView.BranchControl>
         <TreeView.BranchContent>
           {#each node.children as child, index (child.id)}
@@ -37,9 +39,9 @@
         </TreeView.BranchContent>
       </TreeView.Branch>
     {:else}
-      <TreeView.Item>
-        <span aria-hidden="true">📄</span>
-        <TreeView.ItemText>{node.name}</TreeView.ItemText>
+      <TreeView.Item data-combo="block">
+        <span data-combo="leading"><span data-slot="icon" aria-hidden="true">📄</span></span>
+        <span data-combo="mid"><TreeView.ItemText>{node.name}</TreeView.ItemText></span>
       </TreeView.Item>
     {/if}
   </TreeView.NodeProvider>

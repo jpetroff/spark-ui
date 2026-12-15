@@ -6,18 +6,31 @@ import type { ComponentProps, ReactNode } from 'react'
 import { useMemo } from 'react'
 import { createListCollection } from './react/ark/index.ts'
 import { Select as ComponentParts } from './react/ark/index.ts'
-import { ListItem, type ListItemData, type ListItemProps } from '@spark/list-item/react.tsx'
 import { IconCheck, IconChevronDown } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
+
+/** Optional row content of an option, next to `value`, `label` and `disabled`. */
+export interface SelectItemData {
+  /** Second line under the label, clipped with an ellipsis. */
+  description?: string
+  /** Leading icon, in the same column as the trigger `icon`. */
+  icon?: ReactNode
+  /** Trailing icon, before the selected marker. */
+  endIcon?: ReactNode
+  /** Keyboard shortcut shown as a chip, such as "⌘K". */
+  shortcut?: string
+}
+
+type SpanProps = Omit<ComponentProps<'span'>, 'children'>
 
 /** Editable assembled Select. Subcomponents remain available as Select.Root, etc. */
 export interface SelectProps {
   /**
-   * Unique values and labels; this wrapper builds a list collection for you. Each option renders
-   * as a ListItem: `icon` sits in the same column as the trigger `icon`, `description` adds a
+   * Unique values and labels; this wrapper builds a list collection for you. Each option is a
+   * `data-combo` row: `icon` sits in the same column as the trigger `icon`, `description` adds a
    * second line, and `endIcon` and `shortcut` go to the end of the row.
    */
-  items: ({ value: string; label: string; disabled?: boolean } & ListItemData)[]
+  items: ({ value: string; label: string; disabled?: boolean } & SelectItemData)[]
   /** Displayed before a value is selected. */
   placeholder?: string
   /** Leading trigger icon, rendered in the shared icon slot. */
@@ -49,13 +62,14 @@ export interface SelectProps {
     content?: Omit<ComponentProps<typeof ComponentParts.Content>, 'children'>
     /** Listbox props. */
     list?: Omit<ComponentProps<typeof ComponentParts.List>, 'children'>
-    /** Shared item props; item data is supplied by the wrapper. Merged onto each option's ListItem. */
-    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'item' | 'asChild'>
-    /** Option row layout props shared by every option; content comes from items. */
-    listItem?: Omit<
-      ListItemProps,
-      'label' | 'description' | 'icon' | 'endIcon' | 'shortcut' | 'checkbox' | 'indicator'
-    >
+    /** Shared option row props (a `data-combo="block"`); item data is supplied by the wrapper. */
+    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'item'>
+    /** Leading slot of every option: checkbox mark and icon. */
+    leading?: SpanProps
+    /** Text column of every option: ItemText and the description line. */
+    mid?: SpanProps
+    /** Trailing slot of every option: shortcut, end icon and selected marker. */
+    trailing?: SpanProps
     /** Option text props. */
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
     /** Selected option marker props. */
@@ -75,6 +89,22 @@ const plainList = { 'aria-labelledby': null, tabIndex: null } as unknown as Comp
   typeof ComponentParts.List
 >
 
+const present = (node: ReactNode) => node != null && node !== false && node !== ''
+
+/** Decorative checkbox mark; it follows the data-state of the option it sits in (combo.css). */
+function Checkmark() {
+  return (
+    <span data-slot="checkmark" aria-hidden="true">
+      <svg viewBox="0 0 16 16" data-mark="check" focusable="false">
+        <path d="M3.5 8.5l3 3 6-7" />
+      </svg>
+      <svg viewBox="0 0 16 16" data-mark="indeterminate" focusable="false">
+        <path d="M4 8h8" />
+      </svg>
+    </span>
+  )
+}
+
 /**
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/select
@@ -93,46 +123,64 @@ export const Select = Object.assign(function Select({
   parts = {},
 }: SelectProps) {
   const collection = useMemo(() => createListCollection({ items }), [items])
+  const checkbox = itemControl === 'checkbox'
   return (
     <ComponentParts.Root {...parts.root} collection={collection}>
       <ComponentParts.Control {...parts.control}>
-        <ComponentParts.Trigger {...parts.trigger}>
-          <ListItem
-            icon={icon}
-            label={<ComponentParts.ValueText {...parts.valueText} placeholder={placeholder} />}
-            indicator={
-              <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>
-                {indicator}
-              </ComponentParts.Indicator>
-            }
-          />
+        <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
+          {present(icon) && (
+            <span data-combo="leading">
+              <span data-slot="icon" aria-hidden="true">
+                {icon}
+              </span>
+            </span>
+          )}
+          <span data-combo="mid">
+            <ComponentParts.ValueText {...parts.valueText} placeholder={placeholder} />
+          </span>
+          <span data-combo="trailing">
+            <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>
+              {indicator}
+            </ComponentParts.Indicator>
+          </span>
         </ComponentParts.Trigger>
       </ComponentParts.Control>
       <ComponentParts.Positioner {...parts.positioner}>
         <ComponentParts.Content {...parts.content}>
           <ComponentParts.List {...plainList} {...parts.list}>
             {collection.items.map((item) => (
-              <ComponentParts.Item {...parts.item} key={item.value} item={item} asChild>
-                <ListItem
-                  {...parts.listItem}
-                  icon={item.icon}
-                  endIcon={item.endIcon}
-                  description={item.description}
-                  shortcut={item.shortcut}
-                  checkbox={itemControl === 'checkbox'}
-                  label={
-                    <ComponentParts.ItemText {...parts.itemText}>
-                      {item.label}
-                    </ComponentParts.ItemText>
-                  }
-                  indicator={
-                    itemControl === 'checkbox' ? undefined : (
+              <ComponentParts.Item data-combo="block" {...parts.item} key={item.value} item={item}>
+                {(checkbox || present(item.icon)) && (
+                  <span data-combo="leading" {...parts.leading}>
+                    {checkbox && <Checkmark />}
+                    {present(item.icon) && (
+                      <span data-slot="icon" aria-hidden="true">
+                        {item.icon}
+                      </span>
+                    )}
+                  </span>
+                )}
+                <span data-combo={item.description ? 'mid multiline' : 'mid'} {...parts.mid}>
+                  <ComponentParts.ItemText {...parts.itemText}>
+                    {item.label}
+                  </ComponentParts.ItemText>
+                  {item.description && <span>{item.description}</span>}
+                </span>
+                {(item.shortcut || present(item.endIcon) || !checkbox) && (
+                  <span data-combo="trailing" {...parts.trailing}>
+                    {item.shortcut && <kbd>{item.shortcut}</kbd>}
+                    {present(item.endIcon) && (
+                      <span data-slot="icon" aria-hidden="true">
+                        {item.endIcon}
+                      </span>
+                    )}
+                    {!checkbox && (
                       <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
                         {itemIndicator}
                       </ComponentParts.ItemIndicator>
-                    )
-                  }
-                />
+                    )}
+                  </span>
+                )}
               </ComponentParts.Item>
             ))}
           </ComponentParts.List>

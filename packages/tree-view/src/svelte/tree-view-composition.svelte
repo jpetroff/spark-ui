@@ -28,12 +28,14 @@
   <ComponentParts.NodeProvider {node} {indexPath}>
     {#if node.children?.length}
       <ComponentParts.Branch {...parts.branch}>
-        <ComponentParts.BranchControl {...parts.branchControl}>
-          <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>{#if branchIndicator}{@render branchIndicator()}{:else}<IconChevronRight />{/if}</ComponentParts.BranchIndicator>
-          <ComponentParts.NodeContext>
-            {#snippet render(state)}{@render renderIcon(node, true, state().expanded)}{/snippet}
-          </ComponentParts.NodeContext>
-          <ComponentParts.BranchText {...parts.branchText}>{node.name}</ComponentParts.BranchText>
+        <ComponentParts.BranchControl data-combo="block" {...parts.branchControl}>
+          <span data-combo="leading">
+            <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>{#if branchIndicator}{@render branchIndicator()}{:else}<IconChevronRight />{/if}</ComponentParts.BranchIndicator>
+            <ComponentParts.NodeContext>
+              {#snippet render(state)}{@render renderIcon(node, true, state().expanded)}{/snippet}
+            </ComponentParts.NodeContext>
+          </span>
+          <span data-combo="mid"><ComponentParts.BranchText {...parts.branchText}>{node.name}</ComponentParts.BranchText></span>
         </ComponentParts.BranchControl>
         <ComponentParts.BranchContent {...parts.branchContent}>
           {#each node.children as child, index (child.id)}
@@ -42,9 +44,11 @@
         </ComponentParts.BranchContent>
       </ComponentParts.Branch>
     {:else}
-      <ComponentParts.Item {...parts.item}>
-        {@render renderIcon(node, false, false)}
-        <ComponentParts.ItemText {...parts.itemText}>{node.name}</ComponentParts.ItemText>
+      <ComponentParts.Item data-combo="block" {...parts.item}>
+        {#if node.icon || nodeIcon}
+          <span data-combo="leading">{@render renderIcon(node, false, false)}</span>
+        {/if}
+        <span data-combo="mid"><ComponentParts.ItemText {...parts.itemText}>{node.name}</ComponentParts.ItemText></span>
       </ComponentParts.Item>
     {/if}
   </ComponentParts.NodeProvider>

@@ -18,5 +18,5 @@ type Story = StoryObj<typeof meta>
 /** Renders a native button; give it a class or wrap it with asChild to style it. */
 export const Default: Story = {}
 export const AsButton: Story = {
-  args: { className: 'spark-button', 'data-variant': 'secondary' } as never,
+  args: { className: 'spark-button spark-button-secondary', 'data-combo': 'block' } as never,
 }

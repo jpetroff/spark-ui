@@ -1,16 +1,19 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
-  import type { MenuProps } from '../svelte.ts'
+  import type { MenuItemData, MenuProps } from '../svelte.ts'
   import { Menu as ComponentParts } from './ark/index.ts'
-  import { ListItem } from '@spark/list-item/svelte.ts'
   import { Button } from '@spark/button/svelte.ts'
-  import type { HTMLAttributes } from 'svelte/elements'
 
-  let { trigger, triggerIcon, items, onCheckedChange, onAction, parts = {} }: MenuProps = $props()
-  const iconOnly = $derived(!trigger && !!triggerIcon)
+  let { trigger, triggerIcon, indicator, items, onCheckedChange, onAction, parts = {} }: MenuProps = $props()
+  const iconOnly = $derived(!trigger && !!triggerIcon && !indicator)
 
   // Row actions keep the pointer to themselves, so the row is not selected under them.
   const stop = (event: Event) => event.stopPropagation()
+
+  const shortcutKeys = (item: MenuItemData) => {
+    const keys = item.actions?.flatMap((action) => (action.key ? [action.key] : [])) ?? []
+    return keys.length ? keys.join(' ') : undefined
+  }
 
   // A key named by an action runs it on the highlighted row; zag ignores non-printable keys
   // it does not handle, so this runs after its own navigation.
@@ -27,15 +30,30 @@
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Trigger data-icon-only={iconOnly ? '' : undefined} {...parts.trigger}>
-    <ListItem icon={triggerIcon} label={trigger} />
+  <ComponentParts.Trigger data-combo={iconOnly ? 'block square' : 'block'} {...parts.trigger}>
+    {#if triggerIcon}
+      <span data-combo="leading"><span data-slot="icon" aria-hidden="true">{@render triggerIcon()}</span></span>
+    {/if}
+    {#if trigger}
+      <span data-combo="mid"><span>{@render trigger()}</span></span>
+    {/if}
+    {#if indicator}
+      <span data-combo="trailing"><ComponentParts.Indicator>{@render indicator()}</ComponentParts.Indicator></span>
+    {/if}
   </ComponentParts.Trigger>
   <ComponentParts.Positioner {...parts.positioner}>
     <ComponentParts.Content {...parts.content} onkeydown={runActionKey}>
       {#each items as item (item.value)}
         {#if item.checked === undefined}
-          <ComponentParts.Item {...parts.item} value={item.value} valueText={item.label} disabled={item.disabled}>
-            {#snippet asChild(props)}{@render row(item, props())}{/snippet}
+          <ComponentParts.Item
+            {...parts.item}
+            value={item.value}
+            valueText={item.label}
+            disabled={item.disabled}
+            data-combo="block"
+            aria-keyshortcuts={shortcutKeys(item)}
+          >
+            {@render row(item)}
           </ComponentParts.Item>
         {:else}
           <ComponentParts.CheckboxItem
@@ -43,10 +61,12 @@
             value={item.value}
             valueText={item.label}
             disabled={item.disabled}
+            data-combo="block"
+            aria-keyshortcuts={shortcutKeys(item)}
             checked={item.checked}
             onCheckedChange={(checked) => onCheckedChange?.(item.value, checked)}
           >
-            {#snippet asChild(props)}{@render row(item, props())}{/snippet}
+            {@render row(item)}
           </ComponentParts.CheckboxItem>
         {/if}
       {/each}
@@ -54,17 +74,40 @@
   </ComponentParts.Positioner>
 </ComponentParts.Root>
 
-{#snippet row(item: MenuProps['items'][number], props: HTMLAttributes<HTMLElement>)}
-  {@const keys = item.actions?.flatMap((action) => (action.key ? [action.key] : [])) ?? []}
-  <!-- Hidden from assistive technology: the row is one menuitem, and its keyboard path is
-       announced through aria-keyshortcuts instead. -->
-  {#snippet actions()}
-    <span class="spark-menu-item-actions" aria-hidden="true">
+{#snippet row(item: MenuItemData)}
+  {#if item.checked !== undefined || item.icon}
+    <span data-combo="leading" {...parts.leading}>
+      {#if item.checked !== undefined}
+        <!-- Decorative checkbox mark; it follows the data-state of the row around it. -->
+        <span data-slot="checkmark" aria-hidden="true">
+          <svg viewBox="0 0 16 16" data-mark="check" focusable="false"><path d="M3.5 8.5l3 3 6-7" /></svg>
+          <svg viewBox="0 0 16 16" data-mark="indeterminate" focusable="false"><path d="M4 8h8" /></svg>
+        </span>
+      {/if}
+      {#if item.icon}
+        <span data-slot="icon" aria-hidden="true">{@render item.icon()}</span>
+      {/if}
+    </span>
+  {/if}
+  <span data-combo={item.description ? 'mid multiline' : 'mid'} {...parts.mid}>
+    <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
+    {#if item.description}<span>{item.description}</span>{/if}
+  </span>
+  {#if item.shortcut || item.endIcon || item.actions?.length}
+    <span data-combo="trailing" {...parts.trailing}>
+      {#if item.shortcut}<kbd>{item.shortcut}</kbd>{/if}
+      {#if item.endIcon}
+        <span data-slot="icon" aria-hidden="true">{@render item.endIcon()}</span>
+      {/if}
+      <!-- Hidden from assistive technology: the row is one menuitem, and its keyboard path is
+           announced through aria-keyshortcuts instead. -->
       {#each item.actions ?? [] as action (action.value)}
         <Button.Root
           variant="inline"
+          class="spark-menu-item-action"
           data-icon-only=""
           tabindex={-1}
+          aria-hidden="true"
           aria-label={action.label}
           title={action.key ? `${action.label} (${action.key})` : action.label}
           disabled={item.disabled || action.disabled}
@@ -79,18 +122,5 @@
         </Button.Root>
       {/each}
     </span>
-  {/snippet}
-  <ListItem
-    {...props}
-    {...parts.listItem}
-    aria-keyshortcuts={keys.length ? keys.join(' ') : undefined}
-    icon={item.icon}
-    endIcon={item.endIcon}
-    description={item.description}
-    shortcut={item.shortcut}
-    indicator={item.actions?.length ? actions : undefined}
-    checkbox={item.checked !== undefined}
-  >
-    {#snippet label()}<ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>{/snippet}
-  </ListItem>
+  {/if}
 {/snippet}

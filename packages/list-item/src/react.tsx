@@ -14,12 +14,9 @@ import {
 } from './react/list-item.tsx'
 import type { ListItemChecked } from './common/anatomy.ts'
 export type { ListItemChecked } from './common/anatomy.ts'
-export type { ListItemCheckboxProps } from './react/list-item.tsx'
+export type { ListItemCheckboxProps, ListItemContentProps } from './react/list-item.tsx'
 
-/**
- * Optional row content shared by the items of Menu, Select, Combobox and Listbox. Spread it into
- * your item data next to `value` and `label`.
- */
+/** Optional row content for list data. Spread it into your item data next to `value` and `label`. */
 export interface ListItemData {
   /** Second line under the label, clipped with an ellipsis. */
   description?: string
@@ -73,13 +70,12 @@ export interface ListItemProps extends Omit<ComponentProps<'span'>, 'children'> 
 const present = (node: ReactNode) => node != null && node !== false && node !== ''
 
 /**
- * Display-only row layout: [checkbox] [icon] label / description [shortcut] [end icon]
- * [indicator]. It has no behavior of its own; the host supplies it. In a dropdown, render it as
- * the host item with asChild so the row is one element; inside a native button, nest it.
- * Spacing comes from the theme density tokens, so a trigger and its dropdown rows line up.
+ * Display-only row: [checkbox] [icon] label / description [shortcut] [end icon] [indicator],
+ * drawn with the theme's `data-combo` row layout (block, leading, mid, trailing). It has no
+ * behavior of its own. Spacing comes from the theme density tokens, so a ListItem lines up with
+ * Menu, Select and Button rows.
  * @example
  * <ListItem icon={<FileIcon />} label="Open" shortcut="⌘O" />
- * <Select.Item item={item} asChild><ListItem label={<Select.ItemText>{item.label}</Select.ItemText>} /></Select.Item>
  */
 export const ListItem = Object.assign(
   function ListItem({
@@ -101,12 +97,7 @@ export const ListItem = Object.assign(
     const hasShortcut = present(shortcut)
     const hasIndicator = present(indicator)
     return (
-      <ListItemRoot
-        data-multiline={hasDescription ? '' : undefined}
-        {...props}
-        {...parts.root}
-        className={cn(className, parts.root?.className)}
-      >
+      <ListItemRoot {...props} {...parts.root} className={cn(className, parts.root?.className)}>
         {(checkbox || hasIcon) && (
           <ListItemLeading {...parts.leading}>
             {checkbox && <ListItemCheckbox {...parts.checkbox} checked={checked} />}
@@ -118,7 +109,7 @@ export const ListItem = Object.assign(
           </ListItemLeading>
         )}
         {(present(label) || hasDescription) && (
-          <ListItemContent {...parts.content}>
+          <ListItemContent multiline={hasDescription} {...parts.content}>
             <ListItemLabel {...parts.label}>{label}</ListItemLabel>
             {hasDescription && (
               <ListItemDescription {...parts.description}>{description}</ListItemDescription>

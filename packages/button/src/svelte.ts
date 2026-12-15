@@ -28,7 +28,7 @@ export interface ButtonProps {
    * lines up at every density.
    */
   icon?: Snippet
-  /** Trailing icon, rendered in Button.Icon after the label and shortcut. */
+  /** Trailing icon, rendered in Button.Icon trailing after the label and shortcut. */
   endIcon?: Snippet
   /** Keyboard shortcut chip after the label, such as "⌘E". */
   shortcut?: string

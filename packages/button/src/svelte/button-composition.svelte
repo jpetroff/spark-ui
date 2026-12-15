@@ -15,5 +15,5 @@
   {#if icon}<Icon {...parts.icon}>{@render icon()}</Icon>{/if}
   {#if children}<Label {...parts.label}>{@render children()}</Label>{/if}
   {#if hasShortcut}<Shortcut {...parts.shortcut}>{shortcut}</Shortcut>{/if}
-  {#if endIcon}<Icon {...parts.endIcon}>{@render endIcon()}</Icon>{/if}
+  {#if endIcon}<Icon trailing {...parts.endIcon}>{@render endIcon()}</Icon>{/if}
 </Button>

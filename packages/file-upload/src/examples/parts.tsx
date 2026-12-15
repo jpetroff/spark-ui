@@ -10,21 +10,31 @@ export default function FileUploadParts() {
         <FileUpload.Dropzone>
           <IconUpload aria-hidden="true" />
           <p>Drop up to 3 images</p>
-          <FileUpload.Trigger>Choose images</FileUpload.Trigger>
+          <FileUpload.Trigger data-combo="block">
+            <span data-combo="mid">
+              <span>Choose images</span>
+            </span>
+          </FileUpload.Trigger>
         </FileUpload.Dropzone>
         <FileUpload.ItemGroup>
           <FileUpload.Context>
             {({ acceptedFiles }) =>
               acceptedFiles.map((file) => (
-                <FileUpload.Item key={file.name} file={file}>
-                  <FileUpload.ItemPreview type="image/*">
-                    <FileUpload.ItemPreviewImage />
-                  </FileUpload.ItemPreview>
-                  <FileUpload.ItemName />
-                  <FileUpload.ItemSizeText />
-                  <FileUpload.ItemDeleteTrigger aria-label={`Remove ${file.name}`}>
-                    <IconTrash />
-                  </FileUpload.ItemDeleteTrigger>
+                <FileUpload.Item data-combo="block" key={file.name} file={file}>
+                  <span data-combo="leading">
+                    <FileUpload.ItemPreview type="image/*">
+                      <FileUpload.ItemPreviewImage />
+                    </FileUpload.ItemPreview>
+                  </span>
+                  <span data-combo="mid multiline">
+                    <FileUpload.ItemName />
+                    <FileUpload.ItemSizeText />
+                  </span>
+                  <span data-combo="trailing">
+                    <FileUpload.ItemDeleteTrigger aria-label={`Remove ${file.name}`}>
+                      <IconTrash />
+                    </FileUpload.ItemDeleteTrigger>
+                  </span>
                 </FileUpload.Item>
               ))
             }

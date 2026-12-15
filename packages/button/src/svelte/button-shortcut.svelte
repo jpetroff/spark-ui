@@ -12,4 +12,4 @@
   let { class: className, ref = $bindable(null), children, ...props }: ButtonShortcutProps = $props()
 </script>
 
-<kbd {...props} bind:this={ref} class={cn(classes.shortcut, className)}>{@render children?.()}</kbd>
+<kbd {...props} bind:this={ref} data-combo="trailing" class={cn(classes.shortcut, className)}>{@render children?.()}</kbd>

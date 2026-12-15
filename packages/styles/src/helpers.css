@@ -2,8 +2,8 @@
 @layer spark.base {
   :where(.spark-visually-hidden) {
     position: absolute;
-    inline-size: var(--spark-visually-hidden-size);
-    block-size: var(--spark-visually-hidden-size);
+    inline-size: var(--s-visually-hidden--size);
+    block-size: var(--s-visually-hidden--size);
     padding: 0;
     margin: 0;
     overflow: hidden;

@@ -25,7 +25,9 @@
         <Toc.Indicator />
         {#each headings as item (item.value)}
           <Toc.Item {item}>
-            <Toc.Link href={`#${item.value}`}>{item.label}</Toc.Link>
+            <Toc.Link data-combo="block" href={`#${item.value}`}>
+              <span data-combo="mid"><span>{item.label}</span></span>
+            </Toc.Link>
           </Toc.Item>
         {/each}
       </Toc.List>

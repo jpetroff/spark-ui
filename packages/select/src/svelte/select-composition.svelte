@@ -5,27 +5,26 @@
   import type { SelectProps } from '../svelte.ts'
   import { Select as ComponentParts } from './ark/index.ts'
   import { createListCollection } from './ark/index.ts'
-  import { ListItem } from '@spark/list-item/svelte.ts'
 
   let {
     items,
     placeholder = 'Select an option',
     icon,
-    indicator: triggerIndicator,
+    indicator,
     itemIndicator,
     itemControl = 'indicator',
     parts = {},
   }: SelectProps = $props()
   const collection = $derived(createListCollection({ items }))
+  const checkbox = $derived(itemControl === 'checkbox')
 </script>
 
 <ComponentParts.Root {...parts.root} {collection}>
   <ComponentParts.Control {...parts.control}>
-    <ComponentParts.Trigger {...parts.trigger}>
-      <ListItem {icon}>
-        {#snippet label()}<ComponentParts.ValueText {...parts.valueText} {placeholder} />{/snippet}
-        {#snippet indicator()}<ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>{#if triggerIndicator}{@render triggerIndicator()}{:else}<IconChevronDown />{/if}</ComponentParts.Indicator>{/snippet}
-      </ListItem>
+    <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
+      {#if icon}<span data-combo="leading"><span data-slot="icon" aria-hidden="true">{@render icon()}</span></span>{/if}
+      <span data-combo="mid"><ComponentParts.ValueText {...parts.valueText} {placeholder} /></span>
+      <span data-combo="trailing"><ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>{#if indicator}{@render indicator()}{:else}<IconChevronDown />{/if}</ComponentParts.Indicator></span>
     </ComponentParts.Trigger>
   </ComponentParts.Control>
   <ComponentParts.Positioner {...parts.positioner}>
@@ -33,21 +32,24 @@
       <!-- Content is the labelled, focusable listbox; drop zag's label and tab stop on the role-less List (axe aria-required-children). -->
       <ComponentParts.List aria-labelledby={null} tabindex={null} {...parts.list}>
         {#each collection.items as item (item.value)}
-          <ComponentParts.Item {...parts.item} {item}>
-            {#snippet asChild(props)}
-              <ListItem
-                {...props()}
-                {...parts.listItem}
-                icon={item.icon}
-                endIcon={item.endIcon}
-                description={item.description}
-                shortcut={item.shortcut}
-                checkbox={itemControl === 'checkbox'}
-                indicator={itemControl === 'checkbox' ? undefined : optionIndicator}
-              >
-                {#snippet label()}<ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>{/snippet}
-              </ListItem>
-            {/snippet}
+          <ComponentParts.Item data-combo="block" {...parts.item} {item}>
+            {#if checkbox || item.icon}
+              <span data-combo="leading" {...parts.leading}>
+                {#if checkbox}{@render checkmark()}{/if}
+                {#if item.icon}<span data-slot="icon" aria-hidden="true">{@render item.icon()}</span>{/if}
+              </span>
+            {/if}
+            <span data-combo={item.description ? 'mid multiline' : 'mid'} {...parts.mid}>
+              <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
+              {#if item.description}<span>{item.description}</span>{/if}
+            </span>
+            {#if item.shortcut || item.endIcon || !checkbox}
+              <span data-combo="trailing" {...parts.trailing}>
+                {#if item.shortcut}<kbd>{item.shortcut}</kbd>{/if}
+                {#if item.endIcon}<span data-slot="icon" aria-hidden="true">{@render item.endIcon()}</span>{/if}
+                {#if !checkbox}<ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}<IconCheck />{/if}</ComponentParts.ItemIndicator>{/if}
+              </span>
+            {/if}
           </ComponentParts.Item>
         {/each}
       </ComponentParts.List>
@@ -56,6 +58,7 @@
   <ComponentParts.HiddenSelect {...parts.hiddenSelect} />
 </ComponentParts.Root>
 
-{#snippet optionIndicator()}
-  <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}<IconCheck />{/if}</ComponentParts.ItemIndicator>
+<!-- Decorative checkbox mark; it follows the data-state of the option it sits in (combo.css). -->
+{#snippet checkmark()}
+  <span data-slot="checkmark" aria-hidden="true"><svg viewBox="0 0 16 16" data-mark="check" focusable="false"><path d="M3.5 8.5l3 3 6-7" /></svg><svg viewBox="0 0 16 16" data-mark="indeterminate" focusable="false"><path d="M4 8h8" /></svg></span>
 {/snippet}

@@ -368,8 +368,8 @@
    * Sizes and spacing that scale together. Set data-density="default", "sm" or "lg" on any
    * element to scope a profile to its subtree, or add the same word to its data-layout
    * (layout.css), such as data-layout="outer column sm". default also applies at the root.
-   * Button's size prop adds the .spark-button-sm or .spark-button-lg class, which loads the
-   * same profile for that Button only.
+   * A combo block (combo.css) takes sm or lg the same way, such as data-combo="block sm":
+   * Button's size prop sets it, which loads the profile for that Button only.
    *
    * The default rule describes each token. Keep the three rules in this order and give each
    * one every token. The Storybook token page checks this.
@@ -464,13 +464,13 @@
     --space-tree-indent: calc(var(--size-icon) + var(--space-content-gap));
     /* Block padding of a list row: centers one control line in --size-row-min. Redeclared in
        each profile so it follows that profile's row and line sizes.
-       Used by: ListItem in Menu.Item, Select.Item, Select.Trigger, Listbox.Item and Button. */
+       Used by: every combo block (combo.css): Button, Menu and Select triggers and rows. */
     --space-row-block: calc((var(--size-row-min) - var(--line-height-control)) / 2);
     /* Second line of a list row and its shortcut chip: the caption step of this profile.
-       Used by: ListItem description and shortcut in Menu.Item, Select.Item, Listbox.Item. */
+       Used by: combo description lines and shortcut chips in Menu, Select and Listbox rows. */
     --font-size-description: var(--font-size-caption);
     /* Line height paired with the description text size.
-       Used by: ListItem description and shortcut chip. */
+       Used by: combo description lines and shortcut chips. */
     --line-height-description: var(--line-height-caption);
     /* Long padding step of a layout box, about half the row height: every side of outer,
        the inline sides of wide, the block sides of narrow.
@@ -511,8 +511,8 @@
     --font-size-title: var(--font-size-heading-3);
   }
 
-  /* sm: compact. Also loaded by Button size="sm". */
-  :where([data-density='sm'], [data-layout~='sm'], .spark-button-sm) {
+  /* sm: compact. Also loaded by data-combo="block sm", such as Button size="sm". */
+  :where([data-density='sm'], [data-layout~='sm'], [data-combo~='sm']) {
     --size-row-min: 1.625rem;
     --size-icon: 1rem;
     --size-indicator: 0.875rem;
@@ -549,8 +549,8 @@
     --font-size-title: var(--font-size-heading-3);
   }
 
-  /* lg: spacious. Also loaded by Button size="lg". */
-  :where([data-density='lg'], [data-layout~='lg'], .spark-button-lg) {
+  /* lg: spacious. Also loaded by data-combo="block lg", such as Button size="lg". */
+  :where([data-density='lg'], [data-layout~='lg'], [data-combo~='lg']) {
     --size-row-min: 2.5rem;
     --size-icon: 1.25rem;
     --size-indicator: 1.125rem;

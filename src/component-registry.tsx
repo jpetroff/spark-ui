@@ -59,8 +59,8 @@ const utilities: ComponentEntry[] = [
         data={'name,role\nAda,Engineer\nGrace,Admiral\n'}
         fileName="team.csv"
         mimeType="text/csv"
-        className="spark-button"
-        data-variant="secondary"
+        className="spark-button spark-button-secondary"
+        data-combo="block"
       >
         Download CSV
       </DownloadTrigger>

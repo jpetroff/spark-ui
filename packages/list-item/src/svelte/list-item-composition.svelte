@@ -30,7 +30,6 @@
 </script>
 
 <Root
-  data-multiline={hasDescription ? '' : undefined}
   {...props}
   {...parts.root}
   class={cn(className, parts.root?.class)}
@@ -42,7 +41,7 @@
     </Leading>
   {/if}
   {#if hasLabel || hasDescription}
-    <Content {...parts.content}>
+    <Content multiline={hasDescription} {...parts.content}>
       <Label {...parts.label}>{#if typeof label === 'function'}{@render label()}{:else}{label}{/if}</Label>
       {#if hasDescription}
         <Description {...parts.description}>{#if typeof description === 'function'}{@render description()}{:else}{description}{/if}</Description>

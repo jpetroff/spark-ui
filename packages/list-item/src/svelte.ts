@@ -14,11 +14,9 @@ import ListItemTrailing from './svelte/list-item-trailing.svelte'
 import AssembledComponent from './svelte/list-item-composition.svelte'
 export type { ListItemChecked } from './common/anatomy.ts'
 export type { ListItemCheckboxProps } from './svelte/list-item-checkbox.svelte'
+export type { ListItemContentProps } from './svelte/list-item-content.svelte'
 
-/**
- * Optional row content shared by the items of Menu, Select, Combobox and Listbox. Spread it into
- * your item data next to `value` and `label`.
- */
+/** Optional row content for list data. Spread it into your item data next to `value` and `label`. */
 export interface ListItemData {
   /** Second line under the label, clipped with an ellipsis. */
   description?: string
@@ -70,13 +68,13 @@ export interface ListItemProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'ch
 }
 
 /**
- * Display-only row layout: [checkbox] [icon] label / description [shortcut] [end icon]
- * [indicator]. It has no behavior of its own; the host supplies it. In a dropdown, render it as
- * the host item with asChild so the row is one element; inside a native button, nest it.
+ * Display-only row: [checkbox] [icon] label / description [shortcut] [end icon] [indicator],
+ * drawn with the theme's `data-combo` row layout (block, leading, mid, trailing). It has no
+ * behavior of its own. Spacing comes from the theme density tokens, so a ListItem lines up with
+ * Menu, Select and Button rows.
  * Editable markup lives in ./svelte/list-item-composition.svelte.
  * @example
  * <ListItem label="Open" shortcut="⌘O">{#snippet icon()}<FileIcon />{/snippet}</ListItem>
- * <Select.Item {item}>{#snippet asChild(props)}<ListItem {...props()} label={item.label} />{/snippet}</Select.Item>
  */
 export const ListItem = Object.assign(AssembledComponent, {
   Root: ListItemRoot,

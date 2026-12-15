@@ -5,14 +5,20 @@ export default function AccordionParts() {
   return (
     <Accordion.Root defaultValue={['shipping']} collapsible>
       <Accordion.Item value="shipping">
-        <Accordion.ItemTrigger>
-          <span data-slot="icon" aria-hidden="true">
-            <IconTruck />
+        <Accordion.ItemTrigger data-combo="block">
+          <span data-combo="leading">
+            <span data-slot="icon" aria-hidden="true">
+              <IconTruck />
+            </span>
           </span>
-          <span data-slot="label">Shipping</span>
-          <Accordion.ItemIndicator aria-hidden="true">
-            <IconChevronDown />
-          </Accordion.ItemIndicator>
+          <span data-combo="mid">
+            <span>Shipping</span>
+          </span>
+          <span data-combo="trailing">
+            <Accordion.ItemIndicator aria-hidden="true">
+              <IconChevronDown />
+            </Accordion.ItemIndicator>
+          </span>
         </Accordion.ItemTrigger>
         <Accordion.ItemContent>
           <p>Orders ship within two business days.</p>
@@ -20,11 +26,15 @@ export default function AccordionParts() {
         </Accordion.ItemContent>
       </Accordion.Item>
       <Accordion.Item value="returns">
-        <Accordion.ItemTrigger>
-          <span data-slot="label">Returns</span>
-          <Accordion.ItemIndicator aria-hidden="true">
-            <IconChevronDown />
-          </Accordion.ItemIndicator>
+        <Accordion.ItemTrigger data-combo="block">
+          <span data-combo="mid">
+            <span>Returns</span>
+          </span>
+          <span data-combo="trailing">
+            <Accordion.ItemIndicator aria-hidden="true">
+              <IconChevronDown />
+            </Accordion.ItemIndicator>
+          </span>
         </Accordion.ItemTrigger>
         <Accordion.ItemContent>Return any item within 30 days for a refund.</Accordion.ItemContent>
       </Accordion.Item>

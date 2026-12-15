@@ -1,9 +1,4 @@
 @layer spark.components {
-  :where([data-scope='segment-group']) {
-    box-sizing: border-box;
-    font: var(--font-size-control)/var(--line-height-control) var(--font-family-ui);
-  }
-
   :where([data-scope='segment-group'][data-part='root']) {
     display: flex;
     align-items: center;
@@ -20,6 +15,8 @@
     margin-inline-end: var(--space-content-gap);
   }
 
+  /* The ring (data-focus-visible) comes from patterns.css.
+     TODO(combo): icon + label; could be a data-combo block. */
   :where([data-scope='segment-group'][data-part='item']) {
     display: inline-flex;
     align-items: center;
@@ -27,74 +24,25 @@
     min-block-size: var(--size-row-min);
     padding-inline: var(--space-row-inline);
     justify-content: center;
-    border: var(--size-border) solid var(--color-border-control);
-    border-radius: var(--radius-control);
-    background-color: var(--color-background-neutral);
-    color: var(--color-text-primary);
-    cursor: pointer;
+
+    /* Icon-only segments are square; the label stays as visually hidden text. */
+    &:where([data-icon-only]) {
+      padding-inline: 0;
+      inline-size: var(--size-row-min);
+      min-inline-size: var(--size-row-min);
+      block-size: var(--size-row-min);
+    }
+
+    /* Control surface (patterns.css) gives the fill, edge and states, selected included. */
+    &:where(:disabled, [data-disabled], [aria-disabled='true']) {
+      > :where([data-slot='icon']) {
+        color: var(--color-icon-disabled);
+      }
+    }
   }
 
   /* The empty selection control must not add a flex gap before the icon or text. */
   :where([data-scope='segment-group'][data-part='item-control']):empty {
     display: none;
-  }
-
-  /* Icon-only segments are square; the label stays as visually hidden text. */
-  :where([data-scope='segment-group'][data-part='item']):where([data-icon-only]) {
-    padding-inline: 0;
-    inline-size: var(--size-row-min);
-    min-inline-size: var(--size-row-min);
-    block-size: var(--size-row-min);
-  }
-
-  :where([data-scope='segment-group'][data-part='item']):where(:hover) {
-    background-color: var(--color-background-neutral-hover);
-  }
-
-  :where([data-scope='segment-group'][data-part='item']):where(:active) {
-    background-color: var(--color-background-neutral-pressed);
-  }
-
-  :where([data-scope='segment-group'][data-part='item']):where([data-state='checked']) {
-    background-color: var(--color-background-selected);
-    border-color: var(--color-border-selected);
-    text-decoration: underline;
-  }
-
-  :where([data-scope='segment-group'][data-part='item']):where([data-state='checked']):where(
-      :hover
-    ) {
-    background-color: var(--color-background-selected-hover);
-  }
-
-  :where([data-scope='segment-group'][data-part='item']):where([data-state='checked']):where(
-      :active
-    ) {
-    background-color: var(--color-background-selected-pressed);
-  }
-
-  :where([data-scope='segment-group'][data-part='item']):is(:focus-visible, [data-focus-visible]) {
-    outline: var(--size-focus-ring) solid var(--color-outline-focus);
-    outline-offset: var(--space-focus-offset);
-  }
-
-  :where([data-scope='segment-group'][data-part='item']):where(
-    :disabled,
-    [data-disabled],
-    [aria-disabled='true']
-  ) {
-    color: var(--color-text-disabled);
-    background-color: var(--color-background-disabled);
-    border-color: var(--color-border-disabled);
-    cursor: not-allowed;
-  }
-
-  :where([data-scope='segment-group'][data-part='item']):where(
-      :disabled,
-      [data-disabled],
-      [aria-disabled='true']
-    )
-    > :where([data-slot='icon']) {
-    color: var(--color-icon-disabled);
   }
 }

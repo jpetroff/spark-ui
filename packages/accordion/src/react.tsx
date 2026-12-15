@@ -54,16 +54,22 @@ export const Accordion = Object.assign(function Accordion({
           value={item.value}
           disabled={item.disabled}
         >
-          <ComponentParts.ItemTrigger {...parts.itemTrigger}>
+          <ComponentParts.ItemTrigger data-combo="block" {...parts.itemTrigger}>
             {item.icon != null && (
-              <span data-slot="icon" aria-hidden="true">
-                {item.icon}
+              <span data-combo="leading">
+                <span data-slot="icon" aria-hidden="true">
+                  {item.icon}
+                </span>
               </span>
             )}
-            <span data-slot="label">{item.label}</span>
-            <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
-              {indicator}
-            </ComponentParts.ItemIndicator>
+            <span data-combo="mid">
+              <span>{item.label}</span>
+            </span>
+            <span data-combo="trailing">
+              <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
+                {indicator}
+              </ComponentParts.ItemIndicator>
+            </span>
           </ComponentParts.ItemTrigger>
           <ComponentParts.ItemContent {...parts.itemContent}>
             {item.content}

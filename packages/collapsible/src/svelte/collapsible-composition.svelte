@@ -8,9 +8,11 @@
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Trigger {...parts.trigger}>
-    <span data-slot="label">{@render trigger()}</span>
-    <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>{#if indicator}{@render indicator()}{:else}<IconChevronDown />{/if}</ComponentParts.Indicator>
+  <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
+    <span data-combo="mid"><span>{@render trigger()}</span></span>
+    <span data-combo="trailing">
+      <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>{#if indicator}{@render indicator()}{:else}<IconChevronDown />{/if}</ComponentParts.Indicator>
+    </span>
   </ComponentParts.Trigger>
   <ComponentParts.Content {...parts.content}>{@render children?.()}</ComponentParts.Content>
 </ComponentParts.Root>

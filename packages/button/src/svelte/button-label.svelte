@@ -12,4 +12,4 @@
   let { class: className, ref = $bindable(null), children, ...props }: ButtonLabelProps = $props()
 </script>
 
-<span {...props} bind:this={ref} class={cn(classes.label, className)}>{@render children?.()}</span>
+<span {...props} bind:this={ref} data-combo="mid oneline" class={cn(classes.label, className)}>{@render children?.()}</span>

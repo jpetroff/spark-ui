@@ -6,7 +6,7 @@ export default function CollapsibleParts() {
     <Collapsible.Root defaultOpen>
       <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <h3 style={{ margin: 0 }}>Release notes</h3>
-        <Collapsible.Trigger aria-label="Toggle release notes">
+        <Collapsible.Trigger data-combo="block square" aria-label="Toggle release notes">
           <Collapsible.Indicator aria-hidden="true">
             <IconChevronDown />
           </Collapsible.Indicator>

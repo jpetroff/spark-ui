@@ -5,7 +5,7 @@ import './styles.css'
 import type { ComponentProps, ReactNode } from 'react'
 import { FileUpload as ComponentParts } from './react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
-import { IconX } from '@tabler/icons-react'
+import { IconFile, IconX } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Editable assembled FileUpload. Subcomponents remain available as FileUpload.Root, etc. */
@@ -18,6 +18,8 @@ export interface FileUploadProps {
   deleteLabel?: string
   /** Remove button icon. Defaults to the Tabler `x` icon. */
   deleteIcon?: ReactNode
+  /** Icon before each file name. Defaults to the Tabler `file` icon. */
+  itemIcon?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** accept, maxFiles, maxFileSize, onFileAccept, onFileReject, directory, disabled and name. */
@@ -52,33 +54,49 @@ export const FileUpload = Object.assign(function FileUpload({
   triggerLabel = 'Browse files',
   deleteLabel = 'Remove file',
   deleteIcon = <IconX />,
+  itemIcon = <IconFile />,
   parts = {},
 }: FileUploadProps) {
   return (
     <ComponentParts.Root {...parts.root}>
       <ComponentParts.Dropzone {...parts.dropzone}>
         <span>{dropzoneText}</span>
-        <ComponentParts.Trigger {...parts.trigger}>{triggerLabel}</ComponentParts.Trigger>
+        <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
+          <span data-combo="mid">
+            <span>{triggerLabel}</span>
+          </span>
+        </ComponentParts.Trigger>
       </ComponentParts.Dropzone>
       <ComponentParts.ItemGroup {...parts.itemGroup}>
         <ComponentParts.Context>
           {(upload) =>
             upload.acceptedFiles.map((file) => (
-              <ComponentParts.Item {...parts.item} key={file.name} file={file}>
-                <ComponentParts.ItemName {...parts.itemName} />
-                <ComponentParts.ItemSizeText {...parts.itemSizeText} />
-                <ComponentParts.ItemDeleteTrigger
-                  aria-label={deleteLabel}
-                  title={deleteLabel}
-                  {...parts.itemDeleteTrigger}
-                  asChild
-                >
-                  <Button.Root variant="inline" backdrop data-icon-only="">
+              <ComponentParts.Item data-combo="block" {...parts.item} key={file.name} file={file}>
+                {itemIcon != null && (
+                  <span data-combo="leading">
                     <span data-slot="icon" aria-hidden="true">
-                      {deleteIcon}
+                      {itemIcon}
                     </span>
-                  </Button.Root>
-                </ComponentParts.ItemDeleteTrigger>
+                  </span>
+                )}
+                <span data-combo="mid multiline">
+                  <ComponentParts.ItemName {...parts.itemName} />
+                  <ComponentParts.ItemSizeText {...parts.itemSizeText} />
+                </span>
+                <span data-combo="trailing">
+                  <ComponentParts.ItemDeleteTrigger
+                    aria-label={deleteLabel}
+                    title={deleteLabel}
+                    {...parts.itemDeleteTrigger}
+                    asChild
+                  >
+                    <Button.Root variant="inline" backdrop data-icon-only="">
+                      <span data-slot="icon" aria-hidden="true">
+                        {deleteIcon}
+                      </span>
+                    </Button.Root>
+                  </ComponentParts.ItemDeleteTrigger>
+                </span>
               </ComponentParts.Item>
             ))
           }

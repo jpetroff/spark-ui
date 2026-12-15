@@ -1,241 +1,91 @@
+/*
+ * Button: the root is a data-combo block (combo.css) for every variant but inline; size="sm",
+ * "lg" and "icon" are its sm, lg and square keywords. Font, focus ring, disabled text and the
+ * secondary and outline surface come from patterns.css. Tune the box with the combo variables
+ * (--s-combo--gap, --s-combo--padding-inline, --s-combo--padding-block).
+ * States come after looks and disabled comes last, so each overrides what precedes it.
+ */
 @layer spark.components {
   :where(.spark-button) {
-    box-sizing: border-box;
-    font: var(--font-size-control)/var(--line-height-control) var(--font-family-ui);
-  }
-
-  /*
-   * Spacing and alignment are variables. Every box property below reads a public hook, then a
-   * private default: set --button-gap, --button-padding-inline, --button-padding-block,
-   * --button-border-width, --button-min-block-size, --button-min-inline-size,
-   * --button-inline-size, --button-block-size, --button-icon-size, --button-justify or
-   * --button-align on a Button or any ancestor to retune it. Variants, sizes and icon-only only
-   * reassign the private --_button-* defaults.
-   *
-   * The defaults come from the density tokens, which .spark-button-sm and .spark-button-lg
-   * redeclare on the button itself. Block padding is (--size-row-min - --line-height-control)
-   * / 2 less the border, so a bordered one-line button is exactly --size-row-min tall. Icons
-   * and the shortcut chip trim their block margins to the label's line box, so a taller icon
-   * overflows into the padding instead of growing the button.
-   */
-  :where(.spark-button) {
-    --_button-gap: var(--space-content-gap);
-    --_button-padding-inline: var(--space-row-inline);
-    --_button-border-width: var(--size-border);
-    --_button-padding-block: max(
-      0px,
-      calc(var(--space-row-block) - var(--button-border-width, var(--_button-border-width)))
-    );
-    --_button-min-block-size: var(--size-row-min);
-    --_button-min-inline-size: auto;
-    --_button-inline-size: auto;
-    --_button-block-size: auto;
-    --_button-icon-size: var(--size-icon);
-    --_button-justify: center;
-    --_button-align: center;
-    --_button-line-box: var(--line-height-control);
-    --_button-icon-trim: calc(
-      (var(--_button-line-box) - var(--button-icon-size, var(--_button-icon-size))) / 2
-    );
-    --_button-shortcut-trim: calc(
-      (var(--_button-line-box) - var(--line-height-description) - 2 * var(--size-border)) / 2
-    );
-
-    display: inline-flex;
-    align-items: var(--button-align, var(--_button-align));
-    justify-content: var(--button-justify, var(--_button-justify));
-    gap: var(--button-gap, var(--_button-gap));
-    min-block-size: var(--button-min-block-size, var(--_button-min-block-size));
-    min-inline-size: var(--button-min-inline-size, var(--_button-min-inline-size));
-    inline-size: var(--button-inline-size, var(--_button-inline-size));
-    block-size: var(--button-block-size, var(--_button-block-size));
-    padding-block: var(--button-padding-block, var(--_button-padding-block));
-    padding-inline: var(--button-padding-inline, var(--_button-padding-inline));
     flex-shrink: 0;
-    border: var(--button-border-width, var(--_button-border-width)) solid transparent;
     border-radius: var(--radius-control);
-    color: var(--color-text-primary);
     font-weight: var(--font-weight-label);
     cursor: pointer;
     transition: background-color var(--duration-interaction) var(--ease-interaction);
   }
 
-  :where(.spark-button) :where(svg, [data-slot='icon']) {
+  :where(.spark-button) :where([data-slot='icon']) {
     color: var(--color-icon-default);
-    inline-size: var(--button-icon-size, var(--_button-icon-size));
-    block-size: var(--button-icon-size, var(--_button-icon-size));
-    flex: none;
   }
 
-  /* Icons and the shortcut chip take the label's line box, so they never grow the button. */
-  :where(.spark-button) > :where(svg, [data-slot='icon']) {
-    margin-block: var(--_button-icon-trim);
-  }
-
-  :where(.spark-button-label) {
-    min-inline-size: 0;
-  }
-
-  :where(.spark-button-shortcut) {
-    box-sizing: border-box;
-    margin-block: var(--_button-shortcut-trim);
-    padding-inline: var(--space-unit);
-    border: var(--size-border) solid var(--color-border-divider);
-    border-radius: var(--radius-control);
-    font-family: var(--font-family-mono);
-    font-size: var(--font-size-description);
-    line-height: var(--line-height-description);
-    color: var(--color-text-secondary);
-  }
-
-  :where(.spark-button):not(
-    :where(
-      .spark-button-secondary,
-      .spark-button-outline,
-      .spark-button-ghost,
-      .spark-button-inline
-    )
-  ) {
+  :where(.spark-button-default) {
     background-color: var(--color-background-action);
     color: var(--color-text-on-strong);
   }
 
-  :where(.spark-button):not(
-      :where(
-        .spark-button-secondary,
-        .spark-button-outline,
-        .spark-button-ghost,
-        .spark-button-inline
-      )
-    )
-    :where(svg, [data-slot='icon']) {
+  :where(.spark-button-default) :where([data-slot='icon']) {
     color: var(--color-icon-on-strong);
   }
 
-  /* A scroll viewport can clip the outer ring at its edges. */
-  :where(.spark-button):where([data-scope='scroll-area'][data-part='viewport'] *) {
-    --_focus-offset: calc(-1 * var(--size-focus-ring));
-  }
-
-  :where(.spark-button):not(
-      :where(
-        .spark-button-secondary,
-        .spark-button-outline,
-        .spark-button-ghost,
-        .spark-button-inline
-      )
-    ):where([data-scope='scroll-area'][data-part='viewport'] *) {
-    --_focus-color: var(--color-outline-focus-on-strong);
-  }
-
-  :where(.spark-button):not(
-      :where(
-        .spark-button-secondary,
-        .spark-button-outline,
-        .spark-button-ghost,
-        .spark-button-inline
-      )
-    ):where(:hover) {
+  :where(.spark-button-default):where(:hover) {
     background-color: var(--color-background-action-hover);
   }
 
-  :where(.spark-button):not(
-      :where(
-        .spark-button-secondary,
-        .spark-button-outline,
-        .spark-button-ghost,
-        .spark-button-inline
-      )
-    ):where(:active) {
+  :where(.spark-button-default):where(:active) {
     background-color: var(--color-background-action-pressed);
   }
 
-  :where(.spark-button-secondary, .spark-button-outline) {
-    background-color: var(--color-background-neutral);
-  }
-
-  :where(.spark-button-outline) {
-    border-color: var(--color-border-control);
+  /* Secondary is the control surface without its edge. */
+  :where(.spark-button-secondary):not(:where([data-invalid], [aria-invalid='true'])) {
+    border-color: transparent;
   }
 
   :where(.spark-button-ghost) {
     background-color: transparent;
+    color: var(--color-text-primary);
   }
 
-  :where(.spark-button-secondary, .spark-button-outline, .spark-button-ghost):where(:hover) {
+  :where(.spark-button-ghost):where(:hover) {
     background-color: var(--color-background-neutral-hover);
   }
 
-  :where(.spark-button-secondary, .spark-button-outline, .spark-button-ghost):where(:active) {
+  :where(.spark-button-ghost):where(:active) {
     background-color: var(--color-background-neutral-pressed);
   }
 
-  /* Icon-only buttons are square at every size: --size-row-min follows the size scope. */
-  :where(.spark-button-icon, .spark-button[data-icon-only]) {
-    --_button-padding-inline: 0px;
-    --_button-padding-block: 0px;
-    --_button-min-inline-size: var(--size-row-min);
-    --_button-inline-size: var(--size-row-min);
-    --_button-block-size: var(--size-row-min);
+  /* A scroll viewport can clip the outer ring at its edges: draw it inside. */
+  :where(.spark-button):where([data-scope='scroll-area'][data-part='viewport'] *) {
+    --s-focus--offset: calc(-1 * var(--size-focus-ring));
   }
 
-  :where(.spark-button):is(:focus-visible, [data-focus-visible]) {
-    outline: var(--size-focus-ring) solid var(--_focus-color, var(--color-outline-focus));
-    outline-offset: var(--_focus-offset, var(--space-focus-offset));
-  }
-
-  :where(.spark-button):where(:disabled, [data-disabled], [aria-disabled='true'])
-    :where(svg, [data-slot='icon']) {
-    color: var(--color-icon-disabled);
-  }
-
-  :where(.spark-button):where(:disabled, [data-disabled], [aria-disabled='true']) {
-    color: var(--color-text-disabled);
-    background-color: var(--color-background-disabled);
-    border-color: var(--color-border-disabled);
-    cursor: not-allowed;
-  }
-
-  :where(.spark-button):where(:disabled, [data-disabled], [aria-disabled='true'])
-    :where(.spark-button-shortcut) {
-    color: var(--color-icon-disabled);
-    border-color: var(--color-border-disabled);
+  :where(.spark-button-default):where([data-scope='scroll-area'][data-part='viewport'] *) {
+    --s-focus--color: var(--color-outline-focus-on-strong);
   }
 
   /*
-   * Inline variant: a button that fits inside other components (inputs, tags, list rows, tabs)
-   * and running text. Its box is exactly one icon or one text line, with no padding, border or
-   * fill, so adding it never changes its host's height. It ignores the size prop and follows the
-   * host's density through --size-icon. Hover and press change only the foreground color.
-   *
-   * --button-inline-inset (default one space unit) is how far the ::before plate reaches past
-   * the box. The plate always widens the hit area and frames the focus ring; with
-   * data-backdrop it is also painted on hover and press. It is absolutely positioned, so it
-   * never moves the host's content. Hosts with tight padding, such as a tag, lower the inset.
+   * Inline variant: no combo block. One icon or one text line with no padding, border or fill,
+   * so it never changes its host's height; it follows the host's density and only recolors on
+   * hover and press. Its ::before plate reaches --s-button--inline-inset (one space unit) past
+   * the box without taking space: it widens the hit area, frames the focus ring and, with
+   * data-backdrop, is painted on hover and press. Hosts with tight padding lower the inset.
    */
   :where(.spark-button-inline) {
-    --_inline-inset: var(--button-inline-inset, var(--space-unit));
-    --_button-gap: var(--space-unit);
-    --_button-padding-inline: 0px;
-    --_button-padding-block: 0px;
-    --_button-border-width: 0px;
-    --_button-min-block-size: 0px;
-    /* At least square: one line wide for a short label such as "+". */
-    --_button-min-inline-size: 1lh;
-    /* The host's line box sets the height, so nothing is trimmed; parts sit at the line top. */
-    --_button-align: flex-start;
-    --_button-icon-trim: 0px;
-    --_button-shortcut-trim: 0px;
+    --s-focus--offset: var(--s-button--inline-inset, var(--space-unit));
     position: relative;
     isolation: isolate;
-    /* Exactly one line tall, so top alignment puts its label on the line's baseline even when
-       a leading icon (which has no baseline) comes first. */
+    align-items: flex-start;
+    gap: var(--space-unit);
+    min-inline-size: 1lh; /* at least square, for a label such as "+" */
+    padding: 0;
+    border: 0;
     vertical-align: top;
-    /* The ring is offset by the inset, which adds the inset back to its corner radius; browsers
-       only round an outline whose box has some radius, hence the 1px floor. */
+    /* The ring's offset adds the inset back to this radius; only a rounded box rounds it. */
     border-radius: max(
       1px,
-      calc(var(--radius-control) - var(--space-unit) / 2 - var(--_inline-inset))
+      calc(
+        var(--radius-control) - var(--space-unit) / 2 -
+          var(--s-button--inline-inset, var(--space-unit))
+      )
     );
     background-color: transparent;
     color: var(--color-text-link);
@@ -248,77 +98,74 @@
     content: '';
     position: absolute;
     z-index: -1;
-    inset: calc(-1 * var(--_inline-inset));
+    inset: calc(-1 * var(--s-button--inline-inset, var(--space-unit)));
     border-radius: calc(var(--radius-control) - var(--space-unit) / 2);
-    background-color: transparent;
     transition: background-color var(--duration-interaction) var(--ease-interaction);
   }
 
-  /* Next to a label, icons take the link color. */
-  :where(.spark-button-inline) :where(svg, [data-slot='icon']) {
+  /* An icon keeps its own size, not a control line; next to a label it takes the link color. */
+  :where(.spark-button-inline) > :where([data-slot='icon']) {
+    block-size: var(--size-icon);
+  }
+
+  :where(.spark-button-inline) :where([data-slot='icon']) {
     color: inherit;
   }
 
-  :where(.spark-button-inline):where(:hover):not(
-      :where(:disabled, [data-disabled], [aria-disabled='true'])
-    ) {
+  :where(.spark-button-inline):where(:hover) {
     color: var(--color-text-link-hover);
   }
 
-  :where(.spark-button-inline):where(:active):not(
-      :where(:disabled, [data-disabled], [aria-disabled='true'])
-    ) {
+  :where(.spark-button-inline):where(:active) {
     color: var(--color-text-link-pressed);
   }
 
   /* Icon-only: a square of the host's icon size, colored as an icon. */
-  :where(.spark-button-inline):where([data-icon-only]) {
-    --_button-min-inline-size: var(--size-icon);
-    --_button-inline-size: var(--size-icon);
-    --_button-block-size: var(--size-icon);
+  :where(.spark-button-inline[data-icon-only]) {
+    inline-size: var(--size-icon);
+    min-inline-size: var(--size-icon);
+    block-size: var(--size-icon);
     vertical-align: middle;
     color: var(--color-icon-default);
   }
 
-  :where(.spark-button-inline):where([data-icon-only]):where(:hover):not(
-      :where(:disabled, [data-disabled], [aria-disabled='true'])
-    ) {
+  :where(.spark-button-inline[data-icon-only]):where(:hover) {
     color: var(--color-icon-hover);
   }
 
-  :where(.spark-button-inline):where([data-icon-only]):where(:active):not(
-      :where(:disabled, [data-disabled], [aria-disabled='true'])
-    ) {
+  :where(.spark-button-inline[data-icon-only]):where(:active) {
     color: var(--color-icon-pressed);
   }
 
-  :where(.spark-button-inline[data-backdrop]):where(:hover):not(
-      :where(:disabled, [data-disabled], [aria-disabled='true'])
-    )::before {
+  :where(.spark-button-inline[data-backdrop]):where(:hover)::before {
     background-color: var(--color-background-neutral-hover);
   }
 
-  :where(.spark-button-inline[data-backdrop]):where(:active):not(
-      :where(:disabled, [data-disabled], [aria-disabled='true'])
-    )::before {
+  :where(.spark-button-inline[data-backdrop]):where(:active)::before {
     background-color: var(--color-background-neutral-pressed);
   }
 
-  :where(.spark-button-inline):is(:focus-visible, [data-focus-visible]) {
-    outline-offset: var(--_inline-inset);
-  }
-
-  :where(.spark-button-inline):where(:disabled, [data-disabled], [aria-disabled='true']) {
+  /* Disabled: patterns.css gives text and cursor, which the looks above override again. */
+  :where(.spark-button):where(:disabled, [data-disabled], [aria-disabled='true']) {
     color: var(--color-text-disabled);
-    background-color: transparent;
-    border-color: transparent;
+    cursor: not-allowed;
   }
 
-  :where(.spark-button-inline):where([data-icon-only]):where(
-      :disabled,
-      [data-disabled],
-      [aria-disabled='true']
-    ) {
+  :where(.spark-button):where(:disabled, [data-disabled], [aria-disabled='true'])
+    :where([data-slot='icon']) {
     color: var(--color-icon-disabled);
+  }
+
+  :where(.spark-button-default, .spark-button-secondary, .spark-button-ghost):where(
+    :disabled,
+    [data-disabled],
+    [aria-disabled='true']
+  ) {
+    background-color: var(--color-background-disabled);
+    border-color: var(--color-border-disabled);
+  }
+
+  :where(.spark-button-inline):where(:disabled, [data-disabled], [aria-disabled='true'])::before {
+    background-color: transparent;
   }
 }

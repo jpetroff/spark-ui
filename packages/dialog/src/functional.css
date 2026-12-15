@@ -1,14 +1,14 @@
 @layer spark.base {
   .spark-dialog-content {
-    z-index: calc(var(--spark-overlay-base) + var(--layer-index, 0));
+    z-index: calc(var(--s-overlay--base) + var(--layer-index, 0));
   }
   .spark-dialog-positioner {
-    z-index: var(--z-index, var(--spark-overlay-base));
+    z-index: var(--z-index, var(--s-overlay--base));
   }
   .spark-dialog-backdrop {
     position: fixed;
     inset: 0;
-    z-index: calc(var(--z-index, var(--spark-overlay-base)) - 1);
+    z-index: calc(var(--z-index, var(--s-overlay--base)) - 1);
   }
   .spark-dialog-positioner {
     position: fixed;

@@ -15,8 +15,8 @@
   :where([data-scope='angle-slider']:is([data-part='thumb'], [data-part='marker'])) {
     position: absolute;
     inset-block: 0;
-    inset-inline-start: calc(50% - var(--spark-angle-slider-strip, 2px) / 2);
-    inline-size: var(--spark-angle-slider-strip, 2px);
+    inset-inline-start: calc(50% - var(--s-angle-slider--strip, 2px) / 2);
+    inline-size: var(--s-angle-slider--strip, 2px);
     transform-origin: center;
   }
 }

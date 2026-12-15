@@ -96,18 +96,18 @@ const describedItems = [
   { value: 'vue', label: 'Vue', description: 'Progressive framework', icon: icons.leaf },
 ]
 
-/** Options render as ListItem: a second description line, clipped like the label. */
+/** Options are data-combo rows: a second description line, clipped like the label. */
 export const WithDescription: Story = {
   args: { icon: icons.code, items: describedItems, parts: { root: { defaultOpen: true } } },
   play: async ({ canvas }) => {
     const option = canvas.getByRole('option', { name: /svelte/i })
-    await expect(option).toHaveClass('spark-list-item')
+    await expect(option).toHaveAttribute('data-combo', 'block')
     // One-line trigger and two-line option: the trigger stays exactly one row tall.
     const trigger = canvas.getByRole('combobox', { name: 'Framework' })
     const rowMin = getComputedStyle(trigger).getPropertyValue('--size-row-min')
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
     await expect(trigger.getBoundingClientRect().height).toBeCloseTo(parseFloat(rowMin) * rem, 0)
-    await expect(option.querySelector('.spark-list-item-description')).toHaveTextContent(
+    await expect(option.querySelector('[data-combo~="multiline"] > :last-child')).toHaveTextContent(
       'Compiler-first framework',
     )
   },
@@ -124,7 +124,7 @@ export const CheckboxItems: Story = {
     await userEvent.click(canvas.getByRole('combobox', { name: 'Framework' }))
     const svelte = canvas.getByRole('option', { name: /svelte/i })
     const mark = (option: HTMLElement) =>
-      getComputedStyle(option.querySelector('.spark-list-item-checkbox [data-mark="check"]')!)
+      getComputedStyle(option.querySelector('[data-slot="checkmark"] [data-mark="check"]')!)
         .visibility
     await expect(mark(canvas.getByRole('option', { name: /react/i }))).toBe('visible')
     await expect(mark(svelte)).toBe('hidden')
