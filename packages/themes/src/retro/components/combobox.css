@@ -30,13 +30,12 @@
     background-color: var(--color-background-field-hover);
   }
 
-  :where([data-scope='combobox'][data-part='control']):where([data-invalid]) {
-    border-color: var(--color-border-danger);
+  :where([data-scope='combobox'][data-part='control']):where(:focus-within:not([data-readonly])) {
+    background-color: var(--color-background-field-hover);
   }
 
-  :where([data-scope='combobox'][data-part='control']):focus-within {
-    outline: var(--size-focus-ring) solid var(--s-focus--color, var(--color-outline-focus));
-    outline-offset: var(--s-focus--offset, var(--space-focus-offset));
+  :where([data-scope='combobox'][data-part='control']):where([data-invalid]) {
+    border-color: var(--color-border-danger);
   }
 
   :where([data-scope='combobox'][data-part='control']):where([data-disabled]) {

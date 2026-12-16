@@ -7,8 +7,9 @@
  * so a component rule still wins where one part needs to differ.
  *
  *   base font          box sizing and the control font for every component part
- *   focus ring         keyboard focus outline
- *   field surface      box you type into: field fill, control edge, hover and invalid
+ *   focus ring         keyboard focus outline: quiet by default, full where opted in
+ *   hover as focus     parts whose hover look also shows keyboard focus: no outline by default
+ *   field surface     box you type into: field fill, control edge, hover and invalid
  *   disabled text      text color and cursor of a disabled combo block or Button
  *   disabled control   text, fill, edge and cursor of a disabled field or control
  *   control surface    bordered neutral trigger: fill, edge and their states
@@ -17,9 +18,17 @@
  *                      trigger's icon column, and the ring of its highlighted row
  *   interactive row    list row states: hover, highlight, press, selection, disabled
  *
+ * Focus: a part with a hover look shows that look on keyboard focus (each component writes
+ * the focus state as its own block next to the hover one) and no outline. A part without
+ * one shows the quiet ring. data-spark-focus="ring" on a part or any ancestor adds the full
+ * ring to both; data-spark-focus="quiet" turns an inner region back to the default.
+ * prefers-contrast: more and forced-colors turn the full ring on for the whole page.
+ *
  * Tuning, on a member or any ancestor:
  *   --s-focus--color   ring color     --color-outline-focus
- *   --s-focus--offset  ring offset    --space-focus-offset; rows use -1 ring width (inset)
+ *   --s-focus--width   ring width     quiet ring width, 0 on hover-as-focus members, or the
+ *                                     full width where opted in
+ *   --s-focus--offset  ring offset    quiet or full offset; rows use --s-focus--inset
  *
  * States are nested under their pattern (&:where(…)), and every selector has zero
  * specificity, so a component or utility rule always wins.
@@ -48,13 +57,16 @@
 
   /* ─── Focus ring ─────────────────────────────────────────────────────────────────
    * Members, three groups:
-   *   1. any focused Ark part or class-named part, combo block or Button (:focus-visible);
+   *   1. any focused Ark part or class-named part, combo block or Button (:focus-visible),
+   *      and the AngleSlider dial while its thumb has keyboard focus;
    *   2. data-focus-visible, which Ark also mirrors onto parts around a focused hidden input:
    *      combo blocks, Button, the Checkbox, RadioGroup and Switch controls, SegmentGroup items;
-   *   3. control wrappers ringed while the input inside has focus (:focus-within): Input
-   *      control, Clipboard, DateInput, PasswordInput, TagsInput and Combobox controls,
-   *      the AngleSlider dial.
-   * An input inside a group 3 wrapper sets outline: none in its component file. */
+   *   3. control wrappers while the input inside has focus (:focus-within): Input control,
+   *      Clipboard, DateInput, PasswordInput, TagsInput and Combobox controls.
+   * An input inside a group 3 wrapper sets outline: none in its component file.
+   * The ring is quiet here; hover as focus, next, takes it off the parts with a hover look.
+   * --s-focus--w is the resolved width, and --s-focus--inset the offset that draws the ring
+   * inside the edge at that width (rows, and parts a scroll viewport would clip). */
   :where(
     [data-scope],
     [class*='spark-checkbox-'],
@@ -65,6 +77,7 @@
     [data-combo~='block'],
     .spark-button
   ):where(:focus-visible),
+  :where([data-scope='angle-slider'][data-part='control']):where(:has(:focus-visible)),
   :where(
     [data-combo~='block'],
     .spark-button,
@@ -80,11 +93,130 @@
     [data-scope='date-input'][data-part='control'],
     [data-scope='password-input'][data-part='control'],
     [data-scope='tags-input'][data-part='control'],
-    [data-scope='combobox'][data-part='control'],
-    [data-scope='angle-slider'][data-part='control']
+    [data-scope='combobox'][data-part='control']
   ):where(:focus-within) {
-    outline: var(--size-focus-ring) solid var(--s-focus--color, var(--color-outline-focus));
-    outline-offset: var(--s-focus--offset, var(--space-focus-offset));
+    --s-focus--w: var(--s-focus--width, var(--s-focus--opt, var(--size-focus-ring-quiet)));
+    --s-focus--inset: calc(-1 * var(--s-focus--w));
+    outline: var(--s-focus--w) solid var(--s-focus--color, var(--color-outline-focus));
+    outline-offset: var(
+      --s-focus--offset,
+      var(--s-focus--offset-opt, var(--space-focus-offset-quiet))
+    );
+  }
+
+  /* ─── Hover as focus ─────────────────────────────────────────────────────────────
+   * Members: every part with a hover look. Each one shows that look on keyboard focus too,
+   * written as a focus block of its own next to the hover block (here and in the component
+   * files), so keyboard focus can take more than hover later. The look is the indicator:
+   * no outline unless data-spark-focus="ring" opts in.
+   *   Field surface inputs and their wrappers, control surface, interactive rows, Button,
+   *   the Checkbox, RadioGroup and Switch controls, Accordion and Collapsible triggers,
+   *   NavigationMenu triggers, ToggleGroup and Pagination items, Steps, Tour and Drawer
+   *   triggers, DatePicker day cells, Carousel indicators, the Editable preview, Toc links
+   *   and the HoverCard trigger.
+   * A disabled or read-only part has no hover look, so it keeps the quiet ring. */
+  :where(
+    .spark-field-input,
+    .spark-field-textarea,
+    .spark-field-select,
+    [data-scope='pin-input'][data-part='input'],
+    [data-scope='number-input'][data-part='input'],
+    [data-scope='editable'][data-part='input'],
+    [data-scope='color-picker'][data-part='channel-input'],
+    .spark-date-picker-input,
+    [data-scope='menu'][data-part='trigger'],
+    [data-scope='select'][data-part='trigger'],
+    [data-scope='toggle'][data-part='root'],
+    .spark-dialog-trigger,
+    .spark-dialog-close-trigger,
+    .spark-popover-trigger,
+    .spark-popover-close-trigger,
+    .spark-date-picker-trigger,
+    .spark-date-picker-view-trigger,
+    .spark-date-picker-prev-trigger,
+    .spark-date-picker-next-trigger,
+    .spark-date-picker-table-cell-trigger,
+    [data-scope='carousel'][data-part='prev-trigger'],
+    [data-scope='carousel'][data-part='next-trigger'],
+    [data-scope='carousel'][data-part='indicator'],
+    [data-scope='drawer'][data-part='trigger'],
+    [data-scope='drawer'][data-part='close-trigger'],
+    [data-scope='editable'][data-part='edit-trigger'],
+    [data-scope='editable'][data-part='submit-trigger'],
+    [data-scope='editable'][data-part='cancel-trigger'],
+    [data-scope='editable'][data-part='preview'],
+    [data-scope='file-upload'][data-part='trigger'],
+    [data-scope='floating-panel'][data-part='trigger'],
+    [data-scope='floating-panel'][data-part='close-trigger'],
+    [data-scope='number-input'][data-part='increment-trigger'],
+    [data-scope='number-input'][data-part='decrement-trigger'],
+    [data-scope='qr-code'][data-part='download-trigger'],
+    [data-scope='steps'][data-part='prev-trigger'],
+    [data-scope='steps'][data-part='next-trigger'],
+    [data-scope='timer'][data-part='action-trigger'],
+    [data-scope='toast'][data-part='close-trigger'],
+    [data-scope='tooltip'][data-part='trigger'],
+    [data-scope='tour'][data-part='action-trigger'],
+    [data-scope='tour'][data-part='close-trigger'],
+    [data-scope='tabs'][data-part='trigger'],
+    [data-scope='segment-group'][data-part='item'],
+    [data-scope='tree-view'][data-part='item'],
+    [data-scope='tree-view'][data-part='branch-control'],
+    [data-scope='json-tree-view'][data-part='item'],
+    [data-scope='json-tree-view'][data-part='branch-control'],
+    [data-scope='navigation-menu'][data-part='link'],
+    [data-scope='navigation-menu'][data-part='trigger'],
+    [data-scope='accordion'][data-part='item-trigger'],
+    [data-scope='collapsible'][data-part='trigger'],
+    [data-scope='toggle-group'][data-part='item'],
+    [data-scope='pagination'][data-part='item'],
+    [data-scope='pagination'][data-part='prev-trigger'],
+    [data-scope='pagination'][data-part='next-trigger'],
+    [data-scope='toc'][data-part='link'],
+    [data-scope='hover-card'][data-part='trigger'],
+    .spark-button,
+    .spark-checkbox-control,
+    [data-scope='checkbox'][data-part='control'],
+    [data-scope='radio-group'][data-part='item-control'],
+    [data-scope='switch'][data-part='control']
+  ):where(:focus-visible, [data-focus-visible]),
+  :where(
+    .spark-input-control,
+    [data-scope='clipboard'][data-part='control'],
+    [data-scope='date-input'][data-part='control'],
+    [data-scope='password-input'][data-part='control'],
+    [data-scope='tags-input'][data-part='control'],
+    [data-scope='combobox'][data-part='control']
+  ):where(:focus-within) {
+    &:not(
+      :where(:disabled, [data-disabled], [aria-disabled='true']),
+      :where([readonly], [data-readonly], [aria-readonly='true']),
+      :where(:has(> :disabled, > [readonly], > [aria-readonly='true']))
+    ) {
+      --s-focus--w: var(--s-focus--width, var(--s-focus--opt, 0px));
+    }
+  }
+
+  /* ─── Focus opt-in ───────────────────────────────────────────────────────────────
+   * data-spark-focus="ring" on a part or any ancestor turns on the full ring (width and
+   * offset tokens) for every focus outline inside, on top of the hover look; "quiet" turns
+   * an inner region back. People who ask for more contrast, and forced-colors modes, which
+   * drop the hover fills, get the full ring on the whole page. */
+  :where([data-spark-focus='ring']) {
+    --s-focus--opt: var(--size-focus-ring);
+    --s-focus--offset-opt: var(--space-focus-offset);
+  }
+
+  :where([data-spark-focus='quiet']) {
+    --s-focus--opt: initial;
+    --s-focus--offset-opt: initial;
+  }
+
+  @media (prefers-contrast: more), (forced-colors: active) {
+    :where(:root, [data-spark-focus='quiet']) {
+      --s-focus--opt: var(--size-focus-ring);
+      --s-focus--offset-opt: var(--space-focus-offset);
+    }
   }
 
   /* ─── Field surface ──────────────────────────────────────────────────────────────
@@ -117,6 +249,16 @@
     color: var(--color-text-primary);
 
     &:where(:hover):not(
+        :where(:disabled, [data-disabled], [aria-disabled='true']),
+        :where([readonly], [data-readonly], [aria-readonly='true']),
+        :where(:has(> :disabled, > [readonly], > [aria-readonly='true']))
+      ) {
+      background-color: var(--color-background-field-hover);
+    }
+
+    /* A native input is focus-visible on a click too, and a control around one has focus
+       within: either way the field takes its hover look. */
+    &:where(:focus-visible, :focus-within):not(
         :where(:disabled, [data-disabled], [aria-disabled='true']),
         :where([readonly], [data-readonly], [aria-readonly='true']),
         :where(:has(> :disabled, > [readonly], > [aria-readonly='true']))
@@ -230,6 +372,10 @@
       background-color: var(--color-background-neutral-hover);
     }
 
+    &:where(:focus-visible, [data-focus-visible]) {
+      background-color: var(--color-background-neutral-hover);
+    }
+
     &:where(:active),
     &:where([data-scope='menu'], [data-scope='select']):where([data-state='open']) {
       background-color: var(--color-background-neutral-pressed);
@@ -246,6 +392,10 @@
       text-decoration: underline;
 
       &:where(:hover) {
+        background-color: var(--color-background-selected-hover);
+      }
+
+      &:where(:focus-visible, [data-focus-visible]) {
         background-color: var(--color-background-selected-hover);
       }
 
@@ -296,11 +446,12 @@
 
   /* ─── Overlay list ───────────────────────────────────────────────────────────────
    * Members: the content of Menu, Select, Combobox and NavigationMenu (padding and row
-   * inset); Menu, Select, Combobox and Listbox content for the highlighted-row ring. Rows inherit the inline padding, which
-   * subtracts the list inset and the row edge, so their icons share the trigger's icon
-   * column. While a row is highlighted it carries the focus ring (only the row: Ark also
-   * marks its text and indicator data-highlighted); a second one around the whole list
-   * would double it. */
+   * inset); Menu, Select, Combobox and Listbox content for the highlighted-row ring. Rows
+   * inherit the inline padding, which subtracts the list inset and the row edge, so their
+   * icons share the trigger's icon column. While the list has keyboard focus, the highlighted
+   * row's fill (interactive row) shows it. Where data-spark-focus="ring" opts in, the row
+   * also carries the ring (only the row: Ark also marks its text and indicator
+   * data-highlighted); the list drops its own, which would double it. */
   :where(
     [data-scope='menu'][data-part='content'],
     [data-scope='select'][data-part='content'],
@@ -327,8 +478,10 @@
         [data-part='radio-item'],
         [data-part='trigger-item']
       ) {
-      outline: var(--size-focus-ring) solid var(--s-focus--color, var(--color-outline-focus));
-      outline-offset: var(--s-focus--offset, calc(-1 * var(--size-focus-ring)));
+      --s-focus--w: var(--s-focus--width, var(--s-focus--opt, 0px));
+      --s-focus--inset: calc(-1 * var(--s-focus--w));
+      outline: var(--s-focus--w) solid var(--s-focus--color, var(--color-outline-focus));
+      outline-offset: var(--s-focus--offset, var(--s-focus--inset));
     }
 
     &:has([data-highlighted]) {
@@ -357,9 +510,13 @@
   ) {
     border-radius: var(--radius-control);
     cursor: pointer;
-    --s-focus--offset: calc(-1 * var(--size-focus-ring));
+    --s-focus--offset: var(--s-focus--inset);
 
     &:where([data-highlighted], :hover) {
+      background-color: var(--color-background-neutral-hover);
+    }
+
+    &:where(:focus-visible, [data-focus-visible]) {
       background-color: var(--color-background-neutral-hover);
     }
 
@@ -372,6 +529,10 @@
       border-color: var(--color-border-selected);
 
       &:where([data-highlighted], :hover) {
+        background-color: var(--color-background-selected-hover);
+      }
+
+      &:where(:focus-visible, [data-focus-visible]) {
         background-color: var(--color-background-selected-hover);
       }
 

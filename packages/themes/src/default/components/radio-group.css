@@ -51,6 +51,10 @@
       background-color: var(--color-background-neutral-hover);
     }
 
+    :where([data-scope='radio-group'][data-part='item']):where([data-focus-visible]) & {
+      background-color: var(--color-background-neutral-hover);
+    }
+
     :where([data-scope='radio-group'][data-part='item']):where(:active) & {
       background-color: var(--color-background-neutral-pressed);
     }
@@ -60,6 +64,10 @@
       border-color: var(--color-border-selected);
 
       :where([data-scope='radio-group'][data-part='item']):where(:hover) & {
+        background-color: var(--color-background-selected-hover);
+      }
+
+      :where([data-scope='radio-group'][data-part='item']):where([data-focus-visible]) & {
         background-color: var(--color-background-selected-hover);
       }
 

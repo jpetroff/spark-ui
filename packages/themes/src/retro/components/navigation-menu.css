@@ -37,6 +37,10 @@
         background-color: var(--color-background-neutral-hover);
       }
 
+      &:where(:focus-visible, [data-focus-visible]) {
+        background-color: var(--color-background-neutral-hover);
+      }
+
       &:where(:active, [data-state='open']) {
         background-color: var(--color-background-neutral-pressed);
       }

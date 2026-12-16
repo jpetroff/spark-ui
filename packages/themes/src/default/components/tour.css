@@ -86,6 +86,10 @@
         background-color: var(--color-background-action-hover);
       }
 
+      &:where(:focus-visible, [data-focus-visible]) {
+        background-color: var(--color-background-action-hover);
+      }
+
       &:where(:active) {
         background-color: var(--color-background-action-pressed);
       }
@@ -115,6 +119,10 @@
 
     &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
       &:where(:hover) {
+        background-color: var(--color-background-neutral-hover);
+      }
+
+      &:where(:focus-visible, [data-focus-visible]) {
         background-color: var(--color-background-neutral-hover);
       }
 

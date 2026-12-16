@@ -58,7 +58,7 @@ import {
   IconX,
 } from '@tabler/icons-react'
 
-const STROKE = 2
+const STROKE = 1.5
 
 export const icons = {
   // Indicators

@@ -56,12 +56,16 @@
     min-block-size: 0;
     --s-combo--padding-block: max(0px, calc(var(--space-unit) - var(--size-border)));
     --s-combo--padding-inline: max(0px, calc(var(--space-stack-gap) - var(--size-border)));
-    --s-focus--offset: calc(-1 * var(--size-focus-ring));
+    --s-focus--offset: var(--s-focus--inset);
     border-radius: var(--radius-control);
     color: var(--color-text-secondary);
     text-decoration: none;
 
     &:where(:hover, [data-active]) {
+      color: var(--color-text-primary);
+    }
+
+    &:where(:focus-visible, [data-focus-visible]) {
       color: var(--color-text-primary);
     }
 

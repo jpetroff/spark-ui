@@ -31,6 +31,10 @@
     background-color: var(--color-background-action-hover);
   }
 
+  :where(.spark-button-default):where(:focus-visible, [data-focus-visible]) {
+    background-color: var(--color-background-action-hover);
+  }
+
   :where(.spark-button-default):where(:active) {
     background-color: var(--color-background-action-pressed);
   }
@@ -49,13 +53,17 @@
     background-color: var(--color-background-neutral-hover);
   }
 
+  :where(.spark-button-ghost):where(:focus-visible, [data-focus-visible]) {
+    background-color: var(--color-background-neutral-hover);
+  }
+
   :where(.spark-button-ghost):where(:active) {
     background-color: var(--color-background-neutral-pressed);
   }
 
   /* A scroll viewport can clip the outer ring at its edges: draw it inside. */
   :where(.spark-button):where([data-scope='scroll-area'][data-part='viewport'] *) {
-    --s-focus--offset: calc(-1 * var(--size-focus-ring));
+    --s-focus--offset: var(--s-focus--inset);
   }
 
   :where(.spark-button-default):where([data-scope='scroll-area'][data-part='viewport'] *) {
@@ -116,6 +124,10 @@
     color: var(--color-text-link-hover);
   }
 
+  :where(.spark-button-inline):where(:focus-visible, [data-focus-visible]) {
+    color: var(--color-text-link-hover);
+  }
+
   :where(.spark-button-inline):where(:active) {
     color: var(--color-text-link-pressed);
   }
@@ -133,11 +145,19 @@
     color: var(--color-icon-hover);
   }
 
+  :where(.spark-button-inline[data-icon-only]):where(:focus-visible, [data-focus-visible]) {
+    color: var(--color-icon-hover);
+  }
+
   :where(.spark-button-inline[data-icon-only]):where(:active) {
     color: var(--color-icon-pressed);
   }
 
   :where(.spark-button-inline[data-backdrop]):where(:hover)::before {
+    background-color: var(--color-background-neutral-hover);
+  }
+
+  :where(.spark-button-inline[data-backdrop]):where(:focus-visible, [data-focus-visible])::before {
     background-color: var(--color-background-neutral-hover);
   }
 

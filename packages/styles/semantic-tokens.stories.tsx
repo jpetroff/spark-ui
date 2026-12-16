@@ -1,8 +1,12 @@
 import { useId, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, waitFor } from 'storybook/test'
 import { Button } from '@spark/button/react.tsx'
 import { Checkbox } from '@spark/checkbox/react.tsx'
 import { Field } from '@spark/field/react.tsx'
+import { Slider } from '@spark/slider/react.tsx'
+import { Switch } from '@spark/switch/react.tsx'
+import { Tabs } from '@spark/tabs/react.tsx'
 import './semantic-tokens.css'
 
 const densities = ['sm', 'default', 'lg'] as const
@@ -77,7 +81,6 @@ const sizing: TokenTable[] = [
       ['--size-icon', 'Standard inline icon dimensions.'],
       ['--size-indicator', 'Checkbox and radio indicator dimensions.'],
       ['--size-border', 'Standard border thickness.'],
-      ['--size-focus-ring', 'Keyboard focus outline thickness.'],
       ['--size-track', 'Thickness of a slider, progress or steps track.'],
     ],
   },
@@ -106,7 +109,19 @@ const spacing: TokenTable[] = [
         '--space-layout-minor',
         'Short padding step of a data-layout box, about a quarter of the row height.',
       ],
-      ['--space-focus-offset', 'Distance between a control and its focus outline.'],
+    ],
+  },
+]
+const focus: TokenTable[] = [
+  {
+    tokens: [
+      [
+        '--size-focus-ring-quiet',
+        'Default focus outline thickness of a part without a hover look.',
+      ],
+      ['--space-focus-offset-quiet', 'Distance between such a part and its default outline.'],
+      ['--size-focus-ring', 'Full focus outline thickness, where data-spark-focus="ring" opts in.'],
+      ['--space-focus-offset', 'Distance between a control and its full focus outline.'],
     ],
   },
 ]
@@ -252,7 +267,7 @@ const motion: TokenTable[] = [
   },
 ]
 
-const documented = [sizing, spacing, colors, typography, radii, elevation, motion].flatMap(
+const documented = [sizing, spacing, focus, colors, typography, radii, elevation, motion].flatMap(
   (tables) => tables.flatMap(({ tokens }) => tokens),
 )
 const catalogNames = documented.map(([name]) => name)
@@ -350,6 +365,65 @@ function SpacingDemo() {
         </div>
       )}
     </DensityExamples>
+  )
+}
+
+function FocusSample() {
+  return (
+    <div className="semantic-tokens-stack">
+      <div className="semantic-tokens-row">
+        <Button.Root>Save</Button.Root>
+        <Button.Root variant="secondary">Cancel</Button.Root>
+        <Button.Root variant="ghost">More</Button.Root>
+      </div>
+      <Tabs
+        label="Sections"
+        items={[
+          { value: 'overview', label: 'Overview', content: 'Your project at a glance.' },
+          { value: 'settings', label: 'Settings', content: 'Manage your project settings.' },
+        ]}
+        parts={{ root: { defaultValue: 'overview' } }}
+      />
+      <Checkbox.Root>
+        <Checkbox.Control>
+          <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
+        </Checkbox.Control>
+        <Checkbox.Label>Remember me</Checkbox.Label>
+        <Checkbox.HiddenInput />
+      </Checkbox.Root>
+      <Switch>Email notifications</Switch>
+      <Field.Root>
+        <Field.Label>Project name</Field.Label>
+        <Field.Input placeholder="My project" />
+      </Field.Root>
+      <Field label="Volume">
+        <Slider parts={{ root: { defaultValue: [40] } }} />
+      </Field>
+    </div>
+  )
+}
+
+/* Keyboard focus, side by side: the default, where a part with a hover look shows that look
+   and a part without one (Slider) the quiet ring, and a region with the full ring opted in. */
+function FocusDemo() {
+  return (
+    <div className="semantic-tokens-stack">
+      <p className="semantic-tokens-caption">
+        Press Tab to move through both columns. Hover a part to compare.
+      </p>
+      <div className="semantic-tokens-focus-columns">
+        <section aria-label="Default focus">
+          <p className="semantic-tokens-caption">Default: hover look, quiet ring</p>
+          <FocusSample />
+        </section>
+        <section aria-label="Full focus ring" data-spark-focus="ring">
+          <p className="semantic-tokens-caption">
+            <code>data-spark-focus="ring"</code>: hover look and full ring
+          </p>
+          <FocusSample />
+        </section>
+      </div>
+    </div>
   )
 }
 
@@ -622,6 +696,9 @@ function SemanticTokensPage({ theme }: { theme: string }) {
       <TokenGroup title="Spacing" tables={spacing} values={values}>
         <SpacingDemo />
       </TokenGroup>
+      <TokenGroup title="Focus" tables={focus} values={values}>
+        <FocusDemo />
+      </TokenGroup>
       <TokenGroup title="Colors" tables={colors} values={values}>
         <ColorsDemo />
       </TokenGroup>
@@ -656,4 +733,36 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Overview: Story = {
   render: (_, { globals }) => <SemanticTokensPage theme={globals.theme ?? 'default'} />,
+}
+
+/** Keyboard focus shows the hover look and no outline; data-spark-focus="ring" adds the full ring. */
+export const Focus: Story = {
+  render: () => (
+    <main className="semantic-tokens" data-spark-layer="0" data-density="default">
+      <FocusDemo />
+    </main>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    // Default: the focused Button takes its hover fill and no outline.
+    const [quiet, ring] = canvas.getAllByRole('button', { name: 'Save' })
+    const restFill = getComputedStyle(quiet).backgroundColor
+    await userEvent.tab()
+    await expect(quiet).toHaveFocus()
+    // The fill transitions, so wait for it to settle.
+    await waitFor(() => expect(getComputedStyle(quiet).backgroundColor).not.toBe(restFill))
+    const focusFill = getComputedStyle(quiet).backgroundColor
+    await expect(getComputedStyle(quiet).outlineWidth).toBe('0px')
+
+    // A Slider thumb has no hover look: it keeps the quiet ring.
+    const [quietThumb] = canvas.getAllByRole('slider')
+    quietThumb.focus()
+    await expect(getComputedStyle(quietThumb).outlineWidth).toBe('1px')
+
+    // Opted in: the same fill plus the full ring.
+    ring.focus()
+    await expect(ring).toHaveFocus()
+    await waitFor(() => expect(getComputedStyle(ring).backgroundColor).toBe(focusFill))
+    await expect(getComputedStyle(ring).outlineWidth).toBe('2px')
+    await expect(getComputedStyle(ring).outlineOffset).toBe('2px')
+  },
 }

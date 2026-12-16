@@ -87,7 +87,7 @@
     --color-text-secondary: var(--color-stone-neutral-375);
     /* Inline link text.
        Used by: HoverCard.Trigger. */
-    --color-text-link: var(--color-primary-225);
+    --color-text-link: var(--color-primary-275);
     /* Link text under the pointer.
        Used by: HoverCard.Trigger on hover. */
     --color-text-link-hover: var(--color-primary-175);
@@ -241,8 +241,11 @@
     --color-border-divider: color-mix(in srgb, var(--color-stone-neutral-25) 16%, transparent);
 
     /* ─── 9. Focus ring ──────────────────────────────────────────────────────────────────
-       The keyboard focus outline on every focusable part. Forced-colors mode replaces both
-       colors with Highlight (section 17). */
+       The keyboard focus outline. A part with a hover look shows that look on keyboard
+       focus and no outline; a part without one takes the quiet ring. data-spark-focus="ring"
+       on a part or an ancestor adds the full ring to both (patterns.css). Forced-colors mode
+       replaces both colors with Highlight (section 17); it and prefers-contrast: more turn
+       the full ring on for the whole page (patterns.css). */
 
     /* Ring color on ordinary surfaces.
        Used by: Button, Field control box via focus-within, Menu.Item and Select.Item. */
@@ -251,13 +254,19 @@
        that would clip an outer ring.
        Used by: Button with the default variant inside ScrollArea.Viewport. */
     --color-outline-focus-on-strong: var(--color-stone-neutral-900);
-    /* Ring width.
+    /* Full ring width, where data-spark-focus="ring" opts in.
        Used by: every focus outline, such as Button, Tabs.Trigger, Checkbox.Control. */
     --size-focus-ring: 2px;
-    /* Gap between a part and its ring. Parts inside a ScrollArea viewport use an inset
+    /* Gap between a part and its full ring. Parts inside a ScrollArea viewport use an inset
        ring instead, so the viewport does not clip it.
        Used by: Button, Field control box, Switch.Control. */
     --space-focus-offset: 2px;
+    /* Quiet ring width: the default ring of a part without a hover look.
+       Used by: Slider.Thumb, RatingGroup.Item, Tabs.Content. */
+    --size-focus-ring-quiet: 1px;
+    /* Gap between a part and its quiet ring; 0 keeps it flush with the edge.
+       Used by: Slider.Thumb, RatingGroup.Item, Tabs.Content. */
+    --space-focus-offset-quiet: 0px;
 
     /* ─── 10. Feedback ───────────────────────────────────────────────────────────────────
        One set of text, icon, border and tinted fill per status. Keep a status label or icon
@@ -336,7 +345,7 @@
     --font-family-mono: 'JetBrains Mono', 'Roboto Mono', ui-monospace, monospace;
     /* Weight of running text, and of a quiet aside inside a heavier label.
        Used by: body text (the browser default), the Tailwind adapter (font-spark-body). */
-    --font-weight-body: 400;
+    --font-weight-body: 300;
     /* Weight of labels and button text.
        Used by: Button label, Field.Label, Menu.ItemGroupLabel. */
     --font-weight-label: 500;
@@ -617,7 +626,8 @@
   }
 
   /* Uses the system highlight color for focus rings and selected borders in Windows High
-     Contrast and other forced-colors modes. */
+     Contrast and other forced-colors modes. Those modes also turn the full focus ring on
+     (patterns.css). */
   @media (forced-colors: active) {
     :root {
       --color-outline-focus: Highlight;

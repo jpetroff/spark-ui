@@ -20,7 +20,7 @@
   :where([data-scope='accordion'][data-part='item-trigger']) {
     inline-size: 100%;
     --s-combo--padding-inline: calc(var(--space-row-inline) - var(--size-border));
-    --s-focus--offset: calc(-1 * var(--size-focus-ring));
+    --s-focus--offset: var(--s-focus--inset);
     border-radius: var(--radius-control);
     background-color: transparent;
     font-weight: var(--font-weight-label);
@@ -31,6 +31,10 @@
       cursor: pointer;
 
       &:where(:hover) {
+        background-color: var(--color-background-neutral-hover);
+      }
+
+      &:where(:focus-visible, [data-focus-visible]) {
         background-color: var(--color-background-neutral-hover);
       }
 

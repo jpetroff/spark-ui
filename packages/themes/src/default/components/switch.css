@@ -36,6 +36,13 @@
       background-color: var(--color-background-neutral-hover);
     }
 
+    :where([data-scope='switch'][data-part='root']):where([data-focus-visible]):not(
+        :where([readonly], [data-readonly], [aria-readonly='true'])
+      )
+      & {
+      background-color: var(--color-background-neutral-hover);
+    }
+
     :where([data-scope='switch'][data-part='root']):where(:active):not(
         :where([readonly], [data-readonly], [aria-readonly='true'])
       )
@@ -48,6 +55,13 @@
       border-color: var(--color-border-selected);
 
       :where([data-scope='switch'][data-part='root']):where(:hover):not(
+          :where([readonly], [data-readonly], [aria-readonly='true'])
+        )
+        & {
+        background-color: var(--color-background-selected-hover);
+      }
+
+      :where([data-scope='switch'][data-part='root']):where([data-focus-visible]):not(
           :where([readonly], [data-readonly], [aria-readonly='true'])
         )
         & {

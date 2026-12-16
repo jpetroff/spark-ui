@@ -64,6 +64,14 @@
       }
     }
 
+    &:where([data-focus-visible]) :where(.spark-checkbox-control) {
+      background-color: var(--color-background-neutral-hover);
+
+      &:where([data-state='checked'], [data-state='indeterminate']) {
+        background-color: var(--color-background-selected-hover);
+      }
+    }
+
     &:where(:active) :where(.spark-checkbox-control) {
       background-color: var(--color-background-neutral-pressed);
 

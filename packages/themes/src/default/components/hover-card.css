@@ -15,6 +15,10 @@
       color: var(--color-text-link-hover);
     }
 
+    &:where(:focus-visible, [data-focus-visible]) {
+      color: var(--color-text-link-hover);
+    }
+
     &:where(:disabled, [data-disabled], [aria-disabled='true']) {
       color: var(--color-text-disabled);
       cursor: not-allowed;

@@ -101,8 +101,15 @@
 }
 
 .semantic-tokens-focus-example {
-  outline: var(--size-focus-ring) solid var(--color-outline-focus);
-  outline-offset: var(--space-focus-offset);
+  outline: var(--size-focus-ring-quiet) solid var(--color-outline-focus);
+  outline-offset: var(--space-focus-offset-quiet);
+}
+
+.semantic-tokens-focus-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
 }
 
 .semantic-tokens-spacing-panel {
@@ -259,7 +266,8 @@
   border: var(--size-border) solid var(--color-border-divider);
 }
 
-.semantic-tokens :where(a, [tabindex='0']):focus-visible {
+/* The page's own links and scroll regions; component parts take the theme's focus look. */
+.semantic-tokens :where(a, [tabindex='0']):not([data-scope]):focus-visible {
   outline: var(--size-focus-ring) solid var(--color-outline-focus);
   outline-offset: var(--space-focus-offset);
 }

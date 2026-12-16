@@ -81,6 +81,13 @@
     background-color: var(--color-icon-muted);
   }
 
+  :where([data-scope='carousel'][data-part='indicator']):where(
+    :focus-visible,
+    [data-focus-visible]
+  ) {
+    background-color: var(--color-icon-muted);
+  }
+
   :where([data-scope='carousel'][data-part='indicator']):where([data-current]) {
     inline-size: calc(5 * var(--space-unit));
     background-color: var(--color-background-range);

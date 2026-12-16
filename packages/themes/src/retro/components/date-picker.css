@@ -91,7 +91,7 @@
     border-width: var(--size-border);
     border-style: solid;
     border-radius: var(--radius-control);
-    --s-focus--offset: calc(-1 * var(--size-focus-ring));
+    --s-focus--offset: var(--s-focus--inset);
 
     &:where([data-selected]) {
       text-decoration: underline;
@@ -102,6 +102,10 @@
       cursor: pointer;
 
       &:where(:hover) {
+        background-color: var(--color-background-neutral-hover);
+      }
+
+      &:where(:focus-visible, [data-focus-visible]) {
         background-color: var(--color-background-neutral-hover);
       }
 
@@ -122,6 +126,10 @@
         border-color: var(--color-border-selected);
 
         &:where(:hover) {
+          background-color: var(--color-background-selected-hover);
+        }
+
+        &:where(:focus-visible, [data-focus-visible]) {
           background-color: var(--color-background-selected-hover);
         }
 

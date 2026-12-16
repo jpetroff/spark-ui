@@ -39,6 +39,13 @@
     background-color: var(--color-background-neutral-hover);
   }
 
+  :where([data-scope='editable'][data-part='preview']):where(
+      :focus-visible,
+      [data-focus-visible]
+    ):not(:where([data-disabled])) {
+    background-color: var(--color-background-neutral-hover);
+  }
+
   :where([data-scope='editable'][data-part='preview']):where([data-placeholder-shown]) {
     color: var(--color-text-placeholder);
   }

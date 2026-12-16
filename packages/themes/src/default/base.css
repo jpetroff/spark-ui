@@ -22,6 +22,7 @@
 
   :root {
     font-family: var(--font-family-ui);
+    font-weight: 300;
   }
 
   :where(code, kbd, pre, samp) {

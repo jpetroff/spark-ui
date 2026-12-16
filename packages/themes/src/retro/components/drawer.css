@@ -148,6 +148,10 @@
       background-color: var(--color-background-neutral-hover);
     }
 
+    &:where(:focus-visible, [data-focus-visible]) {
+      background-color: var(--color-background-neutral-hover);
+    }
+
     &:where(:active) {
       background-color: var(--color-background-neutral-pressed);
     }
