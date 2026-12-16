@@ -19,7 +19,8 @@
   }
 
   :where(.spark-button-default) {
-    background-color: var(--color-background-action);
+    background: linear-gradient(180deg, var(--color-background-action) 0%, color-mix(in srgb, var(--color-background-action), var(--color-background-layer-0) 20%) 100%);
+    border: transparent;
     color: var(--color-text-on-strong);
   }
 
@@ -28,15 +29,15 @@
   }
 
   :where(.spark-button-default):where(:hover) {
-    background-color: var(--color-background-action-hover);
+    background: linear-gradient(180deg, var(--color-background-action-hover) 0%, color-mix(in srgb, var(--color-background-action), var(--color-background-layer-0) 20%) 100%);
   }
 
   :where(.spark-button-default):where(:focus-visible, [data-focus-visible]) {
-    background-color: var(--color-background-action-hover);
+    background: linear-gradient(180deg, var(--color-background-action-hover) 0%, color-mix(in srgb, var(--color-background-action), var(--color-background-layer-0) 20%) 100%);
   }
 
   :where(.spark-button-default):where(:active) {
-    background-color: var(--color-background-action-pressed);
+    background: linear-gradient(180deg, var(--color-background-action-pressed) 0%, var(--color-background-action-pressed) 0% 100%);
   }
 
   /* Secondary is the control surface without its edge. */
@@ -189,10 +190,10 @@
     background-color: transparent;
   }
 
-  :where(.spark-button-label:first-child):where(:not(.spark-button-label:last-child)) {
+  :where(.spark-button-label:first-child) {
     padding-left: var(--space-content-gap);
   }
-  :where(.spark-button-label:last-child):where(:not(.spark-button-label:first-child)) {
+  :where(.spark-button-label:last-child) {
     padding-right: var(--space-content-gap);
   }
 }

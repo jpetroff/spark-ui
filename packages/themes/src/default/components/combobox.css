@@ -14,16 +14,16 @@
 
   /* TODO(combo): input + inline Buttons (one icon tall) is a field, not a combo row yet. */
   :where([data-scope='combobox'][data-part='control']) {
+    --s-button--inline-inset: min(var(--space-unit), calc(var(--space-row-inline) / 2 + var(--size-border)));
     display: flex;
     align-items: center;
     gap: var(--space-content-gap);
     min-block-size: var(--size-row-min);
     min-inline-size: 0;
-    padding-inline: var(--space-row-inline);
+    padding-inline: var(--space-row-inline) var(--s-button--inline-inset);
     border: var(--size-border) solid var(--color-border-control);
     border-radius: var(--radius-control);
     background-color: var(--color-background-field);
-    --s-button--inline-inset: min(var(--space-unit), calc(var(--space-content-gap) / 2));
   }
 
   :where([data-scope='combobox'][data-part='control']):where(:hover:not([data-readonly])) {

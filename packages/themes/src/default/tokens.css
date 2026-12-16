@@ -234,7 +234,10 @@
     --size-track: 0.375rem;
     /* Edge that marks an interactive control.
        Used by: Button variant="outline", Field control box, Checkbox.Control. */
-    --color-border-control: var(--color-stone-neutral-375);
+    --color-border-control: var(--color-stone-neutral-625);
+    /* Edge that marks an interactive control for hover state
+       Used by: Button variant="outline", Field control box, Checkbox.Control. */
+    --color-border-control-hover: var(--color-stone-neutral-500);
     /* Quiet separator between regions of content.
        Used by: Menu.Separator, Tabs.List bottom rule, Dialog.Content and Popover.Content
        outlines. */
@@ -452,16 +455,16 @@
     --line-height-control: 1rem;
     /* Inline padding inside a control border; sets the icon column.
        Used by: Button, Field control box, Select.Trigger. */
-    --space-row-inline: calc(3 * var(--space-unit));
+    --space-row-inline: calc(2 * var(--space-unit));
     /* Gap between siblings in one control or row, such as an icon and its label.
        Used by: Button, Field control box, Menu.Item. */
-    --space-content-gap: calc(2 * var(--space-unit));
+    --space-content-gap: calc(1.5 * var(--space-unit));
     /* Gap between stacked blocks inside a panel.
        Used by: Dialog.Content and Popover.Content gap, Tabs.Content padding. */
     --space-stack-gap: calc(3 * var(--space-unit));
     /* Padding inside a panel.
        Used by: Dialog.Content, Popover.Content, Toast.Root. */
-    --space-panel-inset: calc(4 * var(--space-unit));
+    --space-panel-inset: calc(3 * var(--space-unit));
     /* Gap between large page sections. No built-in component reads it yet.
        Used by: app layouts and the Storybook token pages. */
     --space-section-gap: calc(6 * var(--space-unit));
@@ -527,11 +530,11 @@
     --size-indicator: 0.875rem;
     --font-size-control: 0.9375rem;
     --line-height-control: 1rem;
-    --space-row-inline: calc(2 * var(--space-unit));
+    --space-row-inline: calc(1.5 * var(--space-unit));
     --space-content-gap: var(--space-unit);
-    --space-stack-gap: calc(2 * var(--space-unit));
-    --space-panel-inset: calc(3 * var(--space-unit));
-    --space-section-gap: calc(4 * var(--space-unit));
+    --space-stack-gap: calc(1.5 * var(--space-unit));
+    --space-panel-inset: calc(2 * var(--space-unit));
+    --space-section-gap: calc(3 * var(--space-unit));
     --space-field-gap: var(--space-content-gap);
     --space-tree-indent: calc(var(--size-icon) + var(--space-content-gap));
     --space-row-block: calc((var(--size-row-min) - var(--line-height-control)) / 2);

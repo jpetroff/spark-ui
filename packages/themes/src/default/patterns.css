@@ -242,7 +242,7 @@
     .spark-date-picker-input
   ) {
     min-block-size: var(--size-row-min);
-    padding-inline: var(--space-row-inline);
+    padding-inline: var(--space-row-inline) calc(var(--space-row-inline) / 2 + var(--size-border));
     border: var(--size-border) solid var(--color-border-control);
     border-radius: var(--radius-control);
     background-color: var(--color-background-field);
@@ -254,6 +254,7 @@
         :where(:has(> :disabled, > [readonly], > [aria-readonly='true']))
       ) {
       background-color: var(--color-background-field-hover);
+      border: var(--size-border) solid var(--color-border-control-hover);
     }
 
     /* A native input is focus-visible on a click too, and a control around one has focus
@@ -264,6 +265,7 @@
         :where(:has(> :disabled, > [readonly], > [aria-readonly='true']))
       ) {
       background-color: var(--color-background-field-hover);
+      border: var(--size-border) solid var(--color-border-control-hover);
     }
 
     &:where(
@@ -314,7 +316,6 @@
   :where(.spark-input-control):where(:has(> :disabled)) {
     color: var(--color-text-disabled);
     background-color: var(--color-background-disabled);
-    border-color: var(--color-border-disabled);
     cursor: not-allowed;
   }
 
@@ -370,15 +371,18 @@
 
     &:where(:hover) {
       background-color: var(--color-background-neutral-hover);
+      border: var(--size-border) solid var(--color-border-control-hover);
     }
 
     &:where(:focus-visible, [data-focus-visible]) {
       background-color: var(--color-background-neutral-hover);
+      border: var(--size-border) solid var(--color-border-control-hover);
     }
 
     &:where(:active),
     &:where([data-scope='menu'], [data-scope='select']):where([data-state='open']) {
       background-color: var(--color-background-neutral-pressed);
+      border: var(--size-border) solid var(--color-border-control-hover);
     }
 
     &:where([data-invalid], [aria-invalid='true']) {
@@ -407,7 +411,6 @@
     &:where(:disabled, [data-disabled], [aria-disabled='true']) {
       color: var(--color-text-disabled);
       background-color: var(--color-background-disabled);
-      border-color: var(--color-border-disabled);
       cursor: not-allowed;
     }
   }
@@ -462,6 +465,18 @@
     --s-combo--padding-inline: max(
       0px,
       calc(var(--space-row-inline) - var(--space-list-inset) - var(--size-border))
+    );
+  }
+  :where([data-density='sm'], [data-layout~='sm'], [data-combo~='sm']) :where(
+    [data-scope='menu'][data-part='content'],
+    [data-scope='select'][data-part='content'],
+    [data-scope='combobox'][data-part='content'],
+    [data-scope='navigation-menu'][data-part='content']
+  ) {
+    padding: var(--space-list-inset) 0;
+    --s-combo--padding-inline: max(
+      0px,
+      calc(var(--space-row-inline) - var(--size-border))
     );
   }
 
@@ -526,7 +541,7 @@
 
     &:where([data-state='checked'], [data-selected], [data-current]) {
       background-color: var(--color-background-selected);
-      border-color: var(--color-border-selected);
+      border-color: transparent;
 
       &:where([data-highlighted], :hover) {
         background-color: var(--color-background-selected-hover);
@@ -546,9 +561,14 @@
       color: var(--color-text-disabled);
       cursor: not-allowed;
 
+      &:where(:hover) {
+        background-color: transparent;
+        border-color: transparent;
+      }
+
       &:not(:where([data-state='checked'], [data-selected], [data-current])) {
-        background-color: var(--color-background-disabled);
-        border-color: var(--color-border-disabled);
+        background-color: transparent;
+        border-color: transparent;
       }
     }
   }
