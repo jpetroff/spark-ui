@@ -9,6 +9,8 @@
  * tabler.io/icons slug, e.g. credit-card → IconCreditCard) and give it a key below.
  */
 import {
+  IconArchive,
+  IconArrowBackUp,
   IconArrowRight,
   IconAtom,
   IconBell,
@@ -29,20 +31,26 @@ import {
   IconFolderOpen,
   IconGripVertical,
   IconHome,
+  IconInbox,
   IconItalic,
   IconLayoutColumns,
   IconLayoutGrid,
   IconLeaf,
   IconList,
   IconMail,
+  IconMailOpened,
   IconMessageCircle,
   IconMinus,
   IconPencil,
   IconPlus,
+  IconRestore,
   IconRotate,
   IconSearch,
+  IconSend,
   IconSettings,
+  IconStar,
   IconStarFilled,
+  IconTag,
   IconTrash,
   IconUnderline,
   IconUser,
@@ -72,8 +80,15 @@ export const icons = {
   eye: <IconEye stroke={STROKE} />,
   eyeOff: <IconEyeOff stroke={STROKE} />, // la-eye-slash
   grip: <IconGripVertical stroke={STROKE} />, // la-grip-vertical
+  reply: <IconArrowBackUp stroke={STROKE} />,
+  archive: <IconArchive stroke={STROKE} />,
+  restore: <IconRestore stroke={STROKE} />,
+  send: <IconSend stroke={STROKE} />,
   // Objects
   mail: <IconMail stroke={STROKE} />, // la-envelope
+  mailOpen: <IconMailOpened stroke={STROKE} />,
+  inbox: <IconInbox stroke={STROKE} />,
+  tag: <IconTag stroke={STROKE} />,
   comment: <IconMessageCircle stroke={STROKE} />, // la-comment (round bubble)
   globe: <IconWorld stroke={STROKE} />, // la-globe
   home: <IconHome stroke={STROKE} />,
@@ -81,6 +96,7 @@ export const icons = {
   user: <IconUser stroke={STROKE} />,
   bell: <IconBell stroke={STROKE} />,
   star: <IconStarFilled />, // la-star (solid)
+  starOutline: <IconStar stroke={STROKE} />,
   creditCard: <IconCreditCard stroke={STROKE} />,
   code: <IconCode stroke={STROKE} />,
   folder: <IconFolder stroke={STROKE} />,

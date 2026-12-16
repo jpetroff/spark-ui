@@ -4,8 +4,11 @@ import { EnvironmentProvider } from '@spark/environment/react.tsx'
 import { LocaleProvider } from '@spark/locale/react.tsx'
 import { ComponentCanvasPage } from './pages/component-canvas-page.tsx'
 import { DemoStubPage, demoStubs } from './pages/demo-stub-page.tsx'
+import { DashboardPage } from './pages/dashboard-page.tsx'
 import { DensitiesPage } from './pages/densities-page.tsx'
 import { HomePage } from './pages/home-page.tsx'
+import { InboxPage } from './pages/inbox-page.tsx'
+import { SettingsPage } from './pages/settings-page.tsx'
 import { testPageFor } from './pages/test-routes.ts'
 import { href, useHashPath } from './router.ts'
 import { useStructureOutlines } from './use-structure-outlines'
@@ -32,10 +35,17 @@ const canvasRoutes: Route[] = [
   { path: '/densities', label: 'Mix × densities', render: () => <DensitiesPage /> },
 ]
 
+/** Demos that are built; the rest render their stub. */
+const builtDemos: Record<string, () => ReactNode> = {
+  '/demo/dashboard': () => <DashboardPage />,
+  '/demo/inbox': () => <InboxPage />,
+  '/demo/settings': () => <SettingsPage />,
+}
+
 const demoRoutes: Route[] = demoStubs.map((stub) => ({
   path: stub.path,
   label: stub.title,
-  render: () => <DemoStubPage stub={stub} />,
+  render: builtDemos[stub.path] ?? (() => <DemoStubPage stub={stub} />),
 }))
 
 const routes = [...canvasRoutes, ...demoRoutes]
