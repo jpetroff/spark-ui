@@ -241,6 +241,7 @@
     [data-scope='color-picker'][data-part='channel-input'],
     .spark-date-picker-input
   ) {
+    --s-button--inline-inset: min(calc(var(--space-row-inline) / 2 + var(--size-border)));
     min-block-size: var(--size-row-min);
     padding-inline: var(--space-row-inline) calc(var(--space-row-inline) / 2 + var(--size-border));
     border: var(--size-border) solid var(--color-border-control);

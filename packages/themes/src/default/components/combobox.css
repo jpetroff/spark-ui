@@ -14,7 +14,7 @@
 
   /* TODO(combo): input + inline Buttons (one icon tall) is a field, not a combo row yet. */
   :where([data-scope='combobox'][data-part='control']) {
-    --s-button--inline-inset: min(var(--space-unit), calc(var(--space-row-inline) / 2 + var(--size-border)));
+    --s-button--inline-inset: min(calc(var(--space-row-inline) / 2 + var(--size-border)));
     display: flex;
     align-items: center;
     gap: var(--space-content-gap);

@@ -176,7 +176,6 @@
     padding-inline: var(--space-unit);
     border: var(--size-border) solid var(--color-border-divider);
     border-radius: var(--radius-control);
-    font-family: var(--font-family-mono);
     font-size: var(--font-size-description);
     line-height: var(--line-height-description);
     color: var(--color-text-secondary);
