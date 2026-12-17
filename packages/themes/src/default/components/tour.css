@@ -77,7 +77,8 @@
       color: var(--color-icon-disabled);
     }
 
-    &:where(:last-child) {
+    /* A disabled primary action keeps the disabled control surface look. */
+    &:where(:last-child):not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
       border-color: var(--color-background-action);
       background-color: var(--color-background-action);
       color: var(--color-text-on-strong);

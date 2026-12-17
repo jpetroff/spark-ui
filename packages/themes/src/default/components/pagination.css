@@ -69,12 +69,14 @@
       background-color: var(--color-background-selected);
       border-color: var(--color-border-selected);
 
-      &:where(:hover) {
-        background-color: var(--color-background-selected-hover);
-      }
+      &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
+        &:where(:hover) {
+          background-color: var(--color-background-selected-hover);
+        }
 
-      &:where(:focus-visible, [data-focus-visible]) {
-        background-color: var(--color-background-selected-hover);
+        &:where(:focus-visible, [data-focus-visible]) {
+          background-color: var(--color-background-selected-hover);
+        }
       }
     }
   }

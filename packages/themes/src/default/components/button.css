@@ -3,7 +3,8 @@
  * "lg" and "icon" are its sm, lg and square keywords. Font, focus ring, disabled text and the
  * secondary and outline surface come from patterns.css. Tune the box with the combo variables
  * (--s-combo--gap, --s-combo--padding-inline, --s-combo--padding-block).
- * States come after looks and disabled comes last, so each overrides what precedes it.
+ * States come after looks and apply to enabled buttons only; disabled comes last, so each
+ * overrides what precedes it and a disabled button never reacts to the pointer.
  */
 @layer spark.components {
   :where(.spark-button) {
@@ -19,25 +20,17 @@
   }
 
   :where(.spark-button-default) {
-    background: linear-gradient(180deg, var(--color-background-action) 0%, color-mix(in srgb, var(--color-background-action), var(--color-background-layer-0) 20%) 100%);
+    background: linear-gradient(
+      180deg,
+      var(--color-background-action) 0%,
+      color-mix(in srgb, var(--color-background-action), var(--color-background-layer-0) 20%) 100%
+    );
     border: transparent;
     color: var(--color-text-on-strong);
   }
 
   :where(.spark-button-default) :where([data-slot='icon']) {
     color: var(--color-icon-on-strong);
-  }
-
-  :where(.spark-button-default):where(:hover) {
-    background: linear-gradient(180deg, var(--color-background-action-hover) 0%, color-mix(in srgb, var(--color-background-action), var(--color-background-layer-0) 20%) 100%);
-  }
-
-  :where(.spark-button-default):where(:focus-visible, [data-focus-visible]) {
-    background: linear-gradient(180deg, var(--color-background-action-hover) 0%, color-mix(in srgb, var(--color-background-action), var(--color-background-layer-0) 20%) 100%);
-  }
-
-  :where(.spark-button-default):where(:active) {
-    background: linear-gradient(180deg, var(--color-background-action-pressed) 0%, var(--color-background-action-pressed) 0% 100%);
   }
 
   /* Secondary is the control surface without its edge. */
@@ -48,18 +41,6 @@
   :where(.spark-button-ghost) {
     background-color: transparent;
     color: var(--color-text-primary);
-  }
-
-  :where(.spark-button-ghost):where(:hover) {
-    background-color: var(--color-background-neutral-hover);
-  }
-
-  :where(.spark-button-ghost):where(:focus-visible, [data-focus-visible]) {
-    background-color: var(--color-background-neutral-hover);
-  }
-
-  :where(.spark-button-ghost):where(:active) {
-    background-color: var(--color-background-neutral-pressed);
   }
 
   /* A scroll viewport can clip the outer ring at its edges: draw it inside. */
@@ -121,18 +102,6 @@
     color: inherit;
   }
 
-  :where(.spark-button-inline):where(:hover) {
-    color: var(--color-text-link-hover);
-  }
-
-  :where(.spark-button-inline):where(:focus-visible, [data-focus-visible]) {
-    color: var(--color-text-link-hover);
-  }
-
-  :where(.spark-button-inline):where(:active) {
-    color: var(--color-text-link-pressed);
-  }
-
   /* Icon-only: a square of the host's icon size, colored as an icon. */
   :where(.spark-button-inline[data-icon-only]) {
     inline-size: var(--size-icon);
@@ -142,28 +111,94 @@
     color: var(--color-icon-default);
   }
 
-  :where(.spark-button-inline[data-icon-only]):where(:hover) {
-    color: var(--color-icon-hover);
-  }
+  /*
+   * Hover, keyboard focus and press, after every look. Enabled buttons only: a disabled
+   * button keeps its disabled look whatever the pointer does.
+   */
+  :where(.spark-button):not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
+    &:where(.spark-button-default) {
+      &:where(:hover) {
+        background: linear-gradient(
+          180deg,
+          var(--color-background-action-hover) 0%,
+          color-mix(in srgb, var(--color-background-action), var(--color-background-layer-0) 20%)
+            100%
+        );
+      }
 
-  :where(.spark-button-inline[data-icon-only]):where(:focus-visible, [data-focus-visible]) {
-    color: var(--color-icon-hover);
-  }
+      &:where(:focus-visible, [data-focus-visible]) {
+        background: linear-gradient(
+          180deg,
+          var(--color-background-action-hover) 0%,
+          color-mix(in srgb, var(--color-background-action), var(--color-background-layer-0) 20%)
+            100%
+        );
+      }
 
-  :where(.spark-button-inline[data-icon-only]):where(:active) {
-    color: var(--color-icon-pressed);
-  }
+      &:where(:active) {
+        background: linear-gradient(
+          180deg,
+          var(--color-background-action-pressed) 0%,
+          var(--color-background-action-pressed) 0% 100%
+        );
+      }
+    }
 
-  :where(.spark-button-inline[data-backdrop]):where(:hover)::before {
-    background-color: var(--color-background-neutral-hover);
-  }
+    &:where(.spark-button-ghost) {
+      &:where(:hover) {
+        background-color: var(--color-background-neutral-hover);
+      }
 
-  :where(.spark-button-inline[data-backdrop]):where(:focus-visible, [data-focus-visible])::before {
-    background-color: var(--color-background-neutral-hover);
-  }
+      &:where(:focus-visible, [data-focus-visible]) {
+        background-color: var(--color-background-neutral-hover);
+      }
 
-  :where(.spark-button-inline[data-backdrop]):where(:active)::before {
-    background-color: var(--color-background-neutral-pressed);
+      &:where(:active) {
+        background-color: var(--color-background-neutral-pressed);
+      }
+    }
+
+    &:where(.spark-button-inline) {
+      &:where(:hover) {
+        color: var(--color-text-link-hover);
+      }
+
+      &:where(:focus-visible, [data-focus-visible]) {
+        color: var(--color-text-link-hover);
+      }
+
+      &:where(:active) {
+        color: var(--color-text-link-pressed);
+      }
+    }
+
+    &:where(.spark-button-inline[data-icon-only]) {
+      &:where(:hover) {
+        color: var(--color-icon-hover);
+      }
+
+      &:where(:focus-visible, [data-focus-visible]) {
+        color: var(--color-icon-hover);
+      }
+
+      &:where(:active) {
+        color: var(--color-icon-pressed);
+      }
+    }
+
+    &:where(.spark-button-inline[data-backdrop]) {
+      &:where(:hover)::before {
+        background-color: var(--color-background-neutral-hover);
+      }
+
+      &:where(:focus-visible, [data-focus-visible])::before {
+        background-color: var(--color-background-neutral-hover);
+      }
+
+      &:where(:active)::before {
+        background-color: var(--color-background-neutral-pressed);
+      }
+    }
   }
 
   /* Disabled: patterns.css gives text and cursor, which the looks above override again. */
@@ -182,7 +217,8 @@
     [data-disabled],
     [aria-disabled='true']
   ) {
-    background-color: var(--color-background-disabled);
+    /* background, not background-color: it also clears the default variant's gradient. */
+    background: var(--color-background-disabled);
     border-color: var(--color-border-disabled);
   }
 

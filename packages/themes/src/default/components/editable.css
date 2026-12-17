@@ -35,14 +35,16 @@
     cursor: text;
   }
 
-  :where([data-scope='editable'][data-part='preview']):where(:hover):not(:where([data-disabled])) {
+  :where([data-scope='editable'][data-part='preview']):where(:hover):not(
+      :where(:disabled, [data-disabled], [aria-disabled='true'])
+    ) {
     background-color: var(--color-background-neutral-hover);
   }
 
   :where([data-scope='editable'][data-part='preview']):where(
       :focus-visible,
       [data-focus-visible]
-    ):not(:where([data-disabled])) {
+    ):not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
     background-color: var(--color-background-neutral-hover);
   }
 

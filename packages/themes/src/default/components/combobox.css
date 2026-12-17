@@ -26,11 +26,15 @@
     background-color: var(--color-background-field);
   }
 
-  :where([data-scope='combobox'][data-part='control']):where(:hover:not([data-readonly])) {
+  :where([data-scope='combobox'][data-part='control']):where(:hover):not(
+      :where([data-disabled], [data-readonly])
+    ) {
     background-color: var(--color-background-field-hover);
   }
 
-  :where([data-scope='combobox'][data-part='control']):where(:focus-within:not([data-readonly])) {
+  :where([data-scope='combobox'][data-part='control']):where(:focus-within):not(
+      :where([data-disabled], [data-readonly])
+    ) {
     background-color: var(--color-background-field-hover);
   }
 

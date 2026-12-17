@@ -20,6 +20,10 @@
  *                      trigger's icon column, and the ring of its highlighted row
  *   interactive row    list row states: hover, highlight, press, selection, disabled
  *
+ * Disabled parts are inert: hover, highlight, focus and press looks apply to enabled parts
+ * only (&:not(:where(:disabled, [data-disabled], [aria-disabled='true']))), so a disabled
+ * part looks the same whatever the pointer does. Component files follow the same rule.
+ *
  * Focus: a part with a hover look shows that look on keyboard focus (each component writes
  * the focus state as its own block next to the hover one) and no outline. A part without
  * one shows the quiet ring. data-spark-focus="ring" on a part or any ancestor adds the full
@@ -325,7 +329,8 @@
    * steppers, the QrCode download trigger and Toast.CloseTrigger. SegmentGroup and
    * ToggleGroup items (segmented control) and Tabs triggers (tab list) have looks of their
    * own. Only dropdown triggers (Menu, Select) stay pressed while open. Selected (on,
-   * data-selected, checked) takes the selected fill and edge and an underline; disabled comes
+   * data-selected, checked) takes the selected fill and edge and an underline. Hover, focus
+   * and press apply to enabled parts only, so a disabled part never reacts; its look comes
    * last and wins. */
   :where(
     [data-scope='menu'][data-part='trigger'],
@@ -366,20 +371,22 @@
     color: var(--color-text-primary);
     cursor: pointer;
 
-    &:where(:hover) {
-      background-color: var(--color-background-neutral-hover);
-      border: var(--size-border) solid var(--color-border-control-hover);
-    }
+    &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
+      &:where(:hover) {
+        background-color: var(--color-background-neutral-hover);
+        border: var(--size-border) solid var(--color-border-control-hover);
+      }
 
-    &:where(:focus-visible, [data-focus-visible]) {
-      background-color: var(--color-background-neutral-hover);
-      border: var(--size-border) solid var(--color-border-control-hover);
-    }
+      &:where(:focus-visible, [data-focus-visible]) {
+        background-color: var(--color-background-neutral-hover);
+        border: var(--size-border) solid var(--color-border-control-hover);
+      }
 
-    &:where(:active),
-    &:where([data-scope='menu'], [data-scope='select']):where([data-state='open']) {
-      background-color: var(--color-background-neutral-pressed);
-      border: var(--size-border) solid var(--color-border-control-hover);
+      &:where(:active),
+      &:where([data-scope='menu'], [data-scope='select']):where([data-state='open']) {
+        background-color: var(--color-background-neutral-pressed);
+        border: var(--size-border) solid var(--color-border-control-hover);
+      }
     }
 
     &:where([data-invalid], [aria-invalid='true']) {
@@ -392,16 +399,18 @@
       border-color: var(--color-border-selected);
       text-decoration: underline;
 
-      &:where(:hover) {
-        background-color: var(--color-background-selected-hover);
-      }
+      &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
+        &:where(:hover) {
+          background-color: var(--color-background-selected-hover);
+        }
 
-      &:where(:focus-visible, [data-focus-visible]) {
-        background-color: var(--color-background-selected-hover);
-      }
+        &:where(:focus-visible, [data-focus-visible]) {
+          background-color: var(--color-background-selected-hover);
+        }
 
-      &:where(:active) {
-        background-color: var(--color-background-selected-pressed);
+        &:where(:active) {
+          background-color: var(--color-background-selected-pressed);
+        }
       }
     }
 
@@ -812,32 +821,37 @@
     cursor: pointer;
     --s-focus--offset: var(--s-focus--inset);
 
-    &:where([data-highlighted], :hover) {
-      background-color: var(--color-background-neutral-hover);
-    }
+    /* Highlight, hover, focus and press: enabled rows only, so a disabled row never reacts. */
+    &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
+      &:where([data-highlighted], :hover) {
+        background-color: var(--color-background-neutral-hover);
+      }
 
-    &:where(:focus-visible, [data-focus-visible]) {
-      background-color: var(--color-background-neutral-hover);
-    }
+      &:where(:focus-visible, [data-focus-visible]) {
+        background-color: var(--color-background-neutral-hover);
+      }
 
-    &:where(:active) {
-      background-color: var(--color-background-neutral-pressed);
+      &:where(:active) {
+        background-color: var(--color-background-neutral-pressed);
+      }
     }
 
     &:where([data-state='checked'], [data-selected], [data-current]) {
       background-color: var(--color-background-selected);
       border-color: transparent;
 
-      &:where([data-highlighted], :hover) {
-        background-color: var(--color-background-selected-hover);
-      }
+      &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
+        &:where([data-highlighted], :hover) {
+          background-color: var(--color-background-selected-hover);
+        }
 
-      &:where(:focus-visible, [data-focus-visible]) {
-        background-color: var(--color-background-selected-hover);
-      }
+        &:where(:focus-visible, [data-focus-visible]) {
+          background-color: var(--color-background-selected-hover);
+        }
 
-      &:where(:active) {
-        background-color: var(--color-background-selected-pressed);
+        &:where(:active) {
+          background-color: var(--color-background-selected-pressed);
+        }
       }
     }
 
@@ -845,11 +859,6 @@
     &:where(:disabled, [data-disabled], [aria-disabled='true']) {
       color: var(--color-text-disabled);
       cursor: not-allowed;
-
-      &:where(:hover) {
-        background-color: transparent;
-        border-color: transparent;
-      }
 
       &:not(:where([data-state='checked'], [data-selected], [data-current])) {
         background-color: transparent;

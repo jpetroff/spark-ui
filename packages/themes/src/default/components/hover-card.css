@@ -11,12 +11,14 @@
     text-decoration: underline;
     cursor: pointer;
 
-    &:where(:hover) {
-      color: var(--color-text-link-hover);
-    }
+    &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
+      &:where(:hover) {
+        color: var(--color-text-link-hover);
+      }
 
-    &:where(:focus-visible, [data-focus-visible]) {
-      color: var(--color-text-link-hover);
+      &:where(:focus-visible, [data-focus-visible]) {
+        color: var(--color-text-link-hover);
+      }
     }
 
     &:where(:disabled, [data-disabled], [aria-disabled='true']) {

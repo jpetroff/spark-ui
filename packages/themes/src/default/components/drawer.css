@@ -144,16 +144,18 @@
     cursor: pointer;
     transition: background-color var(--duration-interaction) var(--ease-interaction);
 
-    &:where(:hover) {
-      background-color: var(--color-background-neutral-hover);
-    }
+    &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
+      &:where(:hover) {
+        background-color: var(--color-background-neutral-hover);
+      }
 
-    &:where(:focus-visible, [data-focus-visible]) {
-      background-color: var(--color-background-neutral-hover);
-    }
+      &:where(:focus-visible, [data-focus-visible]) {
+        background-color: var(--color-background-neutral-hover);
+      }
 
-    &:where(:active) {
-      background-color: var(--color-background-neutral-pressed);
+      &:where(:active) {
+        background-color: var(--color-background-neutral-pressed);
+      }
     }
 
     &:where(:disabled, [data-disabled], [aria-disabled='true']) {

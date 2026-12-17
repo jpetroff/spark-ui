@@ -1,6 +1,6 @@
 /*
  * RadioGroup: round controls with a centered dot. The item control takes its ring
- * (data-focus-visible) from patterns.css.
+ * (data-focus-visible) from patterns.css; a disabled or read-only item shows no hover or press.
  */
 @layer spark.components {
   :where([data-scope='radio-group'][data-part='root']) {
@@ -47,15 +47,27 @@
     border-radius: 50%;
     background-color: var(--color-background-field);
 
-    :where([data-scope='radio-group'][data-part='item']):where(:hover) & {
+    :where([data-scope='radio-group'][data-part='item']):where(:hover):not(
+        :where(:disabled, [data-disabled], [aria-disabled='true']),
+        :where([readonly], [data-readonly], [aria-readonly='true'])
+      )
+      & {
       background-color: var(--color-background-neutral-hover);
     }
 
-    :where([data-scope='radio-group'][data-part='item']):where([data-focus-visible]) & {
+    :where([data-scope='radio-group'][data-part='item']):where([data-focus-visible]):not(
+        :where(:disabled, [data-disabled], [aria-disabled='true']),
+        :where([readonly], [data-readonly], [aria-readonly='true'])
+      )
+      & {
       background-color: var(--color-background-neutral-hover);
     }
 
-    :where([data-scope='radio-group'][data-part='item']):where(:active) & {
+    :where([data-scope='radio-group'][data-part='item']):where(:active):not(
+        :where(:disabled, [data-disabled], [aria-disabled='true']),
+        :where([readonly], [data-readonly], [aria-readonly='true'])
+      )
+      & {
       background-color: var(--color-background-neutral-pressed);
     }
 
@@ -63,15 +75,27 @@
       background-color: var(--color-background-selected);
       border-color: var(--color-border-selected);
 
-      :where([data-scope='radio-group'][data-part='item']):where(:hover) & {
+      :where([data-scope='radio-group'][data-part='item']):where(:hover):not(
+          :where(:disabled, [data-disabled], [aria-disabled='true']),
+          :where([readonly], [data-readonly], [aria-readonly='true'])
+        )
+        & {
         background-color: var(--color-background-selected-hover);
       }
 
-      :where([data-scope='radio-group'][data-part='item']):where([data-focus-visible]) & {
+      :where([data-scope='radio-group'][data-part='item']):where([data-focus-visible]):not(
+          :where(:disabled, [data-disabled], [aria-disabled='true']),
+          :where([readonly], [data-readonly], [aria-readonly='true'])
+        )
+        & {
         background-color: var(--color-background-selected-hover);
       }
 
-      :where([data-scope='radio-group'][data-part='item']):where(:active) & {
+      :where([data-scope='radio-group'][data-part='item']):where(:active):not(
+          :where(:disabled, [data-disabled], [aria-disabled='true']),
+          :where([readonly], [data-readonly], [aria-readonly='true'])
+        )
+        & {
         background-color: var(--color-background-selected-pressed);
       }
 

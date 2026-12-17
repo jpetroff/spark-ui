@@ -1,6 +1,6 @@
 /*
  * Switch: a pill track with a sliding thumb. The control takes its ring (data-focus-visible)
- * from patterns.css; a read-only switch shows no hover or press.
+ * from patterns.css; a disabled or read-only switch shows no hover or press.
  */
 @layer spark.components {
   /* TODO(combo): control, then label: a leading slot and a mid. */
@@ -30,6 +30,7 @@
     color: var(--color-icon-default);
 
     :where([data-scope='switch'][data-part='root']):where(:hover):not(
+        :where(:disabled, [data-disabled], [aria-disabled='true']),
         :where([readonly], [data-readonly], [aria-readonly='true'])
       )
       & {
@@ -37,6 +38,7 @@
     }
 
     :where([data-scope='switch'][data-part='root']):where([data-focus-visible]):not(
+        :where(:disabled, [data-disabled], [aria-disabled='true']),
         :where([readonly], [data-readonly], [aria-readonly='true'])
       )
       & {
@@ -44,6 +46,7 @@
     }
 
     :where([data-scope='switch'][data-part='root']):where(:active):not(
+        :where(:disabled, [data-disabled], [aria-disabled='true']),
         :where([readonly], [data-readonly], [aria-readonly='true'])
       )
       & {
@@ -55,6 +58,7 @@
       border-color: var(--color-border-selected);
 
       :where([data-scope='switch'][data-part='root']):where(:hover):not(
+          :where(:disabled, [data-disabled], [aria-disabled='true']),
           :where([readonly], [data-readonly], [aria-readonly='true'])
         )
         & {
@@ -62,6 +66,7 @@
       }
 
       :where([data-scope='switch'][data-part='root']):where([data-focus-visible]):not(
+          :where(:disabled, [data-disabled], [aria-disabled='true']),
           :where([readonly], [data-readonly], [aria-readonly='true'])
         )
         & {
@@ -69,6 +74,7 @@
       }
 
       :where([data-scope='switch'][data-part='root']):where(:active):not(
+          :where(:disabled, [data-disabled], [aria-disabled='true']),
           :where([readonly], [data-readonly], [aria-readonly='true'])
         )
         & {

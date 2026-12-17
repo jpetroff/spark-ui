@@ -77,15 +77,24 @@
     transition: inline-size var(--duration-interaction) var(--ease-interaction);
   }
 
-  :where([data-scope='carousel'][data-part='indicator']):where(:hover) {
-    background-color: var(--color-icon-muted);
+  :where([data-scope='carousel'][data-part='indicator']):not(
+    :where(:disabled, [data-disabled], [aria-disabled='true'])
+  ) {
+    &:where(:hover) {
+      background-color: var(--color-icon-muted);
+    }
+
+    &:where(:focus-visible, [data-focus-visible]) {
+      background-color: var(--color-icon-muted);
+    }
   }
 
   :where([data-scope='carousel'][data-part='indicator']):where(
-    :focus-visible,
-    [data-focus-visible]
+    :disabled,
+    [data-disabled],
+    [aria-disabled='true']
   ) {
-    background-color: var(--color-icon-muted);
+    cursor: not-allowed;
   }
 
   :where([data-scope='carousel'][data-part='indicator']):where([data-current]) {
