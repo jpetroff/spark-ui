@@ -8,16 +8,13 @@ export default function ToastParts() {
   return (
     <>
       <Button
-        parts={{
-          button: {
-            onClick: () =>
-              toaster.create({
-                title: 'Message archived',
-                description: '1 conversation moved to Archive.',
-                action: { label: 'Undo', onClick: () => console.log('undo') },
-              }),
-          },
-        }}
+        onClick={() =>
+          toaster.create({
+            title: 'Message archived',
+            description: '1 conversation moved to Archive.',
+            action: { label: 'Undo', onClick: () => console.log('undo') },
+          })
+        }
       >
         Archive
       </Button>
@@ -29,11 +26,13 @@ export default function ToastParts() {
               <Toast.Description>{toast.description}</Toast.Description>
             </div>
             <div data-combo="trailing">
-              {toast.action && <Toast.ActionTrigger>{toast.action.label}</Toast.ActionTrigger>}
-              <Toast.CloseTrigger data-combo="block square" aria-label="Dismiss">
-                <span data-slot="icon" aria-hidden="true">
-                  <IconX />
-                </span>
+              {toast.action && (
+                <Toast.ActionTrigger asChild>
+                  <Button variant="secondary">{toast.action.label}</Button>
+                </Toast.ActionTrigger>
+              )}
+              <Toast.CloseTrigger asChild>
+                <Button variant="ghost" icon={<IconX />} aria-label="Dismiss" />
               </Toast.CloseTrigger>
             </div>
           </Toast.Root>

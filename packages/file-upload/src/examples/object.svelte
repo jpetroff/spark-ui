@@ -4,9 +4,13 @@
 </script>
 
 {#snippet label()}Résumé{/snippet}
+{#snippet dropzoneText()}Drop a PDF or{/snippet}
 
 <Field {label}>
+  <!-- Text alone is a plain-text trigger that reads as part of the drop zone sentence. -->
   <FileUpload
+    {dropzoneText}
+    trigger="browse"
     deleteLabel="Remove résumé"
     parts={{
       root: {

@@ -19,7 +19,7 @@ export type { ButtonProps as ButtonRootProps } from './react/button.tsx'
  * Tailwind in their application; this component does not require it.
  * For ordinary CSS, target the stable .spark-* selectors or install the Spark theme.
  */
-export interface ButtonProps {
+export interface ButtonProps extends Omit<ComponentProps<typeof ButtonPrimitive>, 'children'> {
   /** Button label. Leave it out with `icon` for a square icon-only button. */
   children?: ReactNode
   /**
@@ -32,7 +32,11 @@ export interface ButtonProps {
   endIcon?: ReactNode
   /** Keyboard shortcut chip after the label, such as "⌘E". */
   shortcut?: ReactNode
-  /** Props for the nested primitives. Add or remove entries with the markup. */
+  /**
+   * Props for the nested primitives. Add or remove entries with the markup. Native button props,
+   * variant and size can also go on Button itself; they reach Button.Root first and
+   * parts.button is applied after them.
+   */
   parts?: {
     /** Native button events, ref, disabled, type, variant and size. */
     button?: Omit<ComponentProps<typeof ButtonPrimitive>, 'children'>
@@ -49,12 +53,35 @@ export interface ButtonProps {
 
 const present = (node: ReactNode) => node != null && node !== false && node !== ''
 
+type RootProps = Omit<ComponentProps<typeof ButtonPrimitive>, 'children'>
+
+/**
+ * Props given to Button itself, then parts.button. Event handlers of both run and classes add
+ * up, so a trigger that renders Button through asChild keeps its own handlers and attributes.
+ */
+function rootProps(own: RootProps, part: RootProps = {}): RootProps {
+  const merged: Record<string, unknown> = { ...own, ...part }
+  for (const key of Object.keys(part)) {
+    const a = (own as Record<string, unknown>)[key]
+    const b = (part as Record<string, unknown>)[key]
+    if (/^on[A-Z]/.test(key) && typeof a === 'function' && typeof b === 'function') {
+      merged[key] = (...args: unknown[]) => {
+        a(...args)
+        b(...args)
+      }
+    }
+  }
+  if (own.className && part.className) merged.className = `${own.className} ${part.className}`
+  return merged as RootProps
+}
+
 /**
  * Assembled component with attached subcomponents. Customize it freely.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/button
  * @example
- * <Button parts={{ button: { variant: "outline", disabled: false } }}>Save</Button>
+ * <Button variant="outline">Save</Button>
  * <Button icon={<PlusIcon />}>Add</Button>
+ * <Menu trigger={<Button variant="outline">Actions</Button>} items={items} />
  * <Button icon={<TrashIcon />} parts={{ button: { "aria-label": "Delete" } }} />
  * <Button.Root variant="outline">
  *   <Button.Icon><DownloadIcon /></Button.Icon>
@@ -63,12 +90,15 @@ const present = (node: ReactNode) => node != null && node !== false && node !== 
  * </Button.Root>
  */
 export const Button = Object.assign(
-  function Button({ children, icon, endIcon, shortcut, parts = {} }: ButtonProps) {
+  function Button({ children, icon, endIcon, shortcut, parts = {}, ...props }: ButtonProps) {
     const hasLabel = present(children)
     const hasShortcut = present(shortcut)
     const iconOnly = !hasLabel && !hasShortcut && (present(icon) || present(endIcon))
     return (
-      <ButtonPrimitive data-icon-only={iconOnly ? '' : undefined} {...parts.button}>
+      <ButtonPrimitive
+        data-icon-only={iconOnly ? '' : undefined}
+        {...rootProps(props, parts.button)}
+      >
         {present(icon) && <ButtonIcon {...parts.icon}>{icon}</ButtonIcon>}
         {hasLabel && <ButtonLabel {...parts.label}>{children}</ButtonLabel>}
         {hasShortcut && <ButtonShortcut {...parts.shortcut}>{shortcut}</ButtonShortcut>}

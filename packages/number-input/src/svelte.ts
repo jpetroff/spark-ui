@@ -19,10 +19,16 @@ export interface NumberInputProps {
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Input classes, placeholder, ref and events. */
     input?: Omit<ComponentProps<typeof ComponentParts.Input>, 'children'>
-    /** Decrease button props. */
-    decrementTrigger?: Omit<ComponentProps<typeof ComponentParts.DecrementTrigger>, 'children'>
-    /** Increase button props. */
-    incrementTrigger?: Omit<ComponentProps<typeof ComponentParts.IncrementTrigger>, 'children'>
+    /** Decrease trigger props, merged into its icon-only Button (variant="outline"). */
+    decrementTrigger?: Omit<
+      ComponentProps<typeof ComponentParts.DecrementTrigger>,
+      'children' | 'asChild'
+    >
+    /** Increase trigger props, merged into its icon-only Button (variant="outline"). */
+    incrementTrigger?: Omit<
+      ComponentProps<typeof ComponentParts.IncrementTrigger>,
+      'children' | 'asChild'
+    >
   }
 }
 

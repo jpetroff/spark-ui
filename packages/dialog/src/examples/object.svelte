@@ -5,7 +5,9 @@
 {#snippet title()}Session expiring{/snippet}
 {#snippet description()}You will be signed out in 2 minutes.{/snippet}
 
+<!-- Text alone is a plain-text trigger: it carries no button look of its own. -->
 <Dialog
+  trigger="Show warning"
   {title}
   {description}
   parts={{

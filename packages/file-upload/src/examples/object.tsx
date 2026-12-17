@@ -1,12 +1,13 @@
 import { FileUpload } from '@/components/ui/file-upload'
 import { Field } from '@/components/ui/field'
 
+/** Text alone is a plain-text trigger that reads as part of the drop zone sentence. */
 export default function FileUploadObject() {
   return (
     <Field label="Résumé">
       <FileUpload
         dropzoneText="Drop a PDF or"
-        triggerLabel="browse"
+        trigger="browse"
         deleteLabel="Remove résumé"
         parts={{
           root: {

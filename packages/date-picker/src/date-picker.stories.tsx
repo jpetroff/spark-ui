@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, within } from 'storybook/test'
 import { DatePicker } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -29,8 +30,26 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
-export const Disabled: Story = { args: { parts: { root: { disabled: true } } } }
+/** The calendar trigger and the month steppers are outline Buttons; they take every Button change. */
+export const Default: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Choose date' })
+    await expect(trigger).toHaveClass('spark-button', 'spark-button-outline')
+    await userEvent.click(trigger)
+    const content = await within(document.body).findByRole('application')
+    const steppers = content.querySelectorAll(
+      '[data-part="prev-trigger"], [data-part="next-trigger"]',
+    )
+    await expect(steppers).toHaveLength(2)
+    for (const stepper of steppers) await expect(stepper).toHaveClass('spark-button-outline')
+  },
+}
+export const Disabled: Story = {
+  args: { parts: { root: { disabled: true } } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Choose date' })).toBeDisabled()
+  },
+}
 export const CustomizedWrapper: Story = {
   args: {
     parts: { root: { name: 'appointment' }, input: { placeholder: 'Select an appointment' } },

@@ -2,6 +2,7 @@
 <script lang="ts">
   import type { StepsProps } from '../svelte.ts'
   import { Steps as ComponentParts } from './ark/index.ts'
+  import { Button } from '@spark/button/svelte.ts'
 
   let { items, completed, prevLabel, nextLabel, parts = {} }: StepsProps = $props()
 </script>
@@ -28,7 +29,15 @@
   {/each}
   {#if completed}<ComponentParts.CompletedContent {...parts.completedContent}>{@render completed()}</ComponentParts.CompletedContent>{/if}
   <div data-scope="steps" data-part="actions">
-    <ComponentParts.PrevTrigger {...parts.prevTrigger}>{#if prevLabel}{@render prevLabel()}{:else}Back{/if}</ComponentParts.PrevTrigger>
-    <ComponentParts.NextTrigger {...parts.nextTrigger}>{#if nextLabel}{@render nextLabel()}{:else}Next{/if}</ComponentParts.NextTrigger>
+    <ComponentParts.PrevTrigger {...parts.prevTrigger}>
+      {#snippet asChild(props)}
+        <Button variant="outline" {...props()}>{#if prevLabel}{@render prevLabel()}{:else}Back{/if}</Button>
+      {/snippet}
+    </ComponentParts.PrevTrigger>
+    <ComponentParts.NextTrigger {...parts.nextTrigger}>
+      {#snippet asChild(props)}
+        <Button {...props()}>{#if nextLabel}{@render nextLabel()}{:else}Next{/if}</Button>
+      {/snippet}
+    </ComponentParts.NextTrigger>
   </div>
 </ComponentParts.Root>

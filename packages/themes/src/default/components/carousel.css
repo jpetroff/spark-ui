@@ -1,5 +1,6 @@
 /*
- * Carousel: slides between round previous/next buttons and a row of page dots.
+ * Carousel: slides between previous/next Buttons and a row of page dots.
+ * The previous and next triggers are icon-only Buttons (variant="outline"); button.css styles them.
  * Parts: Root, Control, ItemGroup, Item, PrevTrigger, NextTrigger, IndicatorGroup, Indicator
  */
 @layer spark.components {
@@ -34,30 +35,6 @@
     display: block;
     inline-size: 100%;
     block-size: auto;
-  }
-
-  /* Round icon buttons; fill, edge and states come from control surface (patterns.css).
-     TODO(combo): an icon-only control is data-combo="block square". */
-  :where(
-    [data-scope='carousel'][data-part='prev-trigger'],
-    [data-scope='carousel'][data-part='next-trigger']
-  ) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-content-gap);
-    flex: none;
-    min-block-size: var(--size-row-min);
-    inline-size: var(--size-row-min);
-    min-inline-size: var(--size-row-min);
-    padding-inline: 0;
-    border-radius: var(--radius-pill);
-    font-weight: var(--font-weight-label);
-    transition: background-color var(--duration-interaction) var(--ease-interaction);
-
-    &:where(:disabled, [data-disabled], [aria-disabled='true']) > :where([data-slot='icon']) {
-      color: var(--color-icon-disabled);
-    }
   }
 
   :where([data-scope='carousel'][data-part='indicator-group']) {

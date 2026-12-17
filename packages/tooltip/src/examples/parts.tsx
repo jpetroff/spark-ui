@@ -1,11 +1,12 @@
 import { IconCopy } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { Tooltip } from '@/components/ui/tooltip'
 
 export default function TooltipParts() {
   return (
     <Tooltip.Root openDelay={300} positioning={{ placement: 'top' }}>
-      <Tooltip.Trigger aria-label="Copy link">
-        <IconCopy />
+      <Tooltip.Trigger asChild>
+        <Button variant="ghost" icon={<IconCopy />} aria-label="Copy link" />
       </Tooltip.Trigger>
       <Tooltip.Positioner>
         <Tooltip.Content>

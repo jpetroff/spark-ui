@@ -1,7 +1,8 @@
 /*
  * NumberInput: a field box with increment and decrement steppers.
  * Parts: Root, Label, Control, Input, IncrementTrigger, DecrementTrigger
- * The input takes field surface and placeholder, the steppers control surface (patterns.css).
+ * The input takes field surface and placeholder (patterns.css); the steppers are icon-only
+ * Buttons (variant="outline", button.css) that stretch to the input's height.
  */
 @layer spark.components {
   :where([data-scope='number-input'][data-part='root']) {
@@ -27,18 +28,5 @@
   :where([data-scope='number-input'][data-part='input']) {
     inline-size: 7rem;
     min-inline-size: 0;
-  }
-
-  :where(
-    [data-scope='number-input'][data-part='increment-trigger'],
-    [data-scope='number-input'][data-part='decrement-trigger']
-  ) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-content-gap);
-    min-block-size: var(--size-row-min);
-    min-inline-size: var(--size-row-min);
-    padding-inline: 0;
   }
 }

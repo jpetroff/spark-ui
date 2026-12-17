@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps } from 'react'
 import { Toast as ComponentParts, Toaster } from './react/ark/index.ts'
+import { Button } from '@spark/button/react.tsx'
 
 export * from './react/ark/index.ts'
 
@@ -20,8 +21,8 @@ export interface ToastProps {
     title?: Omit<ComponentProps<typeof ComponentParts.Title>, 'children'>
     /** Notification description props. */
     description?: Omit<ComponentProps<typeof ComponentParts.Description>, 'children'>
-    /** Dismiss button props. */
-    closeTrigger?: Omit<ComponentProps<typeof ComponentParts.CloseTrigger>, 'children'>
+    /** Dismiss trigger props, merged into its Button (variant="outline"). */
+    closeTrigger?: Omit<ComponentProps<typeof ComponentParts.CloseTrigger>, 'children' | 'asChild'>
   }
 }
 
@@ -48,10 +49,8 @@ function AssembledComponent({ toaster, parts = {} }: ToastProps) {
             )}
           </div>
           <div data-combo="trailing">
-            <ComponentParts.CloseTrigger data-combo="block" {...parts.closeTrigger}>
-              <span data-combo="mid">
-                <span>Dismiss</span>
-              </span>
+            <ComponentParts.CloseTrigger {...parts.closeTrigger} asChild>
+              <Button variant="outline">Dismiss</Button>
             </ComponentParts.CloseTrigger>
           </div>
         </ComponentParts.Root>

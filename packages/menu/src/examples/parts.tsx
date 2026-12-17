@@ -1,15 +1,14 @@
 import { useState } from 'react'
 import { IconCheck, IconDots } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { Menu } from '@/components/ui/menu'
 
 export default function MenuParts() {
   const [density, setDensity] = useState('comfortable')
   return (
     <Menu.Root>
-      <Menu.Trigger data-combo="block square" aria-label="Document actions">
-        <span data-slot="icon" aria-hidden="true">
-          <IconDots />
-        </span>
+      <Menu.Trigger asChild>
+        <Button variant="ghost" icon={<IconDots />} aria-label="Document actions" />
       </Menu.Trigger>
       <Menu.Positioner>
         <Menu.Content>

@@ -1,4 +1,5 @@
 import { IconCheck, IconPencil, IconX } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { Editable } from '@/components/ui/editable'
 import { Field } from '@/components/ui/field'
 
@@ -17,16 +18,16 @@ export default function EditableParts() {
               {({ editing }) =>
                 editing ? (
                   <>
-                    <Editable.SubmitTrigger aria-label="Save">
-                      <IconCheck />
+                    <Editable.SubmitTrigger asChild>
+                      <Button variant="ghost" icon={<IconCheck />} aria-label="Save" />
                     </Editable.SubmitTrigger>
-                    <Editable.CancelTrigger aria-label="Cancel">
-                      <IconX />
+                    <Editable.CancelTrigger asChild>
+                      <Button variant="ghost" icon={<IconX />} aria-label="Cancel" />
                     </Editable.CancelTrigger>
                   </>
                 ) : (
-                  <Editable.EditTrigger aria-label="Rename">
-                    <IconPencil />
+                  <Editable.EditTrigger asChild>
+                    <Button variant="ghost" icon={<IconPencil />} aria-label="Rename" />
                   </Editable.EditTrigger>
                 )
               }

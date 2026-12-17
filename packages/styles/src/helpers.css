@@ -18,3 +18,24 @@
     display: none !important;
   }
 }
+
+/*
+ * A trigger given only text: the native button keeps its role and focus, and reads as the text
+ * around it. A trigger that renders a component (Button or your own) takes all of its look from
+ * that component instead; no trigger part carries a look of its own.
+ */
+@layer spark.base {
+  :where(.spark-text-trigger) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+  }
+  :where(.spark-text-trigger):where(:disabled, [data-disabled], [aria-disabled='true']) {
+    cursor: not-allowed;
+  }
+}

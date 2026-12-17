@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Button } from '@spark/button/svelte.ts'
   import { FileUpload } from '@spark/file-upload/svelte.ts'
   import { Field } from '@spark/field/svelte.ts'
 </script>
@@ -9,7 +10,9 @@
     <FileUpload.Dropzone>
       <span aria-hidden="true">⇪</span>
       <p>Drop up to 3 images</p>
-      <FileUpload.Trigger data-combo="block"><span data-combo="mid"><span>Choose images</span></span></FileUpload.Trigger>
+      <FileUpload.Trigger>
+        {#snippet asChild(props)}<Button variant="outline" {...props()}>Choose images</Button>{/snippet}
+      </FileUpload.Trigger>
     </FileUpload.Dropzone>
     <FileUpload.ItemGroup>
       <FileUpload.Context>
@@ -26,7 +29,11 @@
                 <FileUpload.ItemSizeText />
               </span>
               <span data-combo="trailing">
-                <FileUpload.ItemDeleteTrigger aria-label={`Remove ${file.name}`}>🗑</FileUpload.ItemDeleteTrigger>
+                <FileUpload.ItemDeleteTrigger aria-label={`Remove ${file.name}`}>
+                  {#snippet asChild(props)}
+                    <Button variant="inline" backdrop {...props()}>{#snippet icon()}🗑{/snippet}</Button>
+                  {/snippet}
+                </FileUpload.ItemDeleteTrigger>
               </span>
             </FileUpload.Item>
           {/each}

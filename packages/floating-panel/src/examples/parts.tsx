@@ -1,21 +1,24 @@
 import { IconMinus, IconX } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { FloatingPanel } from '@/components/ui/floating-panel'
 
 export default function FloatingPanelParts() {
   return (
     <FloatingPanel.Root defaultSize={{ width: 320, height: 200 }}>
-      <FloatingPanel.Trigger>Open notes</FloatingPanel.Trigger>
+      <FloatingPanel.Trigger asChild>
+        <Button variant="outline">Open notes</Button>
+      </FloatingPanel.Trigger>
       <FloatingPanel.Positioner>
         <FloatingPanel.Content>
           <FloatingPanel.DragTrigger>
             <FloatingPanel.Header>
               <FloatingPanel.Title>Notes</FloatingPanel.Title>
               <FloatingPanel.Control>
-                <FloatingPanel.StageTrigger stage="minimized" aria-label="Minimize">
-                  <IconMinus />
+                <FloatingPanel.StageTrigger stage="minimized" asChild>
+                  <Button variant="ghost" size="sm" icon={<IconMinus />} aria-label="Minimize" />
                 </FloatingPanel.StageTrigger>
-                <FloatingPanel.CloseTrigger aria-label="Close">
-                  <IconX />
+                <FloatingPanel.CloseTrigger asChild>
+                  <Button variant="ghost" size="sm" icon={<IconX />} aria-label="Close" />
                 </FloatingPanel.CloseTrigger>
               </FloatingPanel.Control>
             </FloatingPanel.Header>

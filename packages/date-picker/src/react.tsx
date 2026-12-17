@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps } from 'react'
 import { DatePicker as DatePickerParts } from './react/ark/index.ts'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /**
@@ -26,8 +27,8 @@ export interface DatePickerProps {
     control?: Omit<ComponentProps<typeof DatePickerParts.Control>, 'children'>
     /** Input placeholder, ref, classes and native events. */
     input?: Omit<ComponentProps<typeof DatePickerParts.Input>, 'children'>
-    /** Open-calendar button props. */
-    trigger?: Omit<ComponentProps<typeof DatePickerParts.Trigger>, 'children'>
+    /** Open-calendar trigger props, merged into its Button (variant="outline"). */
+    trigger?: Omit<ComponentProps<typeof DatePickerParts.Trigger>, 'children' | 'asChild'>
     /** Floating positioning container; preserve Zag coordinates. */
     positioner?: Omit<ComponentProps<typeof DatePickerParts.Positioner>, 'children'>
     /** Calendar surface props and ref. */
@@ -36,12 +37,12 @@ export interface DatePickerProps {
     view?: Omit<ComponentProps<typeof DatePickerParts.View>, 'children' | 'view'>
     /** Month navigation layout props. */
     viewControl?: Omit<ComponentProps<typeof DatePickerParts.ViewControl>, 'children'>
-    /** Previous-month button props. */
-    prevTrigger?: Omit<ComponentProps<typeof DatePickerParts.PrevTrigger>, 'children'>
+    /** Previous-month trigger props, merged into its Button (variant="outline"). */
+    prevTrigger?: Omit<ComponentProps<typeof DatePickerParts.PrevTrigger>, 'children' | 'asChild'>
     /** Visible month/year label props. */
     rangeText?: Omit<ComponentProps<typeof DatePickerParts.RangeText>, 'children'>
-    /** Next-month button props. */
-    nextTrigger?: Omit<ComponentProps<typeof DatePickerParts.NextTrigger>, 'children'>
+    /** Next-month trigger props, merged into its Button (variant="outline"). */
+    nextTrigger?: Omit<ComponentProps<typeof DatePickerParts.NextTrigger>, 'children' | 'asChild'>
     /** Calendar grid props. */
     table?: Omit<ComponentProps<typeof DatePickerParts.Table>, 'children'>
     /** Weekday header section props. */
@@ -77,18 +78,20 @@ export const DatePicker = Object.assign(function DatePicker({ parts = {} }: Date
     >
       <DatePickerParts.Control {...parts.control}>
         <DatePickerParts.Input {...parts.input} />
-        <DatePickerParts.Trigger {...parts.trigger}>Choose date</DatePickerParts.Trigger>
+        <DatePickerParts.Trigger aria-label="Choose date" {...parts.trigger} asChild>
+          <Button variant="outline">Choose date</Button>
+        </DatePickerParts.Trigger>
       </DatePickerParts.Control>
       <DatePickerParts.Positioner {...parts.positioner}>
         <DatePickerParts.Content {...parts.content}>
           <DatePickerParts.View {...parts.view} view="day">
             <DatePickerParts.ViewControl {...parts.viewControl}>
-              <DatePickerParts.PrevTrigger {...parts.prevTrigger}>
-                Previous month
+              <DatePickerParts.PrevTrigger {...parts.prevTrigger} asChild>
+                <Button variant="outline">Previous month</Button>
               </DatePickerParts.PrevTrigger>
               <DatePickerParts.RangeText {...parts.rangeText} />
-              <DatePickerParts.NextTrigger {...parts.nextTrigger}>
-                Next month
+              <DatePickerParts.NextTrigger {...parts.nextTrigger} asChild>
+                <Button variant="outline">Next month</Button>
               </DatePickerParts.NextTrigger>
             </DatePickerParts.ViewControl>
             <DatePickerParts.Context>

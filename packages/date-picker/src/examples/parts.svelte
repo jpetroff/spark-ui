@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Button } from '@spark/button/svelte.ts'
   import { DatePicker, parseDate } from '@spark/date-picker/svelte.ts'
   import { Field } from '@spark/field/svelte.ts'
 </script>
@@ -8,15 +9,27 @@
   <DatePicker.Root defaultValue={[parseDate('2026-03-14')]}>
     <DatePicker.Control>
       <DatePicker.Input />
-      <DatePicker.Trigger aria-label="Open calendar">📅</DatePicker.Trigger>
+      <DatePicker.Trigger aria-label="Open calendar">
+        {#snippet asChild(props)}
+          <Button variant="outline" {...props()}>{#snippet icon()}📅{/snippet}</Button>
+        {/snippet}
+      </DatePicker.Trigger>
     </DatePicker.Control>
     <DatePicker.Positioner>
       <DatePicker.Content>
         <DatePicker.View view="day">
           <DatePicker.ViewControl>
-            <DatePicker.PrevTrigger aria-label="Previous month">‹</DatePicker.PrevTrigger>
+            <DatePicker.PrevTrigger aria-label="Previous month">
+              {#snippet asChild(props)}
+                <Button variant="ghost" {...props()}>{#snippet icon()}‹{/snippet}</Button>
+              {/snippet}
+            </DatePicker.PrevTrigger>
             <DatePicker.RangeText />
-            <DatePicker.NextTrigger aria-label="Next month">›</DatePicker.NextTrigger>
+            <DatePicker.NextTrigger aria-label="Next month">
+              {#snippet asChild(props)}
+                <Button variant="ghost" {...props()}>{#snippet icon()}›{/snippet}</Button>
+              {/snippet}
+            </DatePicker.NextTrigger>
           </DatePicker.ViewControl>
           <DatePicker.Context>
             {#snippet render(context)}

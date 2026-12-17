@@ -1,11 +1,14 @@
 import { IconArrowLeft, IconArrowRight } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { Pagination } from '@/components/ui/pagination'
 
 export default function PaginationParts() {
   return (
     <Pagination.Root count={120} pageSize={10} aria-label="Search results">
-      <Pagination.PrevTrigger>
-        <IconArrowLeft aria-hidden="true" /> Newer
+      <Pagination.PrevTrigger asChild>
+        <Button variant="outline" icon={<IconArrowLeft />}>
+          Previous
+        </Button>
       </Pagination.PrevTrigger>
       {/* A compact "page x of y" readout instead of page buttons. */}
       <Pagination.Context>
@@ -15,8 +18,10 @@ export default function PaginationParts() {
           </span>
         )}
       </Pagination.Context>
-      <Pagination.NextTrigger>
-        Older <IconArrowRight aria-hidden="true" />
+      <Pagination.NextTrigger asChild>
+        <Button variant="outline" endIcon={<IconArrowRight />}>
+          Next
+        </Button>
       </Pagination.NextTrigger>
     </Pagination.Root>
   )

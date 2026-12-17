@@ -2,9 +2,11 @@
 
 import './styles.css'
 
+import { Fragment, isValidElement } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
 import { FileUpload as ComponentParts } from './react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
+import { cn } from '@spark/utils/spark-utils.ts'
 import { IconFile, IconX } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
@@ -12,8 +14,13 @@ export * from './react/ark/index.ts'
 export interface FileUploadProps {
   /** Text inside the drop zone, before the browse button. */
   dropzoneText?: ReactNode
-  /** Browse button text. */
-  triggerLabel?: ReactNode
+  /**
+   * What opens the file picker, after the drop zone text. An element, such as `<Button>` or your
+   * own component, renders as the trigger itself and keeps all of its own look; it receives the
+   * trigger's props and ref, so it must spread props onto one focusable element. Text renders
+   * as plain text in a native button. Defaults to the text "Browse files".
+   */
+  trigger?: ReactNode
   /** Accessible name of each remove button. */
   deleteLabel?: string
   /** Remove button icon. Defaults to the Tabler `x` icon. */
@@ -26,8 +33,8 @@ export interface FileUploadProps {
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
     /** Drop target props. */
     dropzone?: Omit<ComponentProps<typeof ComponentParts.Dropzone>, 'children'>
-    /** Browse button props. */
-    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children'>
+    /** Trigger props, merged into the element given as `trigger`. */
+    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children' | 'asChild'>
     /** File list props. */
     itemGroup?: Omit<ComponentProps<typeof ComponentParts.ItemGroup>, 'children'>
     /** Props shared by file rows. */
@@ -47,24 +54,28 @@ export interface FileUploadProps {
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/file-upload
  * @example
- * <Field label="Attachments"><FileUpload parts={{ root: { maxFiles: 3, accept: "image/*" } }} /></Field>
+ * <Field label="Attachments"><FileUpload trigger={<Button variant="outline">Browse files</Button>} parts={{ root: { maxFiles: 3, accept: "image/*" } }} /></Field>
  */
 export const FileUpload = Object.assign(function FileUpload({
   dropzoneText = 'Drag files here or',
-  triggerLabel = 'Browse files',
+  trigger = 'Browse files',
   deleteLabel = 'Remove file',
   deleteIcon = <IconX />,
   itemIcon = <IconFile />,
   parts = {},
 }: FileUploadProps) {
+  // An element becomes the trigger (asChild); anything else is text in a plain native button.
+  const element = isValidElement(trigger) && trigger.type !== Fragment
   return (
     <ComponentParts.Root {...parts.root}>
       <ComponentParts.Dropzone {...parts.dropzone}>
         <span>{dropzoneText}</span>
-        <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
-          <span data-combo="mid">
-            <span>{triggerLabel}</span>
-          </span>
+        <ComponentParts.Trigger
+          {...parts.trigger}
+          asChild={element}
+          className={cn(!element && 'spark-text-trigger', parts.trigger?.className)}
+        >
+          {trigger}
         </ComponentParts.Trigger>
       </ComponentParts.Dropzone>
       <ComponentParts.ItemGroup {...parts.itemGroup}>

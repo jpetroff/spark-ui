@@ -7,11 +7,11 @@ export * from './svelte/ark/index.ts'
 
 /** Editable assembled Editable. Subcomponents remain available as Editable.Root, etc. */
 export interface EditableProps {
-  /** Edit button text, also its accessible name. */
+  /** Label of the Edit Button (variant="outline"), also its accessible name. */
   editLabel?: string
-  /** Save button text, also its accessible name. */
+  /** Label of the Save Button (variant="default"), also its accessible name. */
   submitLabel?: string
-  /** Cancel button text, also its accessible name. */
+  /** Label of the Cancel Button (variant="outline"), also its accessible name. */
   cancelLabel?: string
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -25,12 +25,18 @@ export interface EditableProps {
     preview?: Omit<ComponentProps<typeof ComponentParts.Preview>, 'children'>
     /** Button row props. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
-    /** Edit button props. */
-    editTrigger?: Omit<ComponentProps<typeof ComponentParts.EditTrigger>, 'children'>
-    /** Save button props. */
-    submitTrigger?: Omit<ComponentProps<typeof ComponentParts.SubmitTrigger>, 'children'>
-    /** Cancel button props. */
-    cancelTrigger?: Omit<ComponentProps<typeof ComponentParts.CancelTrigger>, 'children'>
+    /** Edit trigger props, merged into its Button. */
+    editTrigger?: Omit<ComponentProps<typeof ComponentParts.EditTrigger>, 'children' | 'asChild'>
+    /** Save trigger props, merged into its Button. */
+    submitTrigger?: Omit<
+      ComponentProps<typeof ComponentParts.SubmitTrigger>,
+      'children' | 'asChild'
+    >
+    /** Cancel trigger props, merged into its Button. */
+    cancelTrigger?: Omit<
+      ComponentProps<typeof ComponentParts.CancelTrigger>,
+      'children' | 'asChild'
+    >
   }
 }
 

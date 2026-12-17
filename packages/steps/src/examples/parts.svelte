@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Button } from '@spark/button/svelte.ts'
   import { Steps } from '@spark/steps/svelte.ts'
 
   const steps = ['Cart', 'Shipping', 'Payment']
@@ -27,7 +28,11 @@
   {/each}
   <Steps.CompletedContent>Order placed 🎉</Steps.CompletedContent>
   <footer style="display: flex; justify-content: space-between">
-    <Steps.PrevTrigger>Back</Steps.PrevTrigger>
-    <Steps.NextTrigger>Continue</Steps.NextTrigger>
+    <Steps.PrevTrigger>
+      {#snippet asChild(props)}<Button variant="ghost" {...props()}>Back</Button>{/snippet}
+    </Steps.PrevTrigger>
+    <Steps.NextTrigger>
+      {#snippet asChild(props)}<Button {...props()}>Continue</Button>{/snippet}
+    </Steps.NextTrigger>
   </footer>
 </Steps.Root>

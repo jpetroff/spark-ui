@@ -1,4 +1,5 @@
 import { IconCheck } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { Steps } from '@/components/ui/steps'
 
 const steps = ['Cart', 'Shipping', 'Payment']
@@ -28,8 +29,12 @@ export default function StepsParts() {
       ))}
       <Steps.CompletedContent>Order placed 🎉</Steps.CompletedContent>
       <footer style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <Steps.PrevTrigger>Back</Steps.PrevTrigger>
-        <Steps.NextTrigger>Continue</Steps.NextTrigger>
+        <Steps.PrevTrigger asChild>
+          <Button variant="ghost">Back</Button>
+        </Steps.PrevTrigger>
+        <Steps.NextTrigger asChild>
+          <Button>Continue</Button>
+        </Steps.NextTrigger>
       </footer>
     </Steps.Root>
   )

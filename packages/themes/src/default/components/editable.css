@@ -1,5 +1,6 @@
 /*
- * Editable: inline text that turns into an input, with edit and save buttons.
+ * Editable: inline text that turns into an input, with Edit, Save and Cancel Buttons.
+ * The three triggers are Buttons; button.css styles them.
  * Parts: Root, Label, Area, Preview, Input, Control, EditTrigger, SubmitTrigger, CancelTrigger
  */
 @layer spark.components {
@@ -61,25 +62,5 @@
   :where([data-scope='editable'][data-part='control']) {
     display: flex;
     gap: var(--space-content-gap);
-  }
-
-  /* Fill, edge and states: control surface (patterns.css). */
-  :where(
-    [data-scope='editable'][data-part='edit-trigger'],
-    [data-scope='editable'][data-part='submit-trigger'],
-    [data-scope='editable'][data-part='cancel-trigger']
-  ) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-content-gap);
-    min-block-size: var(--size-row-min);
-    padding-inline: var(--space-row-inline);
-    font-weight: var(--font-weight-label);
-    transition: background-color var(--duration-interaction) var(--ease-interaction);
-
-    &:where(:disabled, [data-disabled], [aria-disabled='true']) > :where([data-slot='icon']) {
-      color: var(--color-icon-disabled);
-    }
   }
 }

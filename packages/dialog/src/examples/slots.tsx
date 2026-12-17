@@ -1,13 +1,15 @@
-import { IconBell, IconX } from '@tabler/icons-react'
+import { IconBell } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
 
+/** The trigger is any element you pass; it keeps its own look and gets the dialog behavior. */
 export default function DialogSlots() {
   return (
     <Dialog
       trigger={
-        <>
-          <IconBell aria-hidden="true" size="1em" /> Notifications
-        </>
+        <Button variant="secondary" icon={<IconBell />}>
+          Notifications
+        </Button>
       }
       title={
         <>
@@ -15,7 +17,7 @@ export default function DialogSlots() {
         </>
       }
       description="Updates from your team."
-      closeLabel={<IconX aria-label="Close" />}
+      closeLabel={<strong>Mark all as read</strong>}
     >
       <ul>
         <li>Ada commented on “Release plan”</li>

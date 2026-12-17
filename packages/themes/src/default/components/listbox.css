@@ -32,14 +32,10 @@
   }
 
   :where([data-density='sm'], [data-layout~='sm'], [data-combo~='sm'])
-  :where([data-scope='listbox'][data-part='content']) {
+    :where([data-scope='listbox'][data-part='content']) {
     padding: var(--space-list-inset) 0;
-    --s-combo--padding-inline: max(
-      0px,
-      calc(var(--space-row-inline) - var(--size-border))
-    );
+    --s-combo--padding-inline: max(0px, calc(var(--space-row-inline) - var(--size-border)));
   }
-
 
   :where([data-scope='listbox'][data-part='content'][data-orientation='horizontal']) {
     grid-auto-flow: column;

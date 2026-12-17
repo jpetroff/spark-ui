@@ -11,9 +11,9 @@ export interface StepsProps {
   items: { title: string; description?: string; content: Snippet }[]
   /** Shown after the last step is completed. */
   completed?: Snippet
-  /** Back button text. */
+  /** Label of the Back Button (variant="outline"). */
   prevLabel?: Snippet
-  /** Next button text. */
+  /** Label of the Next Button (variant="default"). */
   nextLabel?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -33,10 +33,10 @@ export interface StepsProps {
     content?: Omit<ComponentProps<typeof ComponentParts.Content>, 'children' | 'index'>
     /** Completion panel props. */
     completedContent?: Omit<ComponentProps<typeof ComponentParts.CompletedContent>, 'children'>
-    /** Back button props. */
-    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children'>
-    /** Next button props. */
-    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children'>
+    /** Back trigger props, merged into its Button. */
+    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children' | 'asChild'>
+    /** Next trigger props, merged into its Button. */
+    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children' | 'asChild'>
   }
 }
 

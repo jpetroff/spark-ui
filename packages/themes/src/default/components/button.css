@@ -113,7 +113,8 @@
 
   /*
    * Hover, keyboard focus and press, after every look. Enabled buttons only: a disabled
-   * button keeps its disabled look whatever the pointer does.
+   * button keeps its disabled look whatever the pointer does. A Button used as a Menu or
+   * NavigationMenu trigger keeps its pressed look while its menu or panel is open.
    */
   :where(.spark-button):not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
     &:where(.spark-button-default) {
@@ -135,7 +136,11 @@
         );
       }
 
-      &:where(:active) {
+      &:where(
+        :active,
+        [data-scope='menu'][data-part='trigger'][data-state='open'],
+        [data-scope='navigation-menu'][data-part='trigger'][data-state='open']
+      ) {
         background: linear-gradient(
           180deg,
           var(--color-background-action-pressed) 0%,
@@ -153,7 +158,11 @@
         background-color: var(--color-background-neutral-hover);
       }
 
-      &:where(:active) {
+      &:where(
+        :active,
+        [data-scope='menu'][data-part='trigger'][data-state='open'],
+        [data-scope='navigation-menu'][data-part='trigger'][data-state='open']
+      ) {
         background-color: var(--color-background-neutral-pressed);
       }
     }
@@ -167,7 +176,11 @@
         color: var(--color-text-link-hover);
       }
 
-      &:where(:active) {
+      &:where(
+        :active,
+        [data-scope='menu'][data-part='trigger'][data-state='open'],
+        [data-scope='navigation-menu'][data-part='trigger'][data-state='open']
+      ) {
         color: var(--color-text-link-pressed);
       }
     }
@@ -181,7 +194,11 @@
         color: var(--color-icon-hover);
       }
 
-      &:where(:active) {
+      &:where(
+        :active,
+        [data-scope='menu'][data-part='trigger'][data-state='open'],
+        [data-scope='navigation-menu'][data-part='trigger'][data-state='open']
+      ) {
         color: var(--color-icon-pressed);
       }
     }
@@ -195,7 +212,11 @@
         background-color: var(--color-background-neutral-hover);
       }
 
-      &:where(:active)::before {
+      &:where(
+          :active,
+          [data-scope='menu'][data-part='trigger'][data-state='open'],
+          [data-scope='navigation-menu'][data-part='trigger'][data-state='open']
+        )::before {
         background-color: var(--color-background-neutral-pressed);
       }
     }

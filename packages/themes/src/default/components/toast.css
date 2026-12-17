@@ -1,7 +1,8 @@
 /*
  * Toast: a notification panel. Root is an overlay panel (patterns.css) laid out as a data-combo
  * block: title and description in the mid slot, the close trigger in the trailing slot. The
- * close trigger is a control surface; font and focus ring come from patterns.css too.
+ * close trigger is a Button (variant="outline", button.css); font and focus ring come from
+ * patterns.css.
  * Parts: Root, Title, Description, ActionTrigger, CloseTrigger
  */
 @layer spark.components {

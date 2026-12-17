@@ -19,7 +19,7 @@ export type { ButtonProps as ButtonRootProps } from './svelte/button.svelte'
  * Tailwind in their application; this component does not require it.
  * For ordinary CSS, target the stable .spark-* selectors or install the Spark theme.
  */
-export interface ButtonProps {
+export interface ButtonProps extends Omit<ComponentProps<typeof ButtonPrimitive>, 'children'> {
   /** Button label. Leave it out with `icon` for a square icon-only button. */
   children?: Snippet
   /**
@@ -32,7 +32,12 @@ export interface ButtonProps {
   endIcon?: Snippet
   /** Keyboard shortcut chip after the label, such as "⌘E". */
   shortcut?: string
-  /** Props for the nested primitives. Add or remove entries with the markup. */
+  /**
+   * Props for the nested primitives. Add or remove entries with the markup. Native button props,
+   * variant and size can also go on Button itself; they reach Button.Root first and
+   * parts.button is applied after them. A trigger's asChild snippet spreads its props here:
+   * {#snippet trigger(props)}<Button {...props()}>Open</Button>{/snippet}
+   */
   parts?: {
     /** Native button events, ref, disabled, type, variant and size. */
     button?: Omit<ComponentProps<typeof ButtonPrimitive>, 'children'>
@@ -51,7 +56,7 @@ export interface ButtonProps {
  * Assembled component with attached subcomponents. Customize it freely.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/button
  * @example
- * <Button parts={{ button: { variant: "outline" } }}>Save</Button>
+ * <Button variant="outline">Save</Button>
  * <Button.Root variant="outline">
  *   <Button.Icon><DownloadIcon /></Button.Icon>
  *   <Button.Label>Export</Button.Label>

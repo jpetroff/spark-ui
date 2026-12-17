@@ -223,7 +223,7 @@ function ProfileSection({ toaster }: { toaster: Toaster }) {
         <Field label="Photo" helperText="Square images work best. PNG or JPEG, up to 2 MB.">
           <FileUpload
             dropzoneText="Drop an image here or"
-            triggerLabel="Choose image"
+            trigger={<Button variant="outline">Choose image</Button>}
             deleteLabel="Remove photo"
             deleteIcon={icons.trash}
             parts={{

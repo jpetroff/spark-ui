@@ -26,9 +26,14 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+/** Edit, Save and Cancel are Buttons: outline, default and outline. */
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Edit' }))
+    const edit = canvas.getByRole('button', { name: 'Edit' })
+    await expect(edit).toHaveClass('spark-button', 'spark-button-outline')
+    await userEvent.click(edit)
+    await expect(canvas.getByRole('button', { name: 'Save' })).toHaveClass('spark-button-default')
+    await expect(canvas.getByRole('button', { name: 'Cancel' })).toHaveClass('spark-button-outline')
     const input = canvas.getByRole('textbox')
     await userEvent.clear(input)
     await userEvent.type(input, 'Spark design system')

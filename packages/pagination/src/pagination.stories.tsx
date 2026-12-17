@@ -14,10 +14,15 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+/** Previous, next and every page are ghost Buttons; the current page adds the selected fill. */
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Next page' }))
-    await expect(canvas.getByText('2')).toHaveAttribute('aria-current', 'page')
+    const next = canvas.getByRole('button', { name: 'Next page' })
+    await expect(next).toHaveClass('spark-button', 'spark-button-ghost')
+    await userEvent.click(next)
+    const page = canvas.getByText('2').closest('button')
+    await expect(page).toHaveClass('spark-button', 'spark-button-ghost')
+    await expect(page).toHaveAttribute('aria-current', 'page')
   },
 }
 export const MiddlePage: Story = {

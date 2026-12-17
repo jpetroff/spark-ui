@@ -1,13 +1,15 @@
 <script lang="ts">
+  import { Button } from '@spark/button/svelte.ts'
   import { NavigationMenu } from '@spark/navigation-menu/svelte.ts'
 </script>
 
 <NavigationMenu.Root aria-label="Main">
   <NavigationMenu.List>
     <NavigationMenu.Item value="products">
-      <NavigationMenu.Trigger data-combo="block">
-        <span data-combo="mid"><span>Products</span></span>
-        <span data-combo="trailing"><span data-slot="icon" aria-hidden="true">▾</span></span>
+      <NavigationMenu.Trigger>
+        {#snippet asChild(props)}
+          <Button variant="ghost" {...props()}>Products{#snippet endIcon()}▾{/snippet}</Button>
+        {/snippet}
       </NavigationMenu.Trigger>
       <NavigationMenu.Content>
         <!-- Two-column mega menu: any layout inside Content. -->

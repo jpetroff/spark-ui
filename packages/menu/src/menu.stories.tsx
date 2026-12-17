@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Menu } from './react.tsx'
-import { useState } from 'react'
-import { expect, within } from 'storybook/test'
+import { Button } from '@spark/button/react.tsx'
+import { useState, type ComponentProps } from 'react'
+import { expect, waitFor, within } from 'storybook/test'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 const items = [
@@ -12,13 +13,77 @@ const items = [
 const meta = {
   title: 'Components/Menu',
   component: Menu,
-  args: { trigger: 'Document actions', items },
+  args: { trigger: <Button variant="outline">Document actions</Button>, items },
 } satisfies Meta<typeof Menu>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+/**
+ * The trigger is the Button you pass: Menu adds behavior and ARIA, never a look of its own.
+ * The Button keeps its own pressed look while the menu is open.
+ */
+export const Default: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Document actions' })
+    await expect(trigger).toHaveClass('spark-button', 'spark-button-outline')
+    await expect(trigger).toHaveAttribute('data-scope', 'menu')
+    const closed = getComputedStyle(trigger).backgroundColor
+    // Open from the keyboard: focus moves into the menu, so nothing hovers or presses the trigger.
+    trigger.focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(trigger).not.toHaveFocus()
+    await waitFor(() => expect(getComputedStyle(trigger).backgroundColor).not.toBe(closed))
+    await userEvent.keyboard('{Escape}')
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  },
+}
+
+/** Text alone renders as plain text in a native button, with no button look. */
+export const TextTrigger: Story = {
+  args: { trigger: 'Document actions' },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Document actions' })
+    await expect(trigger).not.toHaveClass('spark-button')
+    await expect(trigger).toHaveClass('spark-text-trigger')
+    await expect(getComputedStyle(trigger).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+    await userEvent.click(trigger)
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(getComputedStyle(trigger).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+  },
+}
+
+/** Your own component as the trigger: it spreads the props and ref it gets onto its button. */
+function Chip({ style, ...props }: ComponentProps<'button'>) {
+  return (
+    <button
+      type="button"
+      {...props}
+      style={{
+        padding: '0.25rem 0.75rem',
+        border: '1px dashed currentColor',
+        borderRadius: 999,
+        background: 'transparent',
+        color: 'inherit',
+        font: 'inherit',
+        cursor: 'pointer',
+        ...style,
+      }}
+    />
+  )
+}
+
+export const CustomTrigger: Story = {
+  args: { trigger: <Chip>Document actions</Chip> },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Document actions' })
+    await expect(trigger).not.toHaveClass('spark-button')
+    await expect(trigger.style.borderStyle).toBe('dashed')
+    await userEvent.click(trigger)
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+  },
+}
 
 export const Open: Story = { args: { parts: { root: { defaultOpen: true } } } }
 export const CustomizedWrapper: Story = {
@@ -47,14 +112,32 @@ const iconItems = [
   { value: 'delete', label: 'Delete', icon: icons.trash, disabled: true },
 ]
 
-/** Trigger and item icons share one column. */
+/** A Button icon and the item icons share one column. */
 export const WithIcons: Story = {
-  args: { triggerIcon: icons.file, items: iconItems },
+  args: {
+    trigger: (
+      <Button variant="outline" icon={icons.file}>
+        Document actions
+      </Button>
+    ),
+    items: iconItems,
+  },
 }
 
-/** A trailing `indicator` sits at the end of the trigger and turns while the menu is open. */
+/** Menu.Indicator in the Button's end icon turns while the menu is open. */
 export const WithIndicator: Story = {
-  args: { triggerIcon: icons.file, indicator: icons.caret, items: iconItems },
+  args: {
+    trigger: (
+      <Button
+        variant="outline"
+        icon={icons.file}
+        endIcon={<Menu.Indicator>{icons.caret}</Menu.Indicator>}
+      >
+        Document actions
+      </Button>
+    ),
+    items: iconItems,
+  },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Document actions' }))
     const indicator = canvas
@@ -64,13 +147,11 @@ export const WithIndicator: Story = {
   },
 }
 
-/** Without trigger text the trigger is square; aria-label names it. */
+/** An icon-only Button is square; aria-label names it. */
 export const IconOnlyTrigger: Story = {
   args: {
-    trigger: undefined,
-    triggerIcon: icons.more,
+    trigger: <Button variant="ghost" icon={icons.more} aria-label="Document actions" />,
     items: iconItems,
-    parts: { trigger: { 'aria-label': 'Document actions' } },
   },
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole('button', { name: 'Document actions' })
@@ -82,7 +163,11 @@ export const IconOnlyTrigger: Story = {
 /** Items take a keyboard shortcut chip and a second description line. */
 export const Shortcuts: Story = {
   args: {
-    triggerIcon: icons.file,
+    trigger: (
+      <Button variant="outline" icon={icons.file}>
+        Document actions
+      </Button>
+    ),
     items: [
       { value: 'edit', label: 'Edit', icon: icons.pen, shortcut: '⌘E' },
       {
@@ -104,7 +189,7 @@ export const Shortcuts: Story = {
 
 /** Items with `checked` become checkbox items with a leading checkbox mark. */
 export const CheckboxItems: Story = {
-  args: { trigger: 'View' },
+  args: { trigger: <Button variant="secondary">View</Button> },
   render: function CheckboxItems(args) {
     const [checked, setChecked] = useState<Record<string, boolean>>({ grid: true, rulers: false })
     return (
@@ -140,8 +225,11 @@ export const CheckboxItems: Story = {
  */
 export const WithItemActions: Story = {
   args: {
-    trigger: 'Recent files',
-    triggerIcon: icons.folder,
+    trigger: (
+      <Button variant="outline" icon={icons.folder}>
+        Recent files
+      </Button>
+    ),
     items: [
       {
         value: 'report.pdf',

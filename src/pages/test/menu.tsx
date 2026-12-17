@@ -1,3 +1,4 @@
+import { Button } from '@spark/button/react.tsx'
 import { Menu } from '@spark/menu/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
@@ -43,6 +44,12 @@ const actionItems = [
   },
   { value: 'clear', label: 'Clear recent files', icon: icons.trash },
 ]
+const trigger = <Button variant="outline">Document actions</Button>
+const iconTrigger = (
+  <Button variant="outline" icon={icons.file}>
+    Document actions
+  </Button>
+)
 const open = { root: { defaultOpen: true, positioning: { flip: false } } }
 const width = '16rem'
 const height = '14rem'
@@ -54,69 +61,70 @@ export default function MenuTest() {
         {() => (
           <>
             <Case name="closed">
+              <Menu trigger={trigger} items={items} />
+            </Case>
+            <Case name="text-trigger">
               <Menu trigger="Document actions" items={items} />
             </Case>
             <Case name="trigger-icon">
-              <Menu trigger="Document actions" triggerIcon={icons.file} items={iconItems} />
+              <Menu trigger={iconTrigger} items={iconItems} />
             </Case>
             <Case name="icon-only-trigger">
               <Menu
-                triggerIcon={icons.more}
+                trigger={
+                  <Button variant="outline" icon={icons.more} aria-label="Document actions" />
+                }
                 items={iconItems}
-                parts={{ trigger: { 'aria-label': 'Document actions' } }}
               />
             </Case>
             <Case name="disabled-trigger">
-              <Menu
-                trigger="Document actions"
-                items={items}
-                parts={{ trigger: { disabled: true } }}
-              />
+              <Menu trigger={trigger} items={items} parts={{ trigger: { disabled: true } }} />
             </Case>
             <Case name="open" width={width} height={height}>
-              <Menu trigger="Document actions" items={items} parts={open} />
+              <Menu trigger={trigger} items={items} parts={open} />
             </Case>
             <Case name="open-icons" width={width} height={height}>
-              <Menu
-                trigger="Document actions"
-                triggerIcon={icons.file}
-                items={iconItems}
-                parts={open}
-              />
+              <Menu trigger={iconTrigger} items={iconItems} parts={open} />
             </Case>
             <Case name="open-shortcuts" width={width} height={height}>
-              <Menu
-                trigger="Document actions"
-                triggerIcon={icons.file}
-                items={shortcutItems}
-                parts={open}
-              />
+              <Menu trigger={iconTrigger} items={shortcutItems} parts={open} />
             </Case>
             <Case name="open-checkbox-items" width={width} height={height}>
-              <Menu trigger="View" items={checkboxItems} parts={open} />
+              <Menu
+                trigger={<Button variant="secondary">View</Button>}
+                items={checkboxItems}
+                parts={open}
+              />
             </Case>
             <Case name="open-item-actions" width={width} height={height}>
               <Menu
-                trigger="Recent files"
-                triggerIcon={icons.folder}
+                trigger={
+                  <Button variant="outline" icon={icons.folder}>
+                    Recent files
+                  </Button>
+                }
                 items={actionItems}
                 parts={open}
               />
             </Case>
             <Case name="trigger-indicator">
               <Menu
-                trigger="Document actions"
-                triggerIcon={icons.file}
-                indicator={icons.caret}
+                trigger={
+                  <Button
+                    variant="outline"
+                    icon={icons.file}
+                    endIcon={<Menu.Indicator>{icons.caret}</Menu.Indicator>}
+                  >
+                    Document actions
+                  </Button>
+                }
                 items={iconItems}
               />
             </Case>
             <Case name="open-groups" width={width} height={height}>
               <Menu.Root defaultOpen positioning={{ flip: false }}>
-                <Menu.Trigger data-combo="block">
-                  <span data-combo="mid">
-                    <span>View</span>
-                  </span>
+                <Menu.Trigger asChild>
+                  <Button variant="secondary">View</Button>
                 </Menu.Trigger>
                 <Menu.Positioner>
                   <Menu.Content>

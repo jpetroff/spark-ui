@@ -2,6 +2,7 @@
 <script lang="ts">
   import type { ToastProps } from '../svelte.ts'
   import { Toast as ComponentParts, Toaster } from './ark/index.ts'
+  import { Button } from '@spark/button/svelte.ts'
   let { toaster, parts = {} }: ToastProps = $props()
 </script>
 
@@ -17,8 +18,8 @@
         {/if}
       </div>
       <div data-combo="trailing">
-        <ComponentParts.CloseTrigger data-combo="block" {...parts.closeTrigger}>
-          <span data-combo="mid"><span>Dismiss</span></span>
+        <ComponentParts.CloseTrigger {...parts.closeTrigger}>
+          {#snippet asChild(props)}<Button variant="outline" {...props()}>Dismiss</Button>{/snippet}
         </ComponentParts.CloseTrigger>
       </div>
     </ComponentParts.Root>

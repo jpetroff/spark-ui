@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { Steps as ComponentParts } from './react/ark/index.ts'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Steps. Subcomponents remain available as Steps.Root, etc. */
@@ -12,9 +13,9 @@ export interface StepsProps {
   items: { title: string; description?: string; content: ReactNode }[]
   /** Shown after the last step is completed. */
   completed?: ReactNode
-  /** Back button text. */
+  /** Label of the Back Button (variant="outline"). */
   prevLabel?: ReactNode
-  /** Next button text. */
+  /** Label of the Next Button (variant="default"). */
   nextLabel?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -34,10 +35,10 @@ export interface StepsProps {
     content?: Omit<ComponentProps<typeof ComponentParts.Content>, 'children' | 'index'>
     /** Completion panel props. */
     completedContent?: Omit<ComponentProps<typeof ComponentParts.CompletedContent>, 'children'>
-    /** Back button props. */
-    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children'>
-    /** Next button props. */
-    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children'>
+    /** Back trigger props, merged into its Button. */
+    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children' | 'asChild'>
+    /** Next trigger props, merged into its Button. */
+    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children' | 'asChild'>
   }
 }
 
@@ -83,8 +84,12 @@ export const Steps = Object.assign(function Steps({
         </ComponentParts.CompletedContent>
       )}
       <div data-scope="steps" data-part="actions">
-        <ComponentParts.PrevTrigger {...parts.prevTrigger}>{prevLabel}</ComponentParts.PrevTrigger>
-        <ComponentParts.NextTrigger {...parts.nextTrigger}>{nextLabel}</ComponentParts.NextTrigger>
+        <ComponentParts.PrevTrigger {...parts.prevTrigger} asChild>
+          <Button variant="outline">{prevLabel}</Button>
+        </ComponentParts.PrevTrigger>
+        <ComponentParts.NextTrigger {...parts.nextTrigger} asChild>
+          <Button>{nextLabel}</Button>
+        </ComponentParts.NextTrigger>
       </div>
     </ComponentParts.Root>
   )

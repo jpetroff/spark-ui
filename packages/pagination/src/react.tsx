@@ -5,6 +5,7 @@ import './styles.css'
 import type { ComponentProps, ReactNode } from 'react'
 import { Pagination as ComponentParts } from './react/ark/index.ts'
 import { IconChevronLeft, IconChevronRight, IconDots } from '@tabler/icons-react'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Pagination. Subcomponents remain available as Pagination.Root, etc. */
@@ -25,14 +26,17 @@ export interface PaginationProps {
   parts?: {
     /** count, pageSize, page/defaultPage, siblingCount, boundaryCount and onPageChange. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Previous-page button props. */
-    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children'>
-    /** Props shared by page buttons. */
-    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'type' | 'value'>
+    /** Previous-page trigger props, merged into its icon-only Button (variant="ghost"). */
+    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children' | 'asChild'>
+    /** Props shared by page items, merged into their Buttons (variant="ghost"). */
+    item?: Omit<
+      ComponentProps<typeof ComponentParts.Item>,
+      'children' | 'type' | 'value' | 'asChild'
+    >
     /** Props shared by gaps. */
     ellipsis?: Omit<ComponentProps<typeof ComponentParts.Ellipsis>, 'children' | 'index'>
-    /** Next-page button props. */
-    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children'>
+    /** Next-page trigger props, merged into its icon-only Button (variant="ghost"). */
+    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children' | 'asChild'>
   }
 }
 
@@ -53,17 +57,21 @@ export const Pagination = Object.assign(function Pagination({
 }: PaginationProps) {
   return (
     <ComponentParts.Root aria-label={label} {...parts.root}>
-      <ComponentParts.PrevTrigger aria-label={prevLabel} {...parts.prevTrigger}>
-        <span data-slot="icon" aria-hidden="true">
-          {prevIcon}
-        </span>
+      <ComponentParts.PrevTrigger aria-label={prevLabel} {...parts.prevTrigger} asChild>
+        <Button variant="ghost" icon={prevIcon} />
       </ComponentParts.PrevTrigger>
       <ComponentParts.Context>
         {(pagination) =>
           pagination.pages.map((page, index) =>
             page.type === 'page' ? (
-              <ComponentParts.Item {...parts.item} key={index} type="page" value={page.value}>
-                {page.value}
+              <ComponentParts.Item
+                {...parts.item}
+                key={index}
+                type="page"
+                value={page.value}
+                asChild
+              >
+                <Button variant="ghost">{page.value}</Button>
               </ComponentParts.Item>
             ) : (
               <ComponentParts.Ellipsis {...parts.ellipsis} key={index} index={index}>
@@ -75,10 +83,8 @@ export const Pagination = Object.assign(function Pagination({
           )
         }
       </ComponentParts.Context>
-      <ComponentParts.NextTrigger aria-label={nextLabel} {...parts.nextTrigger}>
-        <span data-slot="icon" aria-hidden="true">
-          {nextIcon}
-        </span>
+      <ComponentParts.NextTrigger aria-label={nextLabel} {...parts.nextTrigger} asChild>
+        <Button variant="ghost" icon={nextIcon} />
       </ComponentParts.NextTrigger>
     </ComponentParts.Root>
   )

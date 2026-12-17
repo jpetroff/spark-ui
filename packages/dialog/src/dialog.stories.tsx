@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, within } from 'storybook/test'
 import { Button } from '@spark/button/react.tsx'
 import { Dialog } from './react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -10,7 +11,7 @@ const meta = {
   render: (args) => (
     <Dialog.Root {...args}>
       <Dialog.Trigger asChild>
-        <Button.Root>Open dialog</Button.Root>
+        <Button>Open dialog</Button>
       </Dialog.Trigger>
       <Dialog.Backdrop />
       <Dialog.Positioner>
@@ -20,7 +21,7 @@ const meta = {
             Update your profile details, then close this dialog to return to the page.
           </Dialog.Description>
           <Dialog.CloseTrigger asChild>
-            <Button.Root>Close</Button.Root>
+            <Button variant="outline">Close</Button>
           </Dialog.CloseTrigger>
         </Dialog.Content>
       </Dialog.Positioner>
@@ -48,10 +49,42 @@ export const CustomizedWrapper: Story = {
     <Dialog
       title="Edit profile"
       description="Update your profile details."
-      trigger={<Button.Root>Open dialog</Button.Root>}
-      parts={{ root: args, trigger: { asChild: true } }}
+      trigger={<Button>Open dialog</Button>}
+      parts={{ root: args }}
     />
   ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Open dialog' })
+    await expect(trigger).toHaveClass('spark-button', 'spark-button-default')
+    await userEvent.click(trigger)
+    const dialog = await within(document.body).findByRole('dialog', { name: 'Edit profile' })
+    const close = within(dialog).getByRole('button', { name: 'Close' })
+    await expect(close).toHaveClass('spark-button', 'spark-button-outline')
+    await userEvent.click(close)
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  },
+}
+
+/** Text alone renders as plain text in a native button, with no button look. */
+export const TextTrigger: Story = {
+  render: (args) => (
+    <Dialog
+      title="Edit profile"
+      description="Update your profile details."
+      trigger="Edit profile"
+      parts={{ root: args }}
+    />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Edit profile' })
+    await expect(trigger).not.toHaveClass('spark-button')
+    await expect(getComputedStyle(trigger).borderStyle).toBe('none')
+    await userEvent.click(trigger)
+    const dialog = await within(document.body).findByRole('dialog', { name: 'Edit profile' })
+    await expect(dialog).toBeVisible()
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  },
 }
 
 const compose = compositionStories(

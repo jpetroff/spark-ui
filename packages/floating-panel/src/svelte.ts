@@ -2,6 +2,7 @@ import './styles.css'
 
 import type { ComponentProps, Snippet } from 'svelte'
 import { FloatingPanel as ComponentParts } from './svelte/ark/index.ts'
+import type { PropsFn } from '@spark/shared/svelte/ark/types.ts'
 import AssembledComponent from './svelte/floating-panel-composition.svelte'
 export * from './svelte/ark/index.ts'
 
@@ -9,16 +10,23 @@ export * from './svelte/ark/index.ts'
 export interface FloatingPanelProps {
   /** Accessible panel title. */
   title: Snippet
-  /** Button content that opens the panel. */
-  trigger: Snippet
+  /**
+   * What opens the panel. A snippet renders your own element, such as Button, as the trigger
+   * and keeps all of its look: spread the props it receives onto one focusable element,
+   * {#snippet trigger(props)}<Button {...props()}>Open notes</Button>{/snippet}. A string
+   * renders as plain text in a native button.
+   */
+  trigger: string | Snippet<[PropsFn<'button'>]>
+  /** Label of the close Button (variant="ghost", size="sm") in the header; defaults to Close. */
+  closeLabel?: Snippet
   /** Panel body content. */
   children?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Open/defaultOpen, defaultPosition, defaultSize, stage and callbacks. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Open button props. */
-    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children'>
+    /** Trigger props, merged into the element the trigger snippet renders. */
+    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children' | 'asChild'>
     /** Floating positioning props. */
     positioner?: Omit<ComponentProps<typeof ComponentParts.Positioner>, 'children'>
     /** Panel surface props. */
@@ -31,8 +39,8 @@ export interface FloatingPanelProps {
     title?: Omit<ComponentProps<typeof ComponentParts.Title>, 'children'>
     /** Window control group props. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
-    /** Close button props. */
-    closeTrigger?: Omit<ComponentProps<typeof ComponentParts.CloseTrigger>, 'children'>
+    /** Close trigger props, merged into its Button. */
+    closeTrigger?: Omit<ComponentProps<typeof ComponentParts.CloseTrigger>, 'children' | 'asChild'>
     /** Body layout props. */
     body?: Omit<ComponentProps<typeof ComponentParts.Body>, 'children'>
     /** Bottom-right resize handle props. */
@@ -46,6 +54,10 @@ export interface FloatingPanelProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/floating-panel
  * @example
- * <FloatingPanel>{#snippet title()}Notes{/snippet}{#snippet trigger()}Open notes{/snippet}<p>Drag the header to move this panel.</p></FloatingPanel>
+ * <FloatingPanel trigger="Open notes">{#snippet title()}Notes{/snippet}<p>Drag the header to move this panel.</p></FloatingPanel>
+ * <FloatingPanel>
+ *   {#snippet trigger(props)}<Button variant="outline" {...props()}>Open notes</Button>{/snippet}
+ *   {#snippet title()}Notes{/snippet}
+ * </FloatingPanel>
  */
 export const FloatingPanel = Object.assign(AssembledComponent, ComponentParts)

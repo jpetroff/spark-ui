@@ -29,9 +29,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+/** Previous and next are icon-only Buttons (variant="outline"); they take every Button change. */
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
     const prev = canvas.getByRole('button', { name: 'Previous slide' })
+    await expect(prev).toHaveClass('spark-button', 'spark-button-outline')
+    await expect(prev).toHaveAttribute('data-part', 'prev-trigger')
     await expect(prev).toBeDisabled()
     await userEvent.click(canvas.getByRole('button', { name: 'Next slide' }))
     await expect(prev).toBeEnabled()

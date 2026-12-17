@@ -1,5 +1,6 @@
 import { FloatingPanel } from '@/components/ui/floating-panel'
 
+/** Text alone is a plain-text trigger: it carries no button look of its own. */
 export default function FloatingPanelObject() {
   return (
     <FloatingPanel

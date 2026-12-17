@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, waitFor } from 'storybook/test'
 import { NumberInput } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { useState } from 'react'
@@ -25,8 +26,21 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
-export const Disabled: Story = { args: { parts: { root: { defaultValue: '3', disabled: true } } } }
+/** The steppers are icon-only Buttons (variant="outline"); they take every Button change. */
+export const Default: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const increase = canvas.getByRole('button', { name: 'Increase value' })
+    await expect(increase).toHaveClass('spark-button', 'spark-button-outline')
+    await userEvent.click(increase)
+    await waitFor(() => expect(canvas.getByRole('spinbutton')).toHaveValue('4'))
+  },
+}
+export const Disabled: Story = {
+  args: { parts: { root: { defaultValue: '3', disabled: true } } },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Increase value' })).toBeDisabled()
+  },
+}
 export const ReadOnly: Story = { args: { parts: { root: { defaultValue: '3', readOnly: true } } } }
 export const CustomizedWrapper: Story = {
   args: {

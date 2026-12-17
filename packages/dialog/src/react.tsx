@@ -2,8 +2,11 @@
 
 import './styles.css'
 
+import { Fragment, isValidElement } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
 import { Dialog as DialogParts } from './react/ark/index.ts'
+import { Button } from '@spark/button/react.tsx'
+import { cn } from '@spark/utils/spark-utils.ts'
 export * from './react/ark/index.ts'
 
 /**
@@ -19,18 +22,23 @@ export interface DialogProps {
   title: ReactNode
   /** Optional accessible description. */
   description?: ReactNode
-  /** Trigger content; defaults to a text button. */
+  /**
+   * What opens the dialog. An element, such as `<Button>` or your own component, renders as the
+   * trigger itself and keeps all of its own look; it receives the trigger's props and ref, so it
+   * must spread props onto one focusable element. Text renders as plain text in a native button.
+   * Leave it out for a dialog opened through parts.root.open.
+   */
   trigger?: ReactNode
   /** Optional body content after the description. */
   children?: ReactNode
-  /** Close trigger content; defaults to Close. */
+  /** Label of the close Button (variant="outline"); defaults to Close. */
   closeLabel?: ReactNode
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
     /** open/defaultOpen, onOpenChange, modal, closeOnEscape and presence options. */
     root?: Omit<ComponentProps<typeof DialogParts.Root>, 'children'>
-    /** Trigger events/classes; React asChild accepts one element, Svelte asChild is a snippet. */
-    trigger?: Omit<ComponentProps<typeof DialogParts.Trigger>, 'children'>
+    /** Trigger props, merged into the element given as `trigger`. */
+    trigger?: Omit<ComponentProps<typeof DialogParts.Trigger>, 'children' | 'asChild'>
     /** Backdrop classes and DOM props. */
     backdrop?: Omit<ComponentProps<typeof DialogParts.Backdrop>, 'children'>
     /** Positioner classes; preserve functional positioning/scroll rules. */
@@ -41,8 +49,8 @@ export interface DialogProps {
     title?: Omit<ComponentProps<typeof DialogParts.Title>, 'children'>
     /** Accessible description classes and DOM props. */
     description?: Omit<ComponentProps<typeof DialogParts.Description>, 'children'>
-    /** Close button classes/events and optional asChild composition. */
-    closeTrigger?: Omit<ComponentProps<typeof DialogParts.CloseTrigger>, 'children'>
+    /** Close trigger props, merged into its Button. */
+    closeTrigger?: Omit<ComponentProps<typeof DialogParts.CloseTrigger>, 'children' | 'asChild'>
   }
 }
 
@@ -50,19 +58,29 @@ export interface DialogProps {
  * Assembled component with attached subcomponents. Customize it freely.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/dialog
  * @example
- * <Dialog title="Notifications" description="You are all caught up." parts={{ root: { defaultOpen: false }, content: { className: "notification-panel" } }} />
+ * <Dialog title="Notifications" description="You are all caught up." trigger={<Button>Open</Button>} parts={{ content: { className: "notification-panel" } }} />
  */
 export const Dialog = Object.assign(function Dialog({
   title,
   description,
-  trigger = 'Open dialog',
+  trigger,
   children,
   closeLabel = 'Close',
   parts = {},
 }: DialogProps) {
+  // An element becomes the trigger (asChild); anything else is text in a plain native button.
+  const element = isValidElement(trigger) && trigger.type !== Fragment
   return (
     <DialogParts.Root {...parts.root}>
-      <DialogParts.Trigger {...parts.trigger}>{trigger}</DialogParts.Trigger>
+      {trigger != null && (
+        <DialogParts.Trigger
+          {...parts.trigger}
+          asChild={element}
+          className={cn(!element && 'spark-text-trigger', parts.trigger?.className)}
+        >
+          {trigger}
+        </DialogParts.Trigger>
+      )}
       <DialogParts.Backdrop {...parts.backdrop} />
       <DialogParts.Positioner {...parts.positioner}>
         <DialogParts.Content {...parts.content}>
@@ -71,7 +89,9 @@ export const Dialog = Object.assign(function Dialog({
             <DialogParts.Description {...parts.description}>{description}</DialogParts.Description>
           )}
           {children}
-          <DialogParts.CloseTrigger {...parts.closeTrigger}>{closeLabel}</DialogParts.CloseTrigger>
+          <DialogParts.CloseTrigger {...parts.closeTrigger} asChild>
+            <Button variant="outline">{closeLabel}</Button>
+          </DialogParts.CloseTrigger>
         </DialogParts.Content>
       </DialogParts.Positioner>
     </DialogParts.Root>

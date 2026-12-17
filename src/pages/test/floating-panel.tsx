@@ -1,3 +1,4 @@
+import { Button } from '@spark/button/react.tsx'
 import { FloatingPanel } from '@spark/floating-panel/react.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
 
@@ -9,17 +10,27 @@ export default function FloatingPanelTest() {
     <TestPage>
       <Densities>
         {() => (
-          <Case name="closed">
-            <FloatingPanel title="Project notes" trigger="Open notes">
-              {body}
-            </FloatingPanel>
-          </Case>
+          <>
+            <Case name="closed">
+              <FloatingPanel
+                title="Project notes"
+                trigger={<Button variant="outline">Open notes</Button>}
+              >
+                {body}
+              </FloatingPanel>
+            </Case>
+            <Case name="text-trigger">
+              <FloatingPanel title="Project notes" trigger="Open notes">
+                {body}
+              </FloatingPanel>
+            </Case>
+          </>
         )}
       </Densities>
       <Case name="open">
         <FloatingPanel
           title="Project notes"
-          trigger="Open notes"
+          trigger={<Button variant="outline">Open notes</Button>}
           parts={{ root: { defaultOpen: true, defaultPosition: { x: 320, y: 32 } } }}
         >
           {body}
@@ -28,7 +39,7 @@ export default function FloatingPanelTest() {
       <Case name="open-sized">
         <FloatingPanel
           title="Inspector"
-          trigger="Open inspector"
+          trigger={<Button variant="outline">Open inspector</Button>}
           parts={{
             root: {
               defaultOpen: true,

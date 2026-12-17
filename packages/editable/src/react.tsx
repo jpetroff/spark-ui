@@ -4,15 +4,16 @@ import './styles.css'
 
 import type { ComponentProps } from 'react'
 import { Editable as ComponentParts } from './react/ark/index.ts'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Editable. Subcomponents remain available as Editable.Root, etc. */
 export interface EditableProps {
-  /** Edit button text, also its accessible name. */
+  /** Label of the Edit Button (variant="outline"), also its accessible name. */
   editLabel?: string
-  /** Save button text, also its accessible name. */
+  /** Label of the Save Button (variant="default"), also its accessible name. */
   submitLabel?: string
-  /** Cancel button text, also its accessible name. */
+  /** Label of the Cancel Button (variant="outline"), also its accessible name. */
   cancelLabel?: string
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -26,12 +27,18 @@ export interface EditableProps {
     preview?: Omit<ComponentProps<typeof ComponentParts.Preview>, 'children'>
     /** Button row props. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
-    /** Edit button props. */
-    editTrigger?: Omit<ComponentProps<typeof ComponentParts.EditTrigger>, 'children'>
-    /** Save button props. */
-    submitTrigger?: Omit<ComponentProps<typeof ComponentParts.SubmitTrigger>, 'children'>
-    /** Cancel button props. */
-    cancelTrigger?: Omit<ComponentProps<typeof ComponentParts.CancelTrigger>, 'children'>
+    /** Edit trigger props, merged into its Button. */
+    editTrigger?: Omit<ComponentProps<typeof ComponentParts.EditTrigger>, 'children' | 'asChild'>
+    /** Save trigger props, merged into its Button. */
+    submitTrigger?: Omit<
+      ComponentProps<typeof ComponentParts.SubmitTrigger>,
+      'children' | 'asChild'
+    >
+    /** Cancel trigger props, merged into its Button. */
+    cancelTrigger?: Omit<
+      ComponentProps<typeof ComponentParts.CancelTrigger>,
+      'children' | 'asChild'
+    >
   }
 }
 
@@ -58,16 +65,24 @@ export const Editable = Object.assign(function Editable({
           <ComponentParts.Control {...parts.control}>
             {editable.editing ? (
               <>
-                <ComponentParts.SubmitTrigger aria-label={submitLabel} {...parts.submitTrigger}>
-                  {submitLabel}
+                <ComponentParts.SubmitTrigger
+                  aria-label={submitLabel}
+                  {...parts.submitTrigger}
+                  asChild
+                >
+                  <Button>{submitLabel}</Button>
                 </ComponentParts.SubmitTrigger>
-                <ComponentParts.CancelTrigger aria-label={cancelLabel} {...parts.cancelTrigger}>
-                  {cancelLabel}
+                <ComponentParts.CancelTrigger
+                  aria-label={cancelLabel}
+                  {...parts.cancelTrigger}
+                  asChild
+                >
+                  <Button variant="outline">{cancelLabel}</Button>
                 </ComponentParts.CancelTrigger>
               </>
             ) : (
-              <ComponentParts.EditTrigger aria-label={editLabel} {...parts.editTrigger}>
-                {editLabel}
+              <ComponentParts.EditTrigger aria-label={editLabel} {...parts.editTrigger} asChild>
+                <Button variant="outline">{editLabel}</Button>
               </ComponentParts.EditTrigger>
             )}
           </ComponentParts.Control>

@@ -1,4 +1,5 @@
 import { IconCalendar, IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { DatePicker, parseDate } from '@/components/ui/date-picker'
 import { Field } from '@/components/ui/field'
 
@@ -9,20 +10,20 @@ export default function DatePickerParts() {
       <DatePicker.Root defaultValue={[parseDate('2026-03-14')]}>
         <DatePicker.Control>
           <DatePicker.Input />
-          <DatePicker.Trigger aria-label="Open calendar">
-            <IconCalendar />
+          <DatePicker.Trigger asChild>
+            <Button variant="outline" icon={<IconCalendar />} aria-label="Open calendar" />
           </DatePicker.Trigger>
         </DatePicker.Control>
         <DatePicker.Positioner>
           <DatePicker.Content>
             <DatePicker.View view="day">
               <DatePicker.ViewControl>
-                <DatePicker.PrevTrigger aria-label="Previous month">
-                  <IconChevronLeft />
+                <DatePicker.PrevTrigger asChild>
+                  <Button variant="ghost" icon={<IconChevronLeft />} aria-label="Previous month" />
                 </DatePicker.PrevTrigger>
                 <DatePicker.RangeText />
-                <DatePicker.NextTrigger aria-label="Next month">
-                  <IconChevronRight />
+                <DatePicker.NextTrigger asChild>
+                  <Button variant="ghost" icon={<IconChevronRight />} aria-label="Next month" />
                 </DatePicker.NextTrigger>
               </DatePicker.ViewControl>
               <DatePicker.Context>

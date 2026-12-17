@@ -309,9 +309,15 @@ export function DashboardPage() {
               }}
             />
             <Menu
-              trigger="Export"
-              triggerIcon={icons.file}
-              indicator={icons.caret}
+              trigger={
+                <Button
+                  variant="outline"
+                  icon={icons.file}
+                  endIcon={<Menu.Indicator>{icons.caret}</Menu.Indicator>}
+                >
+                  Export
+                </Button>
+              }
               items={[
                 {
                   value: 'csv',

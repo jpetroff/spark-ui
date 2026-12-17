@@ -3,11 +3,10 @@
 </script>
 
 {#snippet content()}Last synced 2 minutes ago{/snippet}
-{#snippet synced()}Synced{/snippet}
-
+<!-- Text alone is a plain-text trigger: it carries no button look of its own. -->
 <Tooltip
   {content}
-  children={synced}
+  trigger="Synced"
   showArrow={false}
   parts={{
     root: { openDelay: 0, positioning: { placement: 'bottom' } },

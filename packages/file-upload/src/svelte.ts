@@ -2,6 +2,7 @@ import './styles.css'
 
 import type { ComponentProps, Snippet } from 'svelte'
 import { FileUpload as ComponentParts } from './svelte/ark/index.ts'
+import type { PropsFn } from '@spark/shared/svelte/ark/types.ts'
 import AssembledComponent from './svelte/file-upload-composition.svelte'
 export * from './svelte/ark/index.ts'
 
@@ -9,8 +10,13 @@ export * from './svelte/ark/index.ts'
 export interface FileUploadProps {
   /** Text inside the drop zone, before the browse button. */
   dropzoneText?: Snippet
-  /** Browse button text. */
-  triggerLabel?: Snippet
+  /**
+   * What opens the file picker, after the drop zone text. A snippet renders your own element,
+   * such as Button, as the trigger and keeps all of its look: spread the props it receives onto
+   * one focusable element, {#snippet trigger(props)}<Button {...props()}>Browse</Button>{/snippet}.
+   * A string renders as plain text in a native button. Defaults to the text "Browse files".
+   */
+  trigger?: string | Snippet<[PropsFn<'button'>]>
   /** Accessible name of each remove button. */
   deleteLabel?: string
   /** Remove button icon. Defaults to the Tabler `x` icon. */
@@ -23,8 +29,8 @@ export interface FileUploadProps {
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
     /** Drop target props. */
     dropzone?: Omit<ComponentProps<typeof ComponentParts.Dropzone>, 'children'>
-    /** Browse button props. */
-    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children'>
+    /** Trigger props, merged into the element the trigger snippet renders. */
+    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children' | 'asChild'>
     /** File list props. */
     itemGroup?: Omit<ComponentProps<typeof ComponentParts.ItemGroup>, 'children'>
     /** Props shared by file rows. */

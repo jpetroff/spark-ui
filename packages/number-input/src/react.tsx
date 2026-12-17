@@ -5,6 +5,7 @@ import './styles.css'
 import type { ComponentProps, ReactNode } from 'react'
 import { NumberInput as ComponentParts } from './react/ark/index.ts'
 import { IconMinus, IconPlus } from '@tabler/icons-react'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled NumberInput. Subcomponents remain available as NumberInput.Root, etc. */
@@ -21,10 +22,16 @@ export interface NumberInputProps {
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Input classes, placeholder, ref and events. */
     input?: Omit<ComponentProps<typeof ComponentParts.Input>, 'children'>
-    /** Decrease button props. */
-    decrementTrigger?: Omit<ComponentProps<typeof ComponentParts.DecrementTrigger>, 'children'>
-    /** Increase button props. */
-    incrementTrigger?: Omit<ComponentProps<typeof ComponentParts.IncrementTrigger>, 'children'>
+    /** Decrease trigger props, merged into its icon-only Button (variant="outline"). */
+    decrementTrigger?: Omit<
+      ComponentProps<typeof ComponentParts.DecrementTrigger>,
+      'children' | 'asChild'
+    >
+    /** Increase trigger props, merged into its icon-only Button (variant="outline"). */
+    incrementTrigger?: Omit<
+      ComponentProps<typeof ComponentParts.IncrementTrigger>,
+      'children' | 'asChild'
+    >
   }
 }
 
@@ -42,16 +49,20 @@ export const NumberInput = Object.assign(function NumberInput({
   return (
     <ComponentParts.Root {...parts.root}>
       <ComponentParts.Control {...parts.control}>
-        <ComponentParts.DecrementTrigger aria-label="Decrease value" {...parts.decrementTrigger}>
-          <span data-slot="icon" aria-hidden="true">
-            {decrementIcon}
-          </span>
+        <ComponentParts.DecrementTrigger
+          aria-label="Decrease value"
+          {...parts.decrementTrigger}
+          asChild
+        >
+          <Button variant="outline" icon={decrementIcon} />
         </ComponentParts.DecrementTrigger>
         <ComponentParts.Input {...parts.input} />
-        <ComponentParts.IncrementTrigger aria-label="Increase value" {...parts.incrementTrigger}>
-          <span data-slot="icon" aria-hidden="true">
-            {incrementIcon}
-          </span>
+        <ComponentParts.IncrementTrigger
+          aria-label="Increase value"
+          {...parts.incrementTrigger}
+          asChild
+        >
+          <Button variant="outline" icon={incrementIcon} />
         </ComponentParts.IncrementTrigger>
       </ComponentParts.Control>
     </ComponentParts.Root>

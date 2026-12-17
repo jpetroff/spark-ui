@@ -1,4 +1,5 @@
 import { IconMinus, IconPlus } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { NumberInput } from '@/components/ui/number-input'
 import { Field } from '@/components/ui/field'
 
@@ -10,11 +11,11 @@ export default function NumberInputParts() {
         {/* Steppers grouped after the input instead of around it. */}
         <NumberInput.Control>
           <NumberInput.Input />
-          <NumberInput.DecrementTrigger aria-label="Remove a guest">
-            <IconMinus />
+          <NumberInput.DecrementTrigger asChild>
+            <Button variant="secondary" icon={<IconMinus />} aria-label="Remove a guest" />
           </NumberInput.DecrementTrigger>
-          <NumberInput.IncrementTrigger aria-label="Add a guest">
-            <IconPlus />
+          <NumberInput.IncrementTrigger asChild>
+            <Button variant="secondary" icon={<IconPlus />} aria-label="Add a guest" />
           </NumberInput.IncrementTrigger>
         </NumberInput.Control>
         <small>Up to 10 guests per booking.</small>

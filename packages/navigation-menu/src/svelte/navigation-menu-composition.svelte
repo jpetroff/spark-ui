@@ -3,6 +3,7 @@
   import IconChevronDown from '@tabler/icons-svelte-runes/icons/chevron-down'
   import type { NavigationMenuProps } from '../svelte.ts'
   import { NavigationMenu as ComponentParts } from './ark/index.ts'
+  import { Button } from '@spark/button/svelte.ts'
 
   let { label, items, indicator, parts = {} }: NavigationMenuProps = $props()
 </script>
@@ -12,11 +13,13 @@
     {#each items as item (item.value)}
       <ComponentParts.Item {...parts.item} value={item.value} disabled={item.disabled}>
         {#if item.links}
-          <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
-            <span data-combo="mid"><span>{item.label}</span></span>
-            <span data-combo="trailing">
-              <span data-slot="icon" aria-hidden="true">{#if indicator}{@render indicator()}{:else}<IconChevronDown />{/if}</span>
-            </span>
+          <ComponentParts.Trigger {...parts.trigger}>
+            {#snippet asChild(props)}
+              <Button variant="ghost" {...props()}>
+                {item.label}
+                {#snippet endIcon()}{#if indicator}{@render indicator()}{:else}<IconChevronDown />{/if}{/snippet}
+              </Button>
+            {/snippet}
           </ComponentParts.Trigger>
           <ComponentParts.Content {...parts.content}>
             {#each item.links as link (link.href)}

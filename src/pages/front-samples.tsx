@@ -157,11 +157,17 @@ function IconControls({ idPrefix }: { idPrefix: string }) {
         <Input type="email" placeholder="you@example.com" endIcon={icons.mail} />
       </Field>
       <div className="canvas-row">
-        <Menu triggerIcon={icons.pen} trigger="Edit" items={menuItems} />
         <Menu
-          triggerIcon={icons.more}
+          trigger={
+            <Button variant="outline" icon={icons.pen}>
+              Edit
+            </Button>
+          }
           items={menuItems}
-          parts={{ trigger: { 'aria-label': 'More actions' } }}
+        />
+        <Menu
+          trigger={<Button variant="outline" icon={icons.more} aria-label="More actions" />}
+          items={menuItems}
         />
         <Button icon={icons.plus}>Add</Button>
         <Button
@@ -451,7 +457,7 @@ export const frontSamples: FrontSample[] = [
     className: 'canvas-row',
     render: () => (
       <>
-        <Dialog title="Edit project" trigger="Edit project">
+        <Dialog title="Edit project" trigger={<Button variant="outline">Edit project</Button>}>
           <form className="canvas-stack" onSubmit={(event) => event.preventDefault()}>
             <Field label="Project name">
               <Input defaultValue="Spark UI" />
@@ -466,7 +472,7 @@ export const frontSamples: FrontSample[] = [
           <Switch>Desktop notifications</Switch>
         </Popover>
         <Menu
-          trigger="Project actions"
+          trigger={<Button variant="outline">Project actions</Button>}
           items={[
             { value: 'edit', label: 'Edit' },
             { value: 'duplicate', label: 'Duplicate' },
@@ -478,7 +484,7 @@ export const frontSamples: FrontSample[] = [
         </HoverCard>
         <FloatingPanel
           title="Notes"
-          trigger="Open notes"
+          trigger={<Button variant="outline">Open notes</Button>}
           parts={{
             root: {
               defaultSize: { width: 280, height: 240 },

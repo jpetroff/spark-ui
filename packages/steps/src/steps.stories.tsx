@@ -19,10 +19,14 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+/** Back and Next are Buttons (outline and default); they take every Button change. */
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByText('Create your account.')).toBeVisible()
-    await userEvent.click(canvas.getByRole('button', { name: 'Next' }))
+    await expect(canvas.getByRole('button', { name: 'Back' })).toHaveClass('spark-button-outline')
+    const next = canvas.getByRole('button', { name: 'Next' })
+    await expect(next).toHaveClass('spark-button', 'spark-button-default')
+    await userEvent.click(next)
     await expect(canvas.getByText('Add a payment method.')).toBeVisible()
   },
 }

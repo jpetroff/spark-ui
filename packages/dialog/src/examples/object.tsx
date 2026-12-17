@@ -1,5 +1,6 @@
 import { Dialog } from '@/components/ui/dialog'
 
+/** Text alone is a plain-text trigger: it carries no button look of its own. */
 export default function DialogObject() {
   return (
     <Dialog

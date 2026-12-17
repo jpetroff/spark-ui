@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Button } from '@spark/button/svelte.ts'
   import { Carousel } from '@spark/carousel/svelte.ts'
 
   const slides = ['#5b6ee1', '#e15b8a', '#3aa881', '#d8a03a']
@@ -16,12 +17,20 @@
   </Carousel.ItemGroup>
   <!-- Controls below the slides instead of beside them. -->
   <Carousel.Control>
-    <Carousel.PrevTrigger aria-label="Previous slide">‹</Carousel.PrevTrigger>
+    <Carousel.PrevTrigger aria-label="Previous slide">
+      {#snippet asChild(props)}
+        <Button variant="ghost" {...props()}>{#snippet icon()}‹{/snippet}</Button>
+      {/snippet}
+    </Carousel.PrevTrigger>
     <Carousel.IndicatorGroup>
       {#each slides as color, index (color)}
         <Carousel.Indicator {index} />
       {/each}
     </Carousel.IndicatorGroup>
-    <Carousel.NextTrigger aria-label="Next slide">›</Carousel.NextTrigger>
+    <Carousel.NextTrigger aria-label="Next slide">
+      {#snippet asChild(props)}
+        <Button variant="ghost" {...props()}>{#snippet icon()}›{/snippet}</Button>
+      {/snippet}
+    </Carousel.NextTrigger>
   </Carousel.Control>
 </Carousel.Root>

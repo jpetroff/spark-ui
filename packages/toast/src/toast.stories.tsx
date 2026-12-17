@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, within } from 'storybook/test'
 import { Toast } from './react.tsx'
 import { useState } from 'react'
 import { Button } from '@spark/button/react.tsx'
@@ -50,7 +51,16 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+/** The dismiss trigger is a Button (variant="outline"); it takes every Button change. */
+export const Default: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Show notification' }))
+    const body = within(document.body)
+    const dismiss = await body.findByRole('button', { name: 'Dismiss notification' })
+    await expect(dismiss).toHaveClass('spark-button', 'spark-button-outline')
+    await expect(dismiss).toHaveAttribute('data-part', 'close-trigger')
+  },
+}
 
 export const Error: Story = { args: { type: 'error' } }
 export const CustomizedWrapper: Story = { args: { placement: 'top-end' } }

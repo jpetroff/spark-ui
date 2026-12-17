@@ -1,4 +1,5 @@
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { Carousel } from '@/components/ui/carousel'
 
 const slides = ['#5b6ee1', '#e15b8a', '#3aa881', '#d8a03a']
@@ -17,16 +18,16 @@ export default function CarouselParts() {
       </Carousel.ItemGroup>
       {/* Controls below the slides instead of beside them. */}
       <Carousel.Control>
-        <Carousel.PrevTrigger aria-label="Previous slide">
-          <IconChevronLeft />
+        <Carousel.PrevTrigger asChild>
+          <Button variant="ghost" icon={<IconChevronLeft />} aria-label="Previous slide" />
         </Carousel.PrevTrigger>
         <Carousel.IndicatorGroup>
           {slides.map((color, index) => (
             <Carousel.Indicator key={color} index={index} />
           ))}
         </Carousel.IndicatorGroup>
-        <Carousel.NextTrigger aria-label="Next slide">
-          <IconChevronRight />
+        <Carousel.NextTrigger asChild>
+          <Button variant="ghost" icon={<IconChevronRight />} aria-label="Next slide" />
         </Carousel.NextTrigger>
       </Carousel.Control>
     </Carousel.Root>

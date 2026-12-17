@@ -1,4 +1,5 @@
 import { IconTrash, IconUpload } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { FileUpload } from '@/components/ui/file-upload'
 import { Field } from '@/components/ui/field'
 
@@ -10,10 +11,8 @@ export default function FileUploadParts() {
         <FileUpload.Dropzone>
           <IconUpload aria-hidden="true" />
           <p>Drop up to 3 images</p>
-          <FileUpload.Trigger data-combo="block">
-            <span data-combo="mid">
-              <span>Choose images</span>
-            </span>
+          <FileUpload.Trigger asChild>
+            <Button variant="outline">Choose images</Button>
           </FileUpload.Trigger>
         </FileUpload.Dropzone>
         <FileUpload.ItemGroup>
@@ -31,8 +30,13 @@ export default function FileUploadParts() {
                     <FileUpload.ItemSizeText />
                   </span>
                   <span data-combo="trailing">
-                    <FileUpload.ItemDeleteTrigger aria-label={`Remove ${file.name}`}>
-                      <IconTrash />
+                    <FileUpload.ItemDeleteTrigger asChild>
+                      <Button
+                        variant="inline"
+                        backdrop
+                        icon={<IconTrash />}
+                        aria-label={`Remove ${file.name}`}
+                      />
                     </FileUpload.ItemDeleteTrigger>
                   </span>
                 </FileUpload.Item>

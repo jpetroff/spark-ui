@@ -1,6 +1,7 @@
 /*
  * FileUpload: a dashed drop zone and a list of accepted files.
  * Parts: Root, Label, Dropzone, Trigger, ItemGroup, Item, ItemName, ItemSizeText, ItemDeleteTrigger
+ * The trigger has no look of its own: it is the element you pass (such as Button), or plain text.
  * Font and focus ring come from patterns.css.
  */
 @layer spark.components {
@@ -44,12 +45,6 @@
     color: var(--color-text-disabled);
     border-color: var(--color-border-disabled);
     cursor: not-allowed;
-  }
-
-  /* A data-combo block with the control surface of patterns.css. */
-  :where([data-scope='file-upload'][data-part='trigger']) {
-    font-weight: var(--font-weight-label);
-    transition: background-color var(--duration-interaction) var(--ease-interaction);
   }
 
   :where([data-scope='file-upload'][data-part='item-group']) {

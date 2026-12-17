@@ -27,10 +27,10 @@ export interface CarouselProps {
     itemGroup?: Omit<ComponentProps<typeof ComponentParts.ItemGroup>, 'children'>
     /** Props shared by slides. */
     item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'index'>
-    /** Previous button props. */
-    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children'>
-    /** Next button props. */
-    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children'>
+    /** Previous trigger props, merged into its icon-only Button (variant="outline"). */
+    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children' | 'asChild'>
+    /** Next trigger props, merged into its icon-only Button (variant="outline"). */
+    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children' | 'asChild'>
     /** Page dot row props. */
     indicatorGroup?: Omit<ComponentProps<typeof ComponentParts.IndicatorGroup>, 'children'>
     /** Props shared by page dots. */

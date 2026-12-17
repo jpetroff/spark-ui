@@ -23,14 +23,17 @@ export interface PaginationProps {
   parts?: {
     /** count, pageSize, page/defaultPage, siblingCount, boundaryCount and onPageChange. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Previous-page button props. */
-    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children'>
-    /** Props shared by page buttons. */
-    item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'type' | 'value'>
+    /** Previous-page trigger props, merged into its icon-only Button (variant="ghost"). */
+    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children' | 'asChild'>
+    /** Props shared by page items, merged into their Buttons (variant="ghost"). */
+    item?: Omit<
+      ComponentProps<typeof ComponentParts.Item>,
+      'children' | 'type' | 'value' | 'asChild'
+    >
     /** Props shared by gaps. */
     ellipsis?: Omit<ComponentProps<typeof ComponentParts.Ellipsis>, 'children' | 'index'>
-    /** Next-page button props. */
-    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children'>
+    /** Next-page trigger props, merged into its icon-only Button (variant="ghost"). */
+    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children' | 'asChild'>
   }
 }
 

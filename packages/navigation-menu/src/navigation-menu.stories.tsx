@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { NavigationMenu } from './react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -51,10 +51,23 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+/**
+ * Panel triggers are ghost Buttons whose end icon turns while their panel is open. The Button
+ * keeps its own pressed look while its panel is open.
+ */
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: /docs/i }))
-    await expect(await canvas.findByRole('link', { name: /get started/i })).toBeVisible()
+    const trigger = canvas.getByRole('button', { name: /docs/i })
+    await expect(trigger).toHaveClass('spark-button', 'spark-button-ghost')
+    const closed = getComputedStyle(trigger).backgroundColor
+    await userEvent.click(trigger)
+    await expect(trigger).toHaveAttribute('data-state', 'open')
+    const link = await canvas.findByRole('link', { name: /get started/i })
+    await expect(link).toBeVisible()
+    // Move the pointer into the panel: the trigger is no longer hovered or pressed.
+    await userEvent.hover(link)
+    await expect(trigger).toHaveAttribute('data-state', 'open')
+    await waitFor(() => expect(getComputedStyle(trigger).backgroundColor).not.toBe(closed))
   },
 }
 export const Open: Story = { args: { parts: { root: { defaultValue: 'docs' } } } }

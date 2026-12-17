@@ -1,5 +1,6 @@
 import { Tooltip } from '@/components/ui/tooltip'
 
+/** Text alone is a plain-text trigger: it carries no button look of its own. */
 export default function TooltipObject() {
   return (
     <Tooltip

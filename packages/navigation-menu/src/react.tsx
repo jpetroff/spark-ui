@@ -5,6 +5,7 @@ import './styles.css'
 import type { ComponentProps, ReactNode } from 'react'
 import { NavigationMenu as ComponentParts } from './react/ark/index.ts'
 import { IconChevronDown } from '@tabler/icons-react'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled NavigationMenu. Subcomponents remain available as NavigationMenu.Root, etc. */
@@ -28,7 +29,10 @@ export interface NavigationMenuProps {
       current?: boolean
     }[]
   }[]
-  /** Open/closed marker after each panel trigger. Defaults to the Tabler `chevron-down` icon. */
+  /**
+   * Open/closed marker in the end icon of each panel trigger's Button. Defaults to the Tabler
+   * `chevron-down` icon.
+   */
   indicator?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -38,8 +42,8 @@ export interface NavigationMenuProps {
     list?: Omit<ComponentProps<typeof ComponentParts.List>, 'children'>
     /** Props shared by top-level entries. */
     item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'value' | 'disabled'>
-    /** Props shared by panel triggers. */
-    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children'>
+    /** Props shared by panel triggers, merged into their Buttons (variant="ghost"). */
+    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children' | 'asChild'>
     /** Props shared by panels. */
     content?: Omit<ComponentProps<typeof ComponentParts.Content>, 'children'>
     /** Props shared by links, both top-level and in panels. */
@@ -71,15 +75,10 @@ export const NavigationMenu = Object.assign(function NavigationMenu({
           >
             {item.links != null ? (
               <>
-                <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
-                  <span data-combo="mid">
-                    <span>{item.label}</span>
-                  </span>
-                  <span data-combo="trailing">
-                    <span data-slot="icon" aria-hidden="true">
-                      {indicator}
-                    </span>
-                  </span>
+                <ComponentParts.Trigger {...parts.trigger} asChild>
+                  <Button variant="ghost" endIcon={indicator}>
+                    {item.label}
+                  </Button>
                 </ComponentParts.Trigger>
                 <ComponentParts.Content {...parts.content}>
                   {item.links.map((link) => (

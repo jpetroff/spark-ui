@@ -2,12 +2,20 @@
 <script lang="ts">
   import type { TooltipProps } from '../svelte.ts'
   import { Tooltip as ComponentParts } from './ark/index.ts'
+  import { cn } from '@spark/utils/spark-utils.ts'
 
-  let { content, children, showArrow = true, parts = {} }: TooltipProps = $props()
+  let { content, trigger, showArrow = true, parts = {} }: TooltipProps = $props()
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Trigger {...parts.trigger}>{@render children()}</ComponentParts.Trigger>
+  <!-- A snippet renders its own element as the trigger; a string is plain text in a native button. -->
+  {#if typeof trigger === 'string'}
+    <ComponentParts.Trigger {...parts.trigger} class={cn('spark-text-trigger', parts.trigger?.class)}>
+      {trigger}
+    </ComponentParts.Trigger>
+  {:else}
+    <ComponentParts.Trigger {...parts.trigger} asChild={trigger} />
+  {/if}
   <ComponentParts.Positioner {...parts.positioner}>
     <ComponentParts.Content {...parts.content}>
       {#if showArrow}<ComponentParts.Arrow {...parts.arrow}><ComponentParts.ArrowTip /></ComponentParts.Arrow>{/if}

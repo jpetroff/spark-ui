@@ -3,6 +3,7 @@ import './styles.css'
 import type { ComponentProps, Snippet } from 'svelte'
 import { Menu as ComponentParts } from './svelte/ark/index.ts'
 import type { HTMLAttributes } from 'svelte/elements'
+import type { PropsFn } from '@spark/shared/svelte/ark/types.ts'
 import AssembledComponent from './svelte/menu-composition.svelte'
 export * from './svelte/ark/index.ts'
 
@@ -55,17 +56,13 @@ type MenuSlotProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'>
 /** Editable assembled Menu. Subcomponents remain available as Menu.Root, etc. */
 export interface MenuProps {
   /**
-   * Trigger label. Leave it out with `triggerIcon` for a square icon-only trigger; then pass
-   * parts.trigger['aria-label'].
+   * What opens the menu. A snippet renders your own element, such as Button, as the trigger and
+   * keeps all of its look: spread the props it receives onto one focusable element,
+   * {#snippet trigger(props)}<Button {...props()}>Actions</Button>{/snippet}. A string renders
+   * as plain text in a native button. Put Menu.Indicator inside your element for a caret that
+   * follows the open state.
    */
-  trigger?: Snippet
-  /** Leading trigger icon, rendered in the shared icon slot. */
-  triggerIcon?: Snippet
-  /**
-   * Trailing trigger indicator, such as a caret. It renders in Menu.Indicator, which carries
-   * data-state="open" while the menu is open.
-   */
-  indicator?: Snippet
+  trigger: string | Snippet<[PropsFn<'button'>]>
   /**
    * Action values are reported through parts.root.onSelect. Each item is a `data-combo` row: a
    * leading slot (checkbox mark and icon), a mid slot (label and description) and a trailing slot
@@ -84,8 +81,8 @@ export interface MenuProps {
   parts?: {
     /** Open/defaultOpen, onSelect, positioning and dismissal options. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Button props and optional asChild composition. */
-    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children'>
+    /** Trigger props, merged into the element the trigger snippet renders. */
+    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children' | 'asChild'>
     /** Positioning wrapper props. */
     positioner?: Omit<ComponentProps<typeof ComponentParts.Positioner>, 'children'>
     /** Menu surface props. */
@@ -117,6 +114,9 @@ export interface MenuProps {
  * Use the compound API for bind:ref and individual primitive bindings.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/menu
  * @example
- * <Menu items={[{ value: "edit", label: "Edit" }]}>{#snippet trigger()}Actions{/snippet}</Menu>
+ * <Menu trigger="Actions" items={[{ value: "edit", label: "Edit" }]} />
+ * <Menu items={[{ value: "edit", label: "Edit" }]}>
+ *   {#snippet trigger(props)}<Button variant="outline" {...props()}>Actions</Button>{/snippet}
+ * </Menu>
  */
 export const Menu = Object.assign(AssembledComponent, ComponentParts)

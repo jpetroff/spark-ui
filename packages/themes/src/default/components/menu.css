@@ -1,4 +1,7 @@
-/* Menu: trigger and rows are data-combo blocks; the rest comes from patterns.css. */
+/*
+ * Menu: rows are data-combo blocks; the rest comes from patterns.css. The trigger has no look
+ * of its own: it is the element you pass (such as Button), or plain text.
+ */
 @layer spark.components {
   :where([data-scope='menu'][data-part='indicator']) {
     transition: rotate var(--duration-interaction) var(--ease-interaction);

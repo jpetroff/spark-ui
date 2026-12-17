@@ -2,12 +2,12 @@
   import { FloatingPanel } from '@spark/floating-panel/svelte.ts'
 </script>
 
-{#snippet trigger()}Show inspector{/snippet}
 {#snippet title()}Inspector{/snippet}
 {#snippet body()}Select a layer to inspect it.{/snippet}
 
+<!-- Text alone is a plain-text trigger: it carries no button look of its own. -->
 <FloatingPanel
-  {trigger}
+  trigger="Show inspector"
   {title}
   children={body}
   parts={{

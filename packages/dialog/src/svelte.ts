@@ -2,6 +2,7 @@ import './styles.css'
 
 import type { ComponentProps, Snippet } from 'svelte'
 import { Dialog as DialogParts } from './svelte/ark/index.ts'
+import type { PropsFn } from '@spark/shared/svelte/ark/types.ts'
 import DialogComponent from './svelte/dialog-composition.svelte'
 export * from './svelte/ark/index.ts'
 
@@ -29,18 +30,23 @@ export interface DialogProps {
   title: Snippet
   /** Optional accessible description. */
   description?: Snippet
-  /** Trigger content; defaults to a text button. */
-  trigger?: Snippet
+  /**
+   * What opens the dialog. A snippet renders your own element, such as Button, as the trigger
+   * and keeps all of its look: spread the props it receives onto one focusable element,
+   * {#snippet trigger(props)}<Button {...props()}>Open</Button>{/snippet}. A string renders as
+   * plain text in a native button. Leave it out for a dialog opened through parts.root.open.
+   */
+  trigger?: string | Snippet<[PropsFn<'button'>]>
   /** Optional body content after the description. */
   children?: Snippet
-  /** Close trigger content; defaults to Close. */
+  /** Label of the close Button (variant="outline"); defaults to Close. */
   closeLabel?: Snippet
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
     /** open/defaultOpen, onOpenChange, modal, closeOnEscape and presence options. */
     root?: Omit<ComponentProps<typeof DialogParts.Root>, 'children'>
-    /** Trigger events/classes; React asChild accepts one element, Svelte asChild is a snippet. */
-    trigger?: Omit<ComponentProps<typeof DialogParts.Trigger>, 'children'>
+    /** Trigger props, merged into the element the trigger snippet renders. */
+    trigger?: Omit<ComponentProps<typeof DialogParts.Trigger>, 'children' | 'asChild'>
     /** Backdrop classes and DOM props. */
     backdrop?: Omit<ComponentProps<typeof DialogParts.Backdrop>, 'children'>
     /** Positioner classes; preserve functional positioning/scroll rules. */
@@ -51,8 +57,8 @@ export interface DialogProps {
     title?: Omit<ComponentProps<typeof DialogParts.Title>, 'children'>
     /** Accessible description classes and DOM props. */
     description?: Omit<ComponentProps<typeof DialogParts.Description>, 'children'>
-    /** Close button classes/events and optional asChild composition. */
-    closeTrigger?: Omit<ComponentProps<typeof DialogParts.CloseTrigger>, 'children'>
+    /** Close trigger props, merged into its Button. */
+    closeTrigger?: Omit<ComponentProps<typeof DialogParts.CloseTrigger>, 'children' | 'asChild'>
   }
 }
 
@@ -61,6 +67,7 @@ export interface DialogProps {
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/dialog
  * @example
  * <Dialog parts={{ content: { class: "notification-panel" } }}>
+ *   {#snippet trigger(props)}<Button {...props()}>Open</Button>{/snippet}
  *   {#snippet title()}Notifications{/snippet}
  *   {#snippet description()}You are all caught up.{/snippet}
  * </Dialog>

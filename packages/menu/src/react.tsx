@@ -2,9 +2,11 @@
 
 import './styles.css'
 
+import { Fragment, isValidElement } from 'react'
 import type { ComponentProps, KeyboardEvent, ReactNode, SyntheticEvent } from 'react'
 import { Menu as ComponentParts } from './react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
+import { cn } from '@spark/utils/spark-utils.ts'
 export * from './react/ark/index.ts'
 
 const present = (node: ReactNode) => node != null && node !== false && node !== ''
@@ -74,17 +76,12 @@ type MenuSlotProps = Omit<ComponentProps<'span'>, 'children'>
 /** Editable assembled Menu. Subcomponents remain available as Menu.Root, etc. */
 export interface MenuProps {
   /**
-   * Trigger label. Leave it out with `triggerIcon` for a square icon-only trigger; then pass
-   * parts.trigger['aria-label'].
+   * What opens the menu. An element, such as `<Button>` or your own component, renders as the
+   * trigger itself and keeps all of its own look; it receives the trigger's props and ref, so it
+   * must spread props onto one focusable element. Text renders as plain text in a native button.
+   * Put Menu.Indicator inside your element for a caret that follows the open state.
    */
-  trigger?: ReactNode
-  /** Leading trigger icon, rendered in the shared icon slot. */
-  triggerIcon?: ReactNode
-  /**
-   * Trailing trigger indicator, such as a caret. It renders in Menu.Indicator, which carries
-   * data-state="open" while the menu is open.
-   */
-  indicator?: ReactNode
+  trigger: ReactNode
   /**
    * Action values are reported through parts.root.onSelect. Each item is a `data-combo` row: a
    * leading slot (checkbox mark and icon), a mid slot (label and description) and a trailing slot
@@ -103,8 +100,8 @@ export interface MenuProps {
   parts?: {
     /** Open/defaultOpen, onSelect, positioning and dismissal options. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
-    /** Button props and optional asChild composition. */
-    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children'>
+    /** Trigger props, merged into the element given as `trigger`. */
+    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children' | 'asChild'>
     /** Positioning wrapper props. */
     positioner?: Omit<ComponentProps<typeof ComponentParts.Positioner>, 'children'>
     /** Menu surface props. */
@@ -134,22 +131,21 @@ export interface MenuProps {
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/menu
  * @example
+ * <Menu trigger={<Button variant="outline">Actions</Button>} items={[{ value: "edit", label: "Edit" }]} />
+ * <Menu trigger={<Button icon={<MoreIcon />} aria-label="More actions" />} items={[{ value: "edit", label: "Edit", icon: <EditIcon />, shortcut: "⌘E" }]} />
  * <Menu trigger="Actions" items={[{ value: "edit", label: "Edit" }]} />
- * <Menu triggerIcon={<MoreIcon />} parts={{ trigger: { "aria-label": "More actions" } }} items={[{ value: "edit", label: "Edit", icon: <EditIcon />, shortcut: "⌘E" }]} />
  * <Menu trigger="View" items={[{ value: "grid", label: "Show grid", checked: grid }]} onCheckedChange={(value, checked) => setGrid(checked)} />
  * <Menu trigger="Files" items={[{ value: "a.txt", label: "a.txt", actions: [{ value: "delete", label: "Delete", icon: <TrashIcon />, key: "Delete" }] }]} onAction={(file, action) => remove(file)} />
  */
 export const Menu = Object.assign(function Menu({
   trigger,
-  triggerIcon,
   items,
   onCheckedChange,
-  indicator,
   onAction,
   parts = {},
 }: MenuProps) {
-  const hasLabel = present(trigger)
-  const iconOnly = !hasLabel && present(triggerIcon) && !present(indicator)
+  // An element becomes the trigger (asChild); anything else is text in a plain native button.
+  const element = isValidElement(trigger) && trigger.type !== Fragment
 
   // Row actions keep the pointer to themselves, so the row is not selected under them.
   const stop = (event: SyntheticEvent) => event.stopPropagation()
@@ -168,24 +164,12 @@ export const Menu = Object.assign(function Menu({
   }
   return (
     <ComponentParts.Root {...parts.root}>
-      <ComponentParts.Trigger data-combo={iconOnly ? 'block square' : 'block'} {...parts.trigger}>
-        {present(triggerIcon) && (
-          <span data-combo="leading">
-            <span data-slot="icon" aria-hidden="true">
-              {triggerIcon}
-            </span>
-          </span>
-        )}
-        {hasLabel && (
-          <span data-combo="mid">
-            <span>{trigger}</span>
-          </span>
-        )}
-        {present(indicator) && (
-          <span data-combo="trailing">
-            <ComponentParts.Indicator>{indicator}</ComponentParts.Indicator>
-          </span>
-        )}
+      <ComponentParts.Trigger
+        {...parts.trigger}
+        asChild={element}
+        className={cn(!element && 'spark-text-trigger', parts.trigger?.className)}
+      >
+        {trigger}
       </ComponentParts.Trigger>
       <ComponentParts.Positioner {...parts.positioner}>
         <ComponentParts.Content {...parts.content} onKeyDown={runActionKey}>

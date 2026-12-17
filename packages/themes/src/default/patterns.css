@@ -60,7 +60,7 @@
     [class*='spark-fieldset-'],
     .spark-input-control,
     [class*='spark-popover-']
-  ):not(:where([data-combo~='mid'] > *)) {
+  ):not(:where([data-combo~='mid'] > *, .spark-text-trigger)) {
     box-sizing: border-box;
     font: var(--font-size-control) / var(--line-height-control) var(--font-family-ui);
   }
@@ -121,9 +121,11 @@
    * no outline unless data-spark-focus="ring" opts in.
    *   Field surface inputs and their wrappers, control surface, interactive rows, Button,
    *   the Checkbox, RadioGroup and Switch controls, Accordion and Collapsible triggers,
-   *   NavigationMenu triggers, Pagination items, Steps, Tour and Drawer triggers,
-   *   DatePicker day cells, Carousel indicators, the Editable preview, Toc links and the
-   *   HoverCard trigger.
+   *   Tour and Drawer triggers, DatePicker day cells, Carousel indicators, the Editable
+   *   preview, Toc links and the HoverCard trigger. The triggers of Menu, Dialog, Tooltip,
+   *   FloatingPanel, FileUpload, Carousel, DatePicker, Editable, NavigationMenu, NumberInput,
+   *   Pagination, Steps and Toast are Buttons or your own element and bring their own look;
+   *   a text trigger (.spark-text-trigger) has no hover look and keeps the quiet ring.
    * A disabled or read-only part has no hover look, so it keeps the quiet ring. */
   :where(
     .spark-field-input,
@@ -134,38 +136,17 @@
     [data-scope='editable'][data-part='input'],
     [data-scope='color-picker'][data-part='channel-input'],
     .spark-date-picker-input,
-    [data-scope='menu'][data-part='trigger'],
     [data-scope='select'][data-part='trigger'],
     [data-scope='toggle'][data-part='root'],
-    .spark-dialog-trigger,
-    .spark-dialog-close-trigger,
     .spark-popover-trigger,
     .spark-popover-close-trigger,
-    .spark-date-picker-trigger,
-    .spark-date-picker-view-trigger,
-    .spark-date-picker-prev-trigger,
-    .spark-date-picker-next-trigger,
     .spark-date-picker-table-cell-trigger,
-    [data-scope='carousel'][data-part='prev-trigger'],
-    [data-scope='carousel'][data-part='next-trigger'],
     [data-scope='carousel'][data-part='indicator'],
     [data-scope='drawer'][data-part='trigger'],
     [data-scope='drawer'][data-part='close-trigger'],
-    [data-scope='editable'][data-part='edit-trigger'],
-    [data-scope='editable'][data-part='submit-trigger'],
-    [data-scope='editable'][data-part='cancel-trigger'],
     [data-scope='editable'][data-part='preview'],
-    [data-scope='file-upload'][data-part='trigger'],
-    [data-scope='floating-panel'][data-part='trigger'],
-    [data-scope='floating-panel'][data-part='close-trigger'],
-    [data-scope='number-input'][data-part='increment-trigger'],
-    [data-scope='number-input'][data-part='decrement-trigger'],
     [data-scope='qr-code'][data-part='download-trigger'],
-    [data-scope='steps'][data-part='prev-trigger'],
-    [data-scope='steps'][data-part='next-trigger'],
     [data-scope='timer'][data-part='action-trigger'],
-    [data-scope='toast'][data-part='close-trigger'],
-    [data-scope='tooltip'][data-part='trigger'],
     [data-scope='tour'][data-part='action-trigger'],
     [data-scope='tour'][data-part='close-trigger'],
     [data-scope='tree-view'][data-part='item'],
@@ -173,12 +154,8 @@
     [data-scope='json-tree-view'][data-part='item'],
     [data-scope='json-tree-view'][data-part='branch-control'],
     [data-scope='navigation-menu'][data-part='link'],
-    [data-scope='navigation-menu'][data-part='trigger'],
     [data-scope='accordion'][data-part='item-trigger'],
     [data-scope='collapsible'][data-part='trigger'],
-    [data-scope='pagination'][data-part='item'],
-    [data-scope='pagination'][data-part='prev-trigger'],
-    [data-scope='pagination'][data-part='next-trigger'],
     [data-scope='toc'][data-part='link'],
     [data-scope='hover-card'][data-part='trigger'],
     .spark-button,
@@ -305,8 +282,7 @@
    * Members: fields and controls outside control surface and interactive row: Field inputs,
    * the Input control around a disabled input, the Clipboard, Combobox, DateInput,
    * PasswordInput and TagsInput controls, PinInput, NumberInput, Editable and ColorPicker
-   * channel inputs, DatePicker input and day cells, Pagination items, the Select trigger.
-   * The Checkbox control
+   * channel inputs, DatePicker input and day cells, the Select trigger. The Checkbox control
    * takes its disabled look from the shared checkmark (base.css). */
   :where(
     .spark-field-input,
@@ -323,7 +299,6 @@
     [data-scope='color-picker'][data-part='channel-input'],
     .spark-date-picker-input,
     .spark-date-picker-table-cell-trigger,
-    [data-scope='pagination'][data-part='item'],
     [data-scope='select'][data-part='trigger']
   ):where(:disabled, [data-disabled], [aria-disabled='true']),
   :where(.spark-input-control):where(:has(> :disabled)) {
@@ -409,47 +384,26 @@
   }
 
   /* ─── Control surface ────────────────────────────────────────────────────────────
-   * Members: Menu triggers, Toggle.Root, Button variant="secondary" and "outline"
-   * (secondary keeps a transparent edge, button.css), Dialog and Popover triggers not
-   * rendered as Button, DatePicker triggers, Carousel and Steps prev/next, Drawer, FileUpload,
-   * FloatingPanel, Tooltip and Timer/Tour action triggers, Editable triggers, NumberInput
-   * steppers, the QrCode download trigger and Toast.CloseTrigger. SegmentGroup and
+   * Members: Toggle.Root, Button variant="secondary" and "outline" (secondary keeps a
+   * transparent edge, button.css), Popover triggers not rendered as Button, Drawer and
+   * Timer/Tour action triggers and the QrCode download trigger. The triggers of Menu, Dialog, Tooltip, FloatingPanel, FileUpload, Carousel, DatePicker,
+   * Editable, NavigationMenu, NumberInput, Pagination, Steps and Toast are not members: they
+   * render a Button or your own element, which brings its whole look. SegmentGroup and
    * ToggleGroup items (segmented control) and Tabs triggers (tab list) have looks of their
-   * own. The Select trigger has the field surface look; only the Menu trigger stays pressed
-   * while open. Selected (on,
+   * own. The Select trigger has the field surface look. An outline or secondary Button used
+   * as a Menu or NavigationMenu trigger stays pressed while open. Selected (on,
    * data-selected, checked) takes the selected fill and edge and an underline. Hover, focus
    * and press apply to enabled parts only, so a disabled part never reacts; its look comes
    * last and wins. */
   :where(
-    [data-scope='menu'][data-part='trigger'],
     [data-scope='toggle'][data-part='root'],
     .spark-button-secondary,
     .spark-button-outline,
-    .spark-dialog-trigger:not(.spark-button),
-    .spark-dialog-close-trigger:not(.spark-button),
     .spark-popover-trigger:not(.spark-button),
     .spark-popover-close-trigger:not(.spark-button),
-    .spark-date-picker-trigger,
-    .spark-date-picker-view-trigger,
-    .spark-date-picker-prev-trigger,
-    .spark-date-picker-next-trigger,
-    [data-scope='carousel'][data-part='prev-trigger'],
-    [data-scope='carousel'][data-part='next-trigger'],
     [data-scope='drawer'][data-part='trigger'],
-    [data-scope='editable'][data-part='edit-trigger'],
-    [data-scope='editable'][data-part='submit-trigger'],
-    [data-scope='editable'][data-part='cancel-trigger'],
-    [data-scope='file-upload'][data-part='trigger'],
-    [data-scope='floating-panel'][data-part='trigger'],
-    [data-scope='floating-panel'][data-part='close-trigger'],
-    [data-scope='number-input'][data-part='increment-trigger'],
-    [data-scope='number-input'][data-part='decrement-trigger'],
     [data-scope='qr-code'][data-part='download-trigger'],
-    [data-scope='steps'][data-part='prev-trigger'],
-    [data-scope='steps'][data-part='next-trigger'],
     [data-scope='timer'][data-part='action-trigger'],
-    [data-scope='toast'][data-part='close-trigger'],
-    [data-scope='tooltip'][data-part='trigger'],
     [data-scope='tour'][data-part='action-trigger']
   ) {
     border: var(--size-border) solid var(--color-border-control);
@@ -470,7 +424,10 @@
       }
 
       &:where(:active),
-      &:where([data-scope='menu']):where([data-state='open']) {
+      &:where(
+          [data-scope='menu'][data-part='trigger'],
+          [data-scope='navigation-menu'][data-part='trigger']
+        ):where([data-state='open']) {
         background-color: var(--color-background-neutral-pressed);
         border: var(--size-border) solid var(--color-border-control-hover);
       }

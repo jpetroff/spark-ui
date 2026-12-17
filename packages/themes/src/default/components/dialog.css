@@ -18,17 +18,7 @@
     color: var(--color-text-secondary);
   }
 
-  /* A trigger not rendered as Button: fill, edge and states from control surface (patterns.css).
-     TODO(combo): lay it out as data-combo="block" like Button. */
-  :where(.spark-dialog-trigger, .spark-dialog-close-trigger):not(:where(.spark-button)) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-content-gap);
-    min-block-size: var(--size-row-min);
-    padding-inline: var(--space-row-inline);
-  }
-
+  /* The close trigger is a Button; keep it at the start of the content grid. */
   :where(.spark-dialog-close-trigger) {
     justify-self: start;
   }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Menu } from '@/components/ui/menu'
 
+/** Text alone is a plain-text trigger: it carries no button look of its own. */
 export default function MenuObject() {
   const [columns, setColumns] = useState({ name: true, size: true, modified: false })
   return (

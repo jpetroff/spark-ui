@@ -1,4 +1,5 @@
 import { IconChevronDown } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { NavigationMenu } from '@/components/ui/navigation-menu'
 
 export default function NavigationMenuParts() {
@@ -6,15 +7,10 @@ export default function NavigationMenuParts() {
     <NavigationMenu.Root aria-label="Main">
       <NavigationMenu.List>
         <NavigationMenu.Item value="products">
-          <NavigationMenu.Trigger data-combo="block">
-            <span data-combo="mid">
-              <span>Products</span>
-            </span>
-            <span data-combo="trailing">
-              <span data-slot="icon" aria-hidden="true">
-                <IconChevronDown />
-              </span>
-            </span>
+          <NavigationMenu.Trigger asChild>
+            <Button variant="ghost" endIcon={<IconChevronDown />}>
+              Products
+            </Button>
           </NavigationMenu.Trigger>
           <NavigationMenu.Content>
             {/* Two-column mega menu: any layout inside Content. */}

@@ -173,7 +173,15 @@ try {
         )
     const files = walk(path.join(dir, 'src/components/ui'))
     assert.ok(!files.some((file) => /functional-(react|svelte)\./.test(file)))
-    for (const name of ['button', 'checkbox', 'field', 'input', 'dialog', 'popover', 'date-picker']) {
+    for (const name of [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'dialog',
+      'popover',
+      'date-picker',
+    ]) {
       const index = path.join(
         dir,
         `src/components/ui/${name}/index.${framework === 'react' ? 'tsx' : 'ts'}`,
@@ -260,7 +268,7 @@ try {
         dir,
         'src/App.tsx',
         `import './app.css'; import custom from './custom.module.css'; import { useState } from 'react'; import { Button } from './components/ui/button/index'; import { Checkbox } from './components/ui/checkbox/index'; import { Field } from './components/ui/field/index'; import { Input } from './components/ui/input/index'; import { Dialog } from './components/ui/dialog/index'; import { Popover } from './components/ui/popover/index'; import { DatePicker } from './components/ui/date-picker/index'; import { Select } from './components/ui/select/index'; import { LocaleProvider } from './components/ui/locale/index'; import { EnvironmentProvider } from './components/ui/environment/index';
-export default function App(){const [count,setCount]=useState(0);return <EnvironmentProvider><Button parts={{button:{variant:"secondary",size:"lg",className:custom.custom,ref:(node)=>{if(node) node.dataset.refReady="true"},onClick:()=>setCount(count+1)}}}>Native clicks {count}</Button><Button parts={{button:{disabled:true}}}>Native disabled</Button><LocaleProvider locale="ar"><Field.Root invalid><Field.Label>Preferences</Field.Label><Checkbox parts={{root:{name:"terms"}}}>Accept terms</Checkbox><Field.ErrorText>Required choice</Field.ErrorText></Field.Root><Field label="Email" helperText="Use your work email." errorText="Enter a valid email." parts={{root:{invalid:true}}}><Input type="email" name="email"/></Field><Dialog title="Settings" description="Settings dialog"><Popover title="Details" description="Details popup" parts={{content:{className:"custom-popover"}}}><button>Inner action</button></Popover></Dialog><Field label="Appointment"><DatePicker/></Field><Field label="Long list"><Select items={${selectItems}}/></Field><button>Outside action</button></LocaleProvider></EnvironmentProvider>}`,
+export default function App(){const [count,setCount]=useState(0);return <EnvironmentProvider><Button parts={{button:{variant:"secondary",size:"lg",className:custom.custom,ref:(node)=>{if(node) node.dataset.refReady="true"},onClick:()=>setCount(count+1)}}}>Native clicks {count}</Button><Button parts={{button:{disabled:true}}}>Native disabled</Button><LocaleProvider locale="ar"><Field.Root invalid><Field.Label>Preferences</Field.Label><Checkbox parts={{root:{name:"terms"}}}>Accept terms</Checkbox><Field.ErrorText>Required choice</Field.ErrorText></Field.Root><Field label="Email" helperText="Use your work email." errorText="Enter a valid email." parts={{root:{invalid:true}}}><Input type="email" name="email"/></Field><Dialog title="Settings" description="Settings dialog" trigger="Open dialog"><Popover title="Details" description="Details popup" parts={{content:{className:"custom-popover"}}}><button>Inner action</button></Popover></Dialog><Field label="Appointment"><DatePicker/></Field><Field label="Long list"><Select items={${selectItems}}/></Field><button>Outside action</button></LocaleProvider></EnvironmentProvider>}`,
       )
       write(
         dir,
@@ -277,7 +285,7 @@ export default function App(){const [count,setCount]=useState(0);return <Environ
         dir,
         'src/App.svelte',
         `<script lang="ts">import './app.css'; import custom from './custom.module.css'; import { Button } from './components/ui/button/index'; import { Checkbox } from './components/ui/checkbox/index'; import { Field } from './components/ui/field/index'; import { Input } from './components/ui/input/index'; import { Dialog } from './components/ui/dialog/index'; import { Popover } from './components/ui/popover/index'; import { DatePicker } from './components/ui/date-picker/index'; import { Select } from './components/ui/select/index'; import { LocaleProvider } from './components/ui/locale/index'; import { EnvironmentProvider } from './components/ui/environment/index';let count=$state(0);let buttonRef=$state<HTMLButtonElement|null>(null);$effect(()=>{if(buttonRef) buttonRef.dataset.refReady='true'});</script>
-<EnvironmentProvider><Button.Root variant="secondary" size="lg" class={custom.custom} bind:ref={buttonRef} onclick={()=>count++}>Native clicks {count}</Button.Root><Button parts={{button:{disabled:true}}}>Native disabled</Button><LocaleProvider locale="ar"><Field.Root invalid><Field.Label>Preferences</Field.Label><Checkbox parts={{root:{name:'terms'}}}>Accept terms</Checkbox><Field.ErrorText>Required choice</Field.ErrorText></Field.Root><Field parts={{root:{invalid:true}}}>{#snippet label()}Email{/snippet}{#snippet helperText()}Use your work email.{/snippet}{#snippet errorText()}Enter a valid email.{/snippet}<Input type="email" name="email"/></Field><Dialog>{#snippet title()}Settings{/snippet}{#snippet description()}Settings dialog{/snippet}<Popover parts={{content:{class:'custom-popover'}}}>{#snippet title()}Details{/snippet}{#snippet description()}Details popup{/snippet}<button>Inner action</button></Popover></Dialog><Field>{#snippet label()}Appointment{/snippet}<DatePicker/></Field><Field>{#snippet label()}Long list{/snippet}<Select items={${selectItems}}/></Field><button>Outside action</button></LocaleProvider></EnvironmentProvider>`,
+<EnvironmentProvider><Button.Root variant="secondary" size="lg" class={custom.custom} bind:ref={buttonRef} onclick={()=>count++}>Native clicks {count}</Button.Root><Button parts={{button:{disabled:true}}}>Native disabled</Button><LocaleProvider locale="ar"><Field.Root invalid><Field.Label>Preferences</Field.Label><Checkbox parts={{root:{name:'terms'}}}>Accept terms</Checkbox><Field.ErrorText>Required choice</Field.ErrorText></Field.Root><Field parts={{root:{invalid:true}}}>{#snippet label()}Email{/snippet}{#snippet helperText()}Use your work email.{/snippet}{#snippet errorText()}Enter a valid email.{/snippet}<Input type="email" name="email"/></Field><Dialog trigger="Open dialog">{#snippet title()}Settings{/snippet}{#snippet description()}Settings dialog{/snippet}<Popover parts={{content:{class:'custom-popover'}}}>{#snippet title()}Details{/snippet}{#snippet description()}Details popup{/snippet}<button>Inner action</button></Popover></Dialog><Field>{#snippet label()}Appointment{/snippet}<DatePicker/></Field><Field>{#snippet label()}Long list{/snippet}<Select items={${selectItems}}/></Field><button>Outside action</button></LocaleProvider></EnvironmentProvider>`,
       )
       write(
         dir,

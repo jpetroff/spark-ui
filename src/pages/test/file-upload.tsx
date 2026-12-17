@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import { Button } from '@spark/button/react.tsx'
 import { FileUpload } from '@spark/file-upload/react.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
 import { Field } from '@spark/field/react.tsx'
 
 const width = '22rem'
+const browse = <Button variant="outline">Browse files</Button>
 
 function files() {
   return [
@@ -21,6 +23,7 @@ function WithFiles() {
   return (
     <Field label="Attachments">
       <FileUpload
+        trigger={browse}
         parts={{
           root: {
             maxFiles: 3,
@@ -41,7 +44,12 @@ export default function FileUploadTest() {
           <>
             <Case name="empty" width={width}>
               <Field label="Attachments">
-                <FileUpload parts={{ root: { maxFiles: 3 } }} />
+                <FileUpload trigger={browse} parts={{ root: { maxFiles: 3 } }} />
+              </Field>
+            </Case>
+            <Case name="text-trigger" width={width}>
+              <Field label="Attachments">
+                <FileUpload trigger="browse" parts={{ root: { maxFiles: 3 } }} />
               </Field>
             </Case>
             <Case name="with-files" width={width}>
@@ -51,19 +59,19 @@ export default function FileUploadTest() {
               <Field label="Photos">
                 <FileUpload
                   dropzoneText="Drop images here or"
-                  triggerLabel="Choose images"
+                  trigger={<Button variant="outline">Choose images</Button>}
                   parts={{ root: { accept: 'image/*', maxFiles: 5 } }}
                 />
               </Field>
             </Case>
             <Case name="invalid" width={width}>
               <Field label="Attachments">
-                <FileUpload parts={{ root: { invalid: true } }} />
+                <FileUpload trigger={browse} parts={{ root: { invalid: true } }} />
               </Field>
             </Case>
             <Case name="disabled" width={width}>
               <Field label="Attachments">
-                <FileUpload parts={{ root: { disabled: true } }} />
+                <FileUpload trigger={browse} parts={{ root: { disabled: true } }} />
               </Field>
             </Case>
           </>

@@ -5,16 +5,22 @@
   import type { FileUploadProps } from '../svelte.ts'
   import { FileUpload as ComponentParts } from './ark/index.ts'
   import { Button } from '@spark/button/svelte.ts'
+  import { cn } from '@spark/utils/spark-utils.ts'
 
-  let { dropzoneText, triggerLabel, deleteLabel = 'Remove file', deleteIcon, itemIcon, parts = {} }: FileUploadProps = $props()
+  let { dropzoneText, trigger = 'Browse files', deleteLabel = 'Remove file', deleteIcon, itemIcon, parts = {} }: FileUploadProps = $props()
 </script>
 
 <ComponentParts.Root {...parts.root}>
   <ComponentParts.Dropzone {...parts.dropzone}>
     <span>{#if dropzoneText}{@render dropzoneText()}{:else}Drag files here or{/if}</span>
-    <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
-      <span data-combo="mid"><span>{#if triggerLabel}{@render triggerLabel()}{:else}Browse files{/if}</span></span>
-    </ComponentParts.Trigger>
+    <!-- A snippet renders its own element as the trigger; a string is plain text in a native button. -->
+    {#if typeof trigger === 'string'}
+      <ComponentParts.Trigger {...parts.trigger} class={cn('spark-text-trigger', parts.trigger?.class)}>
+        {trigger}
+      </ComponentParts.Trigger>
+    {:else}
+      <ComponentParts.Trigger {...parts.trigger} asChild={trigger} />
+    {/if}
   </ComponentParts.Dropzone>
   <ComponentParts.ItemGroup {...parts.itemGroup}>
     <ComponentParts.Context>

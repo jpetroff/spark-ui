@@ -5,6 +5,7 @@ import './styles.css'
 import type { ComponentProps, ReactNode } from 'react'
 import { Carousel as ComponentParts } from './react/ark/index.ts'
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
+import { Button } from '@spark/button/react.tsx'
 export * from './react/ark/index.ts'
 
 /** Editable assembled Carousel. Subcomponents remain available as Carousel.Root, etc. */
@@ -29,10 +30,10 @@ export interface CarouselProps {
     itemGroup?: Omit<ComponentProps<typeof ComponentParts.ItemGroup>, 'children'>
     /** Props shared by slides. */
     item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'index'>
-    /** Previous button props. */
-    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children'>
-    /** Next button props. */
-    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children'>
+    /** Previous trigger props, merged into its icon-only Button (variant="outline"). */
+    prevTrigger?: Omit<ComponentProps<typeof ComponentParts.PrevTrigger>, 'children' | 'asChild'>
+    /** Next trigger props, merged into its icon-only Button (variant="outline"). */
+    nextTrigger?: Omit<ComponentProps<typeof ComponentParts.NextTrigger>, 'children' | 'asChild'>
     /** Page dot row props. */
     indicatorGroup?: Omit<ComponentProps<typeof ComponentParts.IndicatorGroup>, 'children'>
     /** Props shared by page dots. */
@@ -57,10 +58,8 @@ export const Carousel = Object.assign(function Carousel({
   return (
     <ComponentParts.Root {...parts.root} slideCount={slides.length}>
       <ComponentParts.Control {...parts.control}>
-        <ComponentParts.PrevTrigger aria-label={prevLabel} {...parts.prevTrigger}>
-          <span data-slot="icon" aria-hidden="true">
-            {prevIcon}
-          </span>
+        <ComponentParts.PrevTrigger aria-label={prevLabel} {...parts.prevTrigger} asChild>
+          <Button variant="outline" icon={prevIcon} />
         </ComponentParts.PrevTrigger>
         <ComponentParts.ItemGroup {...parts.itemGroup}>
           {slides.map((slide, index) => (
@@ -69,10 +68,8 @@ export const Carousel = Object.assign(function Carousel({
             </ComponentParts.Item>
           ))}
         </ComponentParts.ItemGroup>
-        <ComponentParts.NextTrigger aria-label={nextLabel} {...parts.nextTrigger}>
-          <span data-slot="icon" aria-hidden="true">
-            {nextIcon}
-          </span>
+        <ComponentParts.NextTrigger aria-label={nextLabel} {...parts.nextTrigger} asChild>
+          <Button variant="outline" icon={nextIcon} />
         </ComponentParts.NextTrigger>
       </ComponentParts.Control>
       <ComponentParts.IndicatorGroup {...parts.indicatorGroup}>

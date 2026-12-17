@@ -3,9 +3,9 @@
   import type { MenuItemData, MenuProps } from '../svelte.ts'
   import { Menu as ComponentParts } from './ark/index.ts'
   import { Button } from '@spark/button/svelte.ts'
+  import { cn } from '@spark/utils/spark-utils.ts'
 
-  let { trigger, triggerIcon, indicator, items, onCheckedChange, onAction, parts = {} }: MenuProps = $props()
-  const iconOnly = $derived(!trigger && !!triggerIcon && !indicator)
+  let { trigger, items, onCheckedChange, onAction, parts = {} }: MenuProps = $props()
 
   // Row actions keep the pointer to themselves, so the row is not selected under them.
   const stop = (event: Event) => event.stopPropagation()
@@ -30,17 +30,14 @@
 </script>
 
 <ComponentParts.Root {...parts.root}>
-  <ComponentParts.Trigger data-combo={iconOnly ? 'block square' : 'block'} {...parts.trigger}>
-    {#if triggerIcon}
-      <span data-combo="leading"><span data-slot="icon" aria-hidden="true">{@render triggerIcon()}</span></span>
-    {/if}
-    {#if trigger}
-      <span data-combo="mid"><span>{@render trigger()}</span></span>
-    {/if}
-    {#if indicator}
-      <span data-combo="trailing"><ComponentParts.Indicator>{@render indicator()}</ComponentParts.Indicator></span>
-    {/if}
-  </ComponentParts.Trigger>
+  <!-- A snippet renders its own element as the trigger; a string is plain text in a native button. -->
+  {#if typeof trigger === 'string'}
+    <ComponentParts.Trigger {...parts.trigger} class={cn('spark-text-trigger', parts.trigger?.class)}>
+      {trigger}
+    </ComponentParts.Trigger>
+  {:else}
+    <ComponentParts.Trigger {...parts.trigger} asChild={trigger} />
+  {/if}
   <ComponentParts.Positioner {...parts.positioner}>
     <ComponentParts.Content {...parts.content} onkeydown={runActionKey}>
       {#each items as item (item.value)}

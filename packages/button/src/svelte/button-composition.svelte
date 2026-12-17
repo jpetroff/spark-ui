@@ -6,12 +6,13 @@
   import Label from './button-label.svelte'
   import Shortcut from './button-shortcut.svelte'
 
-  let { children, icon, endIcon, shortcut, parts = {} }: ButtonProps = $props()
+  let { children, icon, endIcon, shortcut, parts = {}, ...props }: ButtonProps = $props()
   const hasShortcut = $derived(shortcut != null && shortcut !== '')
   const iconOnly = $derived(!children && !hasShortcut && (!!icon || !!endIcon))
 </script>
 
-<Button data-icon-only={iconOnly ? '' : undefined} {...parts.button}>
+<!-- Own props first, then parts.button; a trigger's asChild props arrive through props. -->
+<Button data-icon-only={iconOnly ? '' : undefined} {...props} {...parts.button}>
   {#if icon}<Icon {...parts.icon}>{@render icon()}</Icon>{/if}
   {#if children}<Label {...parts.label}>{@render children()}</Label>{/if}
   {#if hasShortcut}<Shortcut {...parts.shortcut}>{shortcut}</Shortcut>{/if}

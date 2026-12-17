@@ -2,18 +2,21 @@
 <script lang="ts">
   import type { DialogProps } from '../svelte.ts'
   import { Dialog } from './ark/index.ts'
+  import { Button } from '@spark/button/svelte.ts'
+  import { cn } from '@spark/utils/spark-utils.ts'
 
   let { title, description, trigger, children, closeLabel, parts = {} }: DialogProps = $props()
 </script>
 
 <Dialog.Root {...parts.root}>
-  <Dialog.Trigger {...parts.trigger}>
-    {#if trigger}
-      {@render trigger()}
-    {:else}
-      Open dialog
-    {/if}
-  </Dialog.Trigger>
+  <!-- A snippet renders its own element as the trigger; a string is plain text in a native button. -->
+  {#if typeof trigger === 'string'}
+    <Dialog.Trigger {...parts.trigger} class={cn('spark-text-trigger', parts.trigger?.class)}>
+      {trigger}
+    </Dialog.Trigger>
+  {:else if trigger}
+    <Dialog.Trigger {...parts.trigger} asChild={trigger} />
+  {/if}
   <Dialog.Backdrop {...parts.backdrop} />
   <Dialog.Positioner {...parts.positioner}>
     <Dialog.Content {...parts.content}>
@@ -23,11 +26,15 @@
       {/if}
       {@render children?.()}
       <Dialog.CloseTrigger {...parts.closeTrigger}>
-        {#if closeLabel}
-          {@render closeLabel()}
-        {:else}
-          Close
-        {/if}
+        {#snippet asChild(props)}
+          <Button variant="outline" {...props()}>
+            {#if closeLabel}
+              {@render closeLabel()}
+            {:else}
+              Close
+            {/if}
+          </Button>
+        {/snippet}
       </Dialog.CloseTrigger>
     </Dialog.Content>
   </Dialog.Positioner>

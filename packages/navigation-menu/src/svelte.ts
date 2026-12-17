@@ -26,7 +26,10 @@ export interface NavigationMenuProps {
       current?: boolean
     }[]
   }[]
-  /** Open/closed marker after each panel trigger. Defaults to the Tabler `chevron-down` icon. */
+  /**
+   * Open/closed marker in the end icon of each panel trigger's Button. Defaults to the Tabler
+   * `chevron-down` icon.
+   */
   indicator?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
@@ -36,8 +39,8 @@ export interface NavigationMenuProps {
     list?: Omit<ComponentProps<typeof ComponentParts.List>, 'children'>
     /** Props shared by top-level entries. */
     item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'value' | 'disabled'>
-    /** Props shared by panel triggers. */
-    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children'>
+    /** Props shared by panel triggers, merged into their Buttons (variant="ghost"). */
+    trigger?: Omit<ComponentProps<typeof ComponentParts.Trigger>, 'children' | 'asChild'>
     /** Props shared by panels. */
     content?: Omit<ComponentProps<typeof ComponentParts.Content>, 'children'>
     /** Props shared by links, both top-level and in panels. */

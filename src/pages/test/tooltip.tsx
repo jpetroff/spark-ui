@@ -1,3 +1,4 @@
+import { Button } from '@spark/button/react.tsx'
 import { Tooltip } from '@spark/tooltip/react.tsx'
 import { Case, Densities, TestPage } from '../test-page.tsx'
 
@@ -10,6 +11,11 @@ export default function TooltipTest() {
         {() => (
           <>
             <Case name="closed">
+              <Tooltip content="Copy to clipboard">
+                <Button variant="outline">Copy</Button>
+              </Tooltip>
+            </Case>
+            <Case name="text-trigger">
               <Tooltip content="Copy to clipboard">Copy</Tooltip>
             </Case>
             {placements.map((placement) => (
@@ -19,7 +25,7 @@ export default function TooltipTest() {
                     content="Copy to clipboard"
                     parts={{ root: { defaultOpen: true, positioning: { placement, flip: false } } }}
                   >
-                    Copy
+                    <Button variant="outline">Copy</Button>
                   </Tooltip>
                 </div>
               </Case>
@@ -31,7 +37,7 @@ export default function TooltipTest() {
                   showArrow={false}
                   parts={{ root: { defaultOpen: true, positioning: { flip: false } } }}
                 >
-                  Copy
+                  <Button variant="outline">Copy</Button>
                 </Tooltip>
               </div>
             </Case>

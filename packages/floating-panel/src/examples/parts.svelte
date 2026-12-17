@@ -1,17 +1,28 @@
 <script lang="ts">
+  import { Button } from '@spark/button/svelte.ts'
   import { FloatingPanel } from '@spark/floating-panel/svelte.ts'
 </script>
 
 <FloatingPanel.Root defaultSize={{ width: 320, height: 200 }}>
-  <FloatingPanel.Trigger>Open notes</FloatingPanel.Trigger>
+  <FloatingPanel.Trigger>
+    {#snippet asChild(props)}<Button variant="outline" {...props()}>Open notes</Button>{/snippet}
+  </FloatingPanel.Trigger>
   <FloatingPanel.Positioner>
     <FloatingPanel.Content>
       <FloatingPanel.DragTrigger>
         <FloatingPanel.Header>
           <FloatingPanel.Title>Notes</FloatingPanel.Title>
           <FloatingPanel.Control>
-            <FloatingPanel.StageTrigger stage="minimized" aria-label="Minimize">–</FloatingPanel.StageTrigger>
-            <FloatingPanel.CloseTrigger aria-label="Close">✕</FloatingPanel.CloseTrigger>
+            <FloatingPanel.StageTrigger stage="minimized" aria-label="Minimize">
+              {#snippet asChild(props)}
+                <Button variant="ghost" size="sm" {...props()}>{#snippet icon()}–{/snippet}</Button>
+              {/snippet}
+            </FloatingPanel.StageTrigger>
+            <FloatingPanel.CloseTrigger aria-label="Close">
+              {#snippet asChild(props)}
+                <Button variant="ghost" size="sm" {...props()}>{#snippet icon()}✕{/snippet}</Button>
+              {/snippet}
+            </FloatingPanel.CloseTrigger>
           </FloatingPanel.Control>
         </FloatingPanel.Header>
       </FloatingPanel.DragTrigger>

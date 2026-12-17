@@ -1,12 +1,15 @@
 <script lang="ts">
+  import { Button } from '@spark/button/svelte.ts'
   import { Menu } from '@spark/menu/svelte.ts'
 
   let density = $state('comfortable')
 </script>
 
 <Menu.Root>
-  <Menu.Trigger data-combo="block square" aria-label="Document actions">
-    <span data-slot="icon" aria-hidden="true">⋯</span>
+  <Menu.Trigger aria-label="Document actions">
+    {#snippet asChild(props)}
+      <Button variant="ghost" {...props()}>{#snippet icon()}⋯{/snippet}</Button>
+    {/snippet}
   </Menu.Trigger>
   <Menu.Positioner>
     <Menu.Content>

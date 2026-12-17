@@ -4,10 +4,9 @@
   let columns = $state<Record<string, boolean>>({ name: true, size: true, modified: false })
 </script>
 
-{#snippet trigger()}Columns{/snippet}
-
+<!-- Text alone is a plain-text trigger: it carries no button look of its own. -->
 <Menu
-  {trigger}
+  trigger="Columns"
   items={Object.entries(columns).map(([value, checked]) => ({ value, label: value, checked }))}
   onCheckedChange={(value, checked) => (columns[value] = checked)}
   parts={{

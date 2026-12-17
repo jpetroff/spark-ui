@@ -1,9 +1,9 @@
 /*
- * NavigationMenu: ghost top-level triggers and links; panels of described links.
+ * NavigationMenu: top-level triggers and links; panels of described links.
  * Parts: Root, List, Item, Trigger, Link, Content, Indicator, Viewport
- * Triggers and links are data-combo blocks (icon, text, indicator). Font, focus ring,
- * disabled text, disabled icons and the Viewport surface come from patterns.css, combo.css
- * and base.css.
+ * Triggers are Buttons (variant="ghost", button.css) whose end icon turns while their panel
+ * is open. Links are data-combo blocks (icon, text). Font, focus ring, disabled text,
+ * disabled icons and the Viewport surface come from patterns.css, combo.css and base.css.
  */
 @layer spark.components {
   :where([data-scope='navigation-menu'][data-part='root']) {
@@ -23,40 +23,14 @@
     align-items: stretch;
   }
 
-  :where([data-scope='navigation-menu'][data-part='trigger']) {
-    border-radius: var(--radius-control);
-    background-color: transparent;
-    font-weight: var(--font-weight-label);
-    transition: background-color var(--duration-interaction) var(--ease-interaction);
-
-    &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
-      color: var(--color-text-primary);
-      cursor: pointer;
-
-      &:where(:hover) {
-        background-color: var(--color-background-neutral-hover);
-      }
-
-      &:where(:focus-visible, [data-focus-visible]) {
-        background-color: var(--color-background-neutral-hover);
-      }
-
-      &:where(:active, [data-state='open']) {
-        background-color: var(--color-background-neutral-pressed);
-      }
-    }
-  }
-
-  :where([data-scope='navigation-menu'][data-part='trigger'])
-    > :where([data-combo~='trailing'])
-    > :where([data-slot='icon']) {
-    transition: transform var(--duration-interaction) var(--ease-interaction);
+  /* The trigger's end icon (Button.Icon trailing) turns while its panel is open. */
+  :where([data-scope='navigation-menu'][data-part='trigger']) > :where([data-combo~='trailing']) {
+    transition: rotate var(--duration-interaction) var(--ease-interaction);
   }
 
   :where([data-scope='navigation-menu'][data-part='trigger'][data-state='open'])
-    > :where([data-combo~='trailing'])
-    > :where([data-slot='icon']) {
-    transform: rotate(180deg);
+    > :where([data-combo~='trailing']) {
+    rotate: 180deg;
   }
 
   /* Links are interactive rows (patterns.css); the current page is the selected one. */

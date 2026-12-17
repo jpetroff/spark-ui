@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Button } from '@spark/button/svelte.ts'
   import { Editable } from '@spark/editable/svelte.ts'
   import { Field } from '@spark/field/svelte.ts'
 </script>
@@ -15,10 +16,22 @@
         <Editable.Context>
           {#snippet render(editable)}
             {#if editable().editing}
-              <Editable.SubmitTrigger aria-label="Save">✓</Editable.SubmitTrigger>
-              <Editable.CancelTrigger aria-label="Cancel">✕</Editable.CancelTrigger>
+              <Editable.SubmitTrigger aria-label="Save">
+                {#snippet asChild(props)}
+                  <Button variant="ghost" {...props()}>{#snippet icon()}✓{/snippet}</Button>
+                {/snippet}
+              </Editable.SubmitTrigger>
+              <Editable.CancelTrigger aria-label="Cancel">
+                {#snippet asChild(props)}
+                  <Button variant="ghost" {...props()}>{#snippet icon()}✕{/snippet}</Button>
+                {/snippet}
+              </Editable.CancelTrigger>
             {:else}
-              <Editable.EditTrigger aria-label="Rename">✎</Editable.EditTrigger>
+              <Editable.EditTrigger aria-label="Rename">
+                {#snippet asChild(props)}
+                  <Button variant="ghost" {...props()}>{#snippet icon()}✎{/snippet}</Button>
+                {/snippet}
+              </Editable.EditTrigger>
             {/if}
           {/snippet}
         </Editable.Context>
