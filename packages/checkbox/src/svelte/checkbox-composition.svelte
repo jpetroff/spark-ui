@@ -9,10 +9,13 @@
 </script>
 
 <Checkbox.Root {...parts.root}>
-  <Checkbox.Control {...parts.control}>
-    <Checkbox.Indicator aria-hidden="true" {...parts.indicator}>{#if indicator}{@render indicator()}{:else}<IconCheck />{/if}</Checkbox.Indicator>
-    <Checkbox.Indicator aria-hidden="true" {...parts.indeterminateIndicator} indeterminate>{#if indeterminateIndicator}{@render indeterminateIndicator()}{:else}<IconMinus />{/if}</Checkbox.Indicator>
-  </Checkbox.Control>
+  <!-- Icon-sized footprint around the box; the theme's shared checkmark draws both. -->
+  <span data-slot="checkmark">
+    <Checkbox.Control {...parts.control}>
+      <Checkbox.Indicator aria-hidden="true" {...parts.indicator}>{#if indicator}{@render indicator()}{:else}<IconCheck />{/if}</Checkbox.Indicator>
+      <Checkbox.Indicator aria-hidden="true" {...parts.indeterminateIndicator} indeterminate>{#if indeterminateIndicator}{@render indeterminateIndicator()}{:else}<IconMinus />{/if}</Checkbox.Indicator>
+    </Checkbox.Control>
+  </span>
   {#if children}<Checkbox.Label {...parts.label}>{@render children()}</Checkbox.Label>{/if}
   <Checkbox.HiddenInput {...parts.hiddenInput} />
 </Checkbox.Root>

@@ -40,13 +40,8 @@
  *   Pieces inside a block
  *   kbd                      shortcut chip
  *   [data-slot='icon']       icon box (base.css)
- *   [data-slot='checkmark']  checkbox mark in the icon column. Draw both marks inside it:
- *                              <span data-slot="checkmark" aria-hidden="true">
- *                                <svg viewBox="0 0 16 16" data-mark="check"><path d="M3.5 8.5l3 3 6-7"/></svg>
- *                                <svg viewBox="0 0 16 16" data-mark="indeterminate"><path d="M4 8h8"/></svg>
- *                              </span>
- *                            It shows its own data-state (checked, indeterminate, unchecked)
- *                            or, without one, the data-state of the block around it.
+ *   [data-slot='checkmark']  checkbox mark in the icon column (base.css draws it). Without a
+ *                            data-state of its own it shows the data-state of the block.
  *
  * Tuning, on the block or any ancestor (each falls back to the token named):
  *   --s-combo--gap             gap between slots and inside them   --space-content-gap
@@ -188,62 +183,11 @@
     white-space: nowrap;
   }
 
-  /* Checkbox mark: sits in the icon column, so checkbox rows and icon rows align. */
-  :where([data-slot='checkmark']) {
-    box-sizing: border-box;
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    inline-size: var(--size-icon);
-    block-size: var(--size-icon);
-    border: var(--size-border) solid var(--color-border-control);
-    border-radius: var(--radius-control);
-    background-color: var(--color-background-field);
-    color: var(--color-text-primary);
-  }
-
-  :where([data-slot='checkmark']) > :where(svg) {
-    grid-area: 1 / 1;
-    inline-size: 100%;
-    block-size: 100%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    visibility: hidden;
-  }
-
-  /* The mark shows its own data-state, or else the state of the block it sits in. */
-  :where(
-    [data-slot='checkmark'][data-state='checked'],
-    [data-slot='checkmark'][data-state='indeterminate'],
-    [data-combo~='block']:where([data-state='checked'], [data-state='indeterminate'])
-      [data-slot='checkmark']:not([data-state])
-  ) {
-    background-color: var(--color-background-selected);
-    border-color: var(--color-border-selected);
-  }
-
-  :where(
-      [data-slot='checkmark'][data-state='checked'],
-      [data-combo~='block'][data-state='checked'] [data-slot='checkmark']:not([data-state])
-    )
-    > :where([data-mark='check']),
-  :where(
-      [data-slot='checkmark'][data-state='indeterminate'],
-      [data-combo~='block'][data-state='indeterminate'] [data-slot='checkmark']:not([data-state])
-    )
-    > :where([data-mark='indeterminate']) {
-    visibility: visible;
-  }
-
   /* ─── Disabled ─────────────────────────────────────────────────────────────────── */
 
   :where([data-combo~='block']:where(:disabled, [data-disabled], [aria-disabled='true']))
     :where(
       [data-slot='icon'],
-      [data-slot='checkmark'],
       [data-part$='indicator'],
       kbd,
       [data-combo~='trailing'],
@@ -253,7 +197,7 @@
   }
 
   :where([data-combo~='block']:where(:disabled, [data-disabled], [aria-disabled='true']))
-    :where([data-slot='checkmark'], kbd) {
+    :where(kbd) {
     border-color: var(--color-border-disabled);
   }
 }

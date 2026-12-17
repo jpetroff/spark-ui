@@ -394,6 +394,7 @@
    *   size-row-min (R)       1.625rem    2rem        2.5rem
    *   size-icon              1rem        1.25rem     1.25rem
    *   size-indicator         0.875rem    1.125rem    1.125rem
+   *   size-checkmark-shrink  2px         4px         4px
    *   font-size-control      0.9375rem   0.9375rem   1.1875rem
    *   line-height-control    1rem        1rem        1.25rem
    *   space-row-inline       2 units     3 units     4 units
@@ -444,8 +445,13 @@
        TreeView.BranchIndicator. */
     --size-icon: 1.25rem;
     /* Box of a binary indicator. The switch track is two of these wide.
-       Used by: Checkbox.Control, RadioGroup.ItemControl, Switch.Thumb. */
+       Used by: RadioGroup.ItemControl, Switch.Thumb. */
     --size-indicator: 1.125rem;
+    /* How much smaller the checkmark box is than --size-icon; the box stays centered in an
+       icon-sized footprint (base.css).
+       Used by: Checkbox.Control, the checkbox mark of Menu, Select, Combobox, Listbox and
+       ListItem rows. */
+    --size-checkmark-shrink: 4px;
     /* Text size inside controls; each component file also uses it as its base font size.
        Used by: Button label, Field.Input, Menu.Item. */
     --font-size-control: 0.9375rem;
@@ -528,6 +534,7 @@
     --size-row-min: 1.625rem;
     --size-icon: 1rem;
     --size-indicator: 0.875rem;
+    --size-checkmark-shrink: 2px;
     --font-size-control: 0.9375rem;
     --line-height-control: 1rem;
     --space-row-inline: calc(1.5 * var(--space-unit));
@@ -566,6 +573,7 @@
     --size-row-min: 2.5rem;
     --size-icon: 1.25rem;
     --size-indicator: 1.125rem;
+    --size-checkmark-shrink: 4px;
     --font-size-control: 1.1875rem;
     --line-height-control: 1.25rem;
     --space-row-inline: calc(4 * var(--space-unit));

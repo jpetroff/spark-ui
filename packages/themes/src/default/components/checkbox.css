@@ -1,7 +1,9 @@
 /*
  * Checkbox: a box with a check or dash mark beside its label.
  * Parts: Root, Control, Indicator, Label, HiddenInput
- * Focus ring and the disabled control come from patterns.css.
+ * The box, its marks and its checked, invalid and disabled looks are the shared checkmark
+ * (base.css): the assembled Checkbox wraps Control in a data-slot="checkmark" footprint,
+ * so it takes an icon's place. Focus ring comes from patterns.css; hover and press are here.
  */
 @layer spark.components {
   :where(.spark-checkbox-root) {
@@ -15,33 +17,6 @@
     &:where(:disabled, [data-disabled], [aria-disabled='true']) {
       color: var(--color-text-disabled);
       cursor: not-allowed;
-    }
-  }
-
-  :where(.spark-checkbox-control) {
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    inline-size: var(--size-indicator);
-    block-size: var(--size-indicator);
-    border-width: var(--size-border);
-    border-style: solid;
-    border-radius: var(--radius-control);
-
-    /* Disabled colors come from disabled control (patterns.css), whatever the state. */
-    &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
-      border-color: var(--color-border-control);
-      background-color: var(--color-background-field);
-      color: var(--color-text-primary);
-
-      &:where([data-state='checked'], [data-state='indeterminate']) {
-        background-color: var(--color-background-selected);
-        border-color: var(--color-border-selected);
-      }
-
-      &:where([data-invalid]) {
-        border-color: var(--color-border-danger);
-      }
     }
   }
 
@@ -79,11 +54,5 @@
         background-color: var(--color-background-selected-pressed);
       }
     }
-  }
-
-  :where(.spark-checkbox-indicator) > :where(svg) {
-    display: block;
-    inline-size: calc(var(--size-indicator) - 2 * var(--size-border));
-    block-size: calc(var(--size-indicator) - 2 * var(--size-border));
   }
 }

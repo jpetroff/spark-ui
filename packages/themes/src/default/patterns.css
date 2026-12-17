@@ -293,8 +293,8 @@
    * Members: fields and controls outside control surface and interactive row: Field inputs,
    * the Input control around a disabled input, the Clipboard, DateInput, PasswordInput and
    * TagsInput controls, PinInput, NumberInput, Editable and ColorPicker channel inputs,
-   * DatePicker input and day cells, the Checkbox control, ToggleGroup and Pagination
-   * items. */
+   * DatePicker input and day cells, ToggleGroup and Pagination items. The Checkbox control
+   * takes its disabled look from the shared checkmark (base.css). */
   :where(
     .spark-field-input,
     .spark-field-textarea,
@@ -309,7 +309,6 @@
     [data-scope='color-picker'][data-part='channel-input'],
     .spark-date-picker-input,
     .spark-date-picker-table-cell-trigger,
-    .spark-checkbox-control,
     [data-scope='toggle-group'][data-part='item'],
     [data-scope='pagination'][data-part='item']
   ):where(:disabled, [data-disabled], [aria-disabled='true']),
@@ -467,17 +466,15 @@
       calc(var(--space-row-inline) - var(--space-list-inset) - var(--size-border))
     );
   }
-  :where([data-density='sm'], [data-layout~='sm'], [data-combo~='sm']) :where(
-    [data-scope='menu'][data-part='content'],
-    [data-scope='select'][data-part='content'],
-    [data-scope='combobox'][data-part='content'],
-    [data-scope='navigation-menu'][data-part='content']
-  ) {
+  :where([data-density='sm'], [data-layout~='sm'], [data-combo~='sm'])
+    :where(
+      [data-scope='menu'][data-part='content'],
+      [data-scope='select'][data-part='content'],
+      [data-scope='combobox'][data-part='content'],
+      [data-scope='navigation-menu'][data-part='content']
+    ) {
     padding: var(--space-list-inset) 0;
-    --s-combo--padding-inline: max(
-      0px,
-      calc(var(--space-row-inline) - var(--size-border))
-    );
+    --s-combo--padding-inline: max(0px, calc(var(--space-row-inline) - var(--size-border)));
   }
 
   :where(

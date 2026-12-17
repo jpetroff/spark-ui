@@ -59,14 +59,21 @@ export const Checkbox = Object.assign(function Checkbox({
 }: CheckboxProps) {
   return (
     <CheckboxParts.Root {...parts.root}>
-      <CheckboxParts.Control {...parts.control}>
-        <CheckboxParts.Indicator aria-hidden="true" {...parts.indicator}>
-          {indicator}
-        </CheckboxParts.Indicator>
-        <CheckboxParts.Indicator aria-hidden="true" {...parts.indeterminateIndicator} indeterminate>
-          {indeterminateIndicator}
-        </CheckboxParts.Indicator>
-      </CheckboxParts.Control>
+      {/* Icon-sized footprint around the box; the theme's shared checkmark draws both. */}
+      <span data-slot="checkmark">
+        <CheckboxParts.Control {...parts.control}>
+          <CheckboxParts.Indicator aria-hidden="true" {...parts.indicator}>
+            {indicator}
+          </CheckboxParts.Indicator>
+          <CheckboxParts.Indicator
+            aria-hidden="true"
+            {...parts.indeterminateIndicator}
+            indeterminate
+          >
+            {indeterminateIndicator}
+          </CheckboxParts.Indicator>
+        </CheckboxParts.Control>
+      </span>
       {children != null && <CheckboxParts.Label {...parts.label}>{children}</CheckboxParts.Label>}
       <CheckboxParts.HiddenInput {...parts.hiddenInput} />
     </CheckboxParts.Root>

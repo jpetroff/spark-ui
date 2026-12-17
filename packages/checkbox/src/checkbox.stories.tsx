@@ -9,12 +9,14 @@ const meta = {
   args: { defaultChecked: false, disabled: false, readOnly: false, invalid: false },
   render: (args) => (
     <Checkbox.Root {...args}>
-      <Checkbox.Control>
-        <Checkbox.Indicator aria-hidden="true">{icons.check}</Checkbox.Indicator>
-        <Checkbox.Indicator indeterminate aria-hidden="true">
-          {icons.minus}
-        </Checkbox.Indicator>
-      </Checkbox.Control>
+      <span data-slot="checkmark">
+        <Checkbox.Control>
+          <Checkbox.Indicator aria-hidden="true">{icons.check}</Checkbox.Indicator>
+          <Checkbox.Indicator indeterminate aria-hidden="true">
+            {icons.minus}
+          </Checkbox.Indicator>
+        </Checkbox.Control>
+      </span>
       <Checkbox.Label>Accept terms and conditions</Checkbox.Label>
       <Checkbox.HiddenInput />
     </Checkbox.Root>

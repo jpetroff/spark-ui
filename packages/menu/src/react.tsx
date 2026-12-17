@@ -9,16 +9,18 @@ export * from './react/ark/index.ts'
 
 const present = (node: ReactNode) => node != null && node !== false && node !== ''
 
-/** Decorative checkbox mark; it follows the data-state of the row around it. */
+/** Decorative checkbox mark drawn by the shared checkmark (base.css); it follows the data-state of the row around it. */
 function Checkmark() {
   return (
     <span data-slot="checkmark" aria-hidden="true">
-      <svg viewBox="0 0 16 16" data-mark="check" focusable="false">
-        <path d="M3.5 8.5l3 3 6-7" />
-      </svg>
-      <svg viewBox="0 0 16 16" data-mark="indeterminate" focusable="false">
-        <path d="M4 8h8" />
-      </svg>
+      <span data-slot="checkmark-box">
+        <svg viewBox="0 0 16 16" data-mark="check" focusable="false">
+          <path d="M3.5 8.5l3 3 6-7" />
+        </svg>
+        <svg viewBox="0 0 16 16" data-mark="indeterminate" focusable="false">
+          <path d="M4 8h8" />
+        </svg>
+      </span>
     </span>
   )
 }

@@ -79,7 +79,11 @@ const sizing: TokenTable[] = [
     tokens: [
       ['--size-row-min', 'Minimum height of a control or interactive row.'],
       ['--size-icon', 'Standard inline icon dimensions.'],
-      ['--size-indicator', 'Checkbox and radio indicator dimensions.'],
+      ['--size-indicator', 'Radio and switch indicator dimensions.'],
+      [
+        '--size-checkmark-shrink',
+        'How much smaller the checkbox box is than the icon it replaces.',
+      ],
       ['--size-border', 'Standard border thickness.'],
       ['--size-track', 'Thickness of a slider, progress or steps track.'],
     ],
@@ -323,9 +327,11 @@ function SizingDemo() {
               Add item
             </Button.Root>
             <Checkbox.Root defaultChecked>
-              <Checkbox.Control>
-                <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
-              </Checkbox.Control>
+              <span data-slot="checkmark">
+                <Checkbox.Control>
+                  <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
+                </Checkbox.Control>
+              </span>
               <Checkbox.Label>Selected item</Checkbox.Label>
               <Checkbox.HiddenInput />
             </Checkbox.Root>
@@ -385,9 +391,11 @@ function FocusSample() {
         parts={{ root: { defaultValue: 'overview' } }}
       />
       <Checkbox.Root>
-        <Checkbox.Control>
-          <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
-        </Checkbox.Control>
+        <span data-slot="checkmark">
+          <Checkbox.Control>
+            <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
+          </Checkbox.Control>
+        </span>
         <Checkbox.Label>Remember me</Checkbox.Label>
         <Checkbox.HiddenInput />
       </Checkbox.Root>

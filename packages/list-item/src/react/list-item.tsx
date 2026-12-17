@@ -38,12 +38,14 @@ export function ListItemCheckbox({ className, checked, ...props }: ListItemCheck
       {...props}
       className={cn(classes.checkbox, className)}
     >
-      <svg viewBox="0 0 16 16" data-mark="check" focusable="false">
-        <path d={checkboxPaths.check} />
-      </svg>
-      <svg viewBox="0 0 16 16" data-mark="indeterminate" focusable="false">
-        <path d={checkboxPaths.dash} />
-      </svg>
+      <span data-slot="checkmark-box">
+        <svg viewBox="0 0 16 16" data-mark="check" focusable="false">
+          <path d={checkboxPaths.check} />
+        </svg>
+        <svg viewBox="0 0 16 16" data-mark="indeterminate" focusable="false">
+          <path d={checkboxPaths.dash} />
+        </svg>
+      </span>
     </span>
   )
 }

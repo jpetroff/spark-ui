@@ -1,6 +1,6 @@
 /**
  * ListItem anatomy, shared by the React and Svelte primitives. Layout and styling come from the
- * theme's data-combo attributes and data-slot="checkmark"; these classes are hooks for your own
+ * theme's data-combo attributes and the shared data-slot="checkmark" box; these classes are hooks for your own
  * CSS only, and no Spark stylesheet depends on them.
  */
 export const classes = {
