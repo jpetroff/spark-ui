@@ -18,35 +18,10 @@
     color: var(--color-text-primary);
   }
 
-  /* Box, hover, focus ring and disabled state: field surface (patterns.css). */
-  :where([data-scope='clipboard'][data-part='control']) {
-    display: flex;
-    align-items: center;
-    gap: var(--space-content-gap);
-    min-inline-size: 0;
-  }
-
+  /* Control: field surface, field control and disabled control; Input: bare input and
+     placeholder (patterns.css). */
   :where([data-scope='clipboard'][data-part='input']) {
-    flex: 1;
-    align-self: stretch;
-    min-inline-size: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background-color: transparent;
-    color: inherit;
     text-overflow: ellipsis;
-    outline: none;
-  }
-
-  :where([data-scope='clipboard'][data-part='input'])::placeholder {
-    color: var(--color-text-placeholder);
-    opacity: 1;
-  }
-
-  :where([data-scope='clipboard'][data-part='input']):where(:disabled) {
-    color: var(--color-text-disabled);
-    cursor: not-allowed;
   }
 
   /*

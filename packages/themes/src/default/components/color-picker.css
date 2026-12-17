@@ -29,11 +29,6 @@
     min-inline-size: 0;
     font-variant-numeric: tabular-nums;
 
-    &::placeholder {
-      color: var(--color-text-placeholder);
-      opacity: 1;
-    }
-
     &:where([data-channel='alpha']) {
       inline-size: 4.5rem;
     }

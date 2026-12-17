@@ -18,39 +18,35 @@
     color: var(--color-text-primary);
   }
 
-  /* Field surface, its focus ring and disabled control come from patterns.css. Chips sit one
-     list inset from the edge; the text cursor stays also when disabled. */
+  /* Field surface, its focus ring and disabled control come from patterns.css, and so does
+     the end padding: the clear button sits in the end icon column of every field. Chips
+     wrap onto more rows and sit one list inset from the start and block edges, less where a
+     chip (its tallest line plus its edge) would not fit one row (R) otherwise, so a one-row
+     control is R tall like every field; the text cursor stays also when disabled. */
   :where([data-scope='tags-input'][data-part='control']) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-list-inset);
-    padding: var(--space-list-inset);
+    padding-block: max(
+      0px,
+      min(
+        var(--space-list-inset),
+        calc(
+          (var(--size-row-min) - max(var(--line-height-control), var(--size-icon))) / 2 - 2 *
+            var(--size-border)
+        )
+      )
+    );
+    padding-inline-start: var(--space-list-inset);
     min-inline-size: 0;
     cursor: text;
   }
 
-  /* The input is bare: the control draws the box and the ring. */
+  /* A bare input (patterns.css) whose text starts in the same column as an Input's. */
   :where([data-scope='tags-input'][data-part='input']) {
-    flex: 1;
-    align-self: stretch;
     min-inline-size: 6rem;
-    margin: 0;
-    padding: 0 calc(var(--space-row-inline) - var(--space-list-inset));
-    border: 0;
-    background-color: transparent;
-    color: inherit;
-    outline: none;
-
-    &::placeholder {
-      color: var(--color-text-placeholder);
-      opacity: 1;
-    }
-
-    &:where(:disabled) {
-      color: var(--color-text-disabled);
-      cursor: not-allowed;
-    }
+    padding-inline: calc(var(--space-row-inline) - var(--space-list-inset));
   }
 
   :where([data-scope='tags-input'][data-part='item-preview']) {
@@ -85,9 +81,9 @@
     --s-button--inline-inset: calc(var(--space-unit) / 2);
   }
 
-  /* The plate keeps one unit clear of the control border. */
+  /* Pushed to the end of its row. */
   :where([data-scope='tags-input'][data-part='clear-trigger']) {
-    margin-inline: auto var(--space-unit);
+    margin-inline-start: auto;
   }
 
   :where([data-scope='tags-input'][data-part='item-input']) {

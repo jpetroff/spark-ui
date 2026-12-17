@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Select } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
+import { Input } from '@spark/input/react.tsx'
 import { useState } from 'react'
 import { expect, waitFor } from 'storybook/test'
 import { icons } from '@/icons-tabler.tsx'
@@ -82,11 +83,57 @@ export const WithIcons: Story = {
         '[data-scope="select"][data-part="item"][data-value="svelte"] [data-slot="icon"]',
       )
       expect(optionIcon).toBeVisible()
-      expect(optionIcon!.getBoundingClientRect().left).toBeCloseTo(
-        triggerIcon.getBoundingClientRect().left,
+      // The positioner rounds the popup to whole pixels; the trigger may sit on a half pixel.
+      const offset =
+        optionIcon!.getBoundingClientRect().left - triggerIcon.getBoundingClientRect().left
+      expect(Math.abs(offset)).toBeLessThanOrEqual(0.5)
+    })
+  },
+}
+
+/**
+ * The caret sits in the end icon column of every field (--space-field-end, the end padding of
+ * the field surface), so a Select lines up with an Input's end icon at each density.
+ */
+export const FieldAlignment: Story = {
+  args: { parts: { root: { defaultValue: ['react'] } } },
+  render: ({ label, ...args }) => (
+    <div style={{ display: 'grid', gap: 16, inlineSize: '16rem' }}>
+      {(['sm', 'default', 'lg'] as const).map((density) => (
+        <div key={density} data-density={density} style={{ display: 'grid', gap: 8 }}>
+          <Field label={`${label} (${density})`}>
+            <Select {...args} />
+          </Field>
+          <Field label={`Search (${density})`}>
+            <Input defaultValue="React" endIcon={icons.caret} />
+          </Field>
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const triggers = canvasElement.querySelectorAll<HTMLElement>(
+      "[data-scope='select'][data-part='trigger']",
+    )
+    const controls = canvasElement.querySelectorAll<HTMLElement>('.spark-input-control')
+    await expect(triggers).toHaveLength(3)
+    await expect(controls).toHaveLength(3)
+    for (const [index, trigger] of triggers.entries()) {
+      const control = controls[index]!
+      const caret = trigger.querySelector("[data-part='indicator'] svg")!
+      const endIcon = control.querySelector("[data-slot='icon']")!
+      await expect(getComputedStyle(trigger).paddingInlineEnd).toBe(
+        getComputedStyle(control).paddingInlineEnd,
+      )
+      await expect(caret.getBoundingClientRect().right).toBeCloseTo(
+        endIcon.getBoundingClientRect().right,
         0,
       )
-    })
+      await expect(trigger.getBoundingClientRect().height).toBeCloseTo(
+        control.getBoundingClientRect().height,
+        0,
+      )
+    }
   },
 }
 

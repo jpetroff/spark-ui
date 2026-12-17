@@ -56,11 +56,6 @@
   :where([data-scope='editable'][data-part='input']) {
     flex: 1;
     min-inline-size: 0;
-
-    &::placeholder {
-      color: var(--color-text-placeholder);
-      opacity: 1;
-    }
   }
 
   :where([data-scope='editable'][data-part='control']) {

@@ -32,11 +32,6 @@
     text-align: center;
     font-variant-numeric: tabular-nums;
 
-    &::placeholder {
-      color: var(--color-text-placeholder);
-      opacity: 1;
-    }
-
     &:where([data-complete]) {
       border-color: var(--color-border-selected);
     }

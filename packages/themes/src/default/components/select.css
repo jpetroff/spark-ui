@@ -1,7 +1,8 @@
 /*
  * Select: a trigger button with a listbox popup.
- * The trigger and every option are data-combo blocks (combo.css); surfaces, rows, focus and
- * the popup come from patterns.css. This file keeps what is Select's own.
+ * The trigger and every option are data-combo blocks (combo.css). The trigger has the field
+ * surface look of the fields around it, with their padding and end icon column; rows, focus
+ * and the popup also come from patterns.css. This file keeps what is Select's own.
  * Tuning: --s-select--max-block-size  popup height cap, about eight rows
  */
 @layer spark.components {
@@ -22,10 +23,18 @@
 
   :where([data-scope='select'][data-part='trigger']) {
     inline-size: 100%;
+
+    &:not(:where(:disabled, [data-disabled])) {
+      cursor: pointer;
+    }
   }
 
-  :where([data-scope='select'][data-part='trigger']):where([data-readonly]) {
-    background-color: var(--color-background-field);
+  /* Open, focus has moved to the popup: the trigger keeps the field's focused look. */
+  :where([data-scope='select'][data-part='trigger'][data-state='open']):not(
+    :where(:disabled, [data-disabled], [data-readonly])
+  ) {
+    background-color: var(--color-background-field-hover);
+    border-color: var(--color-border-control-hover);
   }
 
   :where([data-scope='select'][data-part='value-text']):where([data-placeholder-shown]) {

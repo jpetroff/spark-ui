@@ -12,55 +12,11 @@
     font-weight: var(--font-weight-label);
   }
 
-  /* TODO(combo): input + inline Buttons (one icon tall) is a field, not a combo row yet. */
-  :where([data-scope='combobox'][data-part='control']) {
-    --s-button--inline-inset: min(calc(var(--space-row-inline) / 2 + var(--size-border)));
-    display: flex;
-    align-items: center;
-    gap: var(--space-content-gap);
-    min-block-size: var(--size-row-min);
-    min-inline-size: 0;
-    padding-inline: var(--space-row-inline) var(--s-button--inline-inset);
-    border: var(--size-border) solid var(--color-border-control);
-    border-radius: var(--radius-control);
-    background-color: var(--color-background-field);
-  }
-
-  :where([data-scope='combobox'][data-part='control']):where(:hover):not(
-      :where([data-disabled], [data-readonly])
-    ) {
-    background-color: var(--color-background-field-hover);
-  }
-
-  :where([data-scope='combobox'][data-part='control']):where(:focus-within):not(
-      :where([data-disabled], [data-readonly])
-    ) {
-    background-color: var(--color-background-field-hover);
-  }
-
-  :where([data-scope='combobox'][data-part='control']):where([data-invalid]) {
-    border-color: var(--color-border-danger);
-  }
-
-  :where([data-scope='combobox'][data-part='control']):where([data-disabled]) {
-    color: var(--color-text-disabled);
-    background-color: var(--color-background-disabled);
-    border-color: var(--color-border-disabled);
-    cursor: not-allowed;
-  }
-
-  /* A bare text field: the control draws the box, and font and cursor come from it. */
-  :where([data-scope='combobox'][data-part='input']) {
-    all: unset;
-    flex: 1;
-    align-self: stretch;
-    min-inline-size: 0;
-  }
-
-  :where([data-scope='combobox'][data-part='input'])::placeholder {
-    color: var(--color-text-placeholder);
-    opacity: 1;
-  }
+  /*
+   * Control: field surface, field control and disabled control; Input: bare input and
+   * placeholder (patterns.css). The clear and open triggers are inline Buttons (button.css):
+   * one icon tall, in the end icon column like an Input's end icon.
+   */
 
   :where([data-scope='combobox'][data-part='trigger']) > :where([data-slot='icon']) {
     transition: transform var(--duration-interaction) var(--ease-interaction);

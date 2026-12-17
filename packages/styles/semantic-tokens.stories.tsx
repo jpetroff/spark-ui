@@ -96,6 +96,10 @@ const spacing: TokenTable[] = [
       ['--space-unit', 'Base unit used to build spacing calculations.'],
       ['--space-row-inline', 'Horizontal padding inside controls and rows.'],
       [
+        '--space-field-end',
+        'End padding of a field box: the column of its trailing icon, caret or inline button.',
+      ],
+      [
         '--space-row-block',
         'Vertical padding of a list row: (row height − control line height) / 2.',
       ],

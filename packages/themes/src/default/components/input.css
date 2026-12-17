@@ -1,34 +1,23 @@
 @layer spark.components {
-  /* Native inputs. Box, hover, invalid, focus ring and disabled: patterns.css (field surface). */
+  /* Native inputs. Box, hover, invalid, focus ring, disabled and placeholder: patterns.css
+     (field surface). */
   :where(.spark-field-input, .spark-field-textarea, .spark-field-select) {
     min-inline-size: 0;
-
-    &::placeholder {
-      color: var(--color-text-placeholder);
-      opacity: 1;
-    }
-
-    &:where(:disabled, [data-disabled], [aria-disabled='true'])::placeholder {
-      color: var(--color-text-disabled);
-    }
   }
 
-  :where(.spark-field-textarea) {
+  /* A lone textarea; inside the control box the box takes this padding instead (below). */
+  :where(.spark-field-textarea):not(:where(.spark-input-control > *)) {
     padding-block: var(--space-content-gap);
   }
 
   /*
    * Control box. Input, Textarea and NativeSelect wrap their native control in
-   * .spark-input-control, which owns the visual box (field surface): icons and extra items sit
-   * inside it and focus shows through :focus-within, so the ring is the same whether the native
-   * control or an extra item has focus. A bare Input.Native keeps the native control styles above.
+   * .spark-input-control, which owns the visual box (field surface) and the row (field control):
+   * icons and extra items sit inside it and focus shows through :focus-within, so the ring is
+   * the same whether the native control or an extra item has focus. The native control inside
+   * is a bare input (patterns.css); a lone Input.Native keeps the field surface box.
    */
   :where(.spark-input-control) {
-    display: flex;
-    align-items: center;
-    gap: var(--space-content-gap);
-    min-inline-size: 0;
-
     &:not(:where(:has(> :disabled))) {
       cursor: text;
     }
@@ -36,22 +25,6 @@
     &:where(:has(> :disabled)) > :where([data-slot='icon']) {
       color: var(--color-icon-disabled);
     }
-  }
-
-  /* The input fills the box and leaves border, background and focus to it. */
-  :where(.spark-input-control)
-    > :where(.spark-field-input, .spark-field-textarea, .spark-field-select) {
-    flex: 1;
-    align-self: stretch;
-    min-block-size: 0;
-    min-inline-size: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background-color: transparent;
-    color: inherit;
-    outline: none;
   }
 
   /* Textareas grow; icons stay beside the first line. */

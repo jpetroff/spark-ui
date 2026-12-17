@@ -77,6 +77,13 @@ export const InlineButtonDensities: Story = {
         await expect(height).toBeCloseTo(icon, 0)
         await expect(width).toBeCloseTo(icon, 0)
       }
+      // The clear button sits in the end icon column, like an Input's end icon.
+      const clear = control.querySelector("[data-part='clear-trigger'] [data-slot='icon']")!
+      const end = control.getBoundingClientRect().right - parseFloat(style.borderInlineEndWidth)
+      await expect(end - clear.getBoundingClientRect().right).toBeCloseTo(
+        parseFloat(style.paddingInlineEnd),
+        0,
+      )
     }
   },
 }

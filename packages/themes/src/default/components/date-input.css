@@ -18,13 +18,10 @@
     color: var(--color-text-primary);
   }
 
-  /* Box, hover, invalid, focus ring and disabled state: field surface (patterns.css). */
+  /* Box, row, hover, invalid, focus ring and disabled state: field surface and field control
+     (patterns.css). The box hugs its segments. */
   :where([data-scope='date-input'][data-part='control']) {
-    display: flex;
-    align-items: center;
-    gap: var(--space-content-gap);
     inline-size: fit-content;
-    min-inline-size: 0;
   }
 
   :where([data-scope='date-input'][data-part='segment-group']) {

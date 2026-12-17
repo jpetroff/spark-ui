@@ -43,15 +43,6 @@
   /* Box and states: field surface and disabled control (patterns.css). */
   :where(.spark-date-picker-input) {
     min-inline-size: 0;
-
-    &::placeholder {
-      color: var(--color-text-placeholder);
-      opacity: 1;
-    }
-
-    &:where(:disabled, [data-disabled], [aria-disabled='true'])::placeholder {
-      color: var(--color-text-disabled);
-    }
   }
 
   /* Fill, edge and states: control surface (patterns.css). */

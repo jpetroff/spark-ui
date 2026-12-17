@@ -9,9 +9,13 @@
  *   base font          box sizing and the control font for every component part
  *   focus ring         keyboard focus outline: quiet by default, full where opted in
  *   hover as focus     parts whose hover look also shows keyboard focus: no outline by default
- *   field surface     box you type into: field fill, control edge, hover and invalid
+ *   field surface      box you type into: field fill, control edge, end icon column,
+ *                      hover and invalid
  *   disabled text      text color and cursor of a disabled combo block or Button
  *   disabled control   text, fill, edge and cursor of a disabled field or control
+ *   field control      row layout of a field box around a bare input
+ *   bare input         an input inside a field control: no box of its own
+ *   placeholder        placeholder color of every text control
  *   control surface    bordered neutral trigger: fill, edge and their states
  *   segmented control  SegmentGroup and ToggleGroup: a track of borderless off/hover/on items
  *   tab list           Tabs: borderless triggers on a list line, the selected one underlined
@@ -225,9 +229,12 @@
   /* ─── Field surface ──────────────────────────────────────────────────────────────
    * Members: boxes you type into: Field inputs, the Input control, the Clipboard, Combobox,
    * DateInput, PasswordInput and TagsInput controls, PinInput, NumberInput, Editable and
-   * ColorPicker channel inputs, the DatePicker input. An input nested in a control resets
-   * the box in its component file. A control around an input also reads the input's
-   * disabled, read-only and invalid state. Disabled comes from disabled control, after this. */
+   * ColorPicker channel inputs, the DatePicker input; and the Select trigger, so a Select
+   * looks like the fields around it (its open state: select.css). The text starts
+   * --space-row-inline in and the end padding is --space-field-end, the end icon column: a
+   * trailing icon, caret or inline Button sits there in every field. An input nested in a control is a bare input (below). A control
+   * around an input also reads the input's disabled, read-only and invalid state. Disabled
+   * comes from disabled control, after this. */
   :where(
     .spark-field-input,
     .spark-field-textarea,
@@ -242,11 +249,12 @@
     [data-scope='number-input'][data-part='input'],
     [data-scope='editable'][data-part='input'],
     [data-scope='color-picker'][data-part='channel-input'],
-    .spark-date-picker-input
+    .spark-date-picker-input,
+    [data-scope='select'][data-part='trigger']
   ) {
-    --s-button--inline-inset: min(calc(var(--space-row-inline) / 2 + var(--size-border)));
+    --s-button--inline-inset: var(--space-field-end);
     min-block-size: var(--size-row-min);
-    padding-inline: var(--space-row-inline) calc(var(--space-row-inline) / 2 + var(--size-border));
+    padding-inline: var(--space-row-inline) var(--space-field-end);
     border: var(--size-border) solid var(--color-border-control);
     border-radius: var(--radius-control);
     background-color: var(--color-background-field);
@@ -295,15 +303,17 @@
 
   /* ─── Disabled control ───────────────────────────────────────────────────────────
    * Members: fields and controls outside control surface and interactive row: Field inputs,
-   * the Input control around a disabled input, the Clipboard, DateInput, PasswordInput and
-   * TagsInput controls, PinInput, NumberInput, Editable and ColorPicker channel inputs,
-   * DatePicker input and day cells, Pagination items. The Checkbox control
+   * the Input control around a disabled input, the Clipboard, Combobox, DateInput,
+   * PasswordInput and TagsInput controls, PinInput, NumberInput, Editable and ColorPicker
+   * channel inputs, DatePicker input and day cells, Pagination items, the Select trigger.
+   * The Checkbox control
    * takes its disabled look from the shared checkmark (base.css). */
   :where(
     .spark-field-input,
     .spark-field-textarea,
     .spark-field-select,
     [data-scope='clipboard'][data-part='control'],
+    [data-scope='combobox'][data-part='control'],
     [data-scope='date-input'][data-part='control'],
     [data-scope='password-input'][data-part='control'],
     [data-scope='tags-input'][data-part='control'],
@@ -313,7 +323,8 @@
     [data-scope='color-picker'][data-part='channel-input'],
     .spark-date-picker-input,
     .spark-date-picker-table-cell-trigger,
-    [data-scope='pagination'][data-part='item']
+    [data-scope='pagination'][data-part='item'],
+    [data-scope='select'][data-part='trigger']
   ):where(:disabled, [data-disabled], [aria-disabled='true']),
   :where(.spark-input-control):where(:has(> :disabled)) {
     color: var(--color-text-disabled);
@@ -321,20 +332,96 @@
     cursor: not-allowed;
   }
 
+  /* ─── Field control ──────────────────────────────────────────────────────────────
+   * Members: one-row field surface wrappers around a bare input: the Input control and the
+   * Clipboard, Combobox, DateInput and PasswordInput controls. Icons and inline Buttons sit
+   * beside the input in the icon columns that field surface's padding sets. The TagsInput
+   * control wraps chips onto more rows, so tags-input.css lays it out. */
+  :where(
+    .spark-input-control,
+    [data-scope='clipboard'][data-part='control'],
+    [data-scope='combobox'][data-part='control'],
+    [data-scope='date-input'][data-part='control'],
+    [data-scope='password-input'][data-part='control']
+  ) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-content-gap);
+    min-inline-size: 0;
+  }
+
+  /* ─── Bare input ─────────────────────────────────────────────────────────────────
+   * Members: the text control inside a field control: Input.Native, Textarea.Native and
+   * NativeSelect.Native in the Input control, and the Clipboard, Combobox, PasswordInput and
+   * TagsInput inputs. The wrapper draws the box, fill, edge and focus ring, so the input
+   * fills it and keeps only its text. After disabled control, so a disabled input does not
+   * paint the disabled fill a second time over its wrapper's. */
+  :where(
+    :where(.spark-input-control)
+      > :where(.spark-field-input, .spark-field-textarea, .spark-field-select),
+    [data-scope='clipboard'][data-part='input'],
+    [data-scope='combobox'][data-part='input'],
+    [data-scope='password-input'][data-part='input'],
+    [data-scope='tags-input'][data-part='input']
+  ) {
+    flex: 1;
+    align-self: stretch;
+    min-block-size: 0;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    outline: none;
+
+    &:where(:disabled) {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /* ─── Placeholder ────────────────────────────────────────────────────────────────
+   * Members: every text control you type into: field surface inputs and bare inputs, the
+   * DatePicker input. Full opacity, so the placeholder color is the one the token sets. */
+  :where(
+    .spark-field-input,
+    .spark-field-textarea,
+    [data-scope='clipboard'][data-part='input'],
+    [data-scope='combobox'][data-part='input'],
+    [data-scope='password-input'][data-part='input'],
+    [data-scope='tags-input'][data-part='input'],
+    [data-scope='pin-input'][data-part='input'],
+    [data-scope='number-input'][data-part='input'],
+    [data-scope='editable'][data-part='input'],
+    [data-scope='color-picker'][data-part='channel-input'],
+    .spark-date-picker-input
+  ) {
+    &::placeholder {
+      color: var(--color-text-placeholder);
+      opacity: 1;
+    }
+
+    &:where(:disabled, [data-disabled], [aria-disabled='true'])::placeholder {
+      color: var(--color-text-disabled);
+    }
+  }
+
   /* ─── Control surface ────────────────────────────────────────────────────────────
-   * Members: Menu and Select triggers, Toggle.Root, Button variant="secondary" and "outline"
+   * Members: Menu triggers, Toggle.Root, Button variant="secondary" and "outline"
    * (secondary keeps a transparent edge, button.css), Dialog and Popover triggers not
    * rendered as Button, DatePicker triggers, Carousel and Steps prev/next, Drawer, FileUpload,
    * FloatingPanel, Tooltip and Timer/Tour action triggers, Editable triggers, NumberInput
    * steppers, the QrCode download trigger and Toast.CloseTrigger. SegmentGroup and
    * ToggleGroup items (segmented control) and Tabs triggers (tab list) have looks of their
-   * own. Only dropdown triggers (Menu, Select) stay pressed while open. Selected (on,
+   * own. The Select trigger has the field surface look; only the Menu trigger stays pressed
+   * while open. Selected (on,
    * data-selected, checked) takes the selected fill and edge and an underline. Hover, focus
    * and press apply to enabled parts only, so a disabled part never reacts; its look comes
    * last and wins. */
   :where(
     [data-scope='menu'][data-part='trigger'],
-    [data-scope='select'][data-part='trigger'],
     [data-scope='toggle'][data-part='root'],
     .spark-button-secondary,
     .spark-button-outline,
@@ -383,7 +470,7 @@
       }
 
       &:where(:active),
-      &:where([data-scope='menu'], [data-scope='select']):where([data-state='open']) {
+      &:where([data-scope='menu']):where([data-state='open']) {
         background-color: var(--color-background-neutral-pressed);
         border: var(--size-border) solid var(--color-border-control-hover);
       }
