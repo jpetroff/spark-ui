@@ -3,8 +3,8 @@
 </script>
 
 <ToggleGroup.Root multiple defaultValue={['bold']} aria-label="Text style">
-  <ToggleGroup.Item value="bold" aria-label="Bold"><strong>B</strong></ToggleGroup.Item>
-  <ToggleGroup.Item value="italic" aria-label="Italic"><em>I</em></ToggleGroup.Item>
+  <ToggleGroup.Item value="bold" aria-label="Bold" data-combo="block square"><strong>B</strong></ToggleGroup.Item>
+  <ToggleGroup.Item value="italic" aria-label="Italic" data-combo="block square"><em>I</em></ToggleGroup.Item>
   <span role="separator" aria-orientation="vertical"></span>
-  <ToggleGroup.Item value="underline" aria-label="Underline"><u>U</u></ToggleGroup.Item>
+  <ToggleGroup.Item value="underline" aria-label="Underline" data-combo="block square"><u>U</u></ToggleGroup.Item>
 </ToggleGroup.Root>

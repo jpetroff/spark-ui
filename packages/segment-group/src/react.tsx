@@ -22,7 +22,7 @@ export interface SegmentGroupProps {
   }[]
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
-    /** Value/defaultValue, onValueChange, disabled, name and orientation. */
+    /** Value/defaultValue, onValueChange, disabled, name and orientation (horizontal by default). */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
     /** Props shared by items; value and disabled come from items. */
     item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'value' | 'disabled'>
@@ -46,11 +46,12 @@ export const SegmentGroup = Object.assign(function SegmentGroup({
   parts = {},
 }: SegmentGroupProps) {
   return (
-    <ComponentParts.Root {...parts.root}>
+    <ComponentParts.Root orientation="horizontal" {...parts.root}>
       {items.map((item) => {
         const iconOnly = !!item.iconOnly && item.icon != null
         return (
           <ComponentParts.Item
+            data-combo={iconOnly ? 'block square' : 'block'}
             {...parts.item}
             key={item.value}
             value={item.value}
@@ -60,20 +61,24 @@ export const SegmentGroup = Object.assign(function SegmentGroup({
           >
             <ComponentParts.ItemControl {...parts.itemControl} />
             {item.icon != null && (
-              <span data-slot="icon" aria-hidden="true">
+              <span data-slot="icon" data-combo="leading" aria-hidden="true">
                 {item.icon}
               </span>
             )}
-            <ComponentParts.ItemText
-              {...parts.itemText}
-              className={
-                [iconOnly && 'spark-visually-hidden', parts.itemText?.className]
+            {iconOnly ? (
+              <ComponentParts.ItemText
+                {...parts.itemText}
+                className={['spark-visually-hidden', parts.itemText?.className]
                   .filter(Boolean)
-                  .join(' ') || undefined
-              }
-            >
-              {item.label}
-            </ComponentParts.ItemText>
+                  .join(' ')}
+              >
+                {item.label}
+              </ComponentParts.ItemText>
+            ) : (
+              <span data-combo="mid">
+                <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
+              </span>
+            )}
             <ComponentParts.ItemHiddenInput {...parts.itemHiddenInput} />
           </ComponentParts.Item>
         )

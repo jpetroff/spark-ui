@@ -25,7 +25,7 @@ export interface TabsProps {
   }[]
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
-    /** Value/defaultValue, onValueChange, orientation and activationMode. */
+    /** Value/defaultValue, onValueChange, orientation (horizontal by default) and activationMode. */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
     /** Tab list props. */
     list?: Omit<ComponentProps<typeof ComponentParts.List>, 'children' | 'aria-label'>
@@ -46,27 +46,33 @@ export const Tabs = Object.assign(function Tabs({ label, items, parts = {} }: Ta
   return (
     <ComponentParts.Root {...parts.root}>
       <ComponentParts.List {...parts.list} aria-label={label}>
-        {items.map((item) => (
-          <ComponentParts.Trigger
-            {...parts.trigger}
-            key={item.value}
-            value={item.value}
-            disabled={item.disabled}
-            data-icon-only={item.iconOnly && item.icon != null ? '' : undefined}
-            title={item.iconOnly && item.icon != null ? item.label : undefined}
-          >
-            {item.icon != null && (
-              <span data-slot="icon" aria-hidden="true">
-                {item.icon}
-              </span>
-            )}
-            {item.iconOnly && item.icon != null ? (
-              <span className="spark-visually-hidden">{item.label}</span>
-            ) : (
-              item.label
-            )}
-          </ComponentParts.Trigger>
-        ))}
+        {items.map((item) => {
+          const iconOnly = !!item.iconOnly && item.icon != null
+          return (
+            <ComponentParts.Trigger
+              data-combo={iconOnly ? 'block square' : 'block'}
+              {...parts.trigger}
+              key={item.value}
+              value={item.value}
+              disabled={item.disabled}
+              data-icon-only={iconOnly ? '' : undefined}
+              title={iconOnly ? item.label : undefined}
+            >
+              {item.icon != null && (
+                <span data-slot="icon" data-combo="leading" aria-hidden="true">
+                  {item.icon}
+                </span>
+              )}
+              {iconOnly ? (
+                <span className="spark-visually-hidden">{item.label}</span>
+              ) : (
+                <span data-combo="mid">
+                  <span>{item.label}</span>
+                </span>
+              )}
+            </ComponentParts.Trigger>
+          )
+        })}
       </ComponentParts.List>
       {items.map((item) => (
         <ComponentParts.Content {...parts.content} key={item.value} value={item.value}>

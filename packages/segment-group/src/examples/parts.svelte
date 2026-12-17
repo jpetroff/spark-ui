@@ -7,16 +7,16 @@
   <Fieldset.Legend>Layout</Fieldset.Legend>
   <SegmentGroup.Root defaultValue="grid" name="layout">
     <SegmentGroup.Indicator />
-    <SegmentGroup.Item value="list">
+    <SegmentGroup.Item value="list" data-combo="block">
       <SegmentGroup.ItemControl />
-      <span aria-hidden="true">☰</span>
-      <SegmentGroup.ItemText>List</SegmentGroup.ItemText>
+      <span data-slot="icon" data-combo="leading" aria-hidden="true">☰</span>
+      <span data-combo="mid"><SegmentGroup.ItemText>List</SegmentGroup.ItemText></span>
       <SegmentGroup.ItemHiddenInput />
     </SegmentGroup.Item>
-    <SegmentGroup.Item value="grid">
+    <SegmentGroup.Item value="grid" data-combo="block">
       <SegmentGroup.ItemControl />
-      <span aria-hidden="true">▦</span>
-      <SegmentGroup.ItemText>Grid <small>(beta)</small></SegmentGroup.ItemText>
+      <span data-slot="icon" data-combo="leading" aria-hidden="true">▦</span>
+      <span data-combo="mid"><SegmentGroup.ItemText>Grid <small>(beta)</small></SegmentGroup.ItemText></span>
       <SegmentGroup.ItemHiddenInput />
     </SegmentGroup.Item>
   </SegmentGroup.Root>

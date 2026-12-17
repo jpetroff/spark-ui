@@ -13,6 +13,8 @@
  *   disabled text      text color and cursor of a disabled combo block or Button
  *   disabled control   text, fill, edge and cursor of a disabled field or control
  *   control surface    bordered neutral trigger: fill, edge and their states
+ *   segmented control  SegmentGroup and ToggleGroup: a track of borderless off/hover/on items
+ *   tab list           Tabs: borderless triggers on a list line, the selected one underlined
  *   overlay panel      floating surface: layer 3, divider edge, overlay radius and shadow
  *   overlay list       padding of a dropdown list, the row inset that keeps its icons in the
  *                      trigger's icon column, and the ring of its highlighted row
@@ -111,9 +113,9 @@
    * no outline unless data-spark-focus="ring" opts in.
    *   Field surface inputs and their wrappers, control surface, interactive rows, Button,
    *   the Checkbox, RadioGroup and Switch controls, Accordion and Collapsible triggers,
-   *   NavigationMenu triggers, ToggleGroup and Pagination items, Steps, Tour and Drawer
-   *   triggers, DatePicker day cells, Carousel indicators, the Editable preview, Toc links
-   *   and the HoverCard trigger.
+   *   NavigationMenu triggers, Pagination items, Steps, Tour and Drawer triggers,
+   *   DatePicker day cells, Carousel indicators, the Editable preview, Toc links and the
+   *   HoverCard trigger.
    * A disabled or read-only part has no hover look, so it keeps the quiet ring. */
   :where(
     .spark-field-input,
@@ -158,8 +160,6 @@
     [data-scope='tooltip'][data-part='trigger'],
     [data-scope='tour'][data-part='action-trigger'],
     [data-scope='tour'][data-part='close-trigger'],
-    [data-scope='tabs'][data-part='trigger'],
-    [data-scope='segment-group'][data-part='item'],
     [data-scope='tree-view'][data-part='item'],
     [data-scope='tree-view'][data-part='branch-control'],
     [data-scope='json-tree-view'][data-part='item'],
@@ -168,7 +168,6 @@
     [data-scope='navigation-menu'][data-part='trigger'],
     [data-scope='accordion'][data-part='item-trigger'],
     [data-scope='collapsible'][data-part='trigger'],
-    [data-scope='toggle-group'][data-part='item'],
     [data-scope='pagination'][data-part='item'],
     [data-scope='pagination'][data-part='prev-trigger'],
     [data-scope='pagination'][data-part='next-trigger'],
@@ -294,7 +293,7 @@
    * Members: fields and controls outside control surface and interactive row: Field inputs,
    * the Input control around a disabled input, the Clipboard, DateInput, PasswordInput and
    * TagsInput controls, PinInput, NumberInput, Editable and ColorPicker channel inputs,
-   * DatePicker input and day cells, ToggleGroup and Pagination items. The Checkbox control
+   * DatePicker input and day cells, Pagination items. The Checkbox control
    * takes its disabled look from the shared checkmark (base.css). */
   :where(
     .spark-field-input,
@@ -310,7 +309,6 @@
     [data-scope='color-picker'][data-part='channel-input'],
     .spark-date-picker-input,
     .spark-date-picker-table-cell-trigger,
-    [data-scope='toggle-group'][data-part='item'],
     [data-scope='pagination'][data-part='item']
   ):where(:disabled, [data-disabled], [aria-disabled='true']),
   :where(.spark-input-control):where(:has(> :disabled)) {
@@ -324,10 +322,11 @@
    * (secondary keeps a transparent edge, button.css), Dialog and Popover triggers not
    * rendered as Button, DatePicker triggers, Carousel and Steps prev/next, Drawer, FileUpload,
    * FloatingPanel, Tooltip and Timer/Tour action triggers, Editable triggers, NumberInput
-   * steppers, the QrCode download trigger, Toast.CloseTrigger, Tabs triggers and SegmentGroup
-   * items. Only dropdown triggers (Menu, Select) stay pressed while open. Selected (on,
-   * data-selected, checked) takes the selected fill and edge and an underline; disabled
-   * comes last and wins. */
+   * steppers, the QrCode download trigger and Toast.CloseTrigger. SegmentGroup and
+   * ToggleGroup items (segmented control) and Tabs triggers (tab list) have looks of their
+   * own. Only dropdown triggers (Menu, Select) stay pressed while open. Selected (on,
+   * data-selected, checked) takes the selected fill and edge and an underline; disabled comes
+   * last and wins. */
   :where(
     [data-scope='menu'][data-part='trigger'],
     [data-scope='select'][data-part='trigger'],
@@ -359,9 +358,7 @@
     [data-scope='timer'][data-part='action-trigger'],
     [data-scope='toast'][data-part='close-trigger'],
     [data-scope='tooltip'][data-part='trigger'],
-    [data-scope='tour'][data-part='action-trigger'],
-    [data-scope='tabs'][data-part='trigger'],
-    [data-scope='segment-group'][data-part='item']
+    [data-scope='tour'][data-part='action-trigger']
   ) {
     border: var(--size-border) solid var(--color-border-control);
     border-radius: var(--radius-control);
@@ -389,7 +386,7 @@
       border-color: var(--color-border-danger);
     }
 
-    /* Selected: a Toggle that is on, a selected tab or segment. */
+    /* Selected: a Toggle that is on. */
     &:where([data-state='on'], [data-selected], [data-state='checked']) {
       background-color: var(--color-background-selected);
       border-color: var(--color-border-selected);
@@ -412,6 +409,296 @@
       color: var(--color-text-disabled);
       background-color: var(--color-background-disabled);
       cursor: not-allowed;
+    }
+  }
+
+  /* ─── Segmented control ──────────────────────────────────────────────────────────
+   * Members: SegmentGroup and ToggleGroup, root and item. A look of its own: no other
+   * pattern styles these parts, and they read only the segmented tokens (tokens.css 6b).
+   *
+   * Root: a track with a --size-border inset on every side. Horizontal (the default) it is
+   *   one row (--size-row-min) tall, so it lines up with other controls in a row; vertical
+   *   it grows with its items.
+   * Item: a borderless data-combo block ("block", or "block square" when icon-only; combo.css
+   *   lays it out). Horizontal items fill the track's height; vertical items are at least
+   *   one row tall and fill its width. Items share any room a stretched track has (a grid
+   *   or flex parent, or a set size), and otherwise keep their own size. Content is
+   *   centered in the item either way.
+   * Item looks: off, hover (off items only) and on (data-state on or checked). Each sets a
+   *   fill and one foreground for text and icons; no edge, no text decoration. Keyboard
+   *   focus shows the quiet ring (focus ring, above). Disabled comes last: an on item keeps
+   *   its fill, so a disabled group still shows its value. */
+  :where([data-scope='segment-group'], [data-scope='toggle-group']):where([data-part='root']) {
+    --s-segment-toggle--gap: calc(var(--size-border) * 2);
+    display: inline-flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--s-segment-toggle--gap, 0);
+    block-size: var(--size-row-min);
+    padding: var(--s-segment-toggle--gap, 0);
+    border-radius: var(--radius-control);
+    border: var(--color-border-control) var(--size-border) solid;
+    background-color: var(--color-background-segmented);
+
+    &:where([data-orientation='vertical']) {
+      flex-direction: column;
+      block-size: auto;
+    }
+  }
+
+  :where([data-scope='segment-group'], [data-scope='toggle-group']):where([data-part='item']) {
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 0;
+    padding-block: 0;
+    border-color: transparent;
+    border-radius: max(0px, calc(var(--radius-control) - var(--size-border)));
+    background-color: var(--color-background-segmented-item);
+    color: var(--color-text-segmented-item);
+    font-weight: var(--font-weight-label);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-interaction) var(--ease-interaction),
+      color var(--duration-interaction) var(--ease-interaction);
+
+    /* Icons take the item's foreground in every look. */
+    & :where([data-slot='icon']) {
+      color: inherit;
+    }
+
+    /* Items have no block padding to center a slot's line box in, so slots center on the
+       item instead of sitting at its top. */
+    & > :where([data-combo~='leading'], [data-combo~='trailing']) {
+      align-self: center;
+    }
+
+    /* The text column keeps its own width instead of growing, so a wider item centers
+       its icon and text together. */
+    & > :where([data-combo~='mid']) {
+      flex: 0 1 auto;
+      text-align: center;
+    }
+
+    /* Icon-only: square to the track's inner height (the row, less the track's edge and
+       inset on both sides). */
+    &:where([data-combo~='square'], [data-icon-only]) {
+      --s-segment-toggle--square: calc(
+        var(--size-row-min) - 2 * var(--size-border) - 2 * var(--s-segment-toggle--gap, 0px)
+      );
+      padding-inline: 0;
+      inline-size: var(--s-segment-toggle--square);
+      min-inline-size: var(--s-segment-toggle--square);
+      block-size: auto;
+    }
+
+    &:where(:hover):not(
+        :where([data-state='on'], [data-state='checked']),
+        :where(:disabled, [data-disabled], [aria-disabled='true'])
+      ) {
+      background-color: var(--color-background-segmented-item-hover);
+      color: var(--color-text-segmented-item-hover);
+    }
+
+    &:where([data-state='on'], [data-state='checked']) {
+      background-color: var(--color-background-segmented-item-on);
+      color: var(--color-text-segmented-item-on);
+    }
+
+    &:where(:disabled, [data-disabled], [aria-disabled='true']) {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /* Vertical items: at least one row tall, padded like any combo block, full track width. */
+  :where([data-scope='segment-group'], [data-scope='toggle-group']):where([data-part='root']):where(
+      [data-orientation='vertical']
+    )
+    > :where([data-part='item']) {
+    min-block-size: var(--size-row-min);
+    padding-block: var(
+      --s-combo--padding-block,
+      max(0px, calc(var(--space-row-block) - var(--size-border)))
+    );
+
+    &:where([data-combo~='square'], [data-icon-only]) {
+      inline-size: auto;
+      min-inline-size: var(--size-row-min);
+      padding-block: 0;
+    }
+  }
+
+  /* ─── Tab list ───────────────────────────────────────────────────────────────────
+   * Members: Tabs list, trigger and indicator. A look of its own: no other pattern styles
+   * these parts, and their colors come only from the tab tokens (tokens.css 6c).
+   *
+   * List: a row (horizontal, the default) or a column (vertical) of triggers with one line
+   *   along the side that faces the panels: the block end when horizontal, the inline end
+   *   when vertical. The list's ::before draws the line under the triggers, so a trigger
+   *   fill, if a theme sets one, covers it.
+   * Trigger: a borderless data-combo block ("block", or "block square" when icon-only;
+   *   combo.css lays it out). Horizontal triggers keep their own width and center their
+   *   content; vertical triggers fill the list's width and start their content at the
+   *   inline start, so icons share a column.
+   * Underline: each trigger's ::after, a bar on the list's side that lies over the list
+   *   line. Looks: off, hover (unselected triggers only) and selected. Each sets a fill, one
+   *   foreground for text and icons, and an underline color; no edge, no text decoration.
+   *   Keyboard focus shows the quiet ring (focus ring, above), drawn inside. Disabled comes last: a
+   *   selected trigger keeps its underline, so a disabled list still shows its value.
+   * Indicator: Tabs.Indicator inside the list draws one underline that slides to the
+   *   selected trigger instead; the triggers then drop their own selected underline.
+   *
+   * Tuning, on the list or any ancestor (each falls back to the token named):
+   *   --s-tabs--gap              space between triggers   0
+   *   --s-tabs--line-size        list line thickness      --size-border
+   *   --s-tabs--line-color       list line color          --color-border-tab-list
+   *   --s-tabs--indicator-size   underline thickness      --size-tab-indicator
+   */
+  :where([data-scope='tabs'][data-part='list']) {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-tabs--gap, 0);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: var(--s-tabs--line-size, var(--size-border));
+      background-color: var(--s-tabs--line-color, var(--color-border-tab-list));
+      pointer-events: none;
+      forced-color-adjust: none;
+    }
+
+    &:where([data-orientation='vertical']) {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+
+      &::before {
+        inset-block: 0;
+        inset-inline: auto 0;
+        inline-size: var(--s-tabs--line-size, var(--size-border));
+        block-size: auto;
+      }
+    }
+  }
+
+  :where([data-scope='tabs'][data-part='trigger']) {
+    /* The ring is drawn inside the trigger, clear of the underline and the list line. */
+    --s-focus--offset: calc(
+      var(--s-focus--inset) - var(--s-tabs--indicator-size, var(--size-tab-indicator))
+    );
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    border-color: transparent;
+    border-radius: var(--radius-control);
+    background-color: var(--color-background-tab);
+    color: var(--color-text-tab);
+    font-weight: var(--font-weight-label);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-interaction) var(--ease-interaction),
+      color var(--duration-interaction) var(--ease-interaction);
+
+    /* Icons take the trigger's foreground in every look. */
+    & :where([data-slot='icon']) {
+      color: inherit;
+    }
+
+    /* The text column keeps its own width, so a stretched trigger centers its icon and
+       text together. */
+    & > :where([data-combo~='mid']) {
+      flex: 0 1 auto;
+    }
+
+    /* The underline reaches past the transparent combo edge to the trigger's outer box, the
+       box that touches the list line. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: calc(-1 * var(--size-border));
+      inset-block-end: calc(-1 * var(--size-border));
+      block-size: var(--s-tabs--indicator-size, var(--size-tab-indicator));
+      background-color: var(--color-border-tab);
+      pointer-events: none;
+      forced-color-adjust: none;
+      transition: background-color var(--duration-interaction) var(--ease-interaction);
+    }
+
+    &:where([data-orientation='vertical']) {
+      justify-content: flex-start;
+
+      &::after {
+        inset-block: calc(-1 * var(--size-border));
+        inset-inline: auto calc(-1 * var(--size-border));
+        inline-size: var(--s-tabs--indicator-size, var(--size-tab-indicator));
+        block-size: auto;
+      }
+    }
+
+    &:where([data-combo~='square'], [data-icon-only]) {
+      justify-content: center;
+    }
+
+    &:where(:hover):not(
+        :where([data-selected], [aria-selected='true']),
+        :where(:disabled, [data-disabled], [aria-disabled='true'])
+      ) {
+      background-color: var(--color-background-tab-hover);
+      color: var(--color-text-tab-hover);
+
+      &::after {
+        background-color: var(--color-border-tab-hover);
+      }
+    }
+
+    &:where([data-selected], [aria-selected='true']) {
+      background-color: var(--color-background-tab-selected);
+      color: var(--color-text-tab-selected);
+
+      &::after {
+        background-color: var(--color-border-tab-selected);
+      }
+    }
+
+    &:where(:disabled, [data-disabled], [aria-disabled='true']) {
+      color: var(--color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /* With an indicator in the list, it is the only selected underline. */
+  :where([data-scope='tabs'][data-part='list']):where(:has([data-part='indicator']))
+    :where([data-scope='tabs'][data-part='trigger']):where(
+      [data-selected],
+      [aria-selected='true']
+    )::after {
+    background-color: var(--color-border-tab);
+  }
+
+  /* Ark positions the indicator on the selected trigger (left or top) and sizes it through
+     --width and --height; this lays it over the list line and paints it. */
+  :where([data-scope='tabs'][data-part='indicator']) {
+    --transition-duration: var(--duration-interaction);
+    --transition-timing-function: var(--ease-interaction);
+    inset-block-end: 0;
+    inline-size: var(--width);
+    block-size: var(--s-tabs--indicator-size, var(--size-tab-indicator));
+    background-color: var(--color-border-tab-selected);
+    pointer-events: none;
+    forced-color-adjust: none;
+
+    &:where([data-orientation='vertical']) {
+      inset-block-end: auto;
+      inset-inline-end: 0;
+      inline-size: var(--s-tabs--indicator-size, var(--size-tab-indicator));
+      block-size: var(--height);
     }
   }
 

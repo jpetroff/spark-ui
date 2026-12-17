@@ -81,6 +81,15 @@ export const IconOnly: Story = {
   },
 }
 
+/** Vertical items are at least one row tall and fill the track's width. */
+export const Vertical: Story = {
+  args: {
+    label: 'View',
+    items: viewItems,
+    parts: { root: { defaultValue: 'list', orientation: 'vertical' } },
+  },
+}
+
 const compose = compositionStories(
   import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
   import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),

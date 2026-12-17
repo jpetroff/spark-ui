@@ -7,10 +7,11 @@
 
 </script>
 
-<ComponentParts.Root {...parts.root}>
+<ComponentParts.Root orientation="horizontal" {...parts.root}>
   {#each items as item (item.value)}
     {@const iconOnly = !!item.iconOnly && !!item.icon}
     <ComponentParts.Item
+      data-combo={iconOnly ? 'block square' : 'block'}
       {...parts.item}
       value={item.value}
       disabled={item.disabled}
@@ -18,11 +19,15 @@
       title={iconOnly ? item.label : undefined}
     >
       <ComponentParts.ItemControl {...parts.itemControl} />
-      {#if item.icon}<span data-slot="icon" aria-hidden="true">{@render item.icon()}</span>{/if}
-      <ComponentParts.ItemText
-        {...parts.itemText}
-        class={[iconOnly && 'spark-visually-hidden', parts.itemText?.class].filter(Boolean).join(' ') || undefined}
-      >{item.label}</ComponentParts.ItemText>
+      {#if item.icon}<span data-slot="icon" data-combo="leading" aria-hidden="true">{@render item.icon()}</span>{/if}
+      {#if iconOnly}
+        <ComponentParts.ItemText
+          {...parts.itemText}
+          class={['spark-visually-hidden', parts.itemText?.class].filter(Boolean).join(' ')}
+        >{item.label}</ComponentParts.ItemText>
+      {:else}
+        <span data-combo="mid"><ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText></span>
+      {/if}
       <ComponentParts.ItemHiddenInput {...parts.itemHiddenInput} />
     </ComponentParts.Item>
   {/each}

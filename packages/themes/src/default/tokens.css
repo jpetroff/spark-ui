@@ -19,6 +19,8 @@
  *     4  Fields                   text inputs, Select and DatePicker inputs
  *     5  Primary action           the solid default Button and what sits on it
  *     6  Selected state           checked, on and current items
+ *    6b  Segmented controls       SegmentGroup and ToggleGroup tracks and items
+ *    6c  Tabs                     tab list line, trigger looks and underline
  *     7  Disabled state           fill, text, icon and border of every disabled part
  *     8  Edges                    border width, control borders, dividers
  *     9  Focus ring               color, width and offset of the keyboard outline
@@ -115,7 +117,7 @@
        painted surface. */
 
     /* Resting fill of a non-primary control.
-       Used by: Button variant="secondary" or "outline", Select.Trigger, Tabs.Trigger. */
+       Used by: Button variant="secondary" or "outline", Select.Trigger, Toggle.Root. */
     --color-background-neutral: color-mix(in srgb, var(--color-stone-neutral-25) 4%, transparent);
     /* The same controls under the pointer; also the hover fill of list rows.
        Used by: Button variant="ghost" on hover, Menu.Item highlight, TreeView.Item hover. */
@@ -177,12 +179,10 @@
        together, so edit these four as one set. */
 
     /* Fill of a selected item.
-       Used by: Checkbox.Control when checked, Tabs.Trigger when selected, Select.Item when
-       checked. */
+       Used by: Checkbox.Control when checked, Select.Item when checked. */
     --color-background-selected: var(--color-background-neutral-pressed);
     /* Selected item under the pointer.
-       Used by: Toggle.Root when on, SegmentGroup.Item when checked, TreeView.Item when
-       selected. */
+       Used by: Toggle.Root when on, TreeView.Item when selected. */
     --color-background-selected-hover: color-mix(
       in srgb,
       var(--color-stone-neutral-25) 13%,
@@ -197,12 +197,73 @@
       transparent
     );
     /* Border of a selected item. Forced-colors mode replaces it with Highlight (section 17).
-       Used by: Checkbox.Control when checked, Tabs.Trigger when selected, Menu.Item when
-       checked. */
+       Used by: Checkbox.Control when checked, Menu.Item when checked. */
     --color-border-selected: var(--color-stone-neutral-125);
     /* Filled part of a track up to the current value, and the thumb that drags it.
        Used by: Slider.Range and Slider.Thumb, Progress.Range, Steps.Separator when complete. */
     --color-background-range: var(--color-background-action);
+
+    /* ─── 6b. Segmented controls ─────────────────────────────────────────────────────────
+       SegmentGroup and ToggleGroup only: a track holding borderless items. Each item look
+       (off, hover, on) is a fill and a foreground for its text and icons. These values stand
+       alone, so the selected and neutral tokens above can change without touching them. */
+
+    /* Track behind the items.
+       Used by: SegmentGroup.Root, ToggleGroup.Root. */
+    /* --color-background-segmented: color-mix(in srgb, var(--color-stone-neutral-25) 4%, transparent); */
+    --color-background-segmented: transparent;
+    /* Fill of an item that is off. */
+    --color-background-segmented-item: transparent;
+    /* Text and icons of an item that is off. */
+    --color-text-segmented-item: var(--color-stone-neutral-225);
+    /* Fill of an off item under the pointer. */
+    --color-background-segmented-item-hover: color-mix(
+      in srgb,
+      var(--color-stone-neutral-25) 7%,
+      transparent
+    );
+    /* Text and icons of an off item under the pointer. */
+    --color-text-segmented-item-hover: var(--color-stone-neutral-50);
+    /* Fill of a checked segment or a pressed toggle: sunk below the track. */
+    --color-background-segmented-item-on: color-mix(
+      in srgb,
+      var(--color-stone-neutral-50) 100%,
+      transparent
+    );
+    /* Text and icons of a checked segment or a pressed toggle. */
+    --color-text-segmented-item-on: var(--color-text-on-strong);
+
+    /* ─── 6c. Tabs ───────────────────────────────────────────────────────────────────────
+       Tabs only: borderless triggers on a list line, the selected one underlined over that
+       line. Each trigger look (off, hover, selected) is a fill, a foreground for its text and
+       icons, and an underline color. Thicknesses can also be tuned per list with the
+       --s-tabs--* variables (patterns.css, tab list). */
+
+    /* Line along the side of the list that faces the panels.
+       Used by: Tabs.List. */
+    --color-border-tab-list: var(--color-border-divider);
+    /* Thickness of a trigger's underline and of Tabs.Indicator.
+       Used by: Tabs.Trigger, Tabs.Indicator. */
+    --size-tab-indicator: 2px;
+    /* Fill of a trigger that is not selected. */
+    --color-background-tab: transparent;
+    /* Text and icons of a trigger that is not selected. */
+    --color-text-tab: var(--color-text-secondary);
+    /* Underline of a trigger that is not selected. */
+    --color-border-tab: transparent;
+    /* Fill of an unselected trigger under the pointer. */
+    --color-background-tab-hover: transparent;
+    /* Text and icons of an unselected trigger under the pointer. */
+    --color-text-tab-hover: var(--color-text-primary);
+    /* Underline of an unselected trigger under the pointer. */
+    --color-border-tab-hover: transparent;
+    /* Fill of the selected trigger. */
+    --color-background-tab-selected: transparent;
+    /* Text and icons of the selected trigger: brighter than the hover text. */
+    --color-text-tab-selected: var(--color-stone-neutral-50);
+    /* Underline of the selected trigger: the primary action fill, as on the default Button.
+       Used by: Tabs.Trigger when selected, Tabs.Indicator. */
+    --color-border-tab-selected: var(--color-background-action);
 
     /* ─── 7. Disabled state ──────────────────────────────────────────────────────────────
        Every disabled part reads all four of these, so edit them as one set. */
@@ -214,7 +275,7 @@
     /* Text and placeholder of a disabled control.
        Used by: Button label, Field.Input value and placeholder, Checkbox.Root when
        disabled. */
-    --color-text-disabled: var(--color-stone-neutral-375);
+    --color-text-disabled: var(--color-stone-neutral-525);
     /* Icons in a disabled control.
        Used by: Button icon slot, Field control icons, Menu.Item icons when disabled. */
     --color-icon-disabled: var(--color-text-disabled);
@@ -239,8 +300,8 @@
        Used by: Button variant="outline", Field control box, Checkbox.Control. */
     --color-border-control-hover: var(--color-stone-neutral-500);
     /* Quiet separator between regions of content.
-       Used by: Menu.Separator, Tabs.List bottom rule, Dialog.Content and Popover.Content
-       outlines. */
+       Used by: Menu.Separator, Dialog.Content and Popover.Content outlines, and the Tabs.List
+       line through --color-border-tab-list. */
     --color-border-divider: color-mix(in srgb, var(--color-stone-neutral-25) 16%, transparent);
 
     /* ─── 9. Focus ring ──────────────────────────────────────────────────────────────────
@@ -372,7 +433,7 @@
        Used by: density spacing in section 15, Switch.Control padding, Popover.Arrow size. */
     --space-unit: 0.25rem;
     /* Gap between a list container's edge and its rows, and between packed items.
-       Used by: Menu.Content and Select.Content padding, Tabs.List gap, RadioGroup.Root gap. */
+       Used by: Menu.Content and Select.Content padding, RadioGroup.Root gap. */
     --space-list-inset: var(--space-unit);
   }
 
@@ -571,12 +632,12 @@
   /* lg: spacious. Also loaded by data-combo="block lg", such as Button size="lg". */
   :where([data-density='lg'], [data-layout~='lg'], [data-combo~='lg']) {
     --size-row-min: 2.5rem;
-    --size-icon: 1.25rem;
+    --size-icon: 1.5rem;
     --size-indicator: 1.125rem;
     --size-checkmark-shrink: 4px;
     --font-size-control: 1.1875rem;
     --line-height-control: 1.25rem;
-    --space-row-inline: calc(4 * var(--space-unit));
+    --space-row-inline: calc(3 * var(--space-unit));
     --space-content-gap: calc(2 * var(--space-unit));
     --space-stack-gap: calc(4 * var(--space-unit));
     --space-panel-inset: calc(6 * var(--space-unit));
@@ -644,6 +705,10 @@
       --color-outline-focus: Highlight;
       --color-outline-focus-on-strong: Highlight;
       --color-border-selected: Highlight;
+      --color-text-segmented-item-on: HighlightText;
+      --color-background-segmented-item-on: Highlight;
+      --color-border-tab-list: GrayText;
+      --color-border-tab-selected: Highlight;
     }
   }
 }

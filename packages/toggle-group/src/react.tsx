@@ -47,6 +47,7 @@ export const ToggleGroup = Object.assign(function ToggleGroup({
         const iconOnly = item.iconOnly && item.icon != null
         return (
           <ComponentParts.Item
+            data-combo={iconOnly ? 'block square' : 'block'}
             {...parts.item}
             key={item.value}
             value={item.value}
@@ -55,11 +56,17 @@ export const ToggleGroup = Object.assign(function ToggleGroup({
             title={iconOnly ? item.label : undefined}
           >
             {item.icon != null && (
-              <span data-slot="icon" aria-hidden="true">
+              <span data-slot="icon" data-combo="leading" aria-hidden="true">
                 {item.icon}
               </span>
             )}
-            {iconOnly ? <span className="spark-visually-hidden">{item.label}</span> : item.label}
+            {iconOnly ? (
+              <span className="spark-visually-hidden">{item.label}</span>
+            ) : (
+              <span data-combo="mid">
+                <span>{item.label}</span>
+              </span>
+            )}
           </ComponentParts.Item>
         )
       })}

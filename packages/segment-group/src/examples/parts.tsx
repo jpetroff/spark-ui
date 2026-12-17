@@ -8,18 +8,26 @@ export default function SegmentGroupParts() {
       <Fieldset.Legend>Layout</Fieldset.Legend>
       <SegmentGroup.Root defaultValue="grid" name="layout">
         <SegmentGroup.Indicator />
-        <SegmentGroup.Item value="list">
+        <SegmentGroup.Item value="list" data-combo="block">
           <SegmentGroup.ItemControl />
-          <IconLayoutList aria-hidden="true" />
-          <SegmentGroup.ItemText>List</SegmentGroup.ItemText>
+          <span data-slot="icon" data-combo="leading" aria-hidden="true">
+            <IconLayoutList />
+          </span>
+          <span data-combo="mid">
+            <SegmentGroup.ItemText>List</SegmentGroup.ItemText>
+          </span>
           <SegmentGroup.ItemHiddenInput />
         </SegmentGroup.Item>
-        <SegmentGroup.Item value="grid">
+        <SegmentGroup.Item value="grid" data-combo="block">
           <SegmentGroup.ItemControl />
-          <IconLayoutGrid aria-hidden="true" />
-          <SegmentGroup.ItemText>
-            Grid <small>(beta)</small>
-          </SegmentGroup.ItemText>
+          <span data-slot="icon" data-combo="leading" aria-hidden="true">
+            <IconLayoutGrid />
+          </span>
+          <span data-combo="mid">
+            <SegmentGroup.ItemText>
+              Grid <small>(beta)</small>
+            </SegmentGroup.ItemText>
+          </span>
           <SegmentGroup.ItemHiddenInput />
         </SegmentGroup.Item>
       </SegmentGroup.Root>

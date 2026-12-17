@@ -86,6 +86,7 @@ const sizing: TokenTable[] = [
       ],
       ['--size-border', 'Standard border thickness.'],
       ['--size-track', 'Thickness of a slider, progress or steps track.'],
+      ['--size-tab-indicator', 'Thickness of a tab underline and of Tabs.Indicator.'],
     ],
   },
 ]
@@ -166,6 +167,7 @@ const colors: TokenTable[] = [
     tokens: [
       ['--color-border-divider', 'Subtle separators between content regions.'],
       ['--color-border-control', 'Visible edge identifying an interactive control.'],
+      ['--color-border-control-hover', 'Edge of an interactive control on hover.'],
       ['--color-border-selected', 'Border of a selected control or item.'],
       ['--color-border-disabled', 'Border of a disabled control.'],
       ['--color-outline-focus', 'Keyboard focus outline on standard surfaces.'],
@@ -192,6 +194,33 @@ const colors: TokenTable[] = [
         '--color-background-range',
         'Filled part of a track up to the current value, and its thumb.',
       ],
+    ],
+  },
+  {
+    title: 'Segmented controls',
+    tokens: [
+      ['--color-background-segmented', 'Track of a SegmentGroup or ToggleGroup.'],
+      ['--color-background-segmented-item', 'Fill of a segmented item that is off.'],
+      ['--color-text-segmented-item', 'Text and icons of a segmented item that is off.'],
+      ['--color-background-segmented-item-hover', 'Fill of an off segmented item on hover.'],
+      ['--color-text-segmented-item-hover', 'Text and icons of an off segmented item on hover.'],
+      ['--color-background-segmented-item-on', 'Fill of a checked segment or pressed toggle.'],
+      ['--color-text-segmented-item-on', 'Text and icons of a checked segment or pressed toggle.'],
+    ],
+  },
+  {
+    title: 'Tabs',
+    tokens: [
+      ['--color-border-tab-list', 'Line along the side of a tab list that faces the panels.'],
+      ['--color-background-tab', 'Fill of a tab that is not selected.'],
+      ['--color-text-tab', 'Text and icons of a tab that is not selected.'],
+      ['--color-border-tab', 'Underline of a tab that is not selected.'],
+      ['--color-background-tab-hover', 'Fill of an unselected tab on hover.'],
+      ['--color-text-tab-hover', 'Text and icons of an unselected tab on hover.'],
+      ['--color-border-tab-hover', 'Underline of an unselected tab on hover.'],
+      ['--color-background-tab-selected', 'Fill of the selected tab.'],
+      ['--color-text-tab-selected', 'Text and icons of the selected tab.'],
+      ['--color-border-tab-selected', 'Underline of the selected tab; the primary action fill.'],
     ],
   },
   {

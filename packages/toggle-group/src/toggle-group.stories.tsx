@@ -61,6 +61,18 @@ export const Disabled: Story = {
   args: { parts: { root: { disabled: true, defaultValue: ['list'] } } },
 }
 
+/** Vertical items are at least one row tall and fill the track's width. */
+export const Vertical: Story = {
+  args: {
+    items: [
+      { value: 'list', label: 'List', icon: icons.list },
+      { value: 'grid', label: 'Grid', icon: icons.grid },
+      { value: 'board', label: 'Board', icon: icons.columns, disabled: true },
+    ],
+    parts: { root: { defaultValue: ['grid'], orientation: 'vertical' } },
+  },
+}
+
 const compose = compositionStories(
   import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
   import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),

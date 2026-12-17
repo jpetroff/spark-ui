@@ -15,7 +15,7 @@ export interface SegmentGroupProps {
   items: { value: string; label: string; disabled?: boolean; icon?: Snippet; iconOnly?: boolean }[]
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
-    /** Value/defaultValue, onValueChange, disabled, name and orientation. */
+    /** Value/defaultValue, onValueChange, disabled, name and orientation (horizontal by default). */
     root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children'>
     /** Props shared by items; value and disabled come from items. */
     item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children' | 'value' | 'disabled'>

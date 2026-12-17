@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Tabs } from './react.tsx'
 import { Button } from '@spark/button/react.tsx'
-import { useState } from 'react'
-import { expect } from 'storybook/test'
+import { useState, type CSSProperties } from 'react'
+import { expect, waitFor } from 'storybook/test'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 const items = [
@@ -19,19 +19,53 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
-
-export const Vertical: Story = {
-  args: { parts: { root: { defaultValue: 'overview', orientation: 'vertical' } } },
+/** Box of a tab's underline (its ::after) and of the list line (the list's ::before). */
+const underline = (tab: HTMLElement) => {
+  const box = tab.getBoundingClientRect()
+  const after = getComputedStyle(tab, '::after')
+  return { box, color: after.backgroundColor, width: after.width, height: after.height }
 }
-export const CustomizedWrapper: Story = {
-  args: {
-    parts: {
-      root: { defaultValue: 'settings', activationMode: 'manual' },
-      content: { style: { minHeight: 100 } },
-    },
+const resolve = (el: Element, token: string) => {
+  const probe = document.createElement('span')
+  probe.style.color = `var(${token})`
+  el.append(probe)
+  const color = getComputedStyle(probe).color
+  probe.remove()
+  return color
+}
+
+/** Borderless tabs; the selected one is underlined in the primary action color, over the list line. */
+export const Default: Story = {
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const list = canvas.getByRole('tablist')
+    const settings = canvas.getByRole('tab', { name: 'Settings' })
+    await userEvent.click(settings)
+    await expect(settings).toHaveAttribute('aria-selected', 'true')
+    const line = underline(settings)
+    // The underline color fades in over --duration-interaction.
+    await waitFor(() =>
+      expect(underline(settings).color).toBe(resolve(canvasElement, '--color-background-action')),
+    )
+    await expect(line.height).toBe(getComputedStyle(list).getPropertyValue('--size-tab-indicator'))
+    // The underline ends on the list's bottom edge, so it lies over the list line.
+    await expect(line.box.bottom).toBeCloseTo(list.getBoundingClientRect().bottom, 0)
+    const overview = canvas.getByRole('tab', { name: 'Overview' })
+    await waitFor(() => expect(underline(overview).color).toBe('rgba(0, 0, 0, 0)'))
   },
 }
+
+/** Vertical tabs put the list line and the selected underline on the side facing the panels. */
+export const Vertical: Story = {
+  args: { parts: { root: { defaultValue: 'overview', orientation: 'vertical' } } },
+  play: async ({ canvas }) => {
+    const list = canvas.getByRole('tablist')
+    const tab = canvas.getByRole('tab', { name: 'Overview' })
+    const line = underline(tab)
+    await expect(line.width).toBe(getComputedStyle(list).getPropertyValue('--size-tab-indicator'))
+    await expect(line.box.right).toBeCloseTo(list.getBoundingClientRect().right, 0)
+  },
+}
+
 export const Controlled: Story = {
   render: function Controlled(args) {
     const [value, setValue] = useState<string | null>('overview')
@@ -56,6 +90,44 @@ export const VerticalWithIcons: Story = {
   args: {
     items: iconItems,
     parts: { root: { defaultValue: 'overview', orientation: 'vertical' } },
+  },
+}
+
+/**
+ * The tab list look is its own pattern (patterns.css, tab list) with its own tokens
+ * (tokens.css 6c). Retheme every Tabs through the --color-*-tab* and --size-tab-indicator
+ * tokens, or tune one list with the --s-tabs--* variables, as here.
+ */
+export const CustomLook: Story = {
+  args: {
+    items: iconItems,
+    parts: {
+      root: { defaultValue: 'overview' },
+      list: {
+        style: {
+          '--s-tabs--gap': 'var(--space-list-inset)',
+          '--s-tabs--indicator-size': '3px',
+          '--s-tabs--line-color': 'transparent',
+          '--color-background-tab-hover': 'var(--color-background-neutral-hover)',
+          '--color-border-tab-hover': 'var(--color-border-control)',
+          '--color-border-tab-selected': 'var(--color-text-link)',
+        } as CSSProperties,
+      },
+    },
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const line = underline(canvas.getByRole('tab', { name: 'Overview' }))
+    await expect(line.height).toBe('3px')
+    await expect(line.color).toBe(resolve(canvasElement, '--color-text-link'))
+  },
+}
+
+export const CustomizedWrapper: Story = {
+  args: {
+    parts: {
+      root: { defaultValue: 'settings', activationMode: 'manual' },
+      content: { style: { minHeight: 100 } },
+    },
   },
 }
 
@@ -96,6 +168,7 @@ export const ClosableTabs: Story = {
           {open.map((file) => (
             <span key={file} style={{ position: 'relative', display: 'inline-flex' }}>
               <Tabs.Trigger
+                data-combo="block"
                 value={file}
                 aria-keyshortcuts="Delete"
                 onKeyDown={(event) => event.key === 'Delete' && close(file)}
@@ -104,7 +177,9 @@ export const ClosableTabs: Story = {
                     'calc(var(--space-row-inline) + var(--size-icon) + var(--space-content-gap))',
                 }}
               >
-                {files[file]}
+                <span data-combo="mid">
+                  <span>{files[file]}</span>
+                </span>
               </Tabs.Trigger>
               <span
                 aria-hidden="true"

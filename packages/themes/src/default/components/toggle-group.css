@@ -1,84 +1,23 @@
 /*
  * ToggleGroup: a row of pressable items that read as one control.
  * Parts: Root, Item
+ * The track and its item looks (off, hover, on) are the segmented control in patterns.css,
+ * shared with SegmentGroup only. Items are data-combo blocks.
  */
 @layer spark.components {
-  :where([data-scope='toggle-group'][data-part='root']) {
-    display: inline-flex;
-    gap: var(--space-list-inset);
-    padding: var(--space-list-inset);
-    border: var(--size-border) solid var(--color-border-control);
-    border-radius: calc(var(--radius-control) + var(--space-list-inset));
-    background-color: var(--color-background-neutral);
-  }
+  /* A separator between items: a divider line inset from the track's ends. */
+  :where([data-scope='toggle-group'][data-part='root']) > :where([role='separator']) {
+    flex: none;
+    align-self: stretch;
+    inline-size: var(--size-border);
+    margin-block: var(--space-list-inset);
+    background-color: var(--color-border-divider);
 
-  :where([data-scope='toggle-group'][data-part='root']):where([data-orientation='vertical']) {
-    flex-direction: column;
-  }
-
-  /* Borderless items inside the group's edge. Item is a disabled control member
-     (patterns.css), but its own fill and text come later and win, so it keeps a full
-     disabled rule here: no fill unless it is on. */
-  :where([data-scope='toggle-group'][data-part='item']) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-content-gap);
-    min-block-size: var(--size-row-min);
-    padding-inline: var(--space-row-inline);
-    border-radius: var(--radius-control);
-    border: var(--size-border) solid transparent;
-    background-color: transparent;
-    color: var(--color-text-primary);
-    font-weight: var(--font-weight-label);
-    cursor: pointer;
-    transition: background-color var(--duration-interaction) var(--ease-interaction);
-
-    &:not(:where(:disabled, [data-disabled], [aria-disabled='true'])) {
-      &:where(:hover) {
-        background-color: var(--color-background-neutral-hover);
-      }
-
-      &:where(:focus-visible, [data-focus-visible]) {
-        background-color: var(--color-background-neutral-hover);
-      }
-
-      &:where(:active) {
-        background-color: var(--color-background-neutral-pressed);
-      }
-    }
-
-    &:where(:disabled, [data-disabled], [aria-disabled='true']) {
-      color: var(--color-text-disabled);
-      background-color: transparent;
-      border-color: transparent;
-      cursor: not-allowed;
-
-      > :where([data-slot='icon']) {
-        color: var(--color-icon-disabled);
-      }
-    }
-
-    &:where([data-icon-only]) {
-      inline-size: var(--size-row-min);
-      padding-inline: 0;
-    }
-
-    &:where([data-state='on']) {
-      background-color: var(--color-background-selected);
-      border-color: var(--color-border-selected);
-
-      &:where(:hover) {
-        background-color: var(--color-background-selected-hover);
-      }
-
-      &:where(:focus-visible, [data-focus-visible]) {
-        background-color: var(--color-background-selected-hover);
-      }
-
-      &:where(:active) {
-        background-color: var(--color-background-selected-pressed);
-      }
+    &:where([aria-orientation='horizontal']) {
+      inline-size: auto;
+      block-size: var(--size-border);
+      margin-block: 0;
+      margin-inline: var(--space-list-inset);
     }
   }
 }
