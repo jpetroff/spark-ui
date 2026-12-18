@@ -3,6 +3,7 @@ import { HoverCard } from '@spark/hover-card/react.tsx'
 import { Portal } from '@spark/portal/react.tsx'
 import { Popover } from '@spark/popover/react.tsx'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { resolveTheme } from '../../.storybook/themes.ts'
 import './colors.css'
 
 // colors.css and tokens.css of every theme in packages/themes/src, keyed by theme name. The page
@@ -418,5 +419,5 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Overview: Story = {
-  render: (_, { globals }) => <ColorsPage theme={globals.theme ?? 'default'} />,
+  render: (_, { globals }) => <ColorsPage theme={resolveTheme(globals.theme)} />,
 }

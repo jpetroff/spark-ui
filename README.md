@@ -102,15 +102,15 @@ Native framework items declare `meta.framework` (`react` or `svelte`) in `regist
 
 Registry JSON is generated before either dev server starts. Re-run `pnpm registry:build` after editing source to refresh the copy served at `/r/`; component previews update through Vite HMR.
 
-Storybook loads every theme in `packages/themes/src/<name>/index.css` and offers them in the **Theme** toolbar dropdown; the choice is kept in the URL (`&globals=theme:retro`). A new theme directory appears there without configuration. To choose themes when starting or building Storybook:
+Storybook loads every theme in `packages/themes/src/<name>/index.css`. With more than one, they are offered in the **Theme** toolbar dropdown and the choice is kept in the URL (`&globals=theme:<name>`); with only `default`, as now, the dropdown is hidden. A new theme directory appears there without configuration. To choose themes when starting or building Storybook:
 
 ```sh
-STORYBOOK_THEME=retro pnpm storybook            # start on retro, keep the dropdown
-STORYBOOK_THEMES=retro pnpm storybook:build     # ship retro only, no dropdown
-STORYBOOK_THEMES=default,retro pnpm storybook   # limit the dropdown
+STORYBOOK_THEME=<name> pnpm storybook             # start on <name>, keep the dropdown
+STORYBOOK_THEMES=<name> pnpm storybook:build      # ship <name> only, no dropdown
+STORYBOOK_THEMES=default,<name> pnpm storybook    # limit the dropdown
 ```
 
-Unknown names stop Storybook at startup. The playground canvas still takes its theme from the import in `src/sample-styles.css`.
+Unknown names in these variables stop Storybook at startup. A theme in a URL that Storybook no longer offers falls back to the initial theme. The playground canvas still takes its theme from the import in `src/sample-styles.css`.
 
 ## Editable Ark/Zag imports
 

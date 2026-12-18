@@ -166,10 +166,10 @@ const initialMessages: Message[] = [
     6,
     'inbox',
     people.jonas,
-    'Retro theme contrast pass',
+    'Default theme contrast pass',
     at(1, '09:47'),
     [
-      'I ran the retro theme through the contrast checker. Two tokens fail at small sizes: --color-text-secondary on layer-2 and the placeholder text.',
+      'I ran the default theme through the contrast checker. Two tokens fail at small sizes: --color-text-secondary on layer-2 and the placeholder text.',
       'Proposed fixes are attached as a patch. Nothing else changes.',
     ],
     { unread: true, labels: ['design'] },

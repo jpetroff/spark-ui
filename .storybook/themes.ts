@@ -43,12 +43,20 @@ export const initialTheme = (() => {
   return themes.includes('default') ? 'default' : themes[0]
 })()
 
+/**
+ * The theme to show for a toolbar or URL selection. A name that is not offered, such as one
+ * left in a URL after its theme directory was removed, falls back to the initial theme.
+ */
+export function resolveTheme(name: unknown): string {
+  return typeof name === 'string' && themes.includes(name) ? name : initialTheme
+}
+
 const cache = new Map<string, Promise<string>>()
 let latest: string | undefined
 
 /** Loads a theme and makes it the only one applied. Resolves once its CSS is in the page. */
 export async function applyTheme(name: string | undefined) {
-  const theme = name && loaders.has(name) ? name : initialTheme
+  const theme = resolveTheme(name)
   latest = theme
   if (!cache.has(theme)) cache.set(theme, loaders.get(theme)!())
   const css = await cache.get(theme)!

@@ -1,5 +1,6 @@
 import { useId, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { resolveTheme } from '../../.storybook/themes.ts'
 import { expect, waitFor } from 'storybook/test'
 import { Button } from '@spark/button/react.tsx'
 import { Checkbox } from '@spark/checkbox/react.tsx'
@@ -201,6 +202,16 @@ const colors: TokenTable[] = [
     ],
   },
   {
+    title: 'Loading',
+    tokens: [
+      [
+        '--color-background-skeleton',
+        'Fill of a skeleton placeholder standing in for content that has not arrived.',
+      ],
+      ['--color-skeleton-shimmer', 'Light band that sweeps across a waiting placeholder.'],
+    ],
+  },
+  {
     title: 'Segmented controls',
     tokens: [
       ['--color-background-segmented', 'Track of a SegmentGroup or ToggleGroup.'],
@@ -300,6 +311,11 @@ const motion: TokenTable[] = [
         'Duration of a panel sliding in or out from an edge; becomes 0ms for reduced motion.',
       ],
       ['--ease-overlay', 'Easing curve of a panel sliding in or out.'],
+      [
+        '--duration-shimmer',
+        'One loading shimmer cycle; reduced motion pulses in place on the same beat.',
+      ],
+      ['--ease-shimmer', 'Pace of the shimmer band train; linear so bands never stall.'],
     ],
   },
 ]
@@ -773,7 +789,13 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Overview: Story = {
-  render: (_, { globals }) => <SemanticTokensPage theme={globals.theme ?? 'default'} />,
+  render: (_, { globals }) => <SemanticTokensPage theme={resolveTheme(globals.theme)} />,
+}
+
+// A Button's fill: the primary look paints a gradient, so read the image as well as the color.
+function fillOf(element: Element) {
+  const { backgroundColor, backgroundImage } = getComputedStyle(element)
+  return `${backgroundColor} ${backgroundImage}`
 }
 
 /** Keyboard focus shows the hover look and no outline; data-spark-focus="ring" adds the full ring. */
@@ -786,12 +808,12 @@ export const Focus: Story = {
   play: async ({ canvas, userEvent }) => {
     // Default: the focused Button takes its hover fill and no outline.
     const [quiet, ring] = canvas.getAllByRole('button', { name: 'Save' })
-    const restFill = getComputedStyle(quiet).backgroundColor
+    const restFill = fillOf(quiet)
     await userEvent.tab()
     await expect(quiet).toHaveFocus()
     // The fill transitions, so wait for it to settle.
-    await waitFor(() => expect(getComputedStyle(quiet).backgroundColor).not.toBe(restFill))
-    const focusFill = getComputedStyle(quiet).backgroundColor
+    await waitFor(() => expect(fillOf(quiet)).not.toBe(restFill))
+    const focusFill = fillOf(quiet)
     await expect(getComputedStyle(quiet).outlineWidth).toBe('0px')
 
     // A Slider thumb has no hover look: it keeps the quiet ring.
@@ -802,7 +824,7 @@ export const Focus: Story = {
     // Opted in: the same fill plus the full ring.
     ring.focus()
     await expect(ring).toHaveFocus()
-    await waitFor(() => expect(getComputedStyle(ring).backgroundColor).toBe(focusFill))
+    await waitFor(() => expect(fillOf(ring)).toBe(focusFill))
     await expect(getComputedStyle(ring).outlineWidth).toBe('2px')
     await expect(getComputedStyle(ring).outlineOffset).toBe('2px')
   },

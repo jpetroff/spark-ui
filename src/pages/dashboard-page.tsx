@@ -106,7 +106,7 @@ const initialActivity: Activity[] = [
   {
     id: 'a5',
     icon: icons.folder,
-    label: 'Created project “Retro theme”',
+    label: 'Created project “Loading states”',
     who: 'Jonas Becker',
     at: minutesAgo(320),
   },
