@@ -3,8 +3,8 @@
  * "lg" and "icon" are its sm, lg and square keywords. Font, focus ring, disabled text and the
  * secondary and outline surface come from patterns.css. Tune the box with the combo variables
  * (--s-combo--gap, --s-combo--padding-inline, --s-combo--padding-block).
- * States come after looks and apply to enabled buttons only; disabled comes last, so each
- * overrides what precedes it and a disabled button never reacts to the pointer.
+ * States come after looks and apply to enabled buttons only; loading and then disabled come
+ * last, so each overrides what precedes it and a disabled button never reacts to the pointer.
  */
 @layer spark.components {
   :where(.spark-button) {
@@ -220,6 +220,15 @@
         background-color: var(--color-background-neutral-pressed);
       }
     }
+  }
+
+  /*
+   * Loading: the button keeps its enabled look and focus and ignores clicks; the wait cursor
+   * says why. Shimmers are separate classes (loading.css), which the assembled Button adds
+   * through its shimmer prop. Disabled, which comes next, still wins.
+   */
+  :where(.spark-button[data-loading]) {
+    cursor: wait;
   }
 
   /* Disabled: patterns.css gives text and cursor, which the looks above override again. */

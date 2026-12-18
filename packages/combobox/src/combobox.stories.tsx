@@ -1,10 +1,12 @@
 import type { ComponentProps } from 'react'
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { Combobox } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
+import { useSimulatedLoad } from '@/docs/simulated-load.ts'
 
 const items = [
   { value: 'fr', label: 'France' },
@@ -128,6 +130,93 @@ export const InlineButtonDensities: Story = {
         await expect(width).toBeCloseTo(icon, 0)
       }
     }
+  },
+}
+
+/**
+ * Results are loading: placeholder rows replace the "No results" text, and assistive
+ * technology hears "Loading results".
+ */
+export const Loading: Story = {
+  args: { items: [], loading: true, parts: { root: { defaultOpen: true } } },
+  play: async ({ canvasElement }) => {
+    const content = await waitFor(() => {
+      const element = canvasElement.ownerDocument.querySelector(
+        '[data-scope="combobox"][data-part="content"]',
+      )
+      if (!element) throw new Error('content not rendered')
+      return element
+    })
+    await expect(content.querySelectorAll('[data-skeleton="item"]')).toHaveLength(4)
+    await expect(content).not.toHaveTextContent('No results')
+  },
+}
+
+/**
+ * A search that fetches as you type: each change starts a request, and the rows show
+ * placeholders until it answers. The typed text and focus stay put throughout.
+ */
+export const LoadingWhileSearching: Story = {
+  render: function LoadingWhileSearching({ label, ...args }) {
+    const [loading, setLoading] = useState(false)
+    const [results, setResults] = useState(items)
+    return (
+      <Field label={label}>
+        <Combobox
+          {...args}
+          loading={loading}
+          items={results}
+          parts={{
+            root: {
+              onInputValueChange: ({ reason }) => {
+                if (reason !== 'input-change') return
+                setLoading(true)
+                setResults([])
+                setTimeout(() => {
+                  setResults(items)
+                  setLoading(false)
+                }, 900)
+              },
+            },
+          }}
+        />
+      </Field>
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole('combobox', { name: 'Country' })
+    await userEvent.type(input, 'ger')
+    await expect(input).toHaveFocus()
+    await expect(input).toHaveValue('ger')
+    await waitFor(() => expect(canvas.getByRole('option', { name: 'Germany' })).toBeVisible(), {
+      timeout: 4000,
+    })
+  },
+}
+
+/**
+ * The value is known before its options: a placeholder bar holds its place in the input, and
+ * the label fills in when the options arrive.
+ */
+export const LoadingSelectedValue: Story = {
+  render: function LoadingSelectedValue({ label, ...args }) {
+    const { loading, data } = useSimulatedLoad(items)
+    return (
+      <Field label={label}>
+        <Combobox
+          {...args}
+          loading={loading}
+          items={data ?? []}
+          parts={{ root: { defaultValue: ['it'] } }}
+        />
+      </Field>
+    )
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const input = canvas.getByRole('combobox', { name: 'Country' })
+    await expect(canvasElement.querySelector('[data-value-pending]')).not.toBeNull()
+    await waitFor(() => expect(input).toHaveValue('Italy'), { timeout: 4000 })
+    await expect(canvasElement.querySelector('[data-value-pending]')).toBeNull()
   },
 }
 

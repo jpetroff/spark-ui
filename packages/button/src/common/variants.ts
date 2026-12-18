@@ -39,3 +39,33 @@ export function comboFor(
   if (variant === 'inline') return undefined
   return square && size !== 'icon' ? `${sizes[size]} square` : sizes[size]
 }
+
+/**
+ * Shimmer utility classes, drawn by the theme (loading.css). Both run one keyframe on the same
+ * beat, so a label and a fill switched on together sweep in step.
+ */
+export const shimmerClasses = {
+  text: 'spark-shimmer-text',
+  background: 'spark-shimmer-bg',
+} as const
+
+/** Which shimmer a loading Button shows: on the label, across the fill, both, or none. */
+export type ButtonShimmer = 'text' | 'background' | 'both' | 'none'
+
+/**
+ * Shimmer classes for a loading Button's root and label. A button without a label has no text
+ * to shimmer, so `text` falls back to the fill there.
+ */
+export function shimmerFor(
+  shimmer: ButtonShimmer,
+  loading: boolean,
+  hasLabel: boolean,
+): { root?: string; label?: string } {
+  if (!loading || shimmer === 'none') return {}
+  const text = (shimmer === 'text' || shimmer === 'both') && hasLabel
+  const background = shimmer === 'background' || shimmer === 'both' || (shimmer === 'text' && !hasLabel)
+  return {
+    root: background ? shimmerClasses.background : undefined,
+    label: text ? shimmerClasses.text : undefined,
+  }
+}

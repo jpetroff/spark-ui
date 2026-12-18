@@ -4,6 +4,7 @@ import type { ComponentProps, Snippet } from 'svelte'
 import { Select as ComponentParts } from './svelte/ark/index.ts'
 import type { HTMLAttributes } from 'svelte/elements'
 import AssembledComponent from './svelte/select-composition.svelte'
+import type { Skeleton } from '@spark/skeleton/svelte.ts'
 export * from './svelte/ark/index.ts'
 
 /** Optional row content of an option, next to `value`, `label` and `disabled`. */
@@ -41,6 +42,17 @@ export interface SelectProps {
    * checkbox mark, which suits `parts.root.multiple`.
    */
   itemControl?: 'indicator' | 'checkbox'
+  /**
+   * Options are on their way. The list shows `loadingCount` placeholder rows after the options it
+   * already has, and a selected value whose option has not arrived yet shows a placeholder bar in
+   * the trigger instead of the placeholder text. The value is kept: its label appears as soon
+   * as its option is in `items`.
+   */
+  loading?: boolean
+  /** Placeholder rows while loading: about as many as the list usually shows. Default 4. */
+  loadingCount?: number
+  /** Read in place of a selected value whose option has not arrived yet. */
+  loadingLabel?: string
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, multiple, onValueChange, disabled, name and positioning. */
@@ -73,6 +85,8 @@ export interface SelectProps {
     itemIndicator?: Omit<ComponentProps<typeof ComponentParts.ItemIndicator>, 'children'>
     /** Native select for form submission and autofill. */
     hiddenSelect?: Omit<ComponentProps<typeof ComponentParts.HiddenSelect>, 'children'>
+    /** Every placeholder row while loading; `index` varies the text width per row. */
+    skeleton?: Omit<ComponentProps<typeof Skeleton.Item>, 'index'>
   }
 }
 
@@ -83,5 +97,6 @@ export interface SelectProps {
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/select
  * @example
  * <Field>{#snippet label()}Framework{/snippet}<Select items={[{ value: "react", label: "React" }]} /></Field>
+ * <Select loading={!users} items={users ?? []} parts={{ root: { defaultValue: [ownerId] } }} />
  */
 export const Select = Object.assign(AssembledComponent, ComponentParts)

@@ -136,6 +136,14 @@
     /* Groove of a track that a value moves along.
        Used by: Slider.Track, Progress.Track and Progress.CircleTrack, AngleSlider.Control. */
     --color-background-track: var(--color-background-neutral-pressed);
+    /* Fill of a loading placeholder: a bar, icon or block standing in for content that has
+       not arrived. Translucent like the controls above, so it reads on every layer.
+       Used by: Skeleton.Bar, Skeleton.Icon and Skeleton.Block, the loading rows of Select,
+       Combobox and TreeView. */
+    --color-background-skeleton: var(--color-background-neutral-pressed);
+    /* The light band that sweeps across a placeholder while it waits.
+       Used by: Skeleton.Bar, Skeleton.Icon and Skeleton.Block (loading.css). */
+    --color-skeleton-shimmer: color-mix(in srgb, var(--color-stone-neutral-25) 9%, transparent);
 
     /* ─── 4. Fields ──────────────────────────────────────────────────────────────────────
        Boxes that take typed or chosen values. Their border is in section 8 and their
@@ -382,7 +390,8 @@
     --radius-pill: 999px;
 
     /* ─── 12. Motion ─────────────────────────────────────────────────────────────────────
-       Reduced-motion mode sets the duration to 0ms (section 17). */
+       Reduced-motion mode sets the transition durations to 0ms (section 17); shimmers keep
+       their cycle but pulse in place instead of sweeping (loading.css). */
 
     /* Length of a state transition.
        Used by: Button background change, Switch.Thumb slide. */
@@ -396,6 +405,17 @@
     /* Easing of a panel sliding in or out; settles gently like a released sheet.
        Used by: Drawer.Content, Drawer.Backdrop. */
     --ease-overlay: cubic-bezier(0.32, 0.72, 0, 1);
+    /* One loading shimmer cycle: the band train moves one gap (60rem by default), so each
+       spot sees a band pass in about 0.3s, then rests, and a waiting surface breathes instead
+       of strobing. Every shimmer reads it, so a text and a background shimmer switched on
+       together stay in step.
+       Used by: .spark-shimmer-text and .spark-shimmer-bg (loading.css), Skeleton parts,
+       Button with loading. */
+    --duration-shimmer: 1.6s;
+    /* Pace of the band train. Linear: the train repeats, so an eased one would stall with
+       bands standing still on screen. Reduced motion pulses with ease-in-out instead.
+       Used by: the same shimmer classes and Skeleton parts. */
+    --ease-shimmer: linear;
 
     /* ─── 13. Typography ─────────────────────────────────────────────────────────────────
        Families, weights and tracking stay the same at every density. Every size and line

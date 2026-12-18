@@ -3,10 +3,11 @@
 import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
-import { useMemo, useState } from 'react'
-import { createListCollection } from './react/ark/index.ts'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { createListCollection, useComboboxContext } from './react/ark/index.ts'
 import { Combobox as ComponentParts } from './react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
+import { Skeleton } from '@spark/skeleton/react.tsx'
 import { IconCheck, IconChevronDown, IconX } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
@@ -51,6 +52,18 @@ export interface ComboboxProps {
    * checkbox mark, which suits multiple selection.
    */
   itemControl?: 'indicator' | 'checkbox'
+  /**
+   * Options are on their way, such as while a search request runs. The list shows `loadingCount`
+   * placeholder rows after the options it already has instead of `emptyText`, assistive
+   * technology hears "Loading results", and a selected value whose option has not arrived yet
+   * holds its place in the input with a placeholder bar. The value is kept: its label fills the
+   * input as soon as its option is in `items`.
+   */
+  loading?: boolean
+  /** Placeholder rows while loading: about as many as the list usually shows. Default 4. */
+  loadingCount?: number
+  /** Read in place of a selected value whose option has not arrived yet. */
+  loadingLabel?: string
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** value/defaultValue, multiple, onValueChange, onInputValueChange, openOnClick, allowCustomValue and name. */
@@ -83,6 +96,8 @@ export interface ComboboxProps {
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
     /** Selected option marker props. */
     itemIndicator?: Omit<ComponentProps<typeof ComponentParts.ItemIndicator>, 'children'>
+    /** Every placeholder row while loading; `index` varies the text width per row. */
+    skeleton?: Omit<ComponentProps<typeof Skeleton.Item>, 'index'>
   }
 }
 
@@ -114,10 +129,30 @@ function Checkmark() {
 }
 
 /**
+ * A selected value can arrive before its option. Once the option is in the collection, fill the
+ * input with its label, as Ark asks for asynchronous collections (syncSelectedItems). Only a
+ * value that was waiting is synced, so text the user typed is never replaced.
+ */
+function SyncResolvedValue({ loading }: { loading: boolean }) {
+  const api = useComboboxContext()
+  const waiting = useRef(false)
+  const resolved = api.value.length > 0 && api.selectedItems.length === api.value.length
+  useEffect(() => {
+    if (loading && !resolved) waiting.current = true
+    else if (waiting.current && resolved) {
+      waiting.current = false
+      if (!api.inputValue) api.syncSelectedItems()
+    }
+  })
+  return null
+}
+
+/**
  * Customize this assembly and its documented parts for your application.
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/combobox
  * @example
  * <Field label="Country"><Combobox items={[{ value: "fr", label: "France" }, { value: "de", label: "Germany" }]} /></Field>
+ * <Field label="Assignee"><Combobox loading={searching} items={results} parts={{ root: { onInputValueChange: search } }} /></Field>
  */
 export const Combobox = Object.assign(function Combobox({
   items,
@@ -129,6 +164,9 @@ export const Combobox = Object.assign(function Combobox({
   indicator = <IconChevronDown />,
   itemIndicator = <IconCheck />,
   itemControl = 'indicator',
+  loading = false,
+  loadingCount = 4,
+  loadingLabel = 'Loading',
   parts = {},
 }: ComboboxProps) {
   const [query, setQuery] = useState('')
@@ -139,8 +177,11 @@ export const Combobox = Object.assign(function Combobox({
     })
   }, [items, query])
   const checkbox = itemControl === 'checkbox'
+  /* Placeholder rows take the leading column when real rows have one. */
+  const skeletonIcon = checkbox || items.some((item) => present(item.icon))
   return (
     <ComponentParts.Root
+      loading={loading}
       {...parts.root}
       collection={collection}
       onInputValueChange={(details) => {
@@ -148,9 +189,31 @@ export const Combobox = Object.assign(function Combobox({
         parts.root?.onInputValueChange?.(details)
       }}
     >
+      <SyncResolvedValue loading={loading} />
       <ComponentParts.Control {...parts.control}>
         {/* TODO(combo): the input with inline buttons is not a combo row yet. */}
-        <ComponentParts.Input {...parts.input} placeholder={placeholder} />
+        <ComponentParts.Context>
+          {(api) => {
+            /* A value whose option has not loaded yet: hold its place over the empty input. The
+               input itself stays mounted, so typing never loses focus. */
+            const pending =
+              loading && !api.inputValue && api.value.length > api.selectedItems.length
+            return (
+              <>
+                <ComponentParts.Input
+                  {...parts.input}
+                  placeholder={pending ? undefined : placeholder}
+                  aria-description={pending ? loadingLabel : undefined}
+                />
+                {pending && (
+                  <span data-value-pending="" aria-hidden="true">
+                    <Skeleton.Bar />
+                  </span>
+                )}
+              </>
+            )
+          }}
+        </ComponentParts.Context>
         <ComponentParts.ClearTrigger
           aria-label={clearLabel}
           title={clearLabel}
@@ -173,7 +236,7 @@ export const Combobox = Object.assign(function Combobox({
       </ComponentParts.Control>
       <ComponentParts.Positioner {...parts.positioner}>
         <ComponentParts.Content {...parts.content}>
-          <ComponentParts.Empty {...parts.empty}>{emptyText}</ComponentParts.Empty>
+          {!loading && <ComponentParts.Empty {...parts.empty}>{emptyText}</ComponentParts.Empty>}
           <ComponentParts.List {...unlabelledList} {...parts.list}>
             {collection.items.map((item) => (
               <ComponentParts.Item data-combo="block" {...parts.item} key={item.value} item={item}>
@@ -210,6 +273,10 @@ export const Combobox = Object.assign(function Combobox({
                 )}
               </ComponentParts.Item>
             ))}
+            {loading &&
+              Array.from({ length: loadingCount }, (_, index) => (
+                <Skeleton.Item key={index} index={index} icon={skeletonIcon} {...parts.skeleton} />
+              ))}
           </ComponentParts.List>
         </ComponentParts.Content>
       </ComponentParts.Positioner>

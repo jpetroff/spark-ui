@@ -6,6 +6,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { useMemo } from 'react'
 import { createListCollection } from './react/ark/index.ts'
 import { Select as ComponentParts } from './react/ark/index.ts'
+import { Skeleton } from '@spark/skeleton/react.tsx'
 import { IconCheck, IconChevronDown } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
@@ -44,6 +45,17 @@ export interface SelectProps {
    * checkbox mark, which suits `parts.root.multiple`.
    */
   itemControl?: 'indicator' | 'checkbox'
+  /**
+   * Options are on their way. The list shows `loadingCount` placeholder rows after the options it
+   * already has, and a selected value whose option has not arrived yet shows a placeholder bar in
+   * the trigger instead of the placeholder text. The value is kept: its label appears as soon
+   * as its option is in `items`.
+   */
+  loading?: boolean
+  /** Placeholder rows while loading: about as many as the list usually shows. Default 4. */
+  loadingCount?: number
+  /** Read in place of a selected value whose option has not arrived yet. */
+  loadingLabel?: string
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, multiple, onValueChange, disabled, name and positioning. */
@@ -76,6 +88,8 @@ export interface SelectProps {
     itemIndicator?: Omit<ComponentProps<typeof ComponentParts.ItemIndicator>, 'children'>
     /** Native select for form submission and autofill. */
     hiddenSelect?: Omit<ComponentProps<typeof ComponentParts.HiddenSelect>, 'children'>
+    /** Every placeholder row while loading; `index` varies the text width per row. */
+    skeleton?: Omit<ComponentProps<typeof Skeleton.Item>, 'index'>
   }
 }
 
@@ -114,6 +128,7 @@ function Checkmark() {
  * <Field label="Framework"><Select items={[{ value: "react", label: "React" }, { value: "svelte", label: "Svelte" }]} /></Field>
  * <Field label="View"><Select icon={<EyeIcon />} items={[{ value: "grid", label: "Grid", icon: <GridIcon /> }]} /></Field>
  * <Field label="Tags"><Select itemControl="checkbox" parts={{ root: { multiple: true } }} items={[{ value: "a", label: "Alpha", description: "First tag" }]} /></Field>
+ * <Field label="Owner"><Select loading={!users} items={users ?? []} parts={{ root: { defaultValue: [ownerId] } }} /></Field>
  */
 export const Select = Object.assign(function Select({
   items,
@@ -122,10 +137,15 @@ export const Select = Object.assign(function Select({
   indicator = <IconChevronDown />,
   itemIndicator = <IconCheck />,
   itemControl = 'indicator',
+  loading = false,
+  loadingCount = 4,
+  loadingLabel = 'Loading options',
   parts = {},
 }: SelectProps) {
   const collection = useMemo(() => createListCollection({ items }), [items])
   const checkbox = itemControl === 'checkbox'
+  /* Placeholder rows take the leading column when real rows have one. */
+  const skeletonIcon = checkbox || present(icon) || items.some((item) => present(item.icon))
   return (
     <ComponentParts.Root {...parts.root} collection={collection}>
       <ComponentParts.Control {...parts.control}>
@@ -138,7 +158,19 @@ export const Select = Object.assign(function Select({
             </span>
           )}
           <span data-combo="mid">
-            <ComponentParts.ValueText {...parts.valueText} placeholder={placeholder} />
+            <ComponentParts.Context>
+              {(api) =>
+                /* A value whose option has not loaded yet: hold its place instead of the placeholder. */
+                loading && api.value.length > api.selectedItems.length ? (
+                  <span data-value-pending="">
+                    <Skeleton.Bar width={60} />
+                    <span className="spark-visually-hidden">{loadingLabel}</span>
+                  </span>
+                ) : (
+                  <ComponentParts.ValueText {...parts.valueText} placeholder={placeholder} />
+                )
+              }
+            </ComponentParts.Context>
           </span>
           <span data-combo="trailing">
             <ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>
@@ -148,7 +180,7 @@ export const Select = Object.assign(function Select({
         </ComponentParts.Trigger>
       </ComponentParts.Control>
       <ComponentParts.Positioner {...parts.positioner}>
-        <ComponentParts.Content {...parts.content}>
+        <ComponentParts.Content aria-busy={loading || undefined} {...parts.content}>
           <ComponentParts.List {...plainList} {...parts.list}>
             {collection.items.map((item) => (
               <ComponentParts.Item data-combo="block" {...parts.item} key={item.value} item={item}>
@@ -185,6 +217,10 @@ export const Select = Object.assign(function Select({
                 )}
               </ComponentParts.Item>
             ))}
+            {loading &&
+              Array.from({ length: loadingCount }, (_, index) => (
+                <Skeleton.Item key={index} index={index} icon={skeletonIcon} {...parts.skeleton} />
+              ))}
           </ComponentParts.List>
         </ComponentParts.Content>
       </ComponentParts.Positioner>

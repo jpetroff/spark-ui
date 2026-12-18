@@ -7,9 +7,26 @@
   import { Combobox as ComponentParts } from './ark/index.ts'
   import { createListCollection } from './ark/index.ts'
   import { Button } from '@spark/button/svelte.ts'
+  import { Skeleton } from '@spark/skeleton/svelte.ts'
+  import { untrack } from 'svelte'
 
-  let { items, placeholder = 'Search', emptyText, clearLabel = 'Clear value', clearIcon, triggerLabel = 'Show options', indicator, itemIndicator, itemControl = 'indicator', parts = {} }: ComboboxProps = $props()
+  let { items, placeholder = 'Search', emptyText, clearLabel = 'Clear value', clearIcon, triggerLabel = 'Show options', indicator, itemIndicator, itemControl = 'indicator', loading = false, loadingCount = 4, loadingLabel = 'Loading', parts = {} }: ComboboxProps = $props()
   const checkbox = $derived(itemControl === 'checkbox')
+  /* Placeholder rows take the leading column when real rows have one. */
+  const skeletonIcon = $derived(checkbox || items.some((item) => !!item.icon))
+
+  type SyncApi = { inputValue: string; value: string[]; selectedItems: unknown[]; syncSelectedItems(): void }
+  /**
+   * A selected value can arrive before its option. When its placeholder goes because the option
+   * arrived, fill the input with its label, as Ark asks for asynchronous collections
+   * (syncSelectedItems). Text the user typed is never replaced.
+   */
+  function syncWhenResolved(combobox: () => SyncApi) {
+    return () => () => {
+      const api = untrack(combobox)
+      if (!api.inputValue && api.value.length > 0 && api.selectedItems.length === api.value.length) api.syncSelectedItems()
+    }
+  }
   let query = $state('')
   const collection = $derived.by(() => {
     const needle = query.trim().toLowerCase()
@@ -20,6 +37,7 @@
 </script>
 
 <ComponentParts.Root
+  {loading}
   {...parts.root}
   {collection}
   onInputValueChange={(details) => {
@@ -29,7 +47,15 @@
 >
   <!-- TODO(combo): the input with inline buttons is not a combo row yet. -->
   <ComponentParts.Control {...parts.control}>
-    <ComponentParts.Input {...parts.input} {placeholder} />
+    <ComponentParts.Context>
+      {#snippet render(combobox)}
+        <!-- A value whose option has not loaded yet: hold its place over the empty input. The input stays mounted, so typing never loses focus. -->
+        {@const pending = loading && !combobox().inputValue && combobox().value.length > combobox().selectedItems.length}
+        {@const described: Record<string, string> = pending ? { 'aria-description': loadingLabel } : {}}
+        <ComponentParts.Input {...parts.input} {...described} placeholder={pending ? undefined : placeholder} />
+        {#if pending}<span data-value-pending="" aria-hidden="true" {@attach syncWhenResolved(combobox)}><Skeleton.Bar /></span>{/if}
+      {/snippet}
+    </ComponentParts.Context>
     <ComponentParts.ClearTrigger aria-label={clearLabel} title={clearLabel} {...parts.clearTrigger}>
       {#snippet asChild(props)}
         <Button.Root variant="inline" backdrop data-icon-only="" {...props()}><span data-slot="icon" aria-hidden="true">{#if clearIcon}{@render clearIcon()}{:else}<IconX />{/if}</span></Button.Root>
@@ -43,7 +69,7 @@
   </ComponentParts.Control>
   <ComponentParts.Positioner {...parts.positioner}>
     <ComponentParts.Content {...parts.content}>
-      <ComponentParts.Empty {...parts.empty}>{#if emptyText}{@render emptyText()}{:else}No results{/if}</ComponentParts.Empty>
+      {#if !loading}<ComponentParts.Empty {...parts.empty}>{#if emptyText}{@render emptyText()}{:else}No results{/if}</ComponentParts.Empty>{/if}
       <!-- Content is the labelled listbox; drop zag's label on the role-less List (axe aria-required-children). -->
       <ComponentParts.List aria-labelledby={null} {...parts.list}>
         {#each collection.items as item (item.value)}
@@ -67,6 +93,11 @@
             {/if}
           </ComponentParts.Item>
         {/each}
+        {#if loading}
+          {#each { length: loadingCount }, index (index)}
+            <Skeleton.Item {index} icon={skeletonIcon} {...parts.skeleton} />
+          {/each}
+        {/if}
       </ComponentParts.List>
     </ComponentParts.Content>
   </ComponentParts.Positioner>

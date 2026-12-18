@@ -20,6 +20,11 @@
     text-overflow: ellipsis;
   }
 
+  /* Busy: the click is ignored until loading ends, and the pointer says so. */
+  .spark-button[data-loading] {
+    cursor: wait;
+  }
+
   :where(.spark-button-icon-slot, .spark-button-shortcut) {
     display: inline-flex;
     align-items: center;

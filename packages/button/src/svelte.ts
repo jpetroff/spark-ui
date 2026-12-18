@@ -6,7 +6,9 @@ import ButtonIcon from './svelte/button-icon.svelte'
 import ButtonLabel from './svelte/button-label.svelte'
 import ButtonShortcut from './svelte/button-shortcut.svelte'
 import ButtonComponent from './svelte/button-composition.svelte'
+import type { ButtonShimmer } from './common/variants.ts'
 export type { ButtonProps as ButtonRootProps } from './svelte/button.svelte'
+export type { ButtonShimmer } from './common/variants.ts'
 
 /**
  * Compound usage (all primitive props and snippets remain available):
@@ -33,6 +35,12 @@ export interface ButtonProps extends Omit<ComponentProps<typeof ButtonPrimitive>
   /** Keyboard shortcut chip after the label, such as "⌘E". */
   shortcut?: string
   /**
+   * What a `loading` button shows while it waits: a band sweeping through the label (`text`,
+   * default), across the fill (`background`), both in step, or nothing beyond the wait cursor
+   * (`none`). An icon-only button has no label, so `text` sweeps its fill instead.
+   */
+  shimmer?: ButtonShimmer
+  /**
    * Props for the nested primitives. Add or remove entries with the markup. Native button props,
    * variant and size can also go on Button itself; they reach Button.Root first and
    * parts.button is applied after them. A trigger's asChild snippet spreads its props here:
@@ -57,6 +65,8 @@ export interface ButtonProps extends Omit<ComponentProps<typeof ButtonPrimitive>
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/button
  * @example
  * <Button variant="outline">Save</Button>
+ * <Button loading={saving} onclick={save}>Save</Button>
+ * <Button loading shimmer="both">Publishing</Button>
  * <Button.Root variant="outline">
  *   <Button.Icon><DownloadIcon /></Button.Icon>
  *   <Button.Label>Export</Button.Label>

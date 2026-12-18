@@ -5,16 +5,35 @@
   import { TreeView as ComponentParts } from './ark/index.ts'
   import { createTreeCollection } from './ark/index.ts'
   import type { TreeViewSampleNode } from '../svelte.ts'
+  import { Skeleton } from '@spark/skeleton/svelte.ts'
 
-  let { label, nodes, nodeIcon, branchIndicator, parts = {} }: TreeViewProps = $props()
-  const collection = $derived(
+  let {
+    label,
+    nodes,
+    nodeIcon,
+    branchIndicator,
+    loading = false,
+    loadingCount = 4,
+    parts = {},
+  }: TreeViewProps = $props()
+  const initial = $derived(
     createTreeCollection<TreeViewSampleNode>({
       nodeToValue: (node) => node.id,
       nodeToString: (node) => node.name,
       rootNode: { id: 'ROOT', name: '', children: nodes },
     }),
   )
+  /* Children loaded on demand live in the machine's next collection; new `nodes` start over. */
+  let loaded = $state.raw<{ from: typeof initial; collection: typeof initial }>()
+  const collection = $derived(loaded?.from === initial ? loaded.collection : initial)
+  const skeletonIcon = $derived(!!nodeIcon || nodes.some((node) => !!node.icon))
 </script>
+
+{#snippet renderSkeletons(count: number)}
+  {#each { length: count }, index (index)}
+    <Skeleton.Item {index} icon={skeletonIcon} {...parts.skeleton} />
+  {/each}
+{/snippet}
 
 {#snippet renderIcon(node: TreeViewSampleNode, branch: boolean, expanded: boolean)}
   {#if node.icon}
@@ -26,7 +45,7 @@
 
 {#snippet renderNode(node: TreeViewSampleNode, indexPath: number[])}
   <ComponentParts.NodeProvider {node} {indexPath}>
-    {#if node.children?.length}
+    {#if collection.isBranchNode(node)}
       <ComponentParts.Branch {...parts.branch}>
         <ComponentParts.BranchControl data-combo="block" {...parts.branchControl}>
           <span data-combo="leading">
@@ -37,8 +56,16 @@
           </span>
           <span data-combo="mid"><ComponentParts.BranchText {...parts.branchText}>{node.name}</ComponentParts.BranchText></span>
         </ComponentParts.BranchControl>
+        <!-- The branch opens only once its children arrive, so placeholders sit outside it. -->
+        <ComponentParts.NodeContext>
+          {#snippet render(state)}
+            {#if state().loading}
+              <div data-skeleton-group="" aria-hidden="true">{@render renderSkeletons(Math.min(node.childrenCount ?? loadingCount, loadingCount))}</div>
+            {/if}
+          {/snippet}
+        </ComponentParts.NodeContext>
         <ComponentParts.BranchContent {...parts.branchContent}>
-          {#each node.children as child, index (child.id)}
+          {#each node.children ?? [] as child, index (child.id)}
             {@render renderNode(child, [...indexPath, index])}
           {/each}
         </ComponentParts.BranchContent>
@@ -54,11 +81,19 @@
   </ComponentParts.NodeProvider>
 {/snippet}
 
-<ComponentParts.Root {...parts.root} {collection}>
+<ComponentParts.Root
+  {...parts.root}
+  {collection}
+  onLoadChildrenComplete={(details) => {
+    loaded = { from: initial, collection: details.collection }
+    parts.root?.onLoadChildrenComplete?.(details)
+  }}
+>
   <ComponentParts.Label {...parts.label}>{@render label()}</ComponentParts.Label>
-  <ComponentParts.Tree {...parts.tree}>
-    {#each nodes as node, index (node.id)}
+  <ComponentParts.Tree aria-busy={loading || undefined} {...parts.tree}>
+    {#each collection.rootNode.children ?? [] as node, index (node.id)}
       {@render renderNode(node, [index])}
     {/each}
+    {#if loading}{@render renderSkeletons(loadingCount)}{/if}
   </ComponentParts.Tree>
 </ComponentParts.Root>

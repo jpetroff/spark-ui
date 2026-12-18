@@ -74,6 +74,7 @@
       "@spark/select/*": ["./packages/select/src/*"],
       "@spark/shared/*": ["./packages/shared/src/*"],
       "@spark/signature-pad/*": ["./packages/signature-pad/src/*"],
+      "@spark/skeleton/*": ["./packages/skeleton/src/*"],
       "@spark/slider/*": ["./packages/slider/src/*"],
       "@spark/splitter/*": ["./packages/splitter/src/*"],
       "@spark/steps/*": ["./packages/steps/src/*"],

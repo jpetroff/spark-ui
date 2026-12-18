@@ -3,6 +3,8 @@
 import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
+import { cn } from '@spark/utils/spark-utils.ts'
+import { shimmerFor, type ButtonShimmer } from './common/variants.ts'
 import {
   Button as ButtonPrimitive,
   ButtonIcon,
@@ -10,6 +12,7 @@ import {
   ButtonShortcut,
 } from './react/button.tsx'
 export type { ButtonProps as ButtonRootProps } from './react/button.tsx'
+export type { ButtonShimmer } from './common/variants.ts'
 
 /**
  * Editable assembled Button component. Customize its markup and props for your application.
@@ -32,6 +35,12 @@ export interface ButtonProps extends Omit<ComponentProps<typeof ButtonPrimitive>
   endIcon?: ReactNode
   /** Keyboard shortcut chip after the label, such as "⌘E". */
   shortcut?: ReactNode
+  /**
+   * What a `loading` button shows while it waits: a band sweeping through the label (`text`,
+   * default), across the fill (`background`), both in step, or nothing beyond the wait cursor
+   * (`none`). An icon-only button has no label, so `text` sweeps its fill instead.
+   */
+  shimmer?: ButtonShimmer
   /**
    * Props for the nested primitives. Add or remove entries with the markup. Native button props,
    * variant and size can also go on Button itself; they reach Button.Root first and
@@ -83,6 +92,8 @@ function rootProps(own: RootProps, part: RootProps = {}): RootProps {
  * <Button icon={<PlusIcon />}>Add</Button>
  * <Menu trigger={<Button variant="outline">Actions</Button>} items={items} />
  * <Button icon={<TrashIcon />} parts={{ button: { "aria-label": "Delete" } }} />
+ * <Button loading={saving} onClick={save}>Save</Button>
+ * <Button loading shimmer="both">Publishing</Button>
  * <Button.Root variant="outline">
  *   <Button.Icon><DownloadIcon /></Button.Icon>
  *   <Button.Label>Export</Button.Label>
@@ -90,17 +101,32 @@ function rootProps(own: RootProps, part: RootProps = {}): RootProps {
  * </Button.Root>
  */
 export const Button = Object.assign(
-  function Button({ children, icon, endIcon, shortcut, parts = {}, ...props }: ButtonProps) {
+  function Button({
+    children,
+    icon,
+    endIcon,
+    shortcut,
+    shimmer = 'text',
+    parts = {},
+    ...props
+  }: ButtonProps) {
     const hasLabel = present(children)
     const hasShortcut = present(shortcut)
     const iconOnly = !hasLabel && !hasShortcut && (present(icon) || present(endIcon))
+    const root = rootProps(props, parts.button)
+    const shimmers = shimmerFor(shimmer, !!root.loading, hasLabel)
     return (
       <ButtonPrimitive
         data-icon-only={iconOnly ? '' : undefined}
-        {...rootProps(props, parts.button)}
+        {...root}
+        className={cn(root.className, shimmers.root)}
       >
         {present(icon) && <ButtonIcon {...parts.icon}>{icon}</ButtonIcon>}
-        {hasLabel && <ButtonLabel {...parts.label}>{children}</ButtonLabel>}
+        {hasLabel && (
+          <ButtonLabel {...parts.label} className={cn(parts.label?.className, shimmers.label)}>
+            {children}
+          </ButtonLabel>
+        )}
         {hasShortcut && <ButtonShortcut {...parts.shortcut}>{shortcut}</ButtonShortcut>}
         {present(endIcon) && (
           <ButtonIcon trailing {...parts.endIcon}>

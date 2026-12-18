@@ -5,6 +5,7 @@
   import type { SelectProps } from '../svelte.ts'
   import { Select as ComponentParts } from './ark/index.ts'
   import { createListCollection } from './ark/index.ts'
+  import { Skeleton } from '@spark/skeleton/svelte.ts'
 
   let {
     items,
@@ -13,22 +14,38 @@
     indicator,
     itemIndicator,
     itemControl = 'indicator',
+    loading = false,
+    loadingCount = 4,
+    loadingLabel = 'Loading options',
     parts = {},
   }: SelectProps = $props()
   const collection = $derived(createListCollection({ items }))
   const checkbox = $derived(itemControl === 'checkbox')
+  /* Placeholder rows take the leading column when real rows have one. */
+  const skeletonIcon = $derived(checkbox || !!icon || items.some((item) => !!item.icon))
 </script>
 
 <ComponentParts.Root {...parts.root} {collection}>
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
       {#if icon}<span data-combo="leading"><span data-slot="icon" aria-hidden="true">{@render icon()}</span></span>{/if}
-      <span data-combo="mid"><ComponentParts.ValueText {...parts.valueText} {placeholder} /></span>
+      <span data-combo="mid">
+        <ComponentParts.Context>
+          {#snippet render(select)}
+            <!-- A value whose option has not loaded yet: hold its place instead of the placeholder. -->
+            {#if loading && select().value.length > select().selectedItems.length}
+              <span data-value-pending=""><Skeleton.Bar width={60} /><span class="spark-visually-hidden">{loadingLabel}</span></span>
+            {:else}
+              <ComponentParts.ValueText {...parts.valueText} {placeholder} />
+            {/if}
+          {/snippet}
+        </ComponentParts.Context>
+      </span>
       <span data-combo="trailing"><ComponentParts.Indicator aria-hidden="true" {...parts.indicator}>{#if indicator}{@render indicator()}{:else}<IconChevronDown />{/if}</ComponentParts.Indicator></span>
     </ComponentParts.Trigger>
   </ComponentParts.Control>
   <ComponentParts.Positioner {...parts.positioner}>
-    <ComponentParts.Content {...parts.content}>
+    <ComponentParts.Content aria-busy={loading || undefined} {...parts.content}>
       <!-- Content is the labelled, focusable listbox; drop zag's label and tab stop on the role-less List (axe aria-required-children). -->
       <ComponentParts.List aria-labelledby={null} tabindex={null} {...parts.list}>
         {#each collection.items as item (item.value)}
@@ -52,6 +69,11 @@
             {/if}
           </ComponentParts.Item>
         {/each}
+        {#if loading}
+          {#each { length: loadingCount }, index (index)}
+            <Skeleton.Item {index} icon={skeletonIcon} {...parts.skeleton} />
+          {/each}
+        {/if}
       </ComponentParts.List>
     </ComponentParts.Content>
   </ComponentParts.Positioner>

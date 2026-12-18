@@ -4,6 +4,7 @@ import type { ComponentProps, Snippet } from 'svelte'
 import { Combobox as ComponentParts } from './svelte/ark/index.ts'
 import type { HTMLAttributes } from 'svelte/elements'
 import AssembledComponent from './svelte/combobox-composition.svelte'
+import type { Skeleton } from '@spark/skeleton/svelte.ts'
 export * from './svelte/ark/index.ts'
 
 /** Optional row content of an option, next to `value`, `label` and `disabled`. */
@@ -47,6 +48,18 @@ export interface ComboboxProps {
    * checkbox mark, which suits multiple selection.
    */
   itemControl?: 'indicator' | 'checkbox'
+  /**
+   * Options are on their way, such as while a search request runs. The list shows `loadingCount`
+   * placeholder rows after the options it already has instead of `emptyText`, assistive
+   * technology hears "Loading results", and a selected value whose option has not arrived yet
+   * holds its place in the input with a placeholder bar. The value is kept: its label fills the
+   * input as soon as its option is in `items`.
+   */
+  loading?: boolean
+  /** Placeholder rows while loading: about as many as the list usually shows. Default 4. */
+  loadingCount?: number
+  /** Read in place of a selected value whose option has not arrived yet. */
+  loadingLabel?: string
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** value/defaultValue, multiple, onValueChange, onInputValueChange, openOnClick, allowCustomValue and name. */
@@ -79,6 +92,8 @@ export interface ComboboxProps {
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
     /** Selected option marker props. */
     itemIndicator?: Omit<ComponentProps<typeof ComponentParts.ItemIndicator>, 'children'>
+    /** Every placeholder row while loading; `index` varies the text width per row. */
+    skeleton?: Omit<ComponentProps<typeof Skeleton.Item>, 'index'>
   }
 }
 
@@ -89,5 +104,6 @@ export interface ComboboxProps {
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/combobox
  * @example
  * <Field>{#snippet label()}Country{/snippet}<Combobox items={[{ value: "fr", label: "France" }]} /></Field>
+ * <Combobox loading={searching} items={results} parts={{ root: { onInputValueChange: search } }} />
  */
 export const Combobox = Object.assign(AssembledComponent, ComponentParts)

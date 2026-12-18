@@ -7,6 +7,8 @@ import { useState } from 'react'
 import { expect, waitFor } from 'storybook/test'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
+import { useSimulatedLoad } from '@/docs/simulated-load.ts'
+import { Button } from '@spark/button/react.tsx'
 const items = [
   { value: 'react', label: 'React' },
   { value: 'svelte', label: 'Svelte' },
@@ -178,6 +180,62 @@ export const CheckboxItems: Story = {
     await userEvent.click(svelte)
     await waitFor(() => expect(mark(svelte)).toBe('visible'))
     await expect(svelte.querySelector('[data-part="item-indicator"]')).toBeNull()
+  },
+}
+
+/**
+ * Options are loading: the list shows placeholder rows that match option rows, and the popup
+ * is marked busy until they arrive.
+ */
+export const Loading: Story = {
+  args: { items: [], loading: true, parts: { root: { defaultOpen: true } } },
+  play: async ({ canvasElement }) => {
+    const content = await waitFor(() => {
+      const element = canvasElement.ownerDocument.querySelector(
+        '[data-scope="select"][data-part="content"]',
+      )
+      if (!element) throw new Error('content not rendered')
+      return element
+    })
+    await expect(content).toHaveAttribute('aria-busy', 'true')
+    await expect(content.querySelectorAll('[data-skeleton="item"]')).toHaveLength(4)
+  },
+}
+
+/** Placeholder rows take the icon column when the select has icons. */
+export const LoadingWithIcons: Story = {
+  args: { icon: icons.code, items: [], loading: true, parts: { root: { defaultOpen: true } } },
+}
+
+/**
+ * The value is known before its options: the trigger holds its place with a placeholder bar
+ * instead of the placeholder text, and shows the label once the options arrive. Reload to
+ * watch it again.
+ */
+export const LoadingSelectedValue: Story = {
+  render: function LoadingSelectedValue({ label, ...args }) {
+    const { loading, data, reload } = useSimulatedLoad(items)
+    return (
+      <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
+        <Field label={label}>
+          <Select
+            {...args}
+            loading={loading}
+            items={data ?? []}
+            parts={{ root: { defaultValue: ['svelte'] } }}
+          />
+        </Field>
+        <Button variant="outline" size="sm" onClick={reload}>
+          Reload options
+        </Button>
+      </div>
+    )
+  },
+  play: async ({ canvas }) => {
+    const trigger = canvas.getByRole('combobox', { name: 'Framework' })
+    await expect(trigger.querySelector('[data-value-pending] [data-skeleton="bar"]')).not.toBeNull()
+    await expect(trigger).not.toHaveTextContent('Select an option')
+    await waitFor(() => expect(trigger).toHaveTextContent('Svelte'), { timeout: 4000 })
   },
 }
 

@@ -22,6 +22,14 @@
      * space, so the host's internal layout is unchanged.
      */
     backdrop?: boolean
+    /**
+     * Busy: the action is running. The button keeps its look and focus, shows a wait cursor,
+     * sets aria-busy and data-loading, and ignores clicks (and the form submission a click
+     * would start) until loading ends. Use `disabled` instead when the action is unavailable.
+     * Add a shimmer with the `spark-shimmer-text` and `spark-shimmer-bg` classes, or use the
+     * assembled Button's `shimmer` prop.
+     */
+    loading?: boolean
     ref?: HTMLButtonElement | null
   }
 </script>
@@ -35,18 +43,33 @@
     variant = 'default',
     size = 'default',
     backdrop = false,
+    loading = false,
     type = 'button',
     ref = $bindable(null),
     'data-icon-only': iconOnly,
     children,
+    onclick,
     ...props
   }: ButtonProps = $props()
   const square = $derived(iconOnly != null && iconOnly !== false)
+
+  /** A loading button swallows activation, so a second click cannot repeat the running action. */
+  function handleClick(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }) {
+    if (loading) {
+      event.preventDefault()
+      event.stopPropagation()
+      return
+    }
+    onclick?.(event)
+  }
 </script>
 
 <button
   data-backdrop={backdrop ? '' : undefined}
+  aria-busy={loading || undefined}
   {...props}
+  onclick={handleClick}
+  data-loading={loading ? '' : undefined}
   {type}
   bind:this={ref}
   data-slot="button"

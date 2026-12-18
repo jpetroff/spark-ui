@@ -1,0 +1,154 @@
+/*
+ * Storybook-only containers for the loading layout samples. They stand in for an app's own
+ * layout CSS: the same rules lay out the placeholders and the loaded content, which is the
+ * point of the samples. Values come from the theme tokens.
+ */
+.sample-frame {
+  inline-size: min(100%, 52rem);
+  border: var(--size-border) solid var(--color-border-divider);
+  border-radius: var(--radius-overlay);
+  overflow: hidden;
+}
+
+/* ─── List / inbox ───────────────────────────────────────────────────────────── */
+
+.sample-list-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-content-gap);
+  padding: var(--space-layout-minor) var(--space-layout-major);
+  border-block-end: var(--size-border) solid var(--color-border-divider);
+}
+
+.sample-list-search {
+  flex: 1;
+  max-inline-size: 20rem;
+}
+
+.sample-list-rows {
+  display: grid;
+  padding: var(--space-list-inset);
+}
+
+.sample-list-row {
+  --s-combo--padding-block: var(--space-layout-minor);
+}
+
+.sample-avatar {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-background-neutral-pressed);
+  font-size: var(--font-size-caption);
+}
+
+/* ─── Dashboard ──────────────────────────────────────────────────────────────── */
+
+.sample-dashboard {
+  display: grid;
+  gap: var(--space-stack-gap);
+  padding: var(--space-layout-major);
+}
+
+.sample-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-stack-gap);
+}
+
+.sample-tile,
+.sample-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-unit);
+  min-inline-size: 0;
+  padding: var(--space-panel-inset);
+  border: var(--size-border) solid var(--color-border-divider);
+  border-radius: var(--radius-overlay);
+}
+
+.sample-tile-label {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  color: var(--color-text-secondary);
+}
+
+.sample-tile-value {
+  font-size: var(--font-size-heading-3);
+  line-height: var(--line-height-heading-3);
+  font-weight: var(--font-weight-title);
+}
+
+.sample-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
+  gap: var(--space-stack-gap);
+}
+
+.sample-card {
+  gap: var(--space-stack-gap);
+}
+
+.sample-card-title {
+  margin: 0;
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+  font-weight: var(--font-weight-title);
+}
+
+.sample-chart {
+  block-size: 10rem;
+}
+
+/* ─── Detail / form ──────────────────────────────────────────────────────────── */
+
+.sample-form {
+  display: grid;
+  gap: var(--space-section-gap);
+  padding: var(--space-layout-major);
+}
+
+.sample-form-header {
+  display: grid;
+  gap: var(--space-unit);
+}
+
+.sample-form-title {
+  margin: 0;
+  font-size: var(--font-size-heading-2);
+  line-height: var(--line-height-heading-2);
+}
+
+.sample-form-intro {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.sample-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-stack-gap);
+}
+
+.sample-field {
+  display: grid;
+  gap: var(--space-field-gap);
+}
+
+.sample-field-label {
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-control);
+  font-weight: var(--font-weight-label);
+}
+
+.sample-control {
+  block-size: var(--size-row-min);
+}
+
+.sample-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-content-gap);
+}

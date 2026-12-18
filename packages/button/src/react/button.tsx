@@ -1,6 +1,6 @@
 'use client'
 
-import type { ComponentProps } from 'react'
+import type { ComponentProps, MouseEvent } from 'react'
 import { cn } from '@spark/utils/spark-utils.ts'
 import {
   baseClass,
@@ -31,6 +31,20 @@ export type ButtonProps = ComponentProps<'button'> & {
    * space, so the host's internal layout is unchanged.
    */
   backdrop?: boolean
+  /**
+   * Busy: the action is running. The button keeps its look and focus, shows a wait cursor,
+   * sets aria-busy and data-loading, and ignores clicks (and the form submission a click
+   * would start) until loading ends. Use `disabled` instead when the action is unavailable.
+   * Add a shimmer with the `spark-shimmer-text` and `spark-shimmer-bg` classes, or use the
+   * assembled Button's `shimmer` prop.
+   */
+  loading?: boolean
+}
+
+/** A loading button swallows activation, so a second click cannot repeat the running action. */
+function ignoreWhileLoading(event: MouseEvent<HTMLButtonElement>) {
+  event.preventDefault()
+  event.stopPropagation()
 }
 
 export function Button({
@@ -38,15 +52,20 @@ export function Button({
   variant = 'default',
   size = 'default',
   backdrop = false,
+  loading = false,
   type = 'button',
   'data-icon-only': iconOnly,
+  onClick,
   ...props
 }: ButtonProps) {
   const square = iconOnly != null && iconOnly !== false
   return (
     <button
       data-backdrop={backdrop ? '' : undefined}
+      aria-busy={loading || undefined}
       {...props}
+      onClick={loading ? ignoreWhileLoading : onClick}
+      data-loading={loading ? '' : undefined}
       type={type}
       data-slot="button"
       data-combo={comboFor(variant, size, square)}

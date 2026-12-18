@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { expect, fn, waitFor } from 'storybook/test'
 import { Button } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
@@ -380,6 +381,151 @@ export const InlineInsideControls: Story = {
       await expect(empty.getBoundingClientRect().height).toBeCloseTo(rowMin, 0)
     }
     await expect(canvasElement.querySelectorAll('.spark-button-inline')).toHaveLength(3)
+  },
+}
+
+/**
+ * loading marks the action as running: the button keeps its look and focus, shows a wait cursor
+ * and sets aria-busy, and clicks do nothing until it ends. The assembled Button sweeps a band
+ * through the label by default (shimmer="text").
+ */
+export const Loading: Story = {
+  render: () => {
+    const onClick = fn()
+    return (
+      <Button loading onClick={onClick}>
+        Saving changes
+      </Button>
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Saving changes' })
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    await expect(button).toBeEnabled()
+    await expect(getComputedStyle(button).cursor).toBe('wait')
+    await expect(button.querySelector('.spark-shimmer-text')).not.toBeNull()
+    await userEvent.click(button)
+    await expect(button).toHaveFocus()
+  },
+}
+
+/** A click on a loading button never reaches its handler, so the action cannot run twice. */
+export const LoadingIgnoresClicks: Story = {
+  args: { onClick: fn(), loading: true, children: 'Submit' },
+  render: (args) => <Button.Root {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Submit' }))
+    await expect(args.onClick).not.toHaveBeenCalled()
+  },
+}
+
+/**
+ * Each shimmer on every variant. text sweeps the label from its own color, background sweeps a
+ * band of that color across the fill, and both run them in step: they share one keyframe,
+ * duration and easing (loading.css), so the two bands cross at the same moment. An icon-only
+ * button has no label, so text falls back to the fill.
+ */
+export const ShimmerVariants: Story = {
+  render: () => {
+    const shimmers = ['text', 'background', 'both', 'none'] as const
+    const caption: CSSProperties = { color: 'var(--color-text-secondary)' }
+    return (
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'auto repeat(4, max-content)',
+          gap: 12,
+          alignItems: 'center',
+        }}
+      >
+        <span />
+        {shimmers.map((shimmer) => (
+          <span key={shimmer} style={caption}>
+            {shimmer}
+          </span>
+        ))}
+        {(['default', 'secondary', 'outline', 'ghost'] as const).map((variant) => [
+          <span key={variant} style={caption}>
+            {variant}
+          </span>,
+          ...shimmers.map((shimmer) => (
+            <Button
+              key={`${variant}-${shimmer}`}
+              variant={variant}
+              loading
+              shimmer={shimmer}
+              icon={icons.send}
+            >
+              Publishing
+            </Button>
+          )),
+        ])}
+        <span style={caption}>icon only</span>
+        {shimmers.map((shimmer) => (
+          <Button
+            key={`icon-${shimmer}`}
+            variant="secondary"
+            loading
+            shimmer={shimmer}
+            icon={icons.reset}
+            parts={{ button: { 'aria-label': `Refresh, ${shimmer}` } }}
+          />
+        ))}
+      </div>
+    )
+  },
+  play: async ({ canvas }) => {
+    // Text and background shimmers of one button run on the same beat. With reduced motion
+    // the text dims and the fill glows (different keyframes), still on that beat.
+    const both = canvas.getAllByRole('button', { name: 'Publishing' })[2]
+    const label = both.querySelector('.spark-shimmer-text')!
+    const text = getComputedStyle(label)
+    const fill = getComputedStyle(both, '::after')
+    await expect(both).toHaveClass('spark-shimmer-bg')
+    await expect(text.animationName).toMatch(/^spark-shimmer/)
+    await expect(fill.animationName).toMatch(/^spark-shimmer/)
+    await expect(text.animationDuration).toBe(fill.animationDuration)
+    await expect(text.animationDelay).toBe(fill.animationDelay)
+    await expect(text.animationTimingFunction).toBe(fill.animationTimingFunction)
+  },
+}
+
+/**
+ * The usual flow: loading while a request runs, then the button returns to rest. The second
+ * click during the request is ignored.
+ */
+export const LoadingWhileSaving: Story = {
+  render: function LoadingWhileSaving() {
+    const [saving, setSaving] = useState(false)
+    const [saved, setSaved] = useState(0)
+    function save() {
+      setSaving(true)
+      setTimeout(() => {
+        setSaving(false)
+        setSaved((count) => count + 1)
+      }, 1600)
+    }
+    return (
+      <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+        {/* The label stays put so the button keeps its width; the status says what's happening. */}
+        <Button loading={saving} shimmer="both" onClick={save}>
+          Save
+        </Button>
+        <span role="status" style={{ color: 'var(--color-text-secondary)' }}>
+          {saving ? 'Saving…' : saved ? `Saved ${saved}×` : 'Not saved yet'}
+        </span>
+      </div>
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Save' })
+    await userEvent.click(button)
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    await expect(canvas.getByRole('status')).toHaveTextContent('Saving…')
+    await userEvent.click(button)
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('Saved 1×'), {
+      timeout: 4000,
+    })
   },
 }
 

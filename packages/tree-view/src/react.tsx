@@ -3,9 +3,10 @@
 import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { createTreeCollection } from './react/ark/index.ts'
 import { TreeView as ComponentParts } from './react/ark/index.ts'
+import { Skeleton } from '@spark/skeleton/react.tsx'
 import { IconChevronRight } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
@@ -16,6 +17,12 @@ export interface TreeViewSampleNode {
   /** Row icon, rendered in the shared icon slot. Takes precedence over `nodeIcon`. */
   icon?: ReactNode
   children?: TreeViewSampleNode[]
+  /**
+   * A branch whose children load on demand: set it (0 or more) and leave `children` out, and
+   * pass `parts.root.loadChildren`. While they load, the branch shows that many placeholder
+   * rows (at most `loadingCount`); the loaded children are kept by the wrapper.
+   */
+  childrenCount?: number
 }
 
 /** Row state passed to `nodeIcon`. */
@@ -39,6 +46,14 @@ export interface TreeViewProps {
   nodeIcon?: (node: TreeViewSampleNode, state: TreeViewNodeIconState) => ReactNode
   /** Branch expansion arrow content. Defaults to the Tabler `chevron-right` icon, which the theme rotates when open. */
   branchIndicator?: ReactNode
+  /**
+   * The top-level nodes are on their way. The tree shows `loadingCount` placeholder rows after
+   * the nodes it already has and is marked busy. Expanded and selected values given in
+   * `parts.root` are kept and apply once their nodes arrive.
+   */
+  loading?: boolean
+  /** Placeholder rows for the top level while loading, and the most for a loading branch. Default 4. */
+  loadingCount?: number
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Expanded/selected values, selectionMode, callbacks and render strategy. */
@@ -64,6 +79,8 @@ export interface TreeViewProps {
     item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children'>
     /** Leaf text props. */
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
+    /** Every placeholder row while loading; `index` varies the text width per row. */
+    skeleton?: Omit<ComponentProps<typeof Skeleton.Item>, 'index'>
   }
 }
 
@@ -72,15 +89,19 @@ export interface TreeViewProps {
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/tree-view
  * @example
  * <TreeView label="Files" nodes={[{ id: "readme", name: "README.md" }]} />
+ * <TreeView label="Files" loading={!files} nodes={files ?? []} />
+ * <TreeView label="Files" nodes={[{ id: "src", name: "src", childrenCount: 3 }]} parts={{ root: { loadChildren: ({ node }) => fetchChildren(node.id) } }} />
  */
 export const TreeView = Object.assign(function TreeView({
   label,
   nodes,
   nodeIcon,
   branchIndicator = <IconChevronRight />,
+  loading = false,
+  loadingCount = 4,
   parts = {},
 }: TreeViewProps) {
-  const collection = useMemo(
+  const initial = useMemo(
     () =>
       createTreeCollection<TreeViewSampleNode>({
         nodeToValue: (node) => node.id,
@@ -89,6 +110,16 @@ export const TreeView = Object.assign(function TreeView({
       }),
     [nodes],
   )
+  /* Children loaded on demand live in the machine's next collection; new `nodes` start over. */
+  const [loaded, setLoaded] = useState<{ from: typeof initial; collection: typeof initial }>()
+  const collection = loaded?.from === initial ? loaded.collection : initial
+  const skeletonIcon = nodeIcon != null || nodes.some((node) => node.icon != null)
+
+  function renderSkeletons(count: number) {
+    return Array.from({ length: count }, (_, index) => (
+      <Skeleton.Item key={index} index={index} icon={skeletonIcon} {...parts.skeleton} />
+    ))
+  }
 
   function renderIcon(node: TreeViewSampleNode, state: TreeViewNodeIconState): ReactNode {
     const icon = node.icon ?? nodeIcon?.(node, state)
@@ -100,12 +131,11 @@ export const TreeView = Object.assign(function TreeView({
   }
 
   function renderNode(node: TreeViewSampleNode, indexPath: number[]): ReactNode {
-    const leafIcon = node.children?.length
-      ? null
-      : renderIcon(node, { branch: false, expanded: false })
+    const branch = collection.isBranchNode(node)
+    const leafIcon = branch ? null : renderIcon(node, { branch: false, expanded: false })
     return (
       <ComponentParts.NodeProvider key={node.id} node={node} indexPath={indexPath}>
-        {node.children?.length ? (
+        {branch ? (
           <ComponentParts.Branch {...parts.branch}>
             <ComponentParts.BranchControl data-combo="block" {...parts.branchControl}>
               <span data-combo="leading">
@@ -122,8 +152,18 @@ export const TreeView = Object.assign(function TreeView({
                 </ComponentParts.BranchText>
               </span>
             </ComponentParts.BranchControl>
+            {/* The branch opens only once its children arrive, so placeholders sit outside it. */}
+            <ComponentParts.NodeContext>
+              {(state) =>
+                state.loading && (
+                  <div data-skeleton-group="" aria-hidden="true">
+                    {renderSkeletons(Math.min(node.childrenCount ?? loadingCount, loadingCount))}
+                  </div>
+                )
+              }
+            </ComponentParts.NodeContext>
             <ComponentParts.BranchContent {...parts.branchContent}>
-              {node.children.map((child, index) => renderNode(child, [...indexPath, index]))}
+              {node.children?.map((child, index) => renderNode(child, [...indexPath, index]))}
             </ComponentParts.BranchContent>
           </ComponentParts.Branch>
         ) : (
@@ -139,10 +179,18 @@ export const TreeView = Object.assign(function TreeView({
   }
 
   return (
-    <ComponentParts.Root {...parts.root} collection={collection}>
+    <ComponentParts.Root
+      {...parts.root}
+      collection={collection}
+      onLoadChildrenComplete={(details) => {
+        setLoaded({ from: initial, collection: details.collection })
+        parts.root?.onLoadChildrenComplete?.(details)
+      }}
+    >
       <ComponentParts.Label {...parts.label}>{label}</ComponentParts.Label>
-      <ComponentParts.Tree {...parts.tree}>
-        {nodes.map((node, index) => renderNode(node, [index]))}
+      <ComponentParts.Tree aria-busy={loading || undefined} {...parts.tree}>
+        {collection.rootNode.children?.map((node, index) => renderNode(node, [index]))}
+        {loading && renderSkeletons(loadingCount)}
       </ComponentParts.Tree>
     </ComponentParts.Root>
   )

@@ -15,4 +15,20 @@
     max-block-size: var(--available-height, 100dvh);
     overflow: auto;
   }
+  /*
+   * A selected value whose option is still loading: a placeholder bar over the empty input, at
+   * the start of its text. It ignores the pointer, so the input stays usable underneath.
+   */
+  [data-scope='combobox'][data-part='control']:has(> [data-value-pending]) {
+    position: relative;
+  }
+  [data-scope='combobox'] [data-value-pending] {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--space-row-inline, 0.5rem);
+    display: flex;
+    align-items: center;
+    inline-size: 40%;
+    pointer-events: none;
+  }
 }

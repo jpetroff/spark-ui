@@ -1,0 +1,125 @@
+import { Meta, Canvas, Source } from '@storybook/addon-docs/blocks'
+import * as LayoutStories from '../../packages/skeleton/src/layouts.stories.tsx'
+import * as SkeletonStories from '../../packages/skeleton/src/skeleton.stories.tsx'
+import * as ButtonStories from '../../packages/button/src/button.stories.tsx'
+import * as SelectStories from '../../packages/select/src/select.stories.tsx'
+import * as TreeViewStories from '../../packages/tree-view/src/tree-view.stories.tsx'
+
+<Meta title="Guides/Loading" />
+
+# Loading
+
+Three tools, one rule: **keep everything that is already known on screen, and hold the place of
+what is not.**
+
+- **An action the user started** (save, send, publish): Button `loading`.
+- **Items of a list, menu or tree**: `loading` on Select, Combobox or TreeView, or `Skeleton`.
+- **A whole section or page**: a layout skeleton, the real containers with Skeleton leaves.
+- **Work with a known amount done** (an upload): Progress.
+
+All shimmers run one keyframe on one beat (`--duration-shimmer`, `--ease-shimmer` in
+`tokens.css`), so everything that starts loading together sweeps together. With reduced motion
+nothing moves: the same beat dims and restores the placeholders in place.
+
+## Button loading
+
+`loading` keeps the button's look and focus, shows a wait cursor, sets `aria-busy`, and ignores
+clicks (including the form submission a click would start) until it ends. Use `disabled` instead
+when the action is not available at all.
+
+<Canvas of={ButtonStories.ShimmerVariants} sourceState="none" />
+
+The assembled Button picks a shimmer with `shimmer`: `text` (default), `background`, `both` or
+`none`. The same effects are plain classes for anything else that waits:
+
+<Source
+  language="tsx"
+  dark
+  code={`<Button loading={saving} onClick={save}>Save</Button>
+<Button loading shimmer="both">Publishing</Button>
+
+// Any element: the text shimmer starts from the element's own color,
+// the background band from currentColor (tune it with --s-shimmer--color).
+
+<span className="spark-shimmer-text">Syncing 3 files…</span>
+<div className="spark-shimmer-bg">…</div>`}
+/>
+
+Apply both classes in the same render and they stay in step: same keyframe, duration and easing.
+Every band is drawn in one shared space, the viewport: a train of bands spaced one gap apart
+that moves at one speed on any screen. A button's text band and fill band overlap exactly, the
+bars of a skeleton row light up in turn, and each spot sees one band pass, then a rest.
+Things that start shimmering at different times run out of step, so switch a region to
+loading in one render. Tune the band with `--s-shimmer--band` (default `10rem`) and the
+spacing with `--s-shimmer--gap` (default six bands) on a common ancestor.
+
+## Lists that load
+
+Select, Combobox and TreeView take `loading`. The list shows placeholder rows that match its
+real rows (same row height, an icon column when the real rows have icons), and the list is
+marked busy. A selected value that arrives before its option keeps its place with a bar in
+the trigger or input, and its label appears as soon as the option does. Tree branches with a
+`childrenCount` load their children on demand through `parts.root.loadChildren`.
+
+<Canvas of={SelectStories.LoadingSelectedValue} sourceState="none" />
+<Canvas of={TreeViewStories.LazyBranches} sourceState="none" />
+
+<Source
+  language="tsx"
+  dark
+  code={`<Select loading={!users} items={users ?? []} parts={{ root: { defaultValue: [ownerId] } }} />
+<Combobox loading={searching} items={results} />
+<TreeView label="Files" loading={!files} nodes={files ?? []} />`}
+/>
+
+Show about as many placeholder rows as the list usually shows (`loadingCount`, default 4), not
+more: a long column of bars reads as a promise of a long list.
+
+## Layout skeletons
+
+A section that loads keeps its real containers (frames, grids, toolbars, card titles that never
+change) and swaps only the leaves for Skeleton parts. Toggle `loaded` in each sample: nothing
+around the content moves.
+
+<Canvas of={LayoutStories.List} sourceState="none" />
+<Canvas of={LayoutStories.Dashboard} sourceState="none" />
+<Canvas of={LayoutStories.DetailForm} sourceState="none" />
+
+### Build your own
+
+1. **Render the real layout.** Use the same containers, classes and grid for loading and loaded
+   states. A separate "loading page" drifts out of step with the real one.
+2. **Swap leaves, at their real size.** Put a `Skeleton.Bar` inside the element that will hold
+   the text, so it takes that element's type: a bar inside a heading is a heading line tall.
+   Use `Skeleton.Icon` (`round`, `size`) for icons and avatars, `Skeleton.Block` for charts,
+   images and controls (give it the control's height, such as `--size-row-min`), and
+   `Skeleton.Item` for list rows.
+3. **Keep what is known.** Toolbars, search fields, titles and navigation stay real and usable.
+   Actions that need the data are `disabled` until it arrives, not `loading`.
+4. **Say it once.** Wrap the loading section in one `Skeleton.Root` with a `label`, such as
+   "Loading messages": screen readers hear that instead of a series of shapes. Do not put a
+   placeholder alone inside a heading or paragraph, which would read as empty; use a plain
+   element with the same class.
+
+<Source
+  language="tsx"
+  dark
+  code={`<Skeleton.Root label="Loading profile">
+  <div className="profile-header">
+    <Skeleton.Icon round size="3rem" />
+    <div className="profile-name"><Skeleton.Bar width={40} /></div>
+  </div>
+  <Skeleton.Block className="profile-chart" height="12rem" />
+</Skeleton.Root>`}
+/>
+
+Bar widths given as numbers are percentages, and also keep that fraction of 10em as a floor so
+bars stay visible in containers sized by their content. Vary them, as the samples do, so a
+column reads as text.
+
+## Skeleton parts
+
+<Canvas of={SkeletonStories.Primitives} sourceState="none" />
+
+The parts have functional sizes without the theme (`functional.css`); the theme adds the fill
+(`--color-background-skeleton`), the light band (`--color-skeleton-shimmer`) and the shimmer.

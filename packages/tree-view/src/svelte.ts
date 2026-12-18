@@ -3,6 +3,7 @@ import './styles.css'
 import type { ComponentProps, Snippet } from 'svelte'
 import { TreeView as ComponentParts } from './svelte/ark/index.ts'
 import AssembledComponent from './svelte/tree-view-composition.svelte'
+import type { Skeleton } from '@spark/skeleton/svelte.ts'
 export * from './svelte/ark/index.ts'
 
 /** Simple editable node model; use the compound API for custom collections or async loading. */
@@ -12,6 +13,12 @@ export interface TreeViewSampleNode {
   /** Row icon, rendered in the shared icon slot. Takes precedence over `nodeIcon`. */
   icon?: Snippet
   children?: TreeViewSampleNode[]
+  /**
+   * A branch whose children load on demand: set it (0 or more) and leave `children` out, and
+   * pass `parts.root.loadChildren`. While they load, the branch shows that many placeholder
+   * rows (at most `loadingCount`); the loaded children are kept by the wrapper.
+   */
+  childrenCount?: number
 }
 
 /** Row state passed to `nodeIcon`. */
@@ -35,6 +42,14 @@ export interface TreeViewProps {
   nodeIcon?: Snippet<[TreeViewSampleNode, TreeViewNodeIconState]>
   /** Branch expansion arrow content. Defaults to the Tabler `chevron-right` icon, which the theme rotates when open. */
   branchIndicator?: Snippet
+  /**
+   * The top-level nodes are on their way. The tree shows `loadingCount` placeholder rows after
+   * the nodes it already has and is marked busy. Expanded and selected values given in
+   * `parts.root` are kept and apply once their nodes arrive.
+   */
+  loading?: boolean
+  /** Placeholder rows for the top level while loading, and the most for a loading branch. Default 4. */
+  loadingCount?: number
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Expanded/selected values, selectionMode, callbacks and render strategy. */
@@ -60,6 +75,8 @@ export interface TreeViewProps {
     item?: Omit<ComponentProps<typeof ComponentParts.Item>, 'children'>
     /** Leaf text props. */
     itemText?: Omit<ComponentProps<typeof ComponentParts.ItemText>, 'children'>
+    /** Every placeholder row while loading; `index` varies the text width per row. */
+    skeleton?: Omit<ComponentProps<typeof Skeleton.Item>, 'index'>
   }
 }
 
@@ -70,5 +87,6 @@ export interface TreeViewProps {
  * Ark anatomy and behavior: https://ark-ui.com/docs/components/tree-view
  * @example
  * <TreeView nodes={[{ id: "readme", name: "README.md" }]}>{#snippet label()}Files{/snippet}</TreeView>
+ * <TreeView loading={!files} nodes={files ?? []}>{#snippet label()}Files{/snippet}</TreeView>
  */
 export const TreeView = Object.assign(AssembledComponent, ComponentParts)

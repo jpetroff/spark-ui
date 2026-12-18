@@ -22,16 +22,24 @@
     font-weight: var(--font-weight-title);
   }
 
-  /* A leaf reserves the branch indicator's width, so branch and leaf icons share a column. */
-  :where([data-scope='tree-view'][data-part='item']) {
+  /* A leaf reserves the branch indicator's width, so branch and leaf icons share a column.
+     Loading placeholder rows (Skeleton.Item) line up with leaves the same way. */
+  :where(
+    [data-scope='tree-view'][data-part='item'],
+    [data-scope='tree-view'] [data-skeleton='item']
+  ) {
     padding-inline-start: calc(
       var(--s-combo--padding-inline, var(--space-row-inline)) + var(--size-icon) +
         var(--s-combo--gap, var(--space-content-gap))
     );
   }
 
-  /* Each level indents by one indicator column. */
-  :where([data-scope='tree-view'][data-part='branch-content']) {
+  /* Each level indents by one indicator column, as do the placeholder rows of a branch whose
+     children are loading (they sit beside its still-closed content). */
+  :where(
+    [data-scope='tree-view'][data-part='branch-content'],
+    [data-scope='tree-view'] [data-skeleton-group]
+  ) {
     padding-inline-start: var(--space-tree-indent);
   }
 
