@@ -94,7 +94,7 @@
     align-items: center;
     gap: var(--s-combo--gap, var(--space-content-gap));
     flex: none;
-    align-self: flex-start;
+    /* align-self: flex-start; */
     block-size: var(--line-height-control);
   }
 
