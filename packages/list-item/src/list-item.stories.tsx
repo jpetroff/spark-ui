@@ -11,13 +11,6 @@ const meta = {
   title: 'Components/ListItem',
   component: ListItem,
   args: { label: 'Open file' },
-  decorators: [
-    (Story) => (
-      <div style={frame}>
-        <Story />
-      </div>
-    ),
-  ],
 } satisfies Meta<typeof ListItem>
 
 export default meta
@@ -79,6 +72,13 @@ export const WithShortcut: Story = {
 
 /** Both lines clip with an ellipsis instead of wrapping. */
 export const Truncated: Story = {
+  decorators: [
+    (Story) => (
+      <div style={frame}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     icon: icons.file,
     label: 'Quarterly planning notes for the design systems working group',
@@ -134,8 +134,9 @@ export const Disabled: Story = {
 
 /** sm, default and lg profiles from data-density, with one and two lines. */
 export const Densities: Story = {
+  parameters: { layout: 'padded' },
   render: () => (
-    <div style={{ display: 'grid', gap: '1rem' }}>
+    <div data-layout="grid">
       {(['sm', 'default', 'lg'] as const).map((density) => (
         <div key={density} data-density={density} data-testid={density}>
           <ListItem icon={icons.cog} label={`Settings (${density})`} shortcut="⌘," />

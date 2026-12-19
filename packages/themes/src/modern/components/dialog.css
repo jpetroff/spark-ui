@@ -1,0 +1,33 @@
+@layer spark.components {
+  /* Surface: overlay panel (patterns.css). */
+  :where(.spark-dialog-content) {
+    display: grid;
+    gap: var(--space-stack-gap);
+    padding: var(--space-panel-inset);
+    inline-size: min(100%, 28rem);
+  }
+
+  :where(.spark-dialog-title) {
+    margin: 0;
+    font-size: var(--font-size-title);
+    font-weight: var(--font-weight-title);
+  }
+
+  :where(.spark-dialog-description) {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  /* The close trigger is a Button; keep it at the start of the content grid. */
+  :where(.spark-dialog-close-trigger) {
+    justify-self: start;
+  }
+
+  :where(.spark-dialog-positioner) {
+    padding: var(--space-panel-inset);
+  }
+
+  :where(.spark-dialog-backdrop) {
+    background-color: var(--color-background-scrim);
+  }
+}

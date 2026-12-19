@@ -311,6 +311,15 @@ const motion: TokenTable[] = [
         'Duration of a panel sliding in or out from an edge; becomes 0ms for reduced motion.',
       ],
       ['--ease-overlay', 'Easing curve of a panel sliding in or out.'],
+      ['--duration-popup', 'Time for a popup or dialog to appear.'],
+      ['--duration-popup-exit', 'Time for a popup or dialog to close.'],
+      ['--duration-disclosure', 'Time for a section or tree branch to expand.'],
+      ['--duration-disclosure-exit', 'Time for a section or tree branch to collapse.'],
+      ['--duration-toast', 'Time for a toast to arrive and the stack to make room.'],
+      ['--duration-toast-exit', 'Time for a toast to leave the stack.'],
+      ['--ease-enter', 'Easing for opening panels, expanding sections and arriving toasts.'],
+      ['--ease-exit', 'Easing for closing panels, collapsing sections and departing toasts.'],
+      ['--motion-popup-scale', 'Initial popup scale. Reduced motion keeps the full size.'],
       [
         '--duration-shimmer',
         'One loading shimmer cycle; reduced motion pulses in place on the same beat.',
@@ -371,19 +380,8 @@ function SizingDemo() {
       <DensityExamples>
         {() => (
           <div className="semantic-tokens-stack">
-            <Button.Root>
-              <Icon />
-              Add item
-            </Button.Root>
-            <Checkbox.Root defaultChecked>
-              <span data-slot="checkmark">
-                <Checkbox.Control>
-                  <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
-                </Checkbox.Control>
-              </span>
-              <Checkbox.Label>Selected item</Checkbox.Label>
-              <Checkbox.HiddenInput />
-            </Checkbox.Root>
+            <Button icon={<Icon />}>Add item</Button>
+            <Checkbox parts={{ root: { defaultChecked: true } }}>Selected item</Checkbox>
           </div>
         )}
       </DensityExamples>
@@ -406,10 +404,9 @@ function SpacingDemo() {
               <Field.Input placeholder="My project" />
               <Field.HelperText>Label, control, and helper gap.</Field.HelperText>
             </Field.Root>
-            <Button.Root variant="secondary">
-              <Icon />
+            <Button variant="secondary" icon={<Icon />}>
               Create
-            </Button.Root>
+            </Button>
           </div>
           <div className="semantic-tokens-list">
             <div className="semantic-tokens-list-row">Project</div>
@@ -439,15 +436,7 @@ function FocusSample() {
         ]}
         parts={{ root: { defaultValue: 'overview' } }}
       />
-      <Checkbox.Root>
-        <span data-slot="checkmark">
-          <Checkbox.Control>
-            <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
-          </Checkbox.Control>
-        </span>
-        <Checkbox.Label>Remember me</Checkbox.Label>
-        <Checkbox.HiddenInput />
-      </Checkbox.Root>
+      <Checkbox>Remember me</Checkbox>
       <Switch>Email notifications</Switch>
       <Field.Root>
         <Field.Label>Project name</Field.Label>
@@ -790,6 +779,16 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Overview: Story = {
   render: (_, { globals }) => <SemanticTokensPage theme={resolveTheme(globals.theme)} />,
+  play: async ({ canvas, globals }) => {
+    if (resolveTheme(globals.theme) !== 'modern') return
+    const buttons = canvas.getAllByRole('button', { name: 'Add item' })
+    const inputs = canvas.getAllByRole('textbox', { name: 'Project name' })
+    const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16
+    for (const [index, height] of [28, 36, 42].entries()) {
+      await expect(buttons[index].getBoundingClientRect().height).toBeCloseTo(height * scale, 0)
+      await expect(inputs[index].getBoundingClientRect().height).toBeCloseTo(height * scale, 0)
+    }
+  },
 }
 
 // A Button's fill: the primary look paints a gradient, so read the image as well as the color.

@@ -803,12 +803,12 @@
     [data-scope='select'][data-part='content'],
     [data-scope='combobox'][data-part='content'],
     [data-scope='navigation-menu'][data-part='content']
-    ) {
+  ) {
     padding: var(--space-list-inset) 0;
     --s-combo--padding-inline: max(0px, calc(var(--space-row-inline) - var(--size-border)));
   }
 
-  :where([data-density='lg'], [data-layout~='lg'], [data-combo~='lg']) 
+  :where([data-density='lg'], [data-layout~='lg'], [data-combo~='lg'])
     :where(
       [data-scope='menu'][data-part='content'],
       [data-scope='select'][data-part='content'],

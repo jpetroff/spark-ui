@@ -4,19 +4,28 @@ Component installs include the CSS required for positioning, overlay stacking, s
 
 ## Install and select a theme
 
-The theme is the same for React and Svelte. With the `@spark` registry configured in `components.json` (see the root README):
+React and Svelte share the same themes. Each theme installs under `<components alias>/css/<name>/`, beside `ui/`. Component installs leave these folders alone.
+
+| Theme     | Appearance                            | Minimum input and row height at sm / default / lg |
+| --------- | ------------------------------------- | ------------------------------------------------- |
+| `default` | Compact, square controls              | 26 / 32 / 40 px                                   |
+| `modern`  | Rounded controls with apricot accents | 28 / 36 / 42 px                                   |
+
+With the `@spark` registry configured in `components.json`, install the theme you want. For example, to use Modern, run
 
 ```sh
-pnpm dlx shadcn@latest add @spark/spark-theme-default
+pnpm dlx shadcn@latest add @spark/spark-theme-modern
 ```
 
-The theme installs under `<components alias>/css/default/`, beside `ui/`. Component installs never add or overwrite it. Add one import near the top of your global stylesheet, adjusting the path to your components directory:
+Import one theme near the top of your global stylesheet so portals inherit its tokens.
 
 ```css
-@import './components/css/default/index.css';
+@import './components/css/modern/index.css';
 ```
 
-To make a project theme, copy the `default` folder as a sibling and point the import at its `index.css`. Edit `tokens.css` for shared values such as color, density, or typography. Edit `components/button.css` to change Button alone. Use the existing `.spark-*` classes and Ark's `data-scope`, `data-part`, and state attributes. Keep the theme import global so elements rendered through portals inherit its tokens. The canvas and Storybook both select their theme in `src/sample-styles.css`.
+For the compact theme, use `@spark/spark-theme-default` and `./components/css/default/index.css`. The playground uses the import in `src/sample-styles.css`. Storybook has its own **Theme** toolbar.
+
+To make a project theme, copy a theme folder as a sibling and point the import at its `index.css`. Keep semantic roles in place and edit their values in `tokens.css`. Use `data-layout` for groups and `data-combo` for rows with icons, labels and actions. Modern derives layout padding from the row minimum and adds one list inset to the control radius for floating panels.
 
 | File within the theme   | Purpose                                                    |
 | ----------------------- | ---------------------------------------------------------- |
