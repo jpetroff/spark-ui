@@ -3,10 +3,11 @@ import './styles.css'
 import type { ComponentProps, Snippet } from 'svelte'
 import { Field as FieldParts } from '@spark/field/svelte/ark/index.ts'
 import InputControl, { type InputControlProps } from './svelte/input-control.svelte'
+import InputSlot, { type InputSlotProps } from './svelte/input-slot.svelte'
 import InputComponent from './svelte/input-composition.svelte'
 import TextareaComponent from './svelte/textarea-composition.svelte'
 import NativeSelectComponent from './svelte/native-select-composition.svelte'
-export { InputControl, type InputControlProps }
+export { InputControl, type InputControlProps, InputSlot, type InputSlotProps }
 
 /**
  * Native text controls drawn inside a control box with optional icons. They carry no label:
@@ -45,9 +46,38 @@ export interface InputProps
   clearIcon?: Snippet
 }
 
-/** Multi-line text input. Every native textarea prop goes to the textarea element. */
+/**
+ * Multi-line text input. Every native textarea prop goes to the textarea element. The textarea
+ * holds the box's padding, so its scrollbar and resize handle touch the border on every side
+ * without a slot. Slots sit around it: start and end beside the first line, top and bottom
+ * across the whole box.
+ */
 export interface TextareaProps
-  extends Omit<ComponentProps<typeof FieldParts.Textarea>, 'children'>, ControlSlots {}
+  extends
+    Omit<ComponentProps<typeof FieldParts.Textarea>, 'children'>,
+    Omit<ControlSlots, 'parts'> {
+  /** Items before the text, after startIcon. */
+  startSlot?: Snippet
+  /** Items after the text, after endIcon, such as an action button. */
+  endSlot?: Snippet
+  /** Row above the text, such as a toolbar or attachments. */
+  topSlot?: Snippet
+  /** Row below the text, such as actions or a character count. */
+  bottomSlot?: Snippet
+  /** Props for the nested primitives. */
+  parts?: ControlSlots['parts'] & {
+    /** Column holding startIcon and startSlot. */
+    startSlot?: TextareaSlotProps
+    /** Column holding endIcon and endSlot. */
+    endSlot?: TextareaSlotProps
+    /** Row holding topSlot. */
+    topSlot?: TextareaSlotProps
+    /** Row holding bottomSlot. */
+    bottomSlot?: TextareaSlotProps
+  }
+}
+
+type TextareaSlotProps = Omit<InputSlotProps, 'children' | 'side'>
 
 /** Native select. Its children are the option elements. */
 export interface NativeSelectProps extends ComponentProps<typeof FieldParts.Select>, ControlSlots {}
@@ -69,10 +99,13 @@ export const Input = Object.assign(InputComponent, {
  * Assembled multi-line input. The box grows with the textarea; icons stay beside the first line.
  * @example
  * <Field>{#snippet label()}Bio{/snippet}<Textarea rows={3} /></Field>
+ * <Textarea aria-label="Message">{#snippet bottomSlot()}0/200{/snippet}</Textarea>
  */
 export const Textarea = Object.assign(TextareaComponent, {
   Control: InputControl,
   Native: FieldParts.Textarea,
+  /** Area on one side of the textarea, inside the box. */
+  Slot: InputSlot,
 })
 
 /**

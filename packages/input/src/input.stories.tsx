@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Input, NativeSelect, Textarea } from './react.tsx'
+import { Button } from '@spark/button/react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -109,6 +110,43 @@ export const InvalidWithIcon: Story = {
   },
 }
 
+/** How far the textarea ends from the inner border edge of its box. */
+function insets(textarea: HTMLElement) {
+  const box = textarea.closest<HTMLElement>('.spark-input-control')!
+  const outer = box.getBoundingClientRect()
+  const inner = textarea.getBoundingClientRect()
+  const border = parseFloat(getComputedStyle(box).borderTopWidth)
+  return {
+    top: Math.round(inner.top - outer.top - border),
+    right: Math.round(outer.right - inner.right - border),
+    bottom: Math.round(outer.bottom - inner.bottom - border),
+    left: Math.round(inner.left - outer.left - border),
+  }
+}
+
+/**
+ * The textarea holds the padding, so its scrollbar and resize handle sit on the border of the
+ * box, also after resizing.
+ */
+export const TextareaDefault: Story = {
+  render: () => (
+    <Field label="Message">
+      <Textarea rows={3} placeholder="Write a message…" />
+    </Field>
+  ),
+  play: async ({ canvas }) => {
+    const textarea = canvas.getByRole('textbox', { name: 'Message' })
+    const flush = { top: 0, right: 0, bottom: 0, left: 0 }
+    await expect(insets(textarea)).toEqual(flush)
+    // The resize handle writes an inline height. The box follows it, and stops it at its minimum.
+    for (const height of ['200px', '1px']) {
+      textarea.style.height = height
+      await expect(insets(textarea)).toEqual(flush)
+    }
+    textarea.style.height = ''
+  },
+}
+
 /** Textarea draws the same box; icons stay beside the first line. */
 export const TextareaWithIcon: Story = {
   render: () => (
@@ -116,6 +154,76 @@ export const TextareaWithIcon: Story = {
       <Textarea placeholder="Write a message…" startIcon={icons.comment} />
     </Field>
   ),
+  play: async ({ canvas }) => {
+    const { right, bottom } = insets(canvas.getByRole('textbox', { name: 'Message' }))
+    await expect({ right, bottom }).toEqual({ right: 0, bottom: 0 })
+  },
+}
+
+/**
+ * Slots take any content. startSlot and endSlot are columns beside the first line, topSlot and
+ * bottomSlot are rows across the box. Clicking empty space in a slot focuses the textarea, even
+ * when the slot holds another control.
+ */
+export const TextareaWithSlots: Story = {
+  render: () => (
+    <Field label="Message">
+      <Textarea
+        rows={3}
+        placeholder="Write a message…"
+        topSlot={
+          <>
+            <span>To</span>
+            <select aria-label="Recipient">
+              <option>Ada</option>
+              <option>Grace</option>
+            </select>
+          </>
+        }
+        startSlot={<span aria-hidden="true">@</span>}
+        endSlot={<Button variant="inline" icon={icons.close} aria-label="Discard" />}
+        bottomSlot={
+          <>
+            <Button variant="inline">Attach</Button>
+            <span style={{ marginInlineStart: 'auto' }}>0/200</span>
+          </>
+        }
+      />
+    </Field>
+  ),
+  play: async ({ canvas, userEvent, canvasElement }) => {
+    const textarea = canvas.getByRole('textbox', { name: 'Message' })
+    for (const side of ['top', 'start', 'end', 'bottom']) {
+      textarea.blur()
+      await userEvent.click(canvasElement.querySelector(`[data-side='${side}']`)!)
+      await expect(textarea).toHaveFocus()
+    }
+    // Tab order follows the layout.
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Discard' })).toHaveFocus()
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Attach' })).toHaveFocus()
+  },
+}
+
+/** A disabled control in a slot does not make the box look disabled; a disabled textarea does. */
+export const TextareaDisabledWithSlots: Story = {
+  render: () => (
+    <Field label="Message" parts={{ root: { disabled: true } }}>
+      <Textarea
+        defaultValue="Thanks for the quick reply."
+        startIcon={icons.comment}
+        bottomSlot={
+          <Button variant="inline" disabled>
+            Send
+          </Button>
+        }
+      />
+    </Field>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('textbox', { name: 'Message' })).toBeDisabled()
+  },
 }
 
 /** NativeSelect keeps the browser's own option list inside the same box. */

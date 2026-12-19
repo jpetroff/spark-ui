@@ -1,3 +1,4 @@
+import { Button } from '@spark/button/react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { Input, NativeSelect, Textarea } from '@spark/input/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
@@ -128,6 +129,37 @@ export default function InputTest() {
             </Case>
             <Case name="textarea-disabled" width={width}>
               <Textarea aria-label="Message" disabled defaultValue="Thanks for the quick reply." />
+            </Case>
+            <Case name="textarea-end-icon" width={width}>
+              <Textarea aria-label="Message" defaultValue="Hi" endIcon={icons.mail} />
+            </Case>
+            <Case name="textarea-top-slot" width={width}>
+              <Textarea aria-label="Message" defaultValue="Hi" topSlot={<span>To: Ada</span>} />
+            </Case>
+            <Case name="textarea-bottom-slot" width={width}>
+              <Textarea
+                aria-label="Message"
+                defaultValue="Hi"
+                bottomSlot={<Button variant="inline">Attach</Button>}
+              />
+            </Case>
+            <Case name="textarea-tall-slot" width={width}>
+              <Textarea aria-label="Message" rows={1} endSlot={<Button>Send</Button>} />
+            </Case>
+            <Case name="textarea-all-slots" width={width}>
+              <Textarea
+                aria-label="Message"
+                defaultValue="Hi"
+                startIcon={icons.comment}
+                endIcon={icons.mail}
+                startSlot={<span aria-hidden="true">@</span>}
+                endSlot={<Button variant="inline" icon={icons.close} aria-label="Discard" />}
+                topSlot={<span>To: Ada</span>}
+                bottomSlot={<Button variant="inline">Attach</Button>}
+              />
+            </Case>
+            <Case name="textarea-autoresize" width={width}>
+              <Textarea aria-label="Message" autoresize rows={1} defaultValue="Hi" />
             </Case>
             <Case name="select" width={width}>
               <NativeSelect aria-label="Country" defaultValue="">

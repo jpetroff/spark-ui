@@ -35,19 +35,19 @@ If your project enabled individual `recipe.css` imports, install the theme first
 
 Each visual index exports an assembled component under its actual name, with matching props such as `DatePickerProps`. Add or remove props and markup to fit your application. The TypeScript interfaces document every nested part. The same export exposes its subcomponents, such as `DatePicker.Root` and `DatePicker.Input`, for custom compositions. The native Button primitive is available as `Button.Root`, with `ButtonRootProps` for its props.
 
-| Component    | Composition and deliberate limits                                                                                                |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`     | Native Button with `parts.button` for events, refs, disabled, variant, and size; `variant="inline"` for in-component use         |
-| `Checkbox`   | Control, checked/mixed indicators, inline text from `children`, and native hidden input                                          |
-| `Field`      | Wrapper for any input: label, required marker, optional `labelEnd`, hint and error; passes ids and state to its child            |
-| `Input`      | Native input in a control box with optional icons, `endSlot` and `clearable` button; `Textarea` and `NativeSelect` share the box |
-| `Dialog`     | Trigger, backdrop, positioner, titled/described content, body, and close button                                                  |
-| `Popover`    | Trigger, positioner, titled/described content, body, and close button                                                            |
-| `DatePicker` | Single-date day calendar with navigation, weekdays, and selectable cells; use primitives for range or month/year views           |
+| Component    | Composition and deliberate limits                                                                                                                               |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`     | Native Button with `parts.button` for events, refs, disabled, variant, and size; `variant="inline"` for in-component use                                        |
+| `Checkbox`   | Control, checked/mixed indicators, inline text from `children`, and native hidden input                                                                         |
+| `Field`      | Wrapper for any input: label, required marker, optional `labelEnd`, hint and error; passes ids and state to its child                                           |
+| `Input`      | Native input in a control box with optional icons, `endSlot` and `clearable` button; `Textarea` (plus slots on all four sides) and `NativeSelect` share the box |
+| `Dialog`     | Trigger, backdrop, positioner, titled/described content, body, and close button                                                                                 |
+| `Popover`    | Trigger, positioner, titled/described content, body, and close button                                                                                           |
+| `DatePicker` | Single-date day calendar with navigation, weekdays, and selectable cells; use primitives for range or month/year views                                          |
 
 ### Icon slots
 
-Button, Field, Select, Menu, Tabs, SegmentGroup and TreeView accept icons through their assembled props: `icon`/`endIcon` (Button), `startIcon`/`endIcon`/`endSlot` (Input), `icon` plus item `icon` (Select), `triggerIcon` plus item `icon` (Menu), item `icon`/`iconOnly` (Tabs, SegmentGroup), and node `icon` or `nodeIcon` (TreeView). React takes nodes; Svelte takes snippets. Each icon is wrapped in `<span data-slot="icon" aria-hidden="true">`, which the theme sizes to `--size-icon` for SVG and icon fonts alike. In compound markup, use the same wrapper.
+Button, Field, Select, Menu, Tabs, SegmentGroup and TreeView accept icons through their assembled props: `icon`/`endIcon` (Button), `startIcon`/`endIcon`/`endSlot` (Input; Textarea adds `startSlot`, `topSlot` and `bottomSlot`), `icon` plus item `icon` (Select), `triggerIcon` plus item `icon` (Menu), item `icon`/`iconOnly` (Tabs, SegmentGroup), and node `icon` or `nodeIcon` (TreeView). React takes nodes; Svelte takes snippets. Each icon is wrapped in `<span data-slot="icon" aria-hidden="true">`, which the theme sizes to `--size-icon` for SVG and icon fonts alike. In compound markup, use the same wrapper; around a `Textarea.Native`, put it in a `Textarea.Slot` with a `side`.
 
 - **Alignment.** A leading icon starts `--space-row-inline` inside the control border. Menu and Select rows subtract their list inset, so trigger, input and dropdown-row icons share one column at every density.
 - **Icon-only.** Elements with only an icon get `data-icon-only` and become squares of `--size-row-min`. Name them with `aria-label` (Button, Menu trigger). For Tabs and SegmentGroup items, `iconOnly` keeps the label as visually hidden text and as the tooltip.

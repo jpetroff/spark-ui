@@ -329,8 +329,9 @@
    * Members: the text control inside a field control: Input.Native, Textarea.Native and
    * NativeSelect.Native in the Input control, and the Clipboard, Combobox, PasswordInput and
    * TagsInput inputs. The wrapper draws the box, fill, edge and focus ring, so the input
-   * fills it and keeps only its text. After disabled control, so a disabled input does not
-   * paint the disabled fill a second time over its wrapper's. */
+   * fills it and keeps only its text; a textarea pads itself again (input.css). After disabled
+   * control, so a disabled input does not paint the disabled fill a second time over its
+   * wrapper's. */
   :where(
     :where(.spark-input-control)
       > :where(.spark-field-input, .spark-field-textarea, .spark-field-select),
@@ -795,27 +796,30 @@
    * row's fill (interactive row) shows it. Where data-spark-focus="ring" opts in, the row
    * also carries the ring (only the row: Ark also marks its text and indicator
    * data-highlighted); the list drops its own, which would double it. */
+
+  /* :where([data-density='sm'], [data-layout~='sm'], [data-combo~='sm']) */
   :where(
     [data-scope='menu'][data-part='content'],
     [data-scope='select'][data-part='content'],
     [data-scope='combobox'][data-part='content'],
     [data-scope='navigation-menu'][data-part='content']
-  ) {
-    padding: var(--space-list-inset);
-    --s-combo--padding-inline: max(
-      0px,
-      calc(var(--space-row-inline) - var(--space-list-inset) - var(--size-border))
-    );
+    ) {
+    padding: var(--space-list-inset) 0;
+    --s-combo--padding-inline: max(0px, calc(var(--space-row-inline) - var(--size-border)));
   }
-  :where([data-density='sm'], [data-layout~='sm'], [data-combo~='sm'])
+
+  :where([data-density='lg'], [data-layout~='lg'], [data-combo~='lg']) 
     :where(
       [data-scope='menu'][data-part='content'],
       [data-scope='select'][data-part='content'],
       [data-scope='combobox'][data-part='content'],
       [data-scope='navigation-menu'][data-part='content']
     ) {
-    padding: var(--space-list-inset) 0;
-    --s-combo--padding-inline: max(0px, calc(var(--space-row-inline) - var(--size-border)));
+    padding: var(--space-list-inset);
+    --s-combo--padding-inline: max(
+      0px,
+      calc(var(--space-row-inline) - var(--space-list-inset) - var(--size-border))
+    );
   }
 
   :where(

@@ -8,7 +8,9 @@ import { Field as FieldParts, useFieldContext } from '@spark/field/react/ark/ind
 import { Button } from '@spark/button/react.tsx'
 import { IconX } from '@tabler/icons-react'
 import { InputControl, type InputControlProps } from './react/input-control.tsx'
+import { InputSlot, type InputSlotProps } from './react/input-slot.tsx'
 export { InputControl, type InputControlProps } from './react/input-control.tsx'
+export { InputSlot, type InputSlotProps } from './react/input-slot.tsx'
 
 /**
  * Native text controls drawn inside a control box with optional icons. They carry no label:
@@ -47,9 +49,38 @@ export interface InputProps
   clearIcon?: ReactNode
 }
 
-/** Multi-line text input. Every native textarea prop goes to the textarea element. */
+/**
+ * Multi-line text input. Every native textarea prop goes to the textarea element. The textarea
+ * holds the box's padding, so its scrollbar and resize handle touch the border on every side
+ * without a slot. Slots sit around it: start and end beside the first line, top and bottom
+ * across the whole box.
+ */
 export interface TextareaProps
-  extends Omit<ComponentProps<typeof FieldParts.Textarea>, 'children'>, ControlSlots {}
+  extends
+    Omit<ComponentProps<typeof FieldParts.Textarea>, 'children'>,
+    Omit<ControlSlots, 'parts'> {
+  /** Items before the text, after startIcon. */
+  startSlot?: ReactNode
+  /** Items after the text, after endIcon, such as an action button. */
+  endSlot?: ReactNode
+  /** Row above the text, such as a toolbar or attachments. */
+  topSlot?: ReactNode
+  /** Row below the text, such as actions or a character count. */
+  bottomSlot?: ReactNode
+  /** Props for the nested primitives. */
+  parts?: ControlSlots['parts'] & {
+    /** Column holding startIcon and startSlot. */
+    startSlot?: TextareaSlotProps
+    /** Column holding endIcon and endSlot. */
+    endSlot?: TextareaSlotProps
+    /** Row holding topSlot. */
+    topSlot?: TextareaSlotProps
+    /** Row holding bottomSlot. */
+    bottomSlot?: TextareaSlotProps
+  }
+}
+
+type TextareaSlotProps = Omit<InputSlotProps, 'children' | 'side'>
 
 /** Native select. Its children are the option elements. */
 export interface NativeSelectProps extends ComponentProps<typeof FieldParts.Select>, ControlSlots {}
@@ -136,19 +167,53 @@ export const Input = Object.assign(
  * Assembled multi-line input. The box grows with the textarea; icons stay beside the first line.
  * @example
  * <Field label="Bio"><Textarea rows={3} placeholder="Tell us about yourself" /></Field>
+ * <Textarea aria-label="Message" bottomSlot={<Button variant="inline">Attach</Button>} />
  */
 export const Textarea = Object.assign(
-  function Textarea({ startIcon, endIcon, endSlot, parts = {}, ...props }: TextareaProps) {
+  function Textarea({
+    startIcon,
+    endIcon,
+    startSlot,
+    endSlot,
+    topSlot,
+    bottomSlot,
+    parts = {},
+    ...props
+  }: TextareaProps) {
     return (
       <InputControl {...parts.control}>
-        <Icon>{startIcon}</Icon>
+        {present(topSlot) && (
+          <InputSlot {...parts.topSlot} side="top">
+            {topSlot}
+          </InputSlot>
+        )}
+        {(present(startIcon) || present(startSlot)) && (
+          <InputSlot {...parts.startSlot} side="start">
+            <Icon>{startIcon}</Icon>
+            {startSlot}
+          </InputSlot>
+        )}
         <FieldParts.Textarea {...props} />
-        <Icon>{endIcon}</Icon>
-        {endSlot}
+        {(present(endIcon) || present(endSlot)) && (
+          <InputSlot {...parts.endSlot} side="end">
+            <Icon>{endIcon}</Icon>
+            {endSlot}
+          </InputSlot>
+        )}
+        {present(bottomSlot) && (
+          <InputSlot {...parts.bottomSlot} side="bottom">
+            {bottomSlot}
+          </InputSlot>
+        )}
       </InputControl>
     )
   },
-  { Control: InputControl, Native: FieldParts.Textarea },
+  {
+    Control: InputControl,
+    Native: FieldParts.Textarea,
+    /** Area on one side of the textarea, inside the box. */
+    Slot: InputSlot,
+  },
 )
 
 /**
@@ -171,6 +236,8 @@ export const NativeSelect = Object.assign(
   },
   { Control: InputControl, Native: FieldParts.Select },
 )
+
+const present = (node: ReactNode) => node != null && node !== false && node !== ''
 
 function hasValue(value: unknown) {
   return value != null && String(value) !== ''
