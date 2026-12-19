@@ -46,6 +46,13 @@
   /* An icon box (base.css), muted, that turns as its branch opens. */
   :where([data-scope='json-tree-view'][data-part='branch-indicator']) {
     color: var(--color-icon-muted);
+    /* Turns on the same beat as the branch opening (disclosure motion, motion.css). */
+    transition: transform var(--duration-disclosure) var(--ease-enter);
+
+    /* Reduced motion: it turns at once, like the other disclosure indicators. */
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0ms;
+    }
   }
 
   :where([data-scope='json-tree-view'][data-part='branch-indicator']):where([data-state='open']) {

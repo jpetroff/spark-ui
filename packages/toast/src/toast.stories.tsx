@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, within } from 'storybook/test'
+import { expect, waitFor, within } from 'storybook/test'
 import { Toast } from './react.tsx'
 import { useState } from 'react'
 import { Button } from '@spark/button/react.tsx'
@@ -8,11 +8,14 @@ import { compositionStories } from '@/docs/composition.tsx'
 function ToastDemo({
   type = 'success',
   placement = 'bottom-end',
+  overlap = true,
 }: {
   type?: ToastType
   placement?: ToastPlacement
+  /** Tuck older toasts behind the newest one (true) or list them all (false). */
+  overlap?: boolean
 }) {
-  const [toaster] = useState(() => createToaster({ placement, overlap: true, gap: 16 }))
+  const [toaster] = useState(() => createToaster({ placement, overlap, gap: 16 }))
   return (
     <div>
       <Button
@@ -45,7 +48,7 @@ const meta = {
       },
     },
   },
-  render: (args) => <ToastDemo key={args.placement} {...args} />,
+  render: (args) => <ToastDemo key={`${args.placement}-${args.overlap}`} {...args} />,
 } satisfies Meta<typeof ToastDemo>
 
 export default meta
@@ -64,6 +67,32 @@ export const Default: Story = {
 
 export const Error: Story = { args: { type: 'error' } }
 export const CustomizedWrapper: Story = { args: { placement: 'top-end' } }
+
+/** Without overlap every toast stays in view: each new one slides in and the rest make room. */
+export const Stacked: Story = {
+  args: { overlap: false },
+  play: async ({ canvas, userEvent }) => {
+    const show = canvas.getByRole('button', { name: 'Show notification' })
+    await userEvent.click(show)
+    await userEvent.click(show)
+    await userEvent.click(show)
+    const body = within(document.body)
+    await waitFor(
+      () => {
+        const boxes = body
+          .getAllByRole('status')
+          .filter((toast) => toast.dataset.state === 'open')
+          .map((toast) => toast.getBoundingClientRect())
+          .sort((a, b) => a.top - b.top)
+        expect(boxes).toHaveLength(3)
+        for (let i = 1; i < boxes.length; i++) {
+          expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom)
+        }
+      },
+      { timeout: 3000 },
+    )
+  },
+}
 
 const compose = compositionStories(
   import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),

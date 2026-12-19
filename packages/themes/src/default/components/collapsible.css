@@ -38,7 +38,13 @@
   }
 
   :where([data-scope='collapsible'][data-part='indicator']) {
-    transition: transform var(--duration-interaction) var(--ease-interaction);
+    /* Turns on the same beat as the content opening (disclosure motion, motion.css). */
+    transition: transform var(--duration-disclosure) var(--ease-enter);
+
+    /* Reduced motion: it turns at once. */
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0ms;
+    }
   }
 
   :where([data-scope='collapsible'][data-part='indicator']):where([data-state='open']) {

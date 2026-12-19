@@ -405,6 +405,37 @@
     /* Easing of a panel sliding in or out; settles gently like a released sheet.
        Used by: Drawer.Content, Drawer.Backdrop. */
     --ease-overlay: cubic-bezier(0.32, 0.72, 0, 1);
+    /* Length of a floating panel appearing next to its trigger, and of a dialog appearing.
+       Used by: popup motion (motion.css): Menu, Select, Combobox, Popover, ColorPicker,
+       DatePicker, Tooltip, HoverCard, Tour and Dialog content, NavigationMenu viewport. */
+    --duration-popup: 150ms;
+    /* Length of the same panel leaving; shorter, so dismissing never feels like waiting.
+       Used by: popup motion (motion.css). */
+    --duration-popup-exit: 100ms;
+    /* Length of a region opening to its measured height.
+       Used by: disclosure motion (motion.css): Collapsible, Accordion, TreeView and
+       JsonTreeView branch content; TreeView and JsonTreeView branch indicator turn. */
+    --duration-disclosure: 200ms;
+    /* Length of the same region closing.
+       Used by: disclosure motion (motion.css). */
+    --duration-disclosure-exit: 150ms;
+    /* Length of a toast arriving from its edge and of the stack making room.
+       Used by: Toast.Root. */
+    --duration-toast: 320ms;
+    /* Length of a toast leaving. Keep it at or below the toaster's removeDelay (200ms by
+       default): the toast is removed from the page when that delay ends.
+       Used by: Toast.Root. */
+    --duration-toast-exit: 180ms;
+    /* Easing of anything arriving: fast start, long gentle settle.
+       Used by: popup, disclosure and toast motion. */
+    --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    /* Easing of anything leaving: accelerates away.
+       Used by: popup, disclosure and toast motion. */
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    /* Scale a popup grows from, toward its trigger. Reduced motion sets 1 (fade only).
+       Large panels tune it per part with --s-popup--scale (motion.css).
+       Used by: popup motion (motion.css). */
+    --motion-popup-scale: 0.96;
     /* One loading shimmer cycle: the band train moves one gap (60rem by default), so each
        spot sees a band pass in about 0.3s, then rests, and a waiting surface breathes instead
        of strobing. Every shimmer reads it, so a text and a background shimmer switched on
@@ -720,11 +751,14 @@
   /* ─── 17. Accessibility overrides ───────────────────────────────────────────────────────
    * These come last so they win over the defaults above. */
 
-  /* Stops Button and Switch transitions and Drawer slides for people who ask for less motion. */
+  /* Stops Button and Switch transitions and Drawer slides for people who ask for less motion.
+     Popups keep their fade but no longer grow; disclosures and toasts fade without moving
+     (motion.css, toast.css), so the change of state still reads. */
   @media (prefers-reduced-motion: reduce) {
     :root {
       --duration-interaction: 0ms;
       --duration-overlay: 0ms;
+      --motion-popup-scale: 1;
     }
   }
 
