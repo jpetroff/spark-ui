@@ -9,10 +9,9 @@
  *   base font          box sizing and the control font for every component part
  *   focus ring         keyboard focus outline: quiet by default, full where opted in
  *   hover as focus     parts whose hover look also shows keyboard focus: no outline by default
- *   field surface      box you type into: field fill, control edge, end icon column,
- *                      hover and invalid
+ *   field sizing       minimum row height and end icon column for text and select boxes
+ *   field surface      elevation-dependent fill and edge for fields and input-like surfaces
  *   disabled text      text color and cursor of a disabled combo block or Button
- *   disabled control   text, fill, edge and cursor of a disabled field or control
  *   field control      row layout of a field box around a bare input
  *   bare input         an input inside a field control: no box of its own
  *   placeholder        placeholder color of every text control
@@ -203,15 +202,9 @@
     }
   }
 
-  /* ─── Field surface ──────────────────────────────────────────────────────────────
-   * Members: boxes you type into: Field inputs, the Input control, the Clipboard, Combobox,
-   * DateInput, PasswordInput and TagsInput controls, PinInput, NumberInput, Editable and
-   * ColorPicker channel inputs, the DatePicker input; and the Select trigger, so a Select
-   * looks like the fields around it (its open state: select.css). The text starts
-   * --space-row-inline in and the end padding is --space-field-end, the end icon column: a
-   * trailing icon, caret or inline Button sits there in every field. An input nested in a control is a bare input (below). A control
-   * around an input also reads the input's disabled, read-only and invalid state. Disabled
-   * comes from disabled control, after this. */
+  /* ─── Field sizing ───────────────────────────────────────────────────────────────
+   * The text starts --space-row-inline in. The end padding reserves the common
+   * column for a trailing icon, caret or inline button. */
   :where(
     .spark-field-input,
     .spark-field-textarea,
@@ -232,37 +225,84 @@
     --s-button--inline-inset: var(--space-field-end);
     min-block-size: var(--size-row-min);
     padding-inline: var(--space-row-inline) var(--space-field-end);
-    border: var(--size-border) solid var(--color-border-control);
+    color: var(--color-text-primary);
+  }
+
+  /* ─── Field surface ──────────────────────────────────────────────────────────────
+   * Add the part that paints the box here. Its nearest layer supplies the resting
+   * and hover colors (tokens.css, section 16). Keep the edge in the box model so
+   * focus, open and invalid states never move the content. The sizing pattern above
+   * only applies to text and select boxes. Bare inputs defer to their wrapper.
+   */
+  :where(
+    .spark-field-input,
+    .spark-field-textarea,
+    .spark-field-select,
+    .spark-input-control,
+    [data-scope='clipboard'][data-part='control'],
+    [data-scope='combobox'][data-part='control'],
+    [data-scope='date-input'][data-part='control'],
+    [data-scope='password-input'][data-part='control'],
+    [data-scope='tags-input'][data-part='control'],
+    [data-scope='pin-input'][data-part='input'],
+    [data-scope='number-input'][data-part='input'],
+    [data-scope='editable'][data-part='input'],
+    [data-scope='color-picker'][data-part='channel-input'],
+    .spark-date-picker-input,
+    [data-scope='select'][data-part='trigger'],
+    [data-scope='tags-input'][data-part='item-input'],
+    [data-scope='listbox'][data-part='content'],
+    [data-scope='segment-group'][data-part='root'],
+    [data-scope='toggle-group'][data-part='root'],
+    [data-scope='signature-pad'][data-part='control'],
+    [data-scope='file-upload'][data-part='dropzone']
+  ) {
+    border: var(--size-border) solid transparent;
     border-radius: var(--radius-control);
     background-color: var(--color-background-field);
-    color: var(--color-text-primary);
 
-    &:where(:hover):not(
-        :where(:disabled, [data-disabled], [aria-disabled='true']),
-        :where([readonly], [data-readonly], [aria-readonly='true']),
-        :where(:has(> :disabled, > [readonly], > [aria-readonly='true']))
-      ) {
-      background-color: var(--color-background-field-hover);
-      border: var(--size-border) solid var(--color-border-control-hover);
+    &:where([data-scope='segment-group'], [data-scope='toggle-group']) {
+      background-color: var(--color-background-segmented);
     }
 
-    /* A native input is focus-visible on a click too, and a control around one has focus
-       within: either way the field takes its hover look. */
-    &:where(:focus-visible, :focus-within):not(
-        :where(:disabled, [data-disabled], [aria-disabled='true']),
-        :where([readonly], [data-readonly], [aria-readonly='true']),
-        :where(:has(> :disabled, > [readonly], > [aria-readonly='true']))
-      ) {
-      background-color: var(--color-background-field-hover);
-      border: var(--size-border) solid var(--color-border-control-hover);
+    /* Only the editable text control activates the edge. For a wrapped input
+       the box paints it, while focus on a sibling action keeps the box clear. */
+    &:where(
+        :is(input, textarea):read-write:focus,
+        :has(> :is(input, textarea):read-write:focus)
+      ):not(:where([data-readonly], [aria-readonly='true'])) {
+      border-color: var(--color-border-control-hover);
+    }
+
+    &:where([data-dragging]) {
+      background-color: var(--color-background-selected);
+      border-color: var(--color-border-selected);
     }
 
     &:where(
       [data-invalid],
       [aria-invalid='true'],
-      :has(> [aria-invalid='true'], > [data-invalid])
+      :has(> :is(input, textarea, select):is([aria-invalid='true'], [data-invalid]))
     ) {
+      background-color: var(--color-background-field);
       border-color: var(--color-border-danger);
+    }
+
+    &:where(
+      :disabled,
+      [data-disabled],
+      [aria-disabled='true']:not([data-readonly]),
+      :has(> :is(input, textarea, select):disabled),
+      [data-scope='listbox'][data-part='root'][data-disabled] > *
+    ) {
+      color: var(--color-text-disabled);
+      background-color: var(--color-background-disabled);
+      border-color: transparent;
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      border-color: ButtonText;
     }
   }
 
@@ -278,30 +318,12 @@
     cursor: not-allowed;
   }
 
-  /* ─── Disabled control ───────────────────────────────────────────────────────────
-   * Members: fields and controls outside control surface and interactive row: Field inputs,
-   * the Input control around a disabled input, the Clipboard, Combobox, DateInput,
-   * PasswordInput and TagsInput controls, PinInput, NumberInput, Editable and ColorPicker
-   * channel inputs, DatePicker input and day cells, the Select trigger. The Checkbox control
-   * takes its disabled look from the shared checkmark (base.css). */
-  :where(
-    .spark-field-input,
-    .spark-field-textarea,
-    .spark-field-select,
-    [data-scope='clipboard'][data-part='control'],
-    [data-scope='combobox'][data-part='control'],
-    [data-scope='date-input'][data-part='control'],
-    [data-scope='password-input'][data-part='control'],
-    [data-scope='tags-input'][data-part='control'],
-    [data-scope='pin-input'][data-part='input'],
-    [data-scope='number-input'][data-part='input'],
-    [data-scope='editable'][data-part='input'],
-    [data-scope='color-picker'][data-part='channel-input'],
-    .spark-date-picker-input,
-    .spark-date-picker-table-cell-trigger,
-    [data-scope='select'][data-part='trigger']
-  ):where(:disabled, [data-disabled], [aria-disabled='true']),
-  :where(.spark-input-control):where(:has(> :disabled)) {
+  /* Disabled day cells sit outside the field surface. */
+  :where(.spark-date-picker-table-cell-trigger):where(
+    :disabled,
+    [data-disabled],
+    [aria-disabled='true']
+  ) {
     color: var(--color-text-disabled);
     background-color: var(--color-background-disabled);
     cursor: not-allowed;
@@ -329,8 +351,8 @@
    * Members: the text control inside a field control: Input.Native, Textarea.Native and
    * NativeSelect.Native in the Input control, and the Clipboard, Combobox, PasswordInput and
    * TagsInput inputs. The wrapper draws the box, fill, edge and focus ring, so the input
-   * fills it and keeps only its text; a textarea pads itself again (input.css). After disabled
-   * control, so a disabled input does not paint the disabled fill a second time over its
+   * fills it and keeps only its text; a textarea pads itself again (input.css). After field
+   * surface, so a disabled input does not paint the disabled fill a second time over its
    * wrapper's. */
   :where(
     :where(.spark-input-control)
@@ -467,8 +489,8 @@
   }
 
   /* ─── Segmented control ──────────────────────────────────────────────────────────
-   * Members: SegmentGroup and ToggleGroup, root and item. A look of its own: no other
-   * pattern styles these parts, and they read only the segmented tokens (tokens.css 6b).
+   * Members: SegmentGroup and ToggleGroup. The track is a field surface.
+   * Items use the segmented tokens (tokens.css 6b).
    *
    * Root: a track with a --size-border inset on every side. Horizontal (the default) it is
    *   one row (--size-row-min) tall, so it lines up with other controls in a row; vertical
@@ -490,9 +512,6 @@
     gap: var(--s-segment-toggle--gap, 0);
     block-size: var(--size-row-min);
     padding: var(--s-segment-toggle--gap, 0);
-    border-radius: var(--radius-control);
-    border: var(--color-border-control) var(--size-border) solid;
-    background-color: var(--color-background-segmented);
 
     &:where([data-orientation='vertical']) {
       flex-direction: column;
@@ -785,6 +804,9 @@
 
     &:not(:where([data-spark-layer])) {
       --color-background-surface: var(--color-background-layer-3);
+      --color-background-field: var(--color-background-layer-2);
+      --color-background-field-hover: var(--color-background-layer-1);
+      --color-background-segmented: var(--color-background-field);
     }
   }
 
@@ -797,24 +819,12 @@
    * also carries the ring (only the row: Ark also marks its text and indicator
    * data-highlighted); the list drops its own, which would double it. */
 
-  /* :where([data-density='sm'], [data-layout~='sm'], [data-combo~='sm']) */
   :where(
     [data-scope='menu'][data-part='content'],
     [data-scope='select'][data-part='content'],
     [data-scope='combobox'][data-part='content'],
     [data-scope='navigation-menu'][data-part='content']
   ) {
-    padding: var(--space-list-inset) 0;
-    --s-combo--padding-inline: max(0px, calc(var(--space-row-inline) - var(--size-border)));
-  }
-
-  :where([data-density='lg'], [data-layout~='lg'], [data-combo~='lg'])
-    :where(
-      [data-scope='menu'][data-part='content'],
-      [data-scope='select'][data-part='content'],
-      [data-scope='combobox'][data-part='content'],
-      [data-scope='navigation-menu'][data-part='content']
-    ) {
     padding: var(--space-list-inset);
     --s-combo--padding-inline: max(
       0px,

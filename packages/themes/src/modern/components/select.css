@@ -29,14 +29,6 @@
     }
   }
 
-  /* Open, focus has moved to the popup: the trigger keeps the field's focused look. */
-  :where([data-scope='select'][data-part='trigger'][data-state='open']):not(
-    :where(:disabled, [data-disabled], [data-readonly])
-  ) {
-    background-color: var(--color-background-field-hover);
-    border-color: var(--color-border-control-hover);
-  }
-
   :where([data-scope='select'][data-part='value-text']):where([data-placeholder-shown]) {
     color: var(--color-text-placeholder);
   }

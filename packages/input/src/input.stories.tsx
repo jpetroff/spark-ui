@@ -134,10 +134,18 @@ export const TextareaDefault: Story = {
       <Textarea rows={3} placeholder="Write a message…" />
     </Field>
   ),
-  play: async ({ canvas }) => {
+  play: async ({ canvas, userEvent }) => {
     const textarea = canvas.getByRole('textbox', { name: 'Message' })
+    const box = textarea.closest<HTMLElement>('.spark-input-control')!
     const flush = { top: 0, right: 0, bottom: 0, left: 0 }
     await expect(insets(textarea)).toEqual(flush)
+    const restingEdge = getComputedStyle(box).borderTopColor
+    await userEvent.click(textarea)
+    await expect(textarea).toHaveFocus()
+    await expect(getComputedStyle(box).borderTopColor).not.toBe('rgba(0, 0, 0, 0)')
+    await expect(insets(textarea)).toEqual(flush)
+    textarea.blur()
+    await expect(getComputedStyle(box).borderTopColor).toBe(restingEdge)
     // The resize handle writes an inline height. The box follows it, and stops it at its minimum.
     for (const height of ['200px', '1px']) {
       textarea.style.height = height

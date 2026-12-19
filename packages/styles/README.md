@@ -9,7 +9,7 @@ React and Svelte share the same themes. Each theme installs under `<components a
 | Theme     | Appearance                            | Minimum input and row height at sm / default / lg |
 | --------- | ------------------------------------- | ------------------------------------------------- |
 | `default` | Compact, square controls              | 26 / 32 / 40 px                                   |
-| `modern`  | Rounded controls with apricot accents | 28 / 36 / 42 px                                   |
+| `modern`  | Rounded controls with neutral accents | 28 / 36 / 42 px                                   |
 
 With the `@spark` registry configured in `components.json`, install the theme you want. For example, to use Modern, run
 
@@ -174,6 +174,8 @@ Override semantic variables in application-owned CSS loaded after the theme. Use
 When upgrading from the legacy `theme.css`, remove its imports and any code that toggles `.dark` on the document. Rename visual overrides by role. For example, `--spark-action` becomes `--color-background-action`, `--spark-focus` becomes `--color-outline-focus`, and `--spark-control-height` becomes `--size-row-min`. Existing Tailwind utilities such as `bg-spark-action` use the new variables through the adapter.
 
 Use `data-spark-layer="0"` for a canvas, `"1"` for a panel, and `"2"` for a nested panel. Floating recipes default to layer `3`. Each layer paints a distinct surface, and translucent state fills respond to the surface behind them.
+
+In `modern`, fields on layers 0 and 1 use layers 2 and 3 respectively. Fields on layer 2 use a lighter tint of layer 3. Fields on layer 3 use layer 2, including inside portalled overlays. The nearest `data-spark-layer` sets the colors. Use `data-spark-layer="0"` to reset a nested section. Focusing an editable input or textarea reveals its border without resizing the field. Hover and focus on adjacent actions leave the border transparent. Invalid fields keep their error edge. To extend this treatment, add the part that paints the box to the **Field surface** group in `patterns.css`. Keep sizing and inner controls separate.
 
 Set `data-density="sm|default|lg"` on a document or subtree, or add the same word to its `data-layout` (for example `data-layout="outer column sm"`). Default density is `default`. Buttons with explicit `sm` and `lg` sizes use those profiles. Apply the subtree density to a portal mount outside that subtree so its controls match.
 

@@ -22,9 +22,6 @@
     max-block-size: 16rem;
     overflow: auto;
     padding: var(--space-list-inset);
-    border: var(--size-border) solid var(--color-border-control);
-    border-radius: var(--radius-control);
-    background-color: var(--color-background-field);
     --s-combo--padding-inline: max(
       0px,
       calc(var(--space-row-inline) - var(--space-list-inset) - var(--size-border))

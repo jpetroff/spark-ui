@@ -1,7 +1,7 @@
 /*
  * PinInput: square single-character boxes.
  * Parts: Root, Label, Control, Input
- * Each input takes field surface and disabled control (patterns.css).
+ * Each input takes the shared field surface (patterns.css).
  */
 @layer spark.components {
   :where([data-scope='pin-input'][data-part='root']) {
@@ -32,7 +32,8 @@
     text-align: center;
     font-variant-numeric: tabular-nums;
 
-    &:where([data-complete]) {
+    /* Completion only accents the focused digit. Invalid fields keep their error edge. */
+    &:where([data-complete]:focus):not(:where([data-invalid], [aria-invalid='true'], [readonly])) {
       border-color: var(--color-border-selected);
     }
   }

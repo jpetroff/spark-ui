@@ -5,6 +5,9 @@ import { expect, waitFor } from 'storybook/test'
 import { Button } from '@spark/button/react.tsx'
 import { Checkbox } from '@spark/checkbox/react.tsx'
 import { Field } from '@spark/field/react.tsx'
+import { Input } from '@spark/input/react.tsx'
+import { SegmentGroup } from '@spark/segment-group/react.tsx'
+import { Select } from '@spark/select/react.tsx'
 import { Slider } from '@spark/slider/react.tsx'
 import { Switch } from '@spark/switch/react.tsx'
 import { Tabs } from '@spark/tabs/react.tsx'
@@ -788,6 +791,79 @@ export const Overview: Story = {
       await expect(buttons[index].getBoundingClientRect().height).toBeCloseTo(height * scale, 0)
       await expect(inputs[index].getBoundingClientRect().height).toBeCloseTo(height * scale, 0)
     }
+  },
+}
+
+/** Modern fields lighten on layers 0–2 and darken on the overlay plane. */
+export const FieldSurfaces: Story = {
+  render: () => (
+    <main data-layout="grid" data-spark-layer="0">
+      {[0, 1, 2, 3].map((layer) => (
+        <section
+          key={layer}
+          data-spark-layer={layer}
+          data-layout="outer column"
+          aria-label={`Layer ${layer}`}
+        >
+          <strong>Layer {layer}</strong>
+          <Field label="Branch prefix">
+            <Input defaultValue="feature/" />
+          </Field>
+          <Field label="Output style">
+            <Select
+              items={[
+                { value: 'default', label: 'Default' },
+                { value: 'concise', label: 'Concise' },
+                { value: 'detailed', label: 'Detailed' },
+              ]}
+              parts={{ root: { defaultValue: ['default'] } }}
+            />
+          </Field>
+          <SegmentGroup
+            items={[
+              { value: 'normal', label: 'Normal' },
+              { value: 'focus', label: 'Focus' },
+            ]}
+            parts={{ root: { 'aria-label': 'Transcript view', defaultValue: 'normal' } }}
+          />
+        </section>
+      ))}
+    </main>
+  ),
+  play: async ({ canvas, globals, userEvent }) => {
+    if (resolveTheme(globals.theme) !== 'modern' || matchMedia('(forced-colors: active)').matches)
+      return
+    const layers = canvas.getAllByRole('region')
+    const transparent = 'rgba(0, 0, 0, 0)'
+    for (const [layer, fill] of [2, 3, null, 2].entries()) {
+      const fields = layers[layer].querySelectorAll(
+        '.spark-input-control, [role="combobox"], [role="radiogroup"]',
+      )
+      await expect(fields).toHaveLength(3)
+      for (const field of fields) {
+        const style = getComputedStyle(field)
+        // An actual pointer over the preview may already be showing the hover fill.
+        if (!field.matches(':hover')) {
+          if (fill === null) {
+            // Layer 2 uses a tint beyond the highest numbered surface.
+            await expect(style.backgroundColor).not.toBe(
+              getComputedStyle(layers[3]).backgroundColor,
+            )
+          } else {
+            await expect(style.backgroundColor).toBe(getComputedStyle(layers[fill]).backgroundColor)
+          }
+        }
+        await expect(style.borderTopColor).toBe(transparent)
+      }
+    }
+    const input = canvas.getAllByRole('textbox', { name: 'Branch prefix' })[0]
+    const box = input.closest('.spark-input-control')!
+    const height = box.getBoundingClientRect().height
+    await userEvent.click(input)
+    await expect(getComputedStyle(box).borderTopColor).not.toBe(transparent)
+    await expect(box.getBoundingClientRect().height).toBe(height)
+    await userEvent.click(canvas.getByText('Layer 0'))
+    await expect(getComputedStyle(box).borderTopColor).toBe(transparent)
   },
 }
 

@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { ColorPicker, parseColor } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -32,7 +32,8 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Brand color' }))
-    await expect(await canvas.findByRole('slider', { name: 'hue' })).toBeVisible()
+    const hue = await canvas.findByRole('slider', { name: 'hue' })
+    await waitFor(() => expect(hue).toBeVisible())
   },
 }
 export const Open: Story = {

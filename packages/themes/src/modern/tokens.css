@@ -90,13 +90,13 @@
     --color-text-secondary: var(--color-stone-neutral-225);
     /* Inline link text.
        Used by: HoverCard.Trigger. */
-    --color-text-link: var(--color-secondary-175);
+    --color-text-link: var(--color-stone-neutral-125);
     /* Link text under the pointer.
        Used by: HoverCard.Trigger on hover. */
-    --color-text-link-hover: var(--color-secondary-125);
+    --color-text-link-hover: var(--color-stone-neutral-75);
     /* Link text while pressed.
        Used by: Button variant="link" on press. */
-    --color-text-link-pressed: var(--color-secondary-75);
+    --color-text-link-pressed: var(--color-stone-neutral-25);
     /* Standard icon color, applied to every data-slot="icon" element.
        Used by: icons in Button and Field (base.css), Menu.ItemIndicator, Switch.Control. */
     --color-icon-default: var(--color-stone-neutral-125);
@@ -150,13 +150,17 @@
        Boxes that take typed or chosen values. Their border is in section 8 and their
        invalid border is in section 10 (danger). */
 
-    /* Resting fill of an input box.
+    /* Resting fill on the page. Section 16 maps fields to the nearest layer.
        Used by: Field control box and Field.Input, NumberInput.Input, DatePicker.Input,
        Select.Trigger. */
-    --color-background-field: color-mix(in srgb, var(--color-stone-neutral-25) 4%, transparent);
+    --color-background-field: var(--color-background-layer-2);
     /* Input box under the pointer. Read-only and disabled boxes skip it.
        Used by: Field control box, NumberInput.Input, DatePicker.Input, Select.Trigger. */
-    --color-background-field-hover: var(--color-background-neutral);
+    --color-background-field-hover: color-mix(
+      in srgb,
+      var(--color-background-field),
+      var(--color-stone-neutral-25) 4%
+    );
     /* Hint text in an empty input.
        Used by: Field.Input placeholder, NumberInput.Input placeholder, Select.ValueText
        before a value is chosen. */
@@ -170,13 +174,13 @@
     /* Solid fill of the main call to action.
        Used by: Button with the default variant, from the React component and the Svelte
        composition alike. */
-    --color-background-action: var(--color-secondary-175);
+    --color-background-action: var(--color-stone-neutral-50);
     /* Main call to action under the pointer.
        Used by: Button with the default variant, on hover. */
-    --color-background-action-hover: var(--color-secondary-125);
+    --color-background-action-hover: var(--color-stone-neutral-75);
     /* Main call to action while pressed.
        Used by: Button with the default variant, while pressed. */
-    --color-background-action-pressed: var(--color-secondary-225);
+    --color-background-action-pressed: var(--color-stone-neutral-125);
     /* Text on the solid action fill.
        Used by: Button label with the default variant. */
     --color-text-on-strong: var(--color-stone-neutral-900);
@@ -190,12 +194,12 @@
 
     /* Fill of a selected item.
        Used by: Checkbox.Control when checked, Select.Item when checked. */
-    --color-background-selected: color-mix(in srgb, var(--color-secondary-175) 14%, transparent);
+    --color-background-selected: var(--color-background-neutral-pressed);
     /* Selected item under the pointer.
        Used by: Toggle.Root when on, TreeView.Item when selected. */
     --color-background-selected-hover: color-mix(
       in srgb,
-      var(--color-secondary-175) 20%,
+      var(--color-stone-neutral-25) 17%,
       transparent
     );
     /* Selected item while pressed.
@@ -203,12 +207,12 @@
        DatePicker.TableCellTrigger when selected. */
     --color-background-selected-pressed: color-mix(
       in srgb,
-      var(--color-secondary-175) 26%,
+      var(--color-stone-neutral-25) 20%,
       transparent
     );
     /* Border of a selected item. Forced-colors mode replaces it with Highlight (section 17).
        Used by: Checkbox.Control when checked, Menu.Item when checked. */
-    --color-border-selected: var(--color-secondary-175);
+    --color-border-selected: var(--color-stone-neutral-125);
     /* Filled part of a track up to the current value, and the thumb that drags it.
        Used by: Slider.Range and Slider.Thumb, Progress.Range, Steps.Separator when complete. */
     --color-background-range: var(--color-background-action);
@@ -314,7 +318,7 @@
 
     /* Ring color on ordinary surfaces.
        Used by: Button, Field control box via focus-within, Menu.Item and Select.Item. */
-    --color-outline-focus: var(--color-secondary-125);
+    --color-outline-focus: var(--color-stone-neutral-125);
     /* Ring color where the ring must sit on the action fill, inside a ScrollArea viewport
        that would clip an outer ring.
        Used by: Button with the default variant inside ScrollArea.Viewport. */
@@ -447,10 +451,10 @@
 
     /* Interface font. Each components/<name>.css sets its font from it.
        Used by: the page root (base.css), Button, Field.Input. */
-    --font-family-ui: 'PT Root UI', ui-sans-serif, system-ui, sans-serif;
+    --font-family-ui: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     /* Code and data font.
        Used by: code, kbd, pre and samp elements (base.css), the whole JsonTreeView. */
-    --font-family-mono: 'JetBrains Mono', 'Roboto Mono', ui-monospace, monospace;
+    --font-family-mono: ui-monospace, monospace;
     /* Weight of running text, and of a quiet aside inside a heavier label.
        Used by: body text (the browser default), the Tailwind adapter (font-spark-body). */
     --font-weight-body: 400;
@@ -547,11 +551,11 @@
     --size-checkmark-shrink: 4px;
     /* Text size inside controls; each component file also uses it as its base font size.
        Used by: Button label, Field.Input, Menu.Item. */
-    --font-size-control: 0.9375rem;
+    --font-size-control: 1rem;
     /* Line height paired with the control text size.
        Used by: Button label, Field control icons beside a Field.Textarea, the base font of
        every component file. */
-    --line-height-control: 1.25rem;
+    --line-height-control: 1.125rem;
     /* Inline padding inside a control border; sets the icon column.
        Used by: Button, Field control box, Select.Trigger. */
     --space-row-inline: calc(3 * var(--space-unit));
@@ -635,7 +639,7 @@
     --size-icon: 1rem;
     --size-indicator: 0.875rem;
     --size-checkmark-shrink: 2px;
-    --font-size-control: 0.9375rem;
+    --font-size-control: 1rem;
     --line-height-control: 1.125rem;
     --space-row-inline: calc(2 * var(--space-unit));
     --space-field-end: calc(var(--space-row-inline) / 2 + var(--size-border));
@@ -650,7 +654,7 @@
     --line-height-description: var(--line-height-caption);
     --space-layout-major: calc(var(--size-row-min) / 2);
     --space-layout-minor: calc(var(--size-row-min) / 4);
-    --font-size-caption: 0.8125rem;
+    --font-size-caption: 0.875rem;
     --line-height-caption: 1rem;
     --font-size-body: 0.9375rem;
     --line-height-body: 1.25rem;
@@ -675,7 +679,7 @@
     --size-icon: 1.5rem;
     --size-indicator: 1.25rem;
     --size-checkmark-shrink: 4px;
-    --font-size-control: 1.0625rem;
+    --font-size-control: 1.125rem;
     --line-height-control: 1.375rem;
     --space-row-inline: calc(3.5 * var(--space-unit));
     --space-field-end: calc(var(--space-row-inline) / 2 + var(--size-border));
@@ -710,21 +714,53 @@
   }
 
   /* ─── 16. Layer scopes ──────────────────────────────────────────────────────────────────
-   * Set data-spark-layer="0" to "3" on an element to repoint the current surface for its
-   * subtree. base.css paints the element with it. Overlay parts that carry no
-   * data-spark-layer use layer 3 (see components/dialog.css, menu.css and others).
+   * Each boundary sets the plane and the field fills inherited by its subtree.
+   * Fields on layers 0–2 are lighter than their plane. Resolve hover against
+   * the local fill. Layer 3 and implicit overlays (patterns.css) go darker.
    */
   :where([data-spark-layer='0']) {
     --color-background-surface: var(--color-background-layer-0);
+    --color-background-field: var(--color-background-layer-2);
   }
   :where([data-spark-layer='1']) {
     --color-background-surface: var(--color-background-layer-1);
+    --color-background-field: var(--color-background-layer-3);
   }
   :where([data-spark-layer='2']) {
     --color-background-surface: var(--color-background-layer-2);
+    --color-background-field: color-mix(
+      in srgb,
+      var(--color-background-layer-3),
+      var(--color-stone-neutral-25) 4%
+    );
+  }
+  :where([data-spark-layer='0'], [data-spark-layer='1'], [data-spark-layer='2']) {
+    --color-background-field-hover: color-mix(
+      in srgb,
+      var(--color-background-field),
+      var(--color-stone-neutral-25) 4%
+    );
   }
   :where([data-spark-layer='3']) {
     --color-background-surface: var(--color-background-layer-3);
+    --color-background-field: var(--color-background-layer-2);
+    --color-background-field-hover: var(--color-background-layer-1);
+  }
+
+  /* Resolve the track alias again at each new field boundary. */
+  :where([data-spark-layer]) {
+    --color-background-segmented: var(--color-background-field);
+  }
+
+  /* Small indicators and the angle dial keep their translucent inset fill. */
+  :where(
+    [data-slot='checkmark-box'],
+    .spark-checkbox-control,
+    [data-scope='checkbox'][data-part='control'],
+    [data-scope='radio-group'][data-part='item-control'],
+    [data-scope='angle-slider'][data-part='control']
+  ) {
+    --color-background-field: color-mix(in srgb, var(--color-stone-neutral-25) 4%, transparent);
   }
 
   /* ─── 17. Accessibility overrides ───────────────────────────────────────────────────────

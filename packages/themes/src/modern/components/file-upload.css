@@ -28,23 +28,18 @@
     gap: var(--space-content-gap);
     min-block-size: calc(3 * var(--size-row-min));
     padding: var(--space-panel-inset);
-    border: var(--size-border) dashed var(--color-border-control);
+    border-style: dashed;
     border-radius: var(--radius-overlay);
-    background-color: var(--color-background-field);
     color: var(--color-text-secondary);
     text-align: center;
   }
 
   :where([data-scope='file-upload'][data-part='dropzone']):where([data-dragging]) {
-    background-color: var(--color-background-selected);
-    border-color: var(--color-border-selected);
     color: var(--color-text-primary);
   }
 
   :where([data-scope='file-upload'][data-part='dropzone']):where([data-disabled]) {
     color: var(--color-text-disabled);
-    border-color: var(--color-border-disabled);
-    cursor: not-allowed;
   }
 
   :where([data-scope='file-upload'][data-part='item-group']) {

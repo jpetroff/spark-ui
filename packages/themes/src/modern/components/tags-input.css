@@ -89,9 +89,6 @@
   :where([data-scope='tags-input'][data-part='item-input']) {
     min-inline-size: 4rem;
     padding-inline: var(--space-content-gap);
-    border: var(--size-border) solid var(--color-border-control);
-    border-radius: var(--radius-control);
-    background-color: var(--color-background-field);
     color: inherit;
     outline: none;
   }
