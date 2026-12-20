@@ -70,15 +70,44 @@ Each catalog component has a pattern guide covering context, problem, forces, so
 
 The package ships the plain Markdown skill sources under `skills/`. In the Spark UI repository, edit `packages/llm/skills/` and run `pnpm --filter @spark-ui/llm skills:sync` to refresh both project installations. Run `pnpm test:llm` to verify synchronization and compile the React and Svelte quick starts.
 
-The repository maintains the three authoring layers in these inputs. The build produces a complete snapshot for each framework; do not edit `dist/react.json` or `dist/svelte.json` directly.
+## Maintain the Markdown sources
 
-| Authoring skill            | Maintained inputs                                               | Installed documentation                                                     |
-| -------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `spark-ui-documentation`   | `catalog.md`, `recipes.ts`, public component types and examples | `components/<name>/README.md`, `usage.md`, `props.md`, `examples/*.md`      |
-| `spark-ui-component-parts` | `anatomy.ts`, public composition, examples and CSS              | `components/<name>/parts.md`, `css.md`, `examples/parts.md` where supported |
-| `spark-ui-patterns`        | `templates/guides/pattern-<name>.md`                            | `guides/pattern-<name>.md`                                                  |
+All component documentation is maintained as plain Markdown under [docs/](docs/README.md). Edit these files directly, including the code inside example fences. For example, [React Dialog](docs/react/components/dialog/README.md) has its own [assembled example](docs/react/components/dialog/examples/object.md), [parts](docs/react/components/dialog/parts.md) and [CSS](docs/react/components/dialog/css.md) pages. [Svelte Dialog](docs/svelte/components/dialog/README.md) has separate framework-specific pages. Its [interaction pattern](docs/shared/guides/pattern-dialog.md) is shared.
 
-Every registered component must have a pattern. Shared pattern sources apply to both frameworks; use the selected framework's usage and examples for exact syntax. Utilities without parts or CSS hooks omit those unsupported tiers. `pnpm test:llm` checks pattern coverage, guide references, CLI discovery and the generated examples.
+```text
+docs/
+  react/components/<name>/
+    README.md
+    usage.md
+    props.md
+    parts.md                 # where supported
+    css.md                   # where supported
+    examples/<id>.md
+  svelte/components/<name>/  # same tiers, Svelte syntax
+  react/guides/styling.md
+  svelte/guides/styling.md
+  shared/
+    instructions.md
+    guides/
+      pattern-<name>.md
+      accessibility.md
+      composition.md
+      design.md
+      installation.md
+      themes.md
+```
+
+| Authoring skill            | Markdown to maintain                                                                         |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| `spark-ui-documentation`   | `docs/<framework>/components/<name>/README.md`, `usage.md`, `props.md`, `examples/*.md`      |
+| `spark-ui-component-parts` | `docs/<framework>/components/<name>/parts.md`, `css.md`, `examples/parts.md` where supported |
+| `spark-ui-patterns`        | `docs/shared/guides/pattern-<name>.md`                                                       |
+
+`pnpm llm:build` reads the shared and framework Markdown, checks coverage against `registry.json`, and bundles the pages into `dist/react.json` and `dist/svelte.json` for the CLI. Setup writes those pages into the consuming app's `.spark-ui/` directory. The build substitutes `{{framework}}` in shared text; setup resolves `{{ui}}` to the consuming app's UI alias. Leave both placeholders intact in source Markdown.
+
+The build does not extract documentation from TypeScript, CSS, component example files or the styling README. Changes to component implementations and `packages/<name>/src/examples/` do not update these pages automatically. Verify the affected Markdown against the public source after API or styling changes; only `docs/` supplies the published page content. Leave `dist/` to the build.
+
+Every registered component must have basic, usage, props, example and pattern pages. Shared patterns apply to both frameworks; use the selected framework's examples for exact syntax. Utilities without parts or CSS hooks omit those unsupported tiers. `pnpm test:llm` checks Markdown packaging, pattern coverage, guide references, CLI discovery, skill synchronization and quick-start types.
 
 ## Customize the reference
 

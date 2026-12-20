@@ -27,7 +27,7 @@ In an app, edit `.spark-ui/components/<slug>/`. Register a new component with `R
 
 The CLI suggests available follow-ups. Keep deeper material out of the first response. Use React nodes and callbacks or Svelte snippets and events as implemented. Include required stores, providers and labels. Omit demo logging, unrelated options and workspace imports.
 
-In the Spark UI repository, edit the maintained inputs in `packages/llm/` instead of generated output. Update `catalog.md` for the purpose, `recipes.ts` for minimal examples and usage guidance, and the source extraction in `build.ts` or `anatomy.ts` only when a new API shape needs it. Check the registry entry for a new public component. Cover both frameworks unless only one changed.
+In the Spark UI repository, maintain plain Markdown in `packages/llm/docs/<framework>/components/<slug>/`, using `react` or `svelte` for the framework. Edit `README.md`, `usage.md`, `props.md` and `examples/<id>.md` directly after checking the public source. The build packages these files; it does not extract documentation from TypeScript, CSS or component example files. Keep shared guides in `packages/llm/docs/shared/guides/`. Check the registry entry for a new public component and cover both frameworks unless only one changed. Leave `dist/` to the build.
 
 ## Verify
 

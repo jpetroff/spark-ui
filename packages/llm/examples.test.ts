@@ -5,7 +5,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 
 // Resolve the distributed alias back to the source entry for each framework.
-// Compile the actual Markdown snippets, including generated imports and CSS overrides.
+// Compile the maintained Markdown quick starts and CSS overrides against the public entries.
 for (const framework of ['react', 'svelte']) {
   test(framework + ' quick starts type-check against the public entries', (t) => {
     const cwd = path.resolve(import.meta.dirname, '../..')

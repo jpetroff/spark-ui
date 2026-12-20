@@ -1,0 +1,16 @@
+# NumberInput
+
+Edit a number using text or step controls. Configure bounds, step size and locale before parsing the value.
+
+```tsx
+import { NumberInput } from '{{ui}}/number-input'
+import { Field } from '{{ui}}/field'
+
+;<Field label="Quantity">
+  <NumberInput parts={{ root: { min: 0, defaultValue: '1' } }} />
+</Field>
+```
+
+The text field includes step controls.
+
+Registry item: `number-input-react`. See `guide installation` if missing.

@@ -9,6 +9,8 @@ Use Christopher Alexander's pattern language approach from _The Timeless Way of 
 
 One Markdown document per decision. In a configured app, save requested patterns as `.spark-ui/guides/pattern-<id>.md`, discoverable through `guides`, `search` and `guide pattern-<id>`. Use stable lowercase kebab-case IDs. Reference published neighbors by guide ID and components by slug. Follow only the connections needed for the current task.
 
+In Spark UI, maintain shared patterns as plain Markdown at `packages/llm/docs/shared/guides/pattern-<id>.md`. The build packages each pattern for both frameworks. Use a component slug as the ID for its catalog pattern and verify framework-specific syntax in the matching component Markdown.
+
 ## Format
 
 ```md

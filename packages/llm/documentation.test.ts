@@ -4,6 +4,24 @@ import path from 'node:path'
 import { test } from 'node:test'
 
 for (const framework of ['react', 'svelte']) {
+  test(framework + ' snapshot contains only maintained Markdown, with no missing pages', () => {
+    const docs: Record<string, string> = JSON.parse(
+      fs.readFileSync(path.join(import.meta.dirname, 'dist', framework + '.json'), 'utf8'),
+    )
+    const sources: Record<string, string> = {}
+    for (const source of ['shared', framework]) {
+      const root = path.join(import.meta.dirname, 'docs', source)
+      for (const file of fs.readdirSync(root, { recursive: true, encoding: 'utf8' })) {
+        if (!file.endsWith('.md')) continue
+        assert.ok(!(file in sources), 'Duplicate Markdown path: ' + file)
+        sources[file] = fs
+          .readFileSync(path.join(root, file), 'utf8')
+          .replaceAll('{{framework}}', framework)
+      }
+    }
+    assert.deepEqual(docs, sources)
+  })
+
   test(framework + ' patterns cover the catalog and reference published neighbors', () => {
     const docs: Record<string, string> = JSON.parse(
       fs.readFileSync(path.join(import.meta.dirname, 'dist', framework + '.json'), 'utf8'),
