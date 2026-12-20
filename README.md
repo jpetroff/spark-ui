@@ -12,6 +12,12 @@ pnpm dev        # Component canvas and registry: http://localhost:5173
 pnpm storybook  # All component stories: http://localhost:6006
 ```
 
+## Local documentation for coding agents
+
+[The Spark UI CLI](packages/llm/README.md) installs an editable React or Svelte reference in the consuming app's `.spark-ui/` directory. After setup, run `node .spark-ui/cli.mjs init` from the app. Agent integrations are optional.
+
+Run `pnpm test:llm` to build both catalogs and test local queries, updates and agent instructions. To try the unpublished package, run `pnpm --filter @spark-ui/llm pack` and install the resulting tarball in a consumer app. The package builds its catalog from registry entries, public props, examples, the styling guide and `packages/llm/catalog.md`. Add purpose and quick-start guidance in `catalog.md` and `recipes.ts` for new public components. The [authoring skills](packages/llm/README.md#refresh-docs-with-an-agent) can also refresh documentation from local source.
+
 ## Workspace
 
 ```text

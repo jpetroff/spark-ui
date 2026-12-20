@@ -1,0 +1,23 @@
+{
+  "name": "@spark-ui/llm",
+  "version": "0.1.0",
+  "description": "Offline, editable Spark UI reference for coding agents",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "spark-llm": "./dist/bin.mjs"
+  },
+  "files": [
+    "dist",
+    "skills"
+  ],
+  "scripts": {
+    "build": "tsc && node build.ts",
+    "typecheck": "tsc --noEmit && node ../../node_modules/typescript-parser/bin/tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build",
+    "skills:sync": "node sync-skills.ts"
+  }
+}

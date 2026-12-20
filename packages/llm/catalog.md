@@ -1,0 +1,68 @@
+# Component usage
+
+- **Accordion** Group expandable sections. Give items stable values and use parts.root for single or multiple expansion.
+- **AngleSlider** Pick an angle in degrees. Label the dial and choose marks that match the unit shown to users.
+- **Avatar** Show a profile image with a name-based fallback. Supply a meaningful name even when an image is available.
+- **Button** Trigger an action. Set the button type in forms and give icon-only buttons an accessible name via parts.button.
+- **Carousel** Step through slides. Label previous and next controls and provide a way to pause automatic rotation.
+- **Checkbox** Toggle a form choice or represent a mixed selection. Put checked state and onCheckedChange in parts.root.
+- **ClientOnly** Defer browser-dependent children until mount. Provide a fallback to keep the layout stable during hydration.
+- **Clipboard** Copy text with visible feedback. Use a descriptive label and distinguish the copied state from the initial action.
+- **Collapsible** Show or hide a single region. Keep the trigger accessible while its content is hidden.
+- **ColorPicker** Choose a color visually or from swatches. Expose alpha controls only where transparency is supported.
+- **Combobox** Filter a list by typing. Keep the search text separate from the selected item value and explain empty results.
+- **DateInput** Enter a date using editable segments. Provide a field label and use the date value type shown in the example.
+- **DatePicker** Select a date or date range from a calendar. Keep the selection mode and number of displayed inputs consistent.
+- **Dialog** Request a decision in a modal. Supply a title, an accessible close action and a trigger that can regain focus.
+- **DownloadTrigger** Download generated content when activated. Choose a file extension that matches the MIME type.
+- **Drawer** Show a titled panel from the edge of the viewport. Keep a visible close control and preserve focus return.
+- **Editable** Switch between preview and inline editing. Label the edit, submit and cancel controls.
+- **EnvironmentProvider** Supply the document or shadow root used by descendants. Mount the target before rendering controls that need it.
+- **Field** Associate a label, helper text and error with a control. Set parts.root.invalid when displaying a validation error.
+- **Fieldset** Group related form controls under a legend. Use individual labels for each control inside the group.
+- **FileUpload** Accept files by dropping or browsing. Keep the native input and name each file removal action.
+- **FloatingPanel** Show a movable panel. Supply a title and keep movement, resizing and closing accessible from the keyboard.
+- **FocusTrap** Constrain keyboard focus while a region is active. Include a way to leave the region and restore focus.
+- **Format** Display localized numbers, currency, byte sizes or relative time. Set the surrounding locale for consistent formatting.
+- **Frame** Render children in a separate iframe document. Give the frame a title and provide styles within that document.
+- **Highlight** Mark matching search terms within plain text. Preserve the full text so matches retain their context.
+- **HoverCard** Preview supplemental information on hover or focus. Keep essential information available without hovering.
+- **ImageCropper** Crop an image within an adjustable region. Provide source and alt text and choose a suitable aspect ratio.
+- **Input** Capture text or use the related Textarea and NativeSelect exports. Pair controls with Field and set a form name.
+- **JsonTreeView** Inspect nested JSON data as an expandable tree. Use a meaningful label and bound the height of large results.
+- **ListItem** Lay out a display row with icons, description or shortcut. Give interactive behavior to the containing control.
+- **Listbox** Choose from a visible collection of options. Use stable values and distinguish focus from selection.
+- **LocaleProvider** Set language and text direction for a subtree. Place it above components that share number and date formatting.
+- **Marquee** Scroll repeated content. Offer a pause option and a static alternative for reduced motion.
+- **Menu** Present actions in a popup. Use stable item values and label icon-only triggers.
+- **NavigationMenu** Organize navigation links into groups. Label the navigation landmark and preserve real link destinations.
+- **NumberInput** Edit a number using text or step controls. Configure bounds, step size and locale before parsing the value.
+- **Pagination** Navigate pages of results. Keep page, page size and total count in sync with the data query.
+- **PasswordInput** Enter a concealed value with a visibility toggle. Label the toggle and choose the appropriate autocomplete mode.
+- **PinInput** Enter a segmented verification code. Match the length to the code and preserve leading zeros.
+- **Popover** Open contextual content from a trigger. Provide a title and keep dismissal and focus behavior intact.
+- **Portal** Render children in another container. Check theme inheritance when moving content outside a styled subtree.
+- **Progress** Show task completion. Supply an accessible label and match the value range to the underlying task.
+- **QrCode** Encode a value as a QR code. Give the code a label and provide a text or link alternative.
+- **RadioGroup** Pick one option from a visible group. Share a field name and label each option.
+- **RatingGroup** Capture a rating. Describe the scale and expose the selected value independently of the icon.
+- **ScrollArea** Constrain overflowing content with custom scrollbars. Set the viewport size and retain keyboard scrolling.
+- **SegmentGroup** Choose one option from adjacent segments. Use short labels and stable values.
+- **Select** Pick options from a dropdown. Supply items with unique values and labels and configure selection in parts.root.
+- **SignaturePad** Capture a drawn signature. Provide a clear action and an accessible alternative to drawing.
+- **Skeleton** Reserve space while content loads. Match the loaded layout and announce loading on the containing region.
+- **Slider** Adjust a number or range with one or more thumbs. Match the thumb count to the values and label each handle.
+- **Splitter** Resize adjacent panels. Give each panel a stable identifier and label its resize handle.
+- **Steps** Guide users through a sequence. Distinguish the active step from completion and handle navigation at the boundaries.
+- **Swap** Switch between two visual states. Keep an accessible text equivalent for each state.
+- **Switch** Change an on or off setting immediately. Keep its label consistent as the state changes.
+- **Tabs** Switch between related panels. Provide a group label and keep tab values stable across renders.
+- **TagsInput** Edit a set of tags. Label the field and make each removal action identifiable.
+- **Timer** Display elapsed time or a countdown. Select units and expose only actions supported by the workflow.
+- **Toast** Announce short-lived status messages. Reuse a toaster instance and keep critical information available elsewhere.
+- **Toc** Navigate document headings via a table of contents. Match links to stable heading IDs.
+- **Toggle** Turn a button state on or off. Keep the accessible name stable when the pressed state changes.
+- **ToggleGroup** Coordinate related toggle buttons. Choose single or multiple selection and label the group.
+- **Tooltip** Add a short description to a focusable trigger. Keep the trigger independently labeled.
+- **Tour** Guide users through a sequence of targets. Initialize the tour with stable step IDs and provide a skip action.
+- **TreeView** Navigate hierarchical nodes. Provide stable IDs and distinguish branch expansion from node selection.

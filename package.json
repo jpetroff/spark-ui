@@ -9,6 +9,8 @@
     "pnpm": ">=12.16.1 <13"
   },
   "scripts": {
+    "llm:build": "pnpm --filter @spark-ui/llm run build",
+    "test:llm": "pnpm llm:build && node --test packages/llm/*.test.ts",
     "dev": "pnpm registry:build && vite",
     "build": "pnpm typecheck && pnpm registry:build && vite build",
     "preview": "vite preview",
