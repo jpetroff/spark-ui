@@ -160,3 +160,4 @@ registry.svelte.json
 .import.lock.json.*.tmp
 # Local code-navigation metadata is not part of the source baseline.
 .serena/
+Dockerfile.local

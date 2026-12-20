@@ -128,10 +128,10 @@ for (const framework of ['react', 'svelte']) {
   const docs: Record<string, string> = {}
   for (const file of [
     'instructions.md',
-    'guides/composition.md',
-    'guides/design.md',
-    'guides/installation.md',
-    'guides/accessibility.md',
+    ...fs
+      .readdirSync('templates/guides')
+      .sort()
+      .map((file) => 'guides/' + file),
   ]) {
     docs[file] = read('templates/' + file).replaceAll('{{framework}}', framework)
   }
@@ -160,6 +160,8 @@ for (const framework of ['react', 'svelte']) {
     const src = '../' + slug + '/src/'
     const entry = src + (react ? 'react.tsx' : 'svelte.ts')
     const base = 'components/' + slug + '/'
+    if (!docs['guides/pattern-' + slug + '.md'])
+      throw Error('Add a usage pattern in templates/guides/pattern-' + slug + '.md')
     const statement = `import { ${name} } from '{{ui}}/${slug}'`
     const reference = `Check ${code(name + 'Props')} in your installed ${code('{{ui}}/' + slug)} entry (${react ? 'index.tsx' : 'index.ts'}) for the complete local API.`
     const tree = ts.createSourceFile(entry, read(entry), ts.ScriptTarget.Latest, true)
@@ -193,7 +195,8 @@ for (const framework of ['react', 'svelte']) {
     const css = cssGuide(src, slug, name, react, overrides, samples.object ?? '')
     if (css) docs[base + 'css.md'] = css
     docs[base + 'usage.md'] =
-      `# ${name} usage\n\n${quick?.usage ?? additional[name][2]}\n\n${reference}\n`
+      `# ${name} usage\n\n${quick?.usage ?? additional[name][2]}\n\n${reference}\n\n` +
+      `For the interaction pattern, responsibilities and verification, see ${code('guide pattern-' + slug)}.\n`
     docs[base + 'README.md'] =
       `# ${name}\n\n${summary}\n\n${fence(extension, basic)}\n\n${quick?.supplied ?? props}\n\nRegistry item: ${code(item.name)}. See ${code('guide installation')} if missing.\n`
     for (const [id, sample] of Object.entries(samples)) {

@@ -37,6 +37,7 @@ node .spark-ui/cli.mjs example dialog parts
 node .spark-ui/cli.mjs guides
 node .spark-ui/cli.mjs guide design
 node .spark-ui/cli.mjs guide styling
+node .spark-ui/cli.mjs guide pattern-dialog
 node .spark-ui/cli.mjs info
 node .spark-ui/cli.mjs doctor
 ```
@@ -47,14 +48,17 @@ The catalog includes components you could add. Check the installed source for av
 
 Start with `component <name>` for a minimal example in the selected framework. Stop there for ordinary usage. The suggested commands and JSON `next` list point to available details.
 
-| Question                                         | Lookup                                                |
-| ------------------------------------------------ | ----------------------------------------------------- |
-| How do I combine controls or manage state?       | `usage <name>`                                        |
-| Which props can I pass?                          | `props <name>`                                        |
-| Which overrides and primitives can I use?        | `parts <name>`                                        |
-| How can I change the markup?                     | `example <name> parts`                                |
-| Which classes, state selectors and tokens apply? | `css <name>`                                          |
-| Which rules apply across components?             | `guide design`, `guide themes`, `guide accessibility` |
+| Question                                                     | Lookup                                                |
+| ------------------------------------------------------------ | ----------------------------------------------------- |
+| How do I combine controls or manage state?                   | `usage <name>`                                        |
+| Which props can I pass?                                      | `props <name>`                                        |
+| Which overrides and primitives can I use?                    | `parts <name>`                                        |
+| How can I change the markup?                                 | `example <name> parts`                                |
+| Which classes, state selectors and tokens apply?             | `css <name>`                                          |
+| Which rules apply across components?                         | `guide design`, `guide themes`, `guide accessibility` |
+| Which interaction pattern connects this component to a task? | `guide pattern-<name>`                                |
+
+Each catalog component has a pattern guide covering context, problem, forces, solution, component responsibilities, rules, variations, relationships and verification. Start with the component's basic example; follow its pattern when deciding how the interaction fits a larger task. Pattern rules describe application design responsibilities, including behavior the component does not implement automatically.
 
 ## Refresh docs with an agent
 
@@ -65,6 +69,16 @@ Start with `component <name>` for a minimal example in the selected framework. S
 - [spark-ui-patterns](skills/spark-ui-patterns/SKILL.md) defines a connected pattern format with a Field and Input example. Save project patterns as `guides/pattern-<id>.md` under `.spark-ui/`. Use `search` or `guide pattern-<id>` to retrieve one.
 
 The package ships the plain Markdown skill sources under `skills/`. In the Spark UI repository, edit `packages/llm/skills/` and run `pnpm --filter @spark-ui/llm skills:sync` to refresh both project installations. Run `pnpm test:llm` to verify synchronization and compile the React and Svelte quick starts.
+
+The repository maintains the three authoring layers in these inputs. The build produces a complete snapshot for each framework; do not edit `dist/react.json` or `dist/svelte.json` directly.
+
+| Authoring skill            | Maintained inputs                                               | Installed documentation                                                     |
+| -------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `spark-ui-documentation`   | `catalog.md`, `recipes.ts`, public component types and examples | `components/<name>/README.md`, `usage.md`, `props.md`, `examples/*.md`      |
+| `spark-ui-component-parts` | `anatomy.ts`, public composition, examples and CSS              | `components/<name>/parts.md`, `css.md`, `examples/parts.md` where supported |
+| `spark-ui-patterns`        | `templates/guides/pattern-<name>.md`                            | `guides/pattern-<name>.md`                                                  |
+
+Every registered component must have a pattern. Shared pattern sources apply to both frameworks; use the selected framework's usage and examples for exact syntax. Utilities without parts or CSS hooks omit those unsupported tiers. `pnpm test:llm` checks pattern coverage, guide references, CLI discovery and the generated examples.
 
 ## Customize the reference
 

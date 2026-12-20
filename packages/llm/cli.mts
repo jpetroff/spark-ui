@@ -180,9 +180,11 @@ function query(dir: string, action: string, args: string[], full: boolean): Resu
         `parts ${name}`,
         `css ${name}`,
         `examples ${name}`,
+        `guide pattern-${name}`,
       ])
     case 'usage':
       return details(action, [
+        `guide pattern-${name}`,
         `example ${name} object`,
         `example ${name} slots`,
         `parts ${name}`,
