@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { useState, type ComponentProps } from 'react'
+import { expect, waitFor } from 'storybook/test'
+import { Button } from '@spark/button/react.tsx'
+import { Menu } from '@spark/menu/react.tsx'
 import { ListItem } from './react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -68,6 +71,242 @@ export const WithDescription: Story = {
 /** Icon, label, kbd chip and a trailing icon. */
 export const WithShortcut: Story = {
   args: { icon: icons.copy, label: 'Copy', shortcut: '⌘C', endIcon: icons.arrow },
+}
+
+// Fall below or above the trigger on narrow screens so the popup never covers the row label.
+const menuPosition: ComponentProps<typeof Menu.Root>['positioning'] = {
+  placement: 'right-start',
+  flip: ['bottom-end', 'top-end'],
+  gutter: 24,
+}
+
+// Background tabs can suspend the popup animation and the trigger's color transition.
+function finishTransitions(element: HTMLElement) {
+  for (const animation of element.getAnimations({ subtree: true })) animation.finish()
+}
+
+/** Each file owns its Menu. Its actions can change independently of the other files. */
+function FileRow({ name, label = name }: { name: string; label?: React.ReactNode }) {
+  const [favorite, setFavorite] = useState(false)
+  const [archived, setArchived] = useState(false)
+  return (
+    <ListItem
+      icon={archived ? icons.archive : icons.file}
+      label={label}
+      description={archived ? 'Archived' : undefined}
+      endIcon={favorite && icons.star}
+      actions={
+        <Menu
+          trigger={
+            <Button
+              variant="inline"
+              backdrop
+              icon={icons.more}
+              aria-label={`Actions for ${name}`}
+            />
+          }
+          items={[
+            {
+              value: 'favorite',
+              label: favorite ? 'Remove from favorites' : 'Add to favorites',
+              icon: favorite ? icons.star : icons.starOutline,
+            },
+            { value: 'archive', label: archived ? 'Restore' : 'Archive', icon: icons.archive },
+          ]}
+          parts={{
+            root: {
+              positioning: menuPosition,
+              onSelect: ({ value }) => {
+                if (value === 'favorite') setFavorite(!favorite)
+                if (value === 'archive') setArchived(!archived)
+              },
+            },
+          }}
+        />
+      }
+    />
+  )
+}
+
+/** A menu per row. The open trigger keeps its file highlighted while focus is in the popup. */
+export const IndividualMenus: Story = {
+  render: () => (
+    <div style={frame}>
+      <ListItem variant="header" label="Recent files" />
+      {['Project brief', 'Release notes', 'Design review'].map((name) => (
+        <FileRow key={name} name={name} />
+      ))}
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Actions for Release notes' })
+    const row = trigger.closest<HTMLElement>('[data-has-actions]')!
+    const idle = getComputedStyle(row).backgroundColor
+    await userEvent.click(trigger)
+    await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'true'))
+    await expect(getComputedStyle(row).backgroundColor).not.toBe(idle)
+    // Only the active browser tab can exercise keyboard focus and Escape.
+    if (trigger.ownerDocument.hasFocus()) {
+      await waitFor(() => expect(canvas.getByRole('menu')).toHaveFocus())
+      await userEvent.keyboard('{Escape}')
+      await waitFor(() => expect(trigger).toHaveFocus())
+      await expect(getComputedStyle(row).backgroundColor).toBe(idle)
+      await userEvent.click(trigger)
+    }
+    await userEvent.click(await canvas.findByRole('menuitem', { name: 'Archive' }))
+    await expect(canvas.getByText('Archived')).toBeVisible()
+    await userEvent.click(trigger)
+    const restore = await canvas.findByRole('menuitem', { name: 'Restore' })
+    finishTransitions(row)
+    await expect(restore).toBeVisible()
+  },
+}
+
+/** A plain HTML list with independent primary buttons and file menus. */
+export const StandaloneList: Story = {
+  render: function StandaloneList() {
+    const [current, setCurrent] = useState('Project brief')
+    return (
+      <div style={frame}>
+        <ListItem variant="header" label="Documents" />
+        <ul aria-label="Documents" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+          {['Project brief', 'Release notes', 'Design review'].map((name) => (
+            <li key={name}>
+              <FileRow
+                name={name}
+                label={
+                  <button
+                    type="button"
+                    aria-current={current === name ? 'true' : undefined}
+                    onClick={() => setCurrent(name)}
+                    style={{
+                      background: 'none',
+                      border: 0,
+                      padding: 0,
+                      color: 'inherit',
+                      font: 'inherit',
+                      fontWeight: current === name ? 'var(--font-weight-title)' : undefined,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {name}
+                  </button>
+                }
+              />
+            </li>
+          ))}
+        </ul>
+        <ListItem.Divider />
+        <ListItem icon={icons.eye} label={current} description="Open document" />
+      </div>
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    const current = canvas.getByRole('button', { name: 'Design review' })
+    await userEvent.click(current)
+    await userEvent.click(canvas.getByRole('button', { name: 'Actions for Release notes' }))
+    await userEvent.click(await canvas.findByRole('menuitem', { name: 'Archive' }))
+    await expect(canvas.getAllByRole('listitem')[1]).toHaveTextContent('Archived')
+    await expect(current).toHaveAttribute('aria-current', 'true')
+  },
+}
+
+/** One popup for the list. Each trigger's value identifies the folder whose access will change. */
+export const SharedMenu: Story = {
+  render: function SharedMenu() {
+    const [access, setAccess] = useState<Record<string, string>>({
+      Engineering: 'Can edit',
+      Design: 'Can comment',
+      Marketing: 'Can view',
+    })
+    return (
+      <Menu.Root positioning={menuPosition}>
+        <div style={frame}>
+          <ListItem variant="header" label="Shared folders" />
+          {Object.entries(access).map(([folder, permission]) => (
+            <ListItem
+              key={folder}
+              icon={icons.folder}
+              label={folder}
+              description={permission}
+              actions={
+                <Menu.Trigger asChild value={folder}>
+                  <Button
+                    variant="inline"
+                    backdrop
+                    icon={icons.more}
+                    aria-label={`Access for ${folder}`}
+                  />
+                </Menu.Trigger>
+              }
+            />
+          ))}
+        </div>
+        <Menu.Positioner>
+          <Menu.Content>
+            <Menu.Context>
+              {({ triggerValue }) =>
+                triggerValue && (
+                  <Menu.RadioItemGroup
+                    value={access[triggerValue]}
+                    onValueChange={({ value }) =>
+                      setAccess((current) => ({ ...current, [triggerValue]: value }))
+                    }
+                  >
+                    <Menu.ItemGroupLabel>Folder access</Menu.ItemGroupLabel>
+                    {['Can edit', 'Can comment', 'Can view'].map((permission) => (
+                      <Menu.RadioItem key={permission} value={permission} data-combo="block">
+                        <span data-combo="mid">
+                          <Menu.ItemText>{permission}</Menu.ItemText>
+                        </span>
+                        <span data-combo="trailing">
+                          <Menu.ItemIndicator>{icons.check}</Menu.ItemIndicator>
+                        </span>
+                      </Menu.RadioItem>
+                    ))}
+                  </Menu.RadioItemGroup>
+                )
+              }
+            </Menu.Context>
+          </Menu.Content>
+        </Menu.Positioner>
+      </Menu.Root>
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    const first = canvas.getByRole('button', { name: 'Access for Engineering' })
+    const second = canvas.getByRole('button', { name: 'Access for Design' })
+    const fill = (button: HTMLElement) =>
+      getComputedStyle(button.closest('[data-has-actions]')!).backgroundColor
+    const plate = (button: HTMLElement) => getComputedStyle(button, '::before').backgroundColor
+    const idle = fill(first)
+    const unpressed = plate(first)
+    await userEvent.click(first)
+    const menu = await canvas.findByRole('menu')
+    finishTransitions(menu)
+    await expect(menu).toBeVisible()
+    await expect(first).toHaveAttribute('aria-expanded', 'true')
+    await expect(fill(first)).not.toBe(idle)
+    await userEvent.click(second)
+    await waitFor(() => expect(second).toHaveAttribute('aria-expanded', 'true'))
+    await expect(first).toHaveAttribute('aria-expanded', 'false')
+    await expect(fill(first)).toBe(idle)
+    await expect(fill(second)).not.toBe(idle)
+    finishTransitions(first)
+    finishTransitions(second)
+    await expect(plate(first)).toBe(unpressed)
+    await expect(plate(second)).not.toBe(unpressed)
+    await userEvent.click(canvas.getByRole('menuitemradio', { name: 'Can view' }))
+    await expect(second.closest('[data-has-actions]')).toHaveTextContent('Can view')
+    await expect(first.closest('[data-has-actions]')).toHaveTextContent('Can edit')
+    await userEvent.click(second)
+    await waitFor(() =>
+      expect(canvas.getByRole('menuitemradio', { name: 'Can view' })).toHaveAttribute(
+        'aria-checked',
+        'true',
+      ),
+    )
+  },
 }
 
 /** Both lines clip with an ellipsis instead of wrapping. */

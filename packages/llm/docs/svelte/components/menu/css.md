@@ -4,7 +4,7 @@ For one instance pass `parts={{ content: { class: 'custom-menu' } }}` on `Menu`.
 
 Selector hooks include `[data-scope='menu']`, `[data-part='positioner']`, `[data-part='content']`, `[data-part='indicator']`, `[data-part='separator']`, `[data-part='item-group-label']`, `.spark-menu-item-action`.
 
-Match existing states such as `[data-state='open']`, `[data-highlighted]`. Let the component manage the attributes.
+Style the active trigger with `[aria-expanded='true']`. All triggers sharing a Menu receive `[data-state='open']` while the popup is open. Use `[data-highlighted]` for the highlighted menu item.
 
 Theme rules reference `--duration-interaction`, `--ease-interaction`, `--available-width`, `--size-border`, `--color-border-divider`, `--space-list-inset`. Prefer scoped overrides.
 

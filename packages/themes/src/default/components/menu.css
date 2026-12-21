@@ -7,7 +7,8 @@
     transition: rotate var(--duration-interaction) var(--ease-interaction);
   }
 
-  :where([data-scope='menu'][data-part='indicator'][data-state='open']) {
+  :where([data-scope='menu'][aria-expanded='true'])
+    :where([data-scope='menu'][data-part='indicator']) {
     rotate: 180deg;
   }
 

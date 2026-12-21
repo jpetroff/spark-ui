@@ -83,7 +83,7 @@ export function ListItemShortcut({ className, ...props }: ComponentProps<'kbd'>)
   return <kbd {...props} className={cn(classes.shortcut, className)} />
 }
 
-/** Trailing column: shortcut, end icon and the host's indicator, centered on the label line. */
+/** Trailing column: shortcut, end icon, indicator and actions, centered on the label line. */
 export function ListItemTrailing({ className, ...props }: SpanProps) {
   return <span data-combo="trailing" {...props} className={cn(classes.trailing, className)} />
 }

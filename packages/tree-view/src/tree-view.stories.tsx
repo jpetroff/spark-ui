@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, waitFor } from 'storybook/test'
+import { useState } from 'react'
+import { Button } from '@spark/button/react.tsx'
+import { Menu } from '@spark/menu/react.tsx'
 import { TreeView, type TreeViewSampleNode } from './react.tsx'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -62,6 +65,105 @@ export const WithIcons: Story = {
     nodeIcon: (_node, { branch, expanded }) =>
       branch ? (expanded ? icons.folderOpen : icons.folder) : icons.file,
     parts: { root: { defaultExpandedValue: ['src', 'components'] } },
+  },
+}
+
+/** One menu serves folders and files. Arrow to a row, then press Tab to reach its actions. */
+export const NodeMenus: Story = {
+  args: {
+    parts: {
+      root: { defaultExpandedValue: ['src'], defaultSelectedValue: ['app'] },
+      tree: { style: { inlineSize: '18rem' } },
+    },
+  },
+  render: function NodeMenus(args) {
+    const [marks, setMarks] = useState<Record<string, string>>({})
+    return (
+      <Menu.Root
+        positioning={{ placement: 'right-start', flip: ['bottom-end', 'top-end'], gutter: 24 }}
+      >
+        <TreeView
+          {...args}
+          nodeIcon={(_node, { branch, expanded }) =>
+            branch ? (expanded ? icons.folderOpen : icons.folder) : icons.file
+          }
+          nodeActions={(node, state) => (
+            <>
+              {marks[node.id] && (
+                <span data-slot="icon" role="img" aria-label={marks[node.id]}>
+                  {marks[node.id] === 'Favorite' ? icons.star : icons.check}
+                </span>
+              )}
+              <Menu.Trigger asChild value={node.id}>
+                <Button
+                  variant="inline"
+                  backdrop
+                  icon={icons.more}
+                  tabIndex={state.focused ? 0 : -1}
+                  aria-label={`Actions for ${node.name}`}
+                />
+              </Menu.Trigger>
+            </>
+          )}
+        />
+        <Menu.Positioner>
+          <Menu.Content>
+            <Menu.Context>
+              {({ triggerValue }) =>
+                triggerValue && (
+                  <Menu.RadioItemGroup
+                    value={marks[triggerValue] || 'None'}
+                    onValueChange={({ value }) =>
+                      setMarks((current) => ({
+                        ...current,
+                        [triggerValue]: value === 'None' ? '' : value,
+                      }))
+                    }
+                  >
+                    <Menu.ItemGroupLabel>File marker</Menu.ItemGroupLabel>
+                    {['Favorite', 'Reviewed', 'None'].map((mark) => (
+                      <Menu.RadioItem key={mark} value={mark} data-combo="block">
+                        <span data-combo="mid">
+                          <Menu.ItemText>{mark}</Menu.ItemText>
+                        </span>
+                        <span data-combo="trailing">
+                          <Menu.ItemIndicator>{icons.check}</Menu.ItemIndicator>
+                        </span>
+                      </Menu.RadioItem>
+                    ))}
+                  </Menu.RadioItemGroup>
+                )
+              }
+            </Menu.Context>
+          </Menu.Content>
+        </Menu.Positioner>
+      </Menu.Root>
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    const folder = canvas.getByRole('treeitem', { name: /^components/ })
+    const leaf = canvas.getByRole('treeitem', { name: 'styles.css' })
+    const branchMenu = canvas.getByRole('button', { name: 'Actions for components' })
+    const fileMenu = canvas.getByRole('button', { name: 'Actions for styles.css' })
+    const fill = (button: HTMLElement) =>
+      getComputedStyle(button.closest('[data-has-actions]')!).backgroundColor
+    const idle = fill(fileMenu)
+    await userEvent.click(branchMenu)
+    await waitFor(() => expect(branchMenu).toHaveAttribute('aria-expanded', 'true'))
+    await expect(folder).toHaveAttribute('aria-expanded', 'false')
+    await expect(folder).toHaveAttribute('aria-selected', 'false')
+    await expect(fill(branchMenu)).not.toBe(idle)
+    await userEvent.click(fileMenu)
+    await waitFor(() => expect(fileMenu).toHaveAttribute('aria-expanded', 'true'))
+    await expect(fill(branchMenu)).toBe(idle)
+    await expect(fill(fileMenu)).not.toBe(idle)
+    await userEvent.click(await canvas.findByRole('menuitemradio', { name: 'Favorite' }))
+    await expect(leaf).toContainElement(await canvas.findByRole('img', { name: 'Favorite' }))
+    await expect(leaf).toHaveAttribute('aria-selected', 'false')
+    await expect(canvas.getByRole('treeitem', { name: 'app.tsx' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
   },
 }
 

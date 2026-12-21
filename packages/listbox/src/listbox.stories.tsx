@@ -1,6 +1,8 @@
-import type { ComponentProps } from 'react'
+import { useState, type ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
+import { Button } from '@spark/button/react.tsx'
+import { Menu } from '@spark/menu/react.tsx'
 import { Listbox } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { icons } from '@/icons-tabler.tsx'
@@ -38,6 +40,66 @@ export const Default: Story = {
     await expect(pro).toHaveAttribute('aria-selected', 'true')
   },
 }
+
+/** The menu acts on the current selection. Its trigger stays outside the options. */
+export const SelectionMenu: Story = {
+  args: {
+    label: 'Folders',
+    items: [
+      { value: 'Design', label: 'Design', icon: icons.folder },
+      { value: 'Engineering', label: 'Engineering', icon: icons.folder },
+      { value: 'Marketing', label: 'Marketing', icon: icons.folder },
+    ],
+  },
+  render: function SelectionMenu({ label, items }) {
+    const [selected, setSelected] = useState(items[0].value)
+    const [access, setAccess] = useState<Record<string, string>>({})
+    return (
+      <Field
+        label={label}
+        labelEnd={
+          <Menu
+            trigger={
+              <Button
+                variant="inline"
+                backdrop
+                icon={icons.more}
+                aria-label={`Access for ${selected}`}
+              />
+            }
+            items={['Can view', 'Can edit'].map((value) => ({ value, label: value }))}
+            parts={{
+              root: {
+                positioning: { placement: 'right-start', flip: ['bottom-end'], gutter: 12 },
+                onSelect: ({ value }) => setAccess({ ...access, [selected]: value }),
+              },
+            }}
+          />
+        }
+      >
+        <Listbox
+          items={items.map((item) => ({
+            ...item,
+            label: `${item.label} · ${access[item.value] ?? 'Can view'}`,
+          }))}
+          parts={{
+            root: { value: [selected], onValueChange: ({ value }) => setSelected(value[0]) },
+          }}
+        />
+      </Field>
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    const folder = canvas.getByRole('option', { name: /Engineering/ })
+    await userEvent.click(folder)
+    await userEvent.click(await canvas.findByRole('button', { name: 'Access for Engineering' }))
+    await userEvent.click(await canvas.findByRole('menuitem', { name: 'Can edit' }))
+    await expect(folder).toHaveTextContent('Can edit')
+    await expect(folder).toHaveAttribute('aria-selected', 'true')
+    await expect(canvas.getByRole('option', { name: /Design/ })).toHaveTextContent('Can view')
+  },
+}
+
 export const Selected: Story = { args: { parts: { root: { defaultValue: ['team'] } } } }
 export const Multiple: Story = {
   args: { parts: { root: { selectionMode: 'multiple', defaultValue: ['free', 'pro'] } } },

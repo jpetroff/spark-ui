@@ -54,6 +54,11 @@ export interface ListItemProps extends Omit<ComponentProps<'span'>, 'children'> 
   checked?: ListItemChecked
   /** Host-owned trailing marker, such as Select.ItemIndicator or Select.Indicator. */
   indicator?: ReactNode
+  /**
+   * Trailing controls for a standalone row, such as an inline Button or Menu trigger.
+   * Keep focusable controls outside menu items and listbox options.
+   */
+  actions?: ReactNode
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Row container; applied after the props passed to ListItem itself, classes combined. */
@@ -70,7 +75,7 @@ export interface ListItemProps extends Omit<ComponentProps<'span'>, 'children'> 
     description?: Omit<ComponentProps<typeof ListItemDescription>, 'children'>
     /** Shortcut chip. */
     shortcut?: Omit<ComponentProps<typeof ListItemShortcut>, 'children'>
-    /** Trailing column around the shortcut, end icon and indicator. */
+    /** Trailing column around the shortcut, end icon, indicator and actions. */
     trailing?: Omit<ComponentProps<typeof ListItemTrailing>, 'children'>
   }
 }
@@ -78,7 +83,7 @@ export interface ListItemProps extends Omit<ComponentProps<'span'>, 'children'> 
 const present = (node: ReactNode) => node != null && node !== false && node !== ''
 
 /**
- * Display-only row: [checkbox] [icon] label / description [shortcut] [end icon] [indicator],
+ * Row layout: [checkbox] [icon] label / description [shortcut] [end icon] [indicator] [actions],
  * drawn with the theme's `data-combo` row layout (block, leading, mid, trailing). It has no
  * behavior of its own. Spacing comes from the theme density tokens, so a ListItem lines up with
  * Menu, Select and Button rows.
@@ -96,6 +101,7 @@ export const ListItem = Object.assign(
     checkbox = false,
     checked,
     indicator,
+    actions,
     parts = {},
     className,
     ...props
@@ -105,9 +111,11 @@ export const ListItem = Object.assign(
     const hasEndIcon = present(endIcon)
     const hasShortcut = present(shortcut)
     const hasIndicator = present(indicator)
+    const hasActions = present(actions)
     return (
       <ListItemRoot
         data-variant={variant}
+        data-has-actions={hasActions ? '' : undefined}
         {...props}
         {...parts.root}
         className={cn(className, parts.root?.className)}
@@ -130,7 +138,7 @@ export const ListItem = Object.assign(
             )}
           </ListItemContent>
         )}
-        {(hasShortcut || hasEndIcon || hasIndicator) && (
+        {(hasShortcut || hasEndIcon || hasIndicator || hasActions) && (
           <ListItemTrailing {...parts.trailing}>
             {hasShortcut && <ListItemShortcut {...parts.shortcut}>{shortcut}</ListItemShortcut>}
             {hasEndIcon && (
@@ -139,6 +147,7 @@ export const ListItem = Object.assign(
               </span>
             )}
             {indicator}
+            {hasActions && actions}
           </ListItemTrailing>
         )}
       </ListItemRoot>

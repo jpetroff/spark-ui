@@ -5,6 +5,7 @@ Check `TreeViewProps` in your installed `{{ui}}/tree-view` entry (index.ts) for 
 - `label` (required) — `Snippet` — Accessible tree label.
 - `nodes` (required) — `TreeViewSampleNode[]` — Nodes with globally unique IDs; children create expandable branches.
 - `nodeIcon` — `Snippet<[TreeViewSampleNode, TreeViewNodeIconState]>` — Icon for every row without its own `icon`, e.g. folder/file icons. Branch and leaf icons share a column because leaf rows reserve the branch indicator's width.
+- `nodeActions` — `Snippet<[TreeViewSampleNode, TreeViewNodeState]>` — Trailing controls beside each branch or leaf. Use state.focused to tab to the current row's action.
 - `branchIndicator` — `Snippet` — Branch expansion arrow content. Defaults to the Tabler `chevron-right` icon, which the theme rotates when open.
 - `loading` — `boolean` — The top-level nodes are on their way. The tree shows `loadingCount` placeholder rows after the nodes it already has and is marked busy. Expanded and selected values given in `parts.root` are kept and apply once their nodes arrive.
 - `loadingCount` — `number` — Placeholder rows for the top level while loading, and the most for a loading branch. Default 4.

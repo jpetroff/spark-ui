@@ -1,7 +1,7 @@
 import './styles.css'
 
 import type { ComponentProps, Snippet } from 'svelte'
-import { TreeView as ComponentParts } from './svelte/ark/index.ts'
+import { TreeView as ComponentParts, type TreeViewNodeState } from './svelte/ark/index.ts'
 import AssembledComponent from './svelte/tree-view-composition.svelte'
 import type { Skeleton } from '@spark/skeleton/svelte.ts'
 export * from './svelte/ark/index.ts'
@@ -40,6 +40,8 @@ export interface TreeViewProps {
    * share a column because leaf rows reserve the branch indicator's width.
    */
   nodeIcon?: Snippet<[TreeViewSampleNode, TreeViewNodeIconState]>
+  /** Trailing controls beside each branch or leaf. Use state.focused to tab to the current row's action. */
+  nodeActions?: Snippet<[TreeViewSampleNode, TreeViewNodeState]>
   /** Branch expansion arrow content. Defaults to the Tabler `chevron-right` icon, which the theme rotates when open. */
   branchIndicator?: Snippet
   /**

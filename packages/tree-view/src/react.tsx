@@ -5,7 +5,7 @@ import './styles.css'
 import type { ComponentProps, ReactNode } from 'react'
 import { useMemo, useState } from 'react'
 import { createTreeCollection } from './react/ark/index.ts'
-import { TreeView as ComponentParts } from './react/ark/index.ts'
+import { TreeView as ComponentParts, type TreeViewNodeState } from './react/ark/index.ts'
 import { Skeleton } from '@spark/skeleton/react.tsx'
 import { IconChevronRight } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
@@ -44,6 +44,8 @@ export interface TreeViewProps {
    * share a column because leaf rows reserve the branch indicator's width.
    */
   nodeIcon?: (node: TreeViewSampleNode, state: TreeViewNodeIconState) => ReactNode
+  /** Trailing controls beside each branch or leaf. Use state.focused to tab to the current row's action. */
+  nodeActions?: (node: TreeViewSampleNode, state: TreeViewNodeState) => ReactNode
   /** Branch expansion arrow content. Defaults to the Tabler `chevron-right` icon, which the theme rotates when open. */
   branchIndicator?: ReactNode
   /**
@@ -96,6 +98,7 @@ export const TreeView = Object.assign(function TreeView({
   label,
   nodes,
   nodeIcon,
+  nodeActions,
   branchIndicator = <IconChevronRight />,
   loading = false,
   loadingCount = 4,
@@ -130,6 +133,26 @@ export const TreeView = Object.assign(function TreeView({
     )
   }
 
+  // BranchControl is itself a button. Put its actions beside it inside the branch treeitem.
+  function renderBranchRow(node: TreeViewSampleNode, control: ReactNode) {
+    if (!nodeActions) return control
+    return (
+      <ComponentParts.NodeContext>
+        {(state) => (
+          <div
+            data-slot="tree-branch-row"
+            data-has-actions=""
+            data-selected={state.selected ? '' : undefined}
+            data-disabled={state.disabled ? '' : undefined}
+          >
+            {control}
+            <div data-combo="trailing">{nodeActions(node, state)}</div>
+          </div>
+        )}
+      </ComponentParts.NodeContext>
+    )
+  }
+
   function renderNode(node: TreeViewSampleNode, indexPath: number[]): ReactNode {
     const branch = collection.isBranchNode(node)
     const leafIcon = branch ? null : renderIcon(node, { branch: false, expanded: false })
@@ -137,21 +160,24 @@ export const TreeView = Object.assign(function TreeView({
       <ComponentParts.NodeProvider key={node.id} node={node} indexPath={indexPath}>
         {branch ? (
           <ComponentParts.Branch {...parts.branch}>
-            <ComponentParts.BranchControl data-combo="block" {...parts.branchControl}>
-              <span data-combo="leading">
-                <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>
-                  {branchIndicator}
-                </ComponentParts.BranchIndicator>
-                <ComponentParts.NodeContext>
-                  {(state) => renderIcon(node, { branch: true, expanded: state.expanded })}
-                </ComponentParts.NodeContext>
-              </span>
-              <span data-combo="mid">
-                <ComponentParts.BranchText {...parts.branchText}>
-                  {node.name}
-                </ComponentParts.BranchText>
-              </span>
-            </ComponentParts.BranchControl>
+            {renderBranchRow(
+              node,
+              <ComponentParts.BranchControl data-combo="block" {...parts.branchControl}>
+                <span data-combo="leading">
+                  <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>
+                    {branchIndicator}
+                  </ComponentParts.BranchIndicator>
+                  <ComponentParts.NodeContext>
+                    {(state) => renderIcon(node, { branch: true, expanded: state.expanded })}
+                  </ComponentParts.NodeContext>
+                </span>
+                <span data-combo="mid">
+                  <ComponentParts.BranchText {...parts.branchText}>
+                    {node.name}
+                  </ComponentParts.BranchText>
+                </span>
+              </ComponentParts.BranchControl>,
+            )}
             {/* The branch opens only once its children arrive, so placeholders sit outside it. */}
             <ComponentParts.NodeContext>
               {(state) =>
@@ -167,11 +193,29 @@ export const TreeView = Object.assign(function TreeView({
             </ComponentParts.BranchContent>
           </ComponentParts.Branch>
         ) : (
-          <ComponentParts.Item data-combo="block" {...parts.item}>
+          <ComponentParts.Item
+            data-combo="block"
+            data-has-actions={nodeActions ? '' : undefined}
+            aria-label={nodeActions ? node.name : undefined}
+            {...parts.item}
+          >
             {leafIcon != null && <span data-combo="leading">{leafIcon}</span>}
             <span data-combo="mid">
               <ComponentParts.ItemText {...parts.itemText}>{node.name}</ComponentParts.ItemText>
             </span>
+            {nodeActions && (
+              // Keep the button inside its treeitem without activating the leaf or navigating the tree.
+              <div
+                data-combo="trailing"
+                onClick={(event) => event.stopPropagation()}
+                onKeyDown={(event) => event.stopPropagation()}
+                onFocus={(event) => event.stopPropagation()}
+              >
+                <ComponentParts.NodeContext>
+                  {(state) => nodeActions(node, state)}
+                </ComponentParts.NodeContext>
+              </div>
+            )}
           </ComponentParts.Item>
         )}
       </ComponentParts.NodeProvider>

@@ -21,6 +21,7 @@
     checkbox = false,
     checked,
     indicator,
+    actions,
     parts = {},
     class: className,
     ...props
@@ -32,6 +33,7 @@
 
 <Root
   data-variant={variant}
+  data-has-actions={actions ? '' : undefined}
   {...props}
   {...parts.root}
   class={cn(className, parts.root?.class)}
@@ -50,11 +52,12 @@
       {/if}
     </Content>
   {/if}
-  {#if hasShortcut || endIcon || indicator}
+  {#if hasShortcut || endIcon || indicator || actions}
     <Trailing {...parts.trailing}>
       {#if hasShortcut}<Shortcut {...parts.shortcut}>{shortcut}</Shortcut>{/if}
       {#if endIcon}<span data-slot="icon" aria-hidden="true">{@render endIcon()}</span>{/if}
       {@render indicator?.()}
+      {@render actions?.()}
     </Trailing>
   {/if}
 </Root>

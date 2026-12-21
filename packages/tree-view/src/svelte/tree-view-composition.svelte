@@ -1,5 +1,6 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import type { Snippet } from 'svelte'
   import IconChevronRight from '@tabler/icons-svelte-runes/icons/chevron-right'
   import type { TreeViewProps } from '../svelte.ts'
   import { TreeView as ComponentParts } from './ark/index.ts'
@@ -11,6 +12,7 @@
     label,
     nodes,
     nodeIcon,
+    nodeActions,
     branchIndicator,
     loading = false,
     loadingCount = 4,
@@ -43,10 +45,31 @@
   {/if}
 {/snippet}
 
+<!-- BranchControl is itself a button. Put its actions beside it inside the branch treeitem. -->
+{#snippet renderBranchRow(node: TreeViewSampleNode, control: Snippet)}
+  {#if nodeActions}
+    <ComponentParts.NodeContext>
+      {#snippet render(state)}
+        <div
+          data-slot="tree-branch-row"
+          data-has-actions=""
+          data-selected={state().selected ? '' : undefined}
+          data-disabled={state().disabled ? '' : undefined}
+        >
+          {@render control()}
+          <div data-combo="trailing">{@render nodeActions(node, state())}</div>
+        </div>
+      {/snippet}
+    </ComponentParts.NodeContext>
+  {:else}
+    {@render control()}
+  {/if}
+{/snippet}
+
 {#snippet renderNode(node: TreeViewSampleNode, indexPath: number[])}
   <ComponentParts.NodeProvider {node} {indexPath}>
     {#if collection.isBranchNode(node)}
-      <ComponentParts.Branch {...parts.branch}>
+      {#snippet control()}
         <ComponentParts.BranchControl data-combo="block" {...parts.branchControl}>
           <span data-combo="leading">
             <ComponentParts.BranchIndicator aria-hidden="true" {...parts.branchIndicator}>{#if branchIndicator}{@render branchIndicator()}{:else}<IconChevronRight />{/if}</ComponentParts.BranchIndicator>
@@ -56,6 +79,9 @@
           </span>
           <span data-combo="mid"><ComponentParts.BranchText {...parts.branchText}>{node.name}</ComponentParts.BranchText></span>
         </ComponentParts.BranchControl>
+      {/snippet}
+      <ComponentParts.Branch {...parts.branch}>
+        {@render renderBranchRow(node, control)}
         <!-- The branch opens only once its children arrive, so placeholders sit outside it. -->
         <ComponentParts.NodeContext>
           {#snippet render(state)}
@@ -71,11 +97,29 @@
         </ComponentParts.BranchContent>
       </ComponentParts.Branch>
     {:else}
-      <ComponentParts.Item data-combo="block" {...parts.item}>
+      <ComponentParts.Item
+        data-combo="block"
+        data-has-actions={nodeActions ? '' : undefined}
+        aria-label={nodeActions ? node.name : undefined}
+        {...parts.item}
+      >
         {#if node.icon || nodeIcon}
           <span data-combo="leading">{@render renderIcon(node, false, false)}</span>
         {/if}
         <span data-combo="mid"><ComponentParts.ItemText {...parts.itemText}>{node.name}</ComponentParts.ItemText></span>
+        {#if nodeActions}
+          <!-- Only the controls inside this slot are interactive. Keep their events out of the tree. -->
+          <!-- svelte-ignore a11y_no_static_element_interactions -->
+          <div
+            data-combo="trailing"
+            onclick={(event) => event.stopPropagation()}
+            onkeydown={(event) => event.stopPropagation()}
+          >
+            <ComponentParts.NodeContext>
+              {#snippet render(state)}{@render nodeActions(node, state())}{/snippet}
+            </ComponentParts.NodeContext>
+          </div>
+        {/if}
       </ComponentParts.Item>
     {/if}
   </ComponentParts.NodeProvider>

@@ -51,6 +51,11 @@ export interface ListItemProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'ch
   checked?: ListItemChecked
   /** Host-owned trailing marker, such as Select.ItemIndicator or Select.Indicator. */
   indicator?: Snippet
+  /**
+   * Trailing controls for a standalone row, such as an inline Button or Menu trigger.
+   * Keep focusable controls outside menu items and listbox options.
+   */
+  actions?: Snippet
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Row container; applied after the props passed to ListItem itself, classes combined. */
@@ -67,13 +72,13 @@ export interface ListItemProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'ch
     description?: Omit<ComponentProps<typeof ListItemDescription>, 'children'>
     /** Shortcut chip. */
     shortcut?: Omit<ComponentProps<typeof ListItemShortcut>, 'children'>
-    /** Trailing column around the shortcut, end icon and indicator. */
+    /** Trailing column around the shortcut, end icon, indicator and actions. */
     trailing?: Omit<ComponentProps<typeof ListItemTrailing>, 'children'>
   }
 }
 
 /**
- * Display-only row: [checkbox] [icon] label / description [shortcut] [end icon] [indicator],
+ * Row layout: [checkbox] [icon] label / description [shortcut] [end icon] [indicator] [actions],
  * drawn with the theme's `data-combo` row layout (block, leading, mid, trailing). It has no
  * behavior of its own. Spacing comes from the theme density tokens, so a ListItem lines up with
  * Menu, Select and Button rows.

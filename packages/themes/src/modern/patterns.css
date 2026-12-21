@@ -447,11 +447,11 @@
         border: var(--size-border) solid var(--color-border-control-hover);
       }
 
-      &:where(:active),
       &:where(
-          [data-scope='menu'][data-part='trigger'],
-          [data-scope='navigation-menu'][data-part='trigger']
-        ):where([data-state='open']) {
+        :active,
+        [data-scope='menu'][data-part='trigger'][aria-expanded='true'],
+        [data-scope='navigation-menu'][data-part='trigger'][data-state='open']
+      ) {
         background-color: var(--color-background-neutral-pressed);
         border: var(--size-border) solid var(--color-border-control-hover);
       }
@@ -912,6 +912,7 @@
     [data-scope='select'][data-part='item'],
     [data-scope='combobox'][data-part='item'],
     [data-scope='listbox'][data-part='item'],
+    [data-slot='tree-branch-row'],
     [data-scope='tree-view'][data-part='item'],
     [data-scope='tree-view'][data-part='branch-control'],
     [data-scope='json-tree-view'][data-part='item'],
@@ -964,6 +965,25 @@
       &:not(:where([data-state='checked'], [data-selected], [data-current])) {
         background-color: transparent;
         border-color: transparent;
+      }
+    }
+  }
+
+  /* A standalone or tree row shares its highlight with the branch button and the open menu. */
+  :where([data-has-actions]):not(:where([data-disabled], [aria-disabled='true'])) {
+    border-radius: var(--radius-control);
+
+    &:where(
+      :hover:not(:active),
+      :has(> :focus-visible),
+      :has(
+        > [data-combo~='trailing'] [data-scope='menu'][data-part='trigger'][aria-expanded='true']
+      )
+    ) {
+      background-color: var(--color-background-neutral-hover);
+
+      &:where([data-selected]) {
+        background-color: var(--color-background-selected-hover);
       }
     }
   }

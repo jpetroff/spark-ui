@@ -11,6 +11,7 @@ Check `ListItemProps` in your installed `{{ui}}/list-item` entry (index.tsx) for
 - `checkbox` — `boolean` — Show a checkbox mark before the icon.
 - `checked` — `ListItemChecked` — Static checkbox state. Leave it out to follow the host row's data-state.
 - `indicator` — `ReactNode` — Host-owned trailing marker, such as Select.ItemIndicator or Select.Indicator.
+- `actions` — `ReactNode` — Controls after the indicator on a standalone row. A Menu trigger keeps the row highlighted while expanded.
 
 ## Parts
 
@@ -21,4 +22,4 @@ Check `ListItemProps` in your installed `{{ui}}/list-item` entry (index.tsx) for
 - `parts.label` — First line.
 - `parts.description` — Second line.
 - `parts.shortcut` — Shortcut chip.
-- `parts.trailing` — Trailing column around the shortcut, end icon and indicator.
+- `parts.trailing` — Trailing column around the shortcut, end icon, indicator and actions.

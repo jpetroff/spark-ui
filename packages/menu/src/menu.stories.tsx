@@ -33,7 +33,7 @@ export const Default: Story = {
     trigger.focus()
     await userEvent.keyboard('{Enter}')
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    await expect(trigger).not.toHaveFocus()
+    await waitFor(() => expect(canvas.getByRole('menu')).toHaveFocus())
     await waitFor(() => expect(getComputedStyle(trigger).backgroundColor).not.toBe(closed))
     await userEvent.keyboard('{Escape}')
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
@@ -144,6 +144,70 @@ export const WithIndicator: Story = {
       .getByRole('button', { name: 'Document actions' })
       .querySelector('[data-part="indicator"]')
     await expect(indicator).toHaveAttribute('data-state', 'open')
+  },
+}
+
+/** Two buttons share the same format menu. Only the expanded button looks pressed and turns its caret. */
+export const SharedTriggers: Story = {
+  render: function SharedTriggers() {
+    const [format, setFormat] = useState<Record<string, string>>({})
+    return (
+      <Menu.Root>
+        <div style={{ display: 'flex', gap: 'var(--space-content-gap)' }}>
+          {['Report', 'Summary'].map((document) => (
+            <Menu.Trigger asChild key={document} value={document}>
+              <Button variant="outline" endIcon={<Menu.Indicator>{icons.caret}</Menu.Indicator>}>
+                {document}
+                {format[document] && `.${format[document]}`}
+              </Button>
+            </Menu.Trigger>
+          ))}
+        </div>
+        <Menu.Positioner>
+          <Menu.Content>
+            <Menu.Context>
+              {({ triggerValue }) =>
+                ['pdf', 'csv'].map((extension) => (
+                  <Menu.Item
+                    key={extension}
+                    value={extension}
+                    data-combo="block"
+                    onSelect={() => {
+                      if (triggerValue)
+                        setFormat((current) => ({ ...current, [triggerValue]: extension }))
+                    }}
+                  >
+                    <span data-combo="mid">
+                      <Menu.ItemText>{extension.toUpperCase()}</Menu.ItemText>
+                    </span>
+                  </Menu.Item>
+                ))
+              }
+            </Menu.Context>
+          </Menu.Content>
+        </Menu.Positioner>
+      </Menu.Root>
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    const report = canvas.getByRole('button', { name: 'Report' })
+    const summary = canvas.getByRole('button', { name: 'Summary' })
+    const rotation = (button: HTMLElement) =>
+      getComputedStyle(button.querySelector('[data-part="indicator"]')!).rotate
+    const idle = getComputedStyle(summary).backgroundColor
+    await userEvent.click(report)
+    await waitFor(() => expect(report).toHaveAttribute('aria-expanded', 'true'))
+    // An embedded preview can pause CSS transitions while its tab is in the background.
+    for (const button of [report, summary]) {
+      for (const animation of button.getAnimations({ subtree: true })) animation.finish()
+    }
+    await expect(rotation(report)).toBe('180deg')
+    await expect(rotation(summary)).toBe('none')
+    await expect(getComputedStyle(report).backgroundColor).not.toBe(idle)
+    await expect(getComputedStyle(summary).backgroundColor).toBe(idle)
+    await userEvent.click(canvas.getByRole('menuitem', { name: 'PDF' }))
+    await expect(report).toHaveTextContent('Report.pdf')
+    await expect(summary).toHaveTextContent('Summary')
   },
 }
 

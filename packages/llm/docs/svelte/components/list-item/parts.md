@@ -9,7 +9,7 @@ Pass overrides through `parts` on `ListItem`. Conditional parts render only when
 - `parts.label` → `ListItem.Label` — First line.
 - `parts.description` → `ListItem.Description` — Second line.
 - `parts.shortcut` → `ListItem.Shortcut` — Shortcut chip.
-- `parts.trailing` → `ListItem.Trailing` — Trailing column around the shortcut, end icon and indicator.
+- `parts.trailing` → `ListItem.Trailing` — Trailing column around the shortcut, end icon, indicator and actions.
 
 ## Custom composition
 

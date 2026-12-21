@@ -24,12 +24,24 @@ if (selected && requested.length && !requested.includes(selected)) {
   throw new Error(`STORYBOOK_THEME=${selected} is not listed in STORYBOOK_THEMES`)
 }
 
+// Coder forwards the browser's original Host header to the loopback server.
+const {
+  CODER_AGENT_URL: coderUrl,
+  CODER_WORKSPACE_AGENT_NAME: agent,
+  CODER_WORKSPACE_NAME: workspace,
+  CODER_WORKSPACE_OWNER_NAME: owner,
+} = process.env
+const allowedHosts =
+  coderUrl && agent && workspace && owner
+    ? [`6006--${agent}--${workspace}--${owner}.${new URL(coderUrl).hostname}`]
+    : []
+
 const config: StorybookConfig = {
   stories: ['../src/docs/**/*.mdx', '../packages/**/*.stories.@(ts|tsx)'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   framework: '@storybook/react-vite',
   staticDirs: ['../public'],
-  core: { disableTelemetry: true },
+  core: { disableTelemetry: true, allowedHosts },
   storySorts: [{ method: 'alphabetical' }],
 }
 
