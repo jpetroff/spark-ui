@@ -63,6 +63,11 @@ try {
           'dir',
           'rtl',
         )
+        const projects = page.getByRole('list', { name: 'Projects' })
+        const heading = projects.locator('[data-structured-list="header"]')
+        const label = projects.locator('[data-structured-list="label"]').first()
+        await expect(heading).toBeVisible()
+        await expect(label).toHaveCSS('position', 'absolute')
         const email = page.getByRole('textbox', { name: 'Email' })
         await email.fill('person@example.com')
         await expect(email).toHaveValue('person@example.com')
@@ -170,6 +175,18 @@ try {
         await expect(select).toHaveText(/Option 30/)
         await expect(selectContent).toBeHidden()
         await expect(select).toBeFocused()
+        await expect(heading).toBeHidden()
+        await expect(label).toHaveCSS('position', 'static')
+        await expect(projects.getByRole('listitem')).toContainText('Design')
+        const tag = page.locator('[data-tag="root"][data-part="item-preview"]').first()
+        await expect(tag).toHaveText('design')
+        await tag.dblclick()
+        const edit = page.locator('[data-part="item-input"]:visible')
+        await edit.fill('art')
+        await edit.press('Enter')
+        await expect(tag).toHaveText('art')
+        await page.getByRole('button', { name: 'Delete tag dev' }).click()
+        await expect(page.locator('input[name="topics"]')).toHaveValue('art')
         assert.deepEqual(errors, [], `${framework} SSR/hydration/browser errors`)
         console.log(
           `${framework} (${mode}): SSR/hydration, Field context, RTL, nested dismissal, focus restoration, scroll restoration, and Select keyboard scrolling passed`,

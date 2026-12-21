@@ -13,6 +13,8 @@ Pass overrides through `parts` on `TagsInput`. Conditional parts render only whe
 - `parts.clearTrigger` → `TagsInput.ClearTrigger` — Clear-all button props.
 - `parts.hiddenInput` → `TagsInput.HiddenInput` — Native input; preserve for forms.
 
+The assembled preview renders `Tag.Root` and `Tag.Text` through the Ark parts. Keep the existing `itemPreview` and `itemText` overrides. TagsInput owns focus, editing and removal.
+
 ## Custom composition
 
 - `TagsInput` exposes `Root`, `RootProvider`, `Context`, `Label`, `Control`, `Input`, `ClearTrigger`, `HiddenInput`, `Item`, `ItemContext`, `ItemText`, `ItemDeleteTrigger`, `ItemInput`, `ItemPreview`

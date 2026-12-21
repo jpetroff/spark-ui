@@ -1,0 +1,30 @@
+/* Use the same hooks on a grid or a table with collapsed borders. No display rules here. */
+@layer spark.components {
+  :where([data-tabular='header']) {
+    border-block-end: var(--size-border) solid var(--color-border-control);
+  }
+
+  :where([data-tabular='row']) {
+    border-block-end: var(--size-border) solid var(--color-border-divider);
+  }
+
+  :where([data-tabular='heading'], [data-tabular='cell']) {
+    padding-block: var(--s-tabular--padding-block, var(--space-content-gap));
+    padding-inline: var(--s-tabular--padding-inline, var(--space-row-inline));
+    text-align: start;
+    vertical-align: middle;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-control);
+    line-height: var(--line-height-control);
+  }
+
+  :where([data-tabular='heading']) {
+    font-weight: var(--font-weight-strong);
+  }
+
+  :where([data-tabular='cell'] > span[data-combo~='block']) {
+    min-block-size: 0;
+    --s-combo--padding-inline: 0px;
+    --s-combo--padding-block: 0px;
+  }
+}

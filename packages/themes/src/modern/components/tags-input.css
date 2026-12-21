@@ -49,29 +49,6 @@
     padding-inline: calc(var(--space-row-inline) - var(--space-list-inset));
   }
 
-  :where([data-scope='tags-input'][data-part='item-preview']) {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-unit);
-    min-block-size: calc(var(--size-row-min) - 2 * (var(--space-list-inset) + var(--size-border)));
-    padding-inline: var(--space-content-gap) var(--space-unit);
-    border: var(--size-border) solid var(--color-border-divider);
-    border-radius: calc(var(--radius-control) - var(--space-list-inset) / 2);
-    background-color: var(--color-background-neutral-hover);
-    max-inline-size: 100%;
-  }
-
-  :where([data-scope='tags-input'][data-part='item-preview']):where([data-highlighted]) {
-    background-color: var(--color-background-selected);
-    border-color: var(--color-border-selected);
-  }
-
-  :where([data-scope='tags-input'][data-part='item-text']) {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   /*
    * ItemDeleteTrigger and ClearTrigger render Button variant="inline" (button.css): one icon
    * tall, so neither changes the chip or control height. The delete button has no backdrop and

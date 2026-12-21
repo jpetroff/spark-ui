@@ -3,6 +3,7 @@
   import IconX from '@tabler/icons-svelte-runes/icons/x'
   import type { TagsInputProps } from '../svelte.ts'
   import { TagsInput as ComponentParts } from './ark/index.ts'
+  import { Tag } from '@spark/tag/svelte.ts'
   import { Button } from '@spark/button/svelte.ts'
 
   let { placeholder = 'Add tag', clearLabel = 'Clear all', deleteIcon, parts = {} }: TagsInputProps = $props()
@@ -16,12 +17,20 @@
         {#each tags().value as value, index (index)}
           <ComponentParts.Item {...parts.item} {index} {value}>
             <ComponentParts.ItemPreview {...parts.itemPreview}>
-              <ComponentParts.ItemText {...parts.itemText}>{value}</ComponentParts.ItemText>
-              <ComponentParts.ItemDeleteTrigger {...parts.itemDeleteTrigger}>
-                {#snippet asChild(props)}
-                  <Button.Root variant="inline" data-icon-only="" {...props()}>{@render glyph()}</Button.Root>
-                {/snippet}
-              </ComponentParts.ItemDeleteTrigger>
+              {#snippet asChild(preview)}
+                <Tag.Root {...preview()}>
+                  <ComponentParts.ItemText {...parts.itemText}>
+                    {#snippet asChild(text)}
+                      <Tag.Text {...text()}>{value}</Tag.Text>
+                    {/snippet}
+                  </ComponentParts.ItemText>
+                  <ComponentParts.ItemDeleteTrigger {...parts.itemDeleteTrigger}>
+                    {#snippet asChild(props)}
+                      <Button.Root variant="inline" data-icon-only="" {...props()}>{@render glyph()}</Button.Root>
+                    {/snippet}
+                  </ComponentParts.ItemDeleteTrigger>
+                </Tag.Root>
+              {/snippet}
             </ComponentParts.ItemPreview>
             <ComponentParts.ItemInput {...parts.itemInput} />
           </ComponentParts.Item>

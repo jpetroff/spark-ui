@@ -9,6 +9,7 @@
  *   layout.css               data-layout keywords for panels, bars and groups
  *   combo.css                data-combo keywords for rows: leading, text and trailing slots
  *   patterns.css             looks shared by many components, as grouped selectors
+ *   tabular.css              headings, rows and cells shared by lists and tables
  *   loading.css              shimmer utilities and Skeleton placeholders, on one shared beat
  *   motion.css               how popups, dialogs and disclosures arrive and leave
  *   components/<name>.css    look of one component; edit to restyle it alone
@@ -26,6 +27,7 @@
 @import './layout.css';
 @import './combo.css';
 @import './patterns.css';
+@import './tabular.css';
 @import './loading.css';
 @import './motion.css';
 @import './components/fieldset.css';
@@ -77,6 +79,8 @@
 @import './components/slider.css';
 @import './components/splitter.css';
 @import './components/steps.css';
+@import './components/structured-list.css';
+@import './components/tag.css';
 @import './components/tags-input.css';
 @import './components/timer.css';
 @import './components/toc.css';

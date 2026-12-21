@@ -150,6 +150,8 @@ try {
       'locale',
       'environment',
       'date-picker',
+      'structured-list',
+      'tags-input',
       'select',
     ]
     const urls = names.map(
@@ -181,6 +183,9 @@ try {
       'dialog',
       'popover',
       'date-picker',
+      'structured-list',
+      'tags-input',
+      'tag', // Installed transitively by TagsInput.
     ]) {
       const index = path.join(
         dir,
@@ -223,6 +228,9 @@ try {
     assert.equal(fs.readFileSync(path.join(dir, 'src/app.css'), 'utf8'), globalStyles)
     assert.ok(fs.existsSync(path.join(themeDir, 'index.css')))
     assert.ok(fs.existsSync(path.join(themeDir, 'components/fieldset.css')))
+    assert.ok(fs.existsSync(path.join(themeDir, 'tabular.css')))
+    assert.ok(fs.existsSync(path.join(themeDir, 'components/structured-list.css')))
+    assert.ok(fs.existsSync(path.join(themeDir, 'components/tag.css')))
     const tokensFile = path.join(themeDir, 'tokens.css')
     const originalTokens = fs.readFileSync(tokensFile, 'utf8')
     const customizedTokens = originalTokens + '\n/* project customization */\n'
@@ -257,6 +265,17 @@ try {
       ])
       assert.ok(fs.existsSync(path.join(ui, name, `index.${framework === 'react' ? 'tsx' : 'ts'}`)))
     }
+    // Keep Tag after StructuredList to exercise repeated foundation imports in consumer CSS.
+    const listImports = `import { StructuredList } from './components/ui/structured-list/index'
+import { Tag } from './components/ui/tag/index'
+import { TagsInput } from './components/ui/tags-input/index'`
+    const listSample = `<StructuredList aria-label="Projects" columns={[{key:"name",label:"Project"},{key:"topic",label:"Topic"}]}>
+  <StructuredList.Row>
+    <StructuredList.Cell column="name">Library</StructuredList.Cell>
+    <StructuredList.Cell column="topic"><Tag>Design</Tag></StructuredList.Cell>
+  </StructuredList.Row>
+</StructuredList>
+<form><TagsInput parts={{ root: {name:"topics",defaultValue:["design","dev"]}, input: {"aria-label":"Topics"} }} /></form>`
     const selectItems = JSON.stringify(
       Array.from({ length: 30 }, (_, index) => ({
         value: `option-${index + 1}`,
@@ -267,8 +286,8 @@ try {
       write(
         dir,
         'src/App.tsx',
-        `import './app.css'; import custom from './custom.module.css'; import { useState } from 'react'; import { Button } from './components/ui/button/index'; import { Checkbox } from './components/ui/checkbox/index'; import { Field } from './components/ui/field/index'; import { Input } from './components/ui/input/index'; import { Dialog } from './components/ui/dialog/index'; import { Popover } from './components/ui/popover/index'; import { DatePicker } from './components/ui/date-picker/index'; import { Select } from './components/ui/select/index'; import { LocaleProvider } from './components/ui/locale/index'; import { EnvironmentProvider } from './components/ui/environment/index';
-export default function App(){const [count,setCount]=useState(0);return <EnvironmentProvider><Button parts={{button:{variant:"secondary",size:"lg",className:custom.custom,ref:(node)=>{if(node) node.dataset.refReady="true"},onClick:()=>setCount(count+1)}}}>Native clicks {count}</Button><Button parts={{button:{disabled:true}}}>Native disabled</Button><LocaleProvider locale="ar"><Field.Root invalid><Field.Label>Preferences</Field.Label><Checkbox parts={{root:{name:"terms"}}}>Accept terms</Checkbox><Field.ErrorText>Required choice</Field.ErrorText></Field.Root><Field label="Email" helperText="Use your work email." errorText="Enter a valid email." parts={{root:{invalid:true}}}><Input type="email" name="email"/></Field><Dialog title="Settings" description="Settings dialog" trigger="Open dialog"><Popover title="Details" description="Details popup" parts={{content:{className:"custom-popover"}}}><button>Inner action</button></Popover></Dialog><Field label="Appointment"><DatePicker/></Field><Field label="Long list"><Select items={${selectItems}}/></Field><button>Outside action</button></LocaleProvider></EnvironmentProvider>}`,
+        `import './app.css'; ${listImports}; import custom from './custom.module.css'; import { useState } from 'react'; import { Button } from './components/ui/button/index'; import { Checkbox } from './components/ui/checkbox/index'; import { Field } from './components/ui/field/index'; import { Input } from './components/ui/input/index'; import { Dialog } from './components/ui/dialog/index'; import { Popover } from './components/ui/popover/index'; import { DatePicker } from './components/ui/date-picker/index'; import { Select } from './components/ui/select/index'; import { LocaleProvider } from './components/ui/locale/index'; import { EnvironmentProvider } from './components/ui/environment/index';
+export default function App(){const [count,setCount]=useState(0);return <EnvironmentProvider><Button parts={{button:{variant:"secondary",size:"lg",className:custom.custom,ref:(node)=>{if(node) node.dataset.refReady="true"},onClick:()=>setCount(count+1)}}}>Native clicks {count}</Button><Button parts={{button:{disabled:true}}}>Native disabled</Button><LocaleProvider locale="ar"><Field.Root invalid><Field.Label>Preferences</Field.Label><Checkbox parts={{root:{name:"terms"}}}>Accept terms</Checkbox><Field.ErrorText>Required choice</Field.ErrorText></Field.Root><Field label="Email" helperText="Use your work email." errorText="Enter a valid email." parts={{root:{invalid:true}}}><Input type="email" name="email"/></Field><Dialog title="Settings" description="Settings dialog" trigger="Open dialog"><Popover title="Details" description="Details popup" parts={{content:{className:"custom-popover"}}}><button>Inner action</button></Popover></Dialog><Field label="Appointment"><DatePicker/></Field><Field label="Long list"><Select items={${selectItems}}/></Field><button>Outside action</button></LocaleProvider>${listSample}</EnvironmentProvider>}`,
       )
       write(
         dir,
@@ -284,8 +303,8 @@ export default function App(){const [count,setCount]=useState(0);return <Environ
       write(
         dir,
         'src/App.svelte',
-        `<script lang="ts">import './app.css'; import custom from './custom.module.css'; import { Button } from './components/ui/button/index'; import { Checkbox } from './components/ui/checkbox/index'; import { Field } from './components/ui/field/index'; import { Input } from './components/ui/input/index'; import { Dialog } from './components/ui/dialog/index'; import { Popover } from './components/ui/popover/index'; import { DatePicker } from './components/ui/date-picker/index'; import { Select } from './components/ui/select/index'; import { LocaleProvider } from './components/ui/locale/index'; import { EnvironmentProvider } from './components/ui/environment/index';let count=$state(0);let buttonRef=$state<HTMLButtonElement|null>(null);$effect(()=>{if(buttonRef) buttonRef.dataset.refReady='true'});</script>
-<EnvironmentProvider><Button.Root variant="secondary" size="lg" class={custom.custom} bind:ref={buttonRef} onclick={()=>count++}>Native clicks {count}</Button.Root><Button parts={{button:{disabled:true}}}>Native disabled</Button><LocaleProvider locale="ar"><Field.Root invalid><Field.Label>Preferences</Field.Label><Checkbox parts={{root:{name:'terms'}}}>Accept terms</Checkbox><Field.ErrorText>Required choice</Field.ErrorText></Field.Root><Field parts={{root:{invalid:true}}}>{#snippet label()}Email{/snippet}{#snippet helperText()}Use your work email.{/snippet}{#snippet errorText()}Enter a valid email.{/snippet}<Input type="email" name="email"/></Field><Dialog trigger="Open dialog">{#snippet title()}Settings{/snippet}{#snippet description()}Settings dialog{/snippet}<Popover parts={{content:{class:'custom-popover'}}}>{#snippet title()}Details{/snippet}{#snippet description()}Details popup{/snippet}<button>Inner action</button></Popover></Dialog><Field>{#snippet label()}Appointment{/snippet}<DatePicker/></Field><Field>{#snippet label()}Long list{/snippet}<Select items={${selectItems}}/></Field><button>Outside action</button></LocaleProvider></EnvironmentProvider>`,
+        `<script lang="ts">import './app.css'; ${listImports}; import custom from './custom.module.css'; import { Button } from './components/ui/button/index'; import { Checkbox } from './components/ui/checkbox/index'; import { Field } from './components/ui/field/index'; import { Input } from './components/ui/input/index'; import { Dialog } from './components/ui/dialog/index'; import { Popover } from './components/ui/popover/index'; import { DatePicker } from './components/ui/date-picker/index'; import { Select } from './components/ui/select/index'; import { LocaleProvider } from './components/ui/locale/index'; import { EnvironmentProvider } from './components/ui/environment/index';let count=$state(0);let buttonRef=$state<HTMLButtonElement|null>(null);$effect(()=>{if(buttonRef) buttonRef.dataset.refReady='true'});</script>
+<EnvironmentProvider><Button.Root variant="secondary" size="lg" class={custom.custom} bind:ref={buttonRef} onclick={()=>count++}>Native clicks {count}</Button.Root><Button parts={{button:{disabled:true}}}>Native disabled</Button><LocaleProvider locale="ar"><Field.Root invalid><Field.Label>Preferences</Field.Label><Checkbox parts={{root:{name:'terms'}}}>Accept terms</Checkbox><Field.ErrorText>Required choice</Field.ErrorText></Field.Root><Field parts={{root:{invalid:true}}}>{#snippet label()}Email{/snippet}{#snippet helperText()}Use your work email.{/snippet}{#snippet errorText()}Enter a valid email.{/snippet}<Input type="email" name="email"/></Field><Dialog trigger="Open dialog">{#snippet title()}Settings{/snippet}{#snippet description()}Settings dialog{/snippet}<Popover parts={{content:{class:'custom-popover'}}}>{#snippet title()}Details{/snippet}{#snippet description()}Details popup{/snippet}<button>Inner action</button></Popover></Dialog><Field>{#snippet label()}Appointment{/snippet}<DatePicker/></Field><Field>{#snippet label()}Long list{/snippet}<Select items={${selectItems}}/></Field><button>Outside action</button></LocaleProvider>${listSample}</EnvironmentProvider>`,
       )
       write(
         dir,

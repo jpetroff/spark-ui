@@ -32,6 +32,17 @@ export const Default: Story = {
     await expect(canvas.getByText('svelte')).toBeVisible()
   },
 }
+export const TagActions: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const preview = canvas.getByText('design').closest('[data-tag="root"]')
+    await expect(preview).toHaveAttribute('data-part', 'item-preview')
+    await userEvent.click(canvas.getByRole('button', { name: 'Delete tag design' }))
+    await expect(canvas.queryByText('design')).not.toBeInTheDocument()
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear all' }))
+    await expect(canvas.queryByText('react')).not.toBeInTheDocument()
+  },
+}
+
 export const Empty: Story = { args: { parts: { root: {} } } }
 export const MaxTags: Story = {
   args: { parts: { root: { defaultValue: ['one', 'two', 'three'], max: 3 } } },

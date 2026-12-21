@@ -4,6 +4,7 @@ import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
 import { TagsInput as ComponentParts } from './react/ark/index.ts'
+import { Tag } from '@spark/tag/react.tsx'
 import { Button } from '@spark/button/react.tsx'
 import { IconX } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
@@ -60,15 +61,19 @@ export const TagsInput = Object.assign(function TagsInput({
           {(tags) =>
             tags.value.map((value, index) => (
               <ComponentParts.Item {...parts.item} key={index} index={index} value={value}>
-                <ComponentParts.ItemPreview {...parts.itemPreview}>
-                  <ComponentParts.ItemText {...parts.itemText}>{value}</ComponentParts.ItemText>
-                  <ComponentParts.ItemDeleteTrigger {...parts.itemDeleteTrigger} asChild>
-                    <Button.Root variant="inline" data-icon-only="">
-                      <span data-slot="icon" aria-hidden="true">
-                        {deleteIcon}
-                      </span>
-                    </Button.Root>
-                  </ComponentParts.ItemDeleteTrigger>
+                <ComponentParts.ItemPreview {...parts.itemPreview} asChild>
+                  <Tag.Root>
+                    <ComponentParts.ItemText {...parts.itemText} asChild>
+                      <Tag.Text>{value}</Tag.Text>
+                    </ComponentParts.ItemText>
+                    <ComponentParts.ItemDeleteTrigger {...parts.itemDeleteTrigger} asChild>
+                      <Button.Root variant="inline" data-icon-only="">
+                        <span data-slot="icon" aria-hidden="true">
+                          {deleteIcon}
+                        </span>
+                      </Button.Root>
+                    </ComponentParts.ItemDeleteTrigger>
+                  </Tag.Root>
                 </ComponentParts.ItemPreview>
                 <ComponentParts.ItemInput {...parts.itemInput} />
               </ComponentParts.Item>
