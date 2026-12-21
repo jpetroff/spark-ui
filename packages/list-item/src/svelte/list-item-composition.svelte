@@ -12,6 +12,7 @@
   import Trailing from './list-item-trailing.svelte'
 
   let {
+    variant,
     label,
     description,
     icon,
@@ -30,6 +31,7 @@
 </script>
 
 <Root
+  data-variant={variant}
   {...props}
   {...parts.root}
   class={cn(className, parts.root?.class)}

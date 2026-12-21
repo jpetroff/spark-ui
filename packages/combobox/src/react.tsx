@@ -2,6 +2,7 @@
 
 import './styles.css'
 
+import { ListItem, type ListItemSection } from '@spark/list-item/react.tsx'
 import type { ComponentProps, ReactNode } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createListCollection, useComboboxContext } from './react/ark/index.ts'
@@ -12,7 +13,7 @@ import { IconCheck, IconChevronDown, IconX } from '@tabler/icons-react'
 export * from './react/ark/index.ts'
 
 /** Optional row content of an option, next to `value`, `label` and `disabled`. */
-export interface ComboboxItemData {
+export interface ComboboxItemData extends ListItemSection {
   /** Second line under the label, clipped with an ellipsis. */
   description?: string
   /** Leading icon, rendered in the shared icon slot. */
@@ -31,6 +32,7 @@ export interface ComboboxProps {
    * Options. The wrapper filters them by the typed text (case-insensitive substring) and builds the
    * list collection. Each option is a `data-combo` row with optional `icon`, `description`,
    * `endIcon` and `shortcut`.
+   * Set `group` on adjacent items for a section header or `dividerBefore` for a rule.
    */
   items: ({ value: string; label: string; disabled?: boolean } & ComboboxItemData)[]
   /** Input hint. */
@@ -238,41 +240,48 @@ export const Combobox = Object.assign(function Combobox({
         <ComponentParts.Content {...parts.content}>
           {!loading && <ComponentParts.Empty {...parts.empty}>{emptyText}</ComponentParts.Empty>}
           <ComponentParts.List {...unlabelledList} {...parts.list}>
-            {collection.items.map((item) => (
-              <ComponentParts.Item data-combo="block" {...parts.item} key={item.value} item={item}>
-                {(checkbox || present(item.icon)) && (
-                  <span data-combo="leading" {...parts.leading}>
-                    {checkbox && <Checkmark />}
-                    {present(item.icon) && (
-                      <span data-slot="icon" aria-hidden="true">
-                        {item.icon}
-                      </span>
-                    )}
+            <ListItem.Groups host={ComponentParts} items={collection.items}>
+              {(item) => (
+                <ComponentParts.Item
+                  data-combo="block"
+                  {...parts.item}
+                  key={item.value}
+                  item={item}
+                >
+                  {(checkbox || present(item.icon)) && (
+                    <span data-combo="leading" {...parts.leading}>
+                      {checkbox && <Checkmark />}
+                      {present(item.icon) && (
+                        <span data-slot="icon" aria-hidden="true">
+                          {item.icon}
+                        </span>
+                      )}
+                    </span>
+                  )}
+                  <span data-combo={item.description ? 'mid multiline' : 'mid'} {...parts.mid}>
+                    <ComponentParts.ItemText {...parts.itemText}>
+                      {item.label}
+                    </ComponentParts.ItemText>
+                    {item.description && <span>{item.description}</span>}
                   </span>
-                )}
-                <span data-combo={item.description ? 'mid multiline' : 'mid'} {...parts.mid}>
-                  <ComponentParts.ItemText {...parts.itemText}>
-                    {item.label}
-                  </ComponentParts.ItemText>
-                  {item.description && <span>{item.description}</span>}
-                </span>
-                {(item.shortcut || present(item.endIcon) || !checkbox) && (
-                  <span data-combo="trailing" {...parts.trailing}>
-                    {item.shortcut && <kbd>{item.shortcut}</kbd>}
-                    {present(item.endIcon) && (
-                      <span data-slot="icon" aria-hidden="true">
-                        {item.endIcon}
-                      </span>
-                    )}
-                    {!checkbox && (
-                      <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
-                        {itemIndicator}
-                      </ComponentParts.ItemIndicator>
-                    )}
-                  </span>
-                )}
-              </ComponentParts.Item>
-            ))}
+                  {(item.shortcut || present(item.endIcon) || !checkbox) && (
+                    <span data-combo="trailing" {...parts.trailing}>
+                      {item.shortcut && <kbd>{item.shortcut}</kbd>}
+                      {present(item.endIcon) && (
+                        <span data-slot="icon" aria-hidden="true">
+                          {item.endIcon}
+                        </span>
+                      )}
+                      {!checkbox && (
+                        <ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>
+                          {itemIndicator}
+                        </ComponentParts.ItemIndicator>
+                      )}
+                    </span>
+                  )}
+                </ComponentParts.Item>
+              )}
+            </ListItem.Groups>
             {loading &&
               Array.from({ length: loadingCount }, (_, index) => (
                 <Skeleton.Item key={index} index={index} icon={skeletonIcon} {...parts.skeleton} />

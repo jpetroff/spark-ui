@@ -1,5 +1,6 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import { ListItem } from '@spark/list-item/svelte.ts'
   import type { MenuItemData, MenuProps } from '../svelte.ts'
   import { Menu as ComponentParts } from './ark/index.ts'
   import { Button } from '@spark/button/svelte.ts'
@@ -40,33 +41,35 @@
   {/if}
   <ComponentParts.Positioner {...parts.positioner}>
     <ComponentParts.Content {...parts.content} onkeydown={runActionKey}>
-      {#each items as item (item.value)}
-        {#if item.checked === undefined}
-          <ComponentParts.Item
-            {...parts.item}
-            value={item.value}
-            valueText={item.label}
-            disabled={item.disabled}
-            data-combo="block"
-            aria-keyshortcuts={shortcutKeys(item)}
-          >
-            {@render row(item)}
-          </ComponentParts.Item>
-        {:else}
-          <ComponentParts.CheckboxItem
-            {...parts.checkboxItem}
-            value={item.value}
-            valueText={item.label}
-            disabled={item.disabled}
-            data-combo="block"
-            aria-keyshortcuts={shortcutKeys(item)}
-            checked={item.checked}
-            onCheckedChange={(checked) => onCheckedChange?.(item.value, checked)}
-          >
-            {@render row(item)}
-          </ComponentParts.CheckboxItem>
-        {/if}
-      {/each}
+      <ListItem.Groups host={ComponentParts} {items}>
+        {#snippet children(item)}
+          {#if item.checked === undefined}
+            <ComponentParts.Item
+              {...parts.item}
+              value={item.value}
+              valueText={item.label}
+              disabled={item.disabled}
+              data-combo="block"
+              aria-keyshortcuts={shortcutKeys(item)}
+            >
+              {@render row(item)}
+            </ComponentParts.Item>
+          {:else}
+            <ComponentParts.CheckboxItem
+              {...parts.checkboxItem}
+              value={item.value}
+              valueText={item.label}
+              disabled={item.disabled}
+              data-combo="block"
+              aria-keyshortcuts={shortcutKeys(item)}
+              checked={item.checked}
+              onCheckedChange={(checked) => onCheckedChange?.(item.value, checked)}
+            >
+              {@render row(item)}
+            </ComponentParts.CheckboxItem>
+          {/if}
+        {/snippet}
+      </ListItem.Groups>
     </ComponentParts.Content>
   </ComponentParts.Positioner>
 </ComponentParts.Root>

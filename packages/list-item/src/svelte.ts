@@ -3,6 +3,8 @@ import './styles.css'
 import type { ComponentProps, Snippet } from 'svelte'
 import type { HTMLAttributes } from 'svelte/elements'
 import type { ListItemChecked } from './common/anatomy.ts'
+import ListItemDivider from './svelte/list-item-divider.svelte'
+import ListItemGroups from './svelte/list-item-groups.svelte'
 import ListItemRoot from './svelte/list-item-root.svelte'
 import ListItemLeading from './svelte/list-item-leading.svelte'
 import ListItemCheckbox from './svelte/list-item-checkbox.svelte'
@@ -12,7 +14,8 @@ import ListItemDescription from './svelte/list-item-description.svelte'
 import ListItemShortcut from './svelte/list-item-shortcut.svelte'
 import ListItemTrailing from './svelte/list-item-trailing.svelte'
 import AssembledComponent from './svelte/list-item-composition.svelte'
-export type { ListItemChecked } from './common/anatomy.ts'
+export type { ListItemChecked, ListItemSection } from './common/anatomy.ts'
+export type { ListItemDividerProps } from './svelte/list-item-divider.svelte'
 export type { ListItemCheckboxProps } from './svelte/list-item-checkbox.svelte'
 export type { ListItemContentProps } from './svelte/list-item-content.svelte'
 
@@ -30,6 +33,8 @@ export interface ListItemData {
 
 /** Editable assembled ListItem. Subcomponents remain available as ListItem.Root, etc. */
 export interface ListItemProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+  /** A compact section label with the same inline alignment and slots as a regular row. */
+  variant?: 'default' | 'header'
   /** First line: text, or a snippet that renders the host's text part, such as Select.ItemText. */
   label?: string | Snippet
   /** Second line, clipped with an ellipsis. Its row grows by one line and keeps its padding. */
@@ -78,6 +83,8 @@ export interface ListItemProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'ch
  */
 export const ListItem = Object.assign(AssembledComponent, {
   Root: ListItemRoot,
+  Divider: ListItemDivider,
+  Groups: ListItemGroups,
   Leading: ListItemLeading,
   Checkbox: ListItemCheckbox,
   Content: ListItemContent,

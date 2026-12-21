@@ -220,6 +220,35 @@ export const LoadingSelectedValue: Story = {
   },
 }
 
+/** Filtering removes empty groups and the rule between them. */
+export const Grouped: Story = {
+  args: {
+    items: [
+      { value: 'fr', label: 'France', group: 'Europe' },
+      { value: 'es', label: 'Spain', group: 'Europe' },
+      { value: 'jp', label: 'Japan', group: 'Asia' },
+      { value: 'kr', label: 'South Korea', group: 'Asia' },
+    ],
+  },
+  play: async ({ canvas, userEvent, canvasElement }) => {
+    const input = canvas.getByRole('combobox')
+    await userEvent.type(input, 'a')
+    await waitFor(() => expect(canvas.getByRole('group', { name: 'Asia' })).toBeVisible())
+    await expect(canvas.getByRole('group', { name: 'Europe' })).toBeVisible()
+    await expect(canvasElement.querySelector('[data-slot="list-divider"]')).toBeVisible()
+    await userEvent.type(input, 'nce')
+    await expect(canvas.queryByRole('group', { name: 'Asia' })).toBeNull()
+    await expect(canvas.getAllByRole('option')).toHaveLength(1)
+    await expect(canvasElement.querySelector('[data-slot="list-divider"]')).toBeNull()
+    await userEvent.type(input, 'x')
+    await expect(canvas.queryByRole('group', { name: 'Europe' })).toBeNull()
+    await expect(canvas.getByText('No results')).toBeVisible()
+    await userEvent.clear(input)
+    await userEvent.type(input, 'a')
+    await expect(canvas.getAllByRole('option')).toHaveLength(4)
+  },
+}
+
 const compose = compositionStories(
   import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
   import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),

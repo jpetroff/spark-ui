@@ -2,7 +2,7 @@
 
 Check `ComboboxProps` in your installed `{{ui}}/combobox` entry (index.tsx) for the complete local API.
 
-- `items` (required) — `({ value: string; label: string; disabled?: boolean } & ComboboxItemData)[]` — Options. The wrapper filters them by the typed text (case-insensitive substring) and builds the list collection. Each option is a `data-combo` row with optional `icon`, `description`, `endIcon` and `shortcut`.
+- `items` (required) — `({ value: string; label: string; disabled?: boolean } & ComboboxItemData)[]` — Options. The wrapper filters them by the typed text (case-insensitive substring) and builds the list collection. Each option is a `data-combo` row with optional `icon`, `description`, `endIcon` and `shortcut`. Give adjacent items the same `group` string to share a header. A divider separates groups. Set `dividerBefore: true` to separate individual rows.
 - `placeholder` — `string` — Input hint.
 - `emptyText` — `ReactNode` — Shown when no option matches.
 - `clearLabel` — `string` — Accessible name of the clear button.

@@ -41,7 +41,7 @@ export default function ComboboxParts() {
         <Combobox.Positioner>
           <Combobox.Content>
             <Combobox.Empty>Nothing matches “{query}”</Combobox.Empty>
-            {/* Grouped options: markup the assembled Combobox does not render. */}
+            {/* Build groups from the filtered collection so empty groups disappear. */}
             {groups.map((group) => (
               <Combobox.ItemGroup key={group}>
                 <Combobox.ItemGroupLabel>{group}</Combobox.ItemGroupLabel>

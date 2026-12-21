@@ -2,6 +2,7 @@
 
 Check `ListItemProps` in your installed `{{ui}}/list-item` entry (index.ts) for the complete local API.
 
+- `variant` — `'default' | 'header'` — Use `header` for a compact section label with the same icon and text columns.
 - `label` — `string | Snippet` — First line: text, or a snippet that renders the host's text part, such as Select.ItemText.
 - `description` — `string | Snippet` — Second line, clipped with an ellipsis. Its row grows by one line and keeps its padding.
 - `icon` — `Snippet` — Leading icon, rendered in the shared icon slot.

@@ -159,6 +159,65 @@ export const Densities: Story = {
   },
 }
 
+export const Header: Story = {
+  args: { variant: 'header', label: 'Shared folders' },
+}
+
+/** The divider is a sibling of the rows, so it never takes up a row or receives focus. */
+export const Divider: Story = {
+  render: () => (
+    <div style={frame}>
+      <ListItem icon={icons.copy} label="Duplicate" shortcut="⌘D" />
+      <ListItem.Divider />
+      <ListItem icon={icons.trash} label="Move to trash" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const rule = canvas.getByRole('separator')
+    await expect(rule.tabIndex).toBe(-1)
+    await expect(rule.getBoundingClientRect().height).toBeCloseTo(token(rule, '--size-border'), 0)
+  },
+}
+
+/** Headers use the same text and icon columns as their rows, even in a nested section. */
+export const Sections: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(15rem, 100%), 1fr))',
+        gap: 'var(--space-section-gap)',
+      }}
+    >
+      {['sm', 'default', 'lg'].map((density) => (
+        <div key={density} data-density={density} data-testid={density}>
+          <ListItem variant="header" label="Favorites" />
+          <ListItem label="Project brief" shortcut="⌘1" />
+          <ListItem label="Release notes" shortcut="⌘2" />
+          <ListItem.Divider />
+          <ListItem variant="header" icon={icons.folder} label="Shared folders" />
+          <ListItem icon={icons.folder} label="Design" />
+          <div style={{ paddingInlineStart: 'var(--space-tree-indent)' }}>
+            <ListItem icon={icons.file} label="Typography" />
+            <ListItem icon={icons.file} label="Icons" />
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const density of ['sm', 'default', 'lg']) {
+      const section = canvas.getByTestId(density)
+      const labels = [...section.querySelectorAll('.spark-list-item-label')]
+      const edge = (i: number) => labels[i].getBoundingClientRect().left
+      await expect(edge(0)).toBeCloseTo(edge(1), 1)
+      await expect(edge(3)).toBeCloseTo(edge(4), 1)
+      await expect(edge(5)).toBeGreaterThan(edge(4))
+    }
+  },
+}
+
 const compose = compositionStories(
   import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
   import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),

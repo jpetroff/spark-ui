@@ -1,5 +1,6 @@
 import './styles.css'
 
+import type { ListItemSection } from '@spark/list-item/svelte.ts'
 import type { ComponentProps, Snippet } from 'svelte'
 import { Select as ComponentParts } from './svelte/ark/index.ts'
 import type { HTMLAttributes } from 'svelte/elements'
@@ -8,7 +9,7 @@ import type { Skeleton } from '@spark/skeleton/svelte.ts'
 export * from './svelte/ark/index.ts'
 
 /** Optional row content of an option, next to `value`, `label` and `disabled`. */
-export interface SelectItemData {
+export interface SelectItemData extends ListItemSection {
   /** Second line under the label, clipped with an ellipsis. */
   description?: string
   /** Leading icon, in the same column as the trigger `icon`. */
@@ -27,6 +28,7 @@ export interface SelectProps {
    * Unique values and labels; this wrapper builds a list collection for you. Each option is a
    * `data-combo` row: `icon` sits in the same column as the trigger `icon`, `description` adds a
    * second line, and `endIcon` and `shortcut` go to the end of the row.
+   * Set `group` on adjacent items for a section header or `dividerBefore` for a rule.
    */
   items: ({ value: string; label: string; disabled?: boolean } & SelectItemData)[]
   /** Displayed before a value is selected. */

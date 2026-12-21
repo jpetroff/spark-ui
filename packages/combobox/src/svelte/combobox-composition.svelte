@@ -1,5 +1,6 @@
 <!-- Editable composition; the public index documents every prop and part. -->
 <script lang="ts">
+  import { ListItem } from '@spark/list-item/svelte.ts'
   import IconCheck from '@tabler/icons-svelte-runes/icons/check'
   import IconChevronDown from '@tabler/icons-svelte-runes/icons/chevron-down'
   import IconX from '@tabler/icons-svelte-runes/icons/x'
@@ -72,27 +73,29 @@
       {#if !loading}<ComponentParts.Empty {...parts.empty}>{#if emptyText}{@render emptyText()}{:else}No results{/if}</ComponentParts.Empty>{/if}
       <!-- Content is the labelled listbox; drop zag's label on the role-less List (axe aria-required-children). -->
       <ComponentParts.List aria-labelledby={null} {...parts.list}>
-        {#each collection.items as item (item.value)}
-          <ComponentParts.Item data-combo="block" {...parts.item} {item}>
-            {#if checkbox || item.icon}
-              <span data-combo="leading" {...parts.leading}>
-                {#if checkbox}{@render checkmark()}{/if}
-                {#if item.icon}<span data-slot="icon" aria-hidden="true">{@render item.icon()}</span>{/if}
+        <ListItem.Groups host={ComponentParts} items={collection.items}>
+          {#snippet children(item)}
+            <ComponentParts.Item data-combo="block" {...parts.item} {item}>
+              {#if checkbox || item.icon}
+                <span data-combo="leading" {...parts.leading}>
+                  {#if checkbox}{@render checkmark()}{/if}
+                  {#if item.icon}<span data-slot="icon" aria-hidden="true">{@render item.icon()}</span>{/if}
+                </span>
+              {/if}
+              <span data-combo={item.description ? 'mid multiline' : 'mid'} {...parts.mid}>
+                <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
+                {#if item.description}<span>{item.description}</span>{/if}
               </span>
-            {/if}
-            <span data-combo={item.description ? 'mid multiline' : 'mid'} {...parts.mid}>
-              <ComponentParts.ItemText {...parts.itemText}>{item.label}</ComponentParts.ItemText>
-              {#if item.description}<span>{item.description}</span>{/if}
-            </span>
-            {#if item.shortcut || item.endIcon || !checkbox}
-              <span data-combo="trailing" {...parts.trailing}>
-                {#if item.shortcut}<kbd>{item.shortcut}</kbd>{/if}
-                {#if item.endIcon}<span data-slot="icon" aria-hidden="true">{@render item.endIcon()}</span>{/if}
-                {#if !checkbox}<ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}<IconCheck />{/if}</ComponentParts.ItemIndicator>{/if}
-              </span>
-            {/if}
-          </ComponentParts.Item>
-        {/each}
+              {#if item.shortcut || item.endIcon || !checkbox}
+                <span data-combo="trailing" {...parts.trailing}>
+                  {#if item.shortcut}<kbd>{item.shortcut}</kbd>{/if}
+                  {#if item.endIcon}<span data-slot="icon" aria-hidden="true">{@render item.endIcon()}</span>{/if}
+                  {#if !checkbox}<ComponentParts.ItemIndicator aria-hidden="true" {...parts.itemIndicator}>{#if itemIndicator}{@render itemIndicator()}{:else}<IconCheck />{/if}</ComponentParts.ItemIndicator>{/if}
+                </span>
+              {/if}
+            </ComponentParts.Item>
+          {/snippet}
+        </ListItem.Groups>
         {#if loading}
           {#each { length: loadingCount }, index (index)}
             <Skeleton.Item {index} icon={skeletonIcon} {...parts.skeleton} />

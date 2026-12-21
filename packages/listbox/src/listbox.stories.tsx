@@ -83,6 +83,39 @@ export const CheckboxItems: Story = {
   },
 }
 
+/** Headers align to the start of the row, including when a checkbox leads the row. */
+export const Grouped: Story = {
+  args: {
+    label: 'Folders',
+    itemControl: 'checkbox',
+    items: [
+      { value: 'inbox', label: 'Inbox', group: 'Mail' },
+      { value: 'sent', label: 'Sent', group: 'Mail' },
+      { value: 'later', label: 'Read later', group: 'Labels' },
+      { value: 'travel', label: 'Travel', group: 'Labels' },
+    ],
+    parts: { root: { selectionMode: 'multiple', defaultValue: ['inbox'] } },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const group = canvas.getByRole('group', { name: 'Mail' })
+    const label = canvas.getByText('Mail')
+    const text = label.ownerDocument.createRange()
+    text.selectNodeContents(label)
+    const check = group.querySelector('[data-slot="checkmark"]')!
+    await expect(text.getBoundingClientRect().left).toBeCloseTo(
+      check.getBoundingClientRect().left,
+      1,
+    )
+    const option = canvas.getByRole('option', { name: 'Travel' })
+    await userEvent.click(option)
+    await expect(option).toHaveAttribute('aria-selected', 'true')
+    await expect(canvas.getByRole('option', { name: 'Inbox' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+  },
+}
+
 const compose = compositionStories(
   import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
   import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),

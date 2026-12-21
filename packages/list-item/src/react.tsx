@@ -6,6 +6,8 @@ import {
   ListItemCheckbox,
   ListItemContent,
   ListItemDescription,
+  ListItemDivider,
+  ListItemGroups,
   ListItemLabel,
   ListItemLeading,
   ListItemRoot,
@@ -13,8 +15,12 @@ import {
   ListItemTrailing,
 } from './react/list-item.tsx'
 import type { ListItemChecked } from './common/anatomy.ts'
-export type { ListItemChecked } from './common/anatomy.ts'
-export type { ListItemCheckboxProps, ListItemContentProps } from './react/list-item.tsx'
+export type { ListItemChecked, ListItemSection } from './common/anatomy.ts'
+export type {
+  ListItemCheckboxProps,
+  ListItemContentProps,
+  ListItemDividerProps,
+} from './react/list-item.tsx'
 
 /** Optional row content for list data. Spread it into your item data next to `value` and `label`. */
 export interface ListItemData {
@@ -30,6 +36,8 @@ export interface ListItemData {
 
 /** Editable assembled ListItem. Subcomponents remain available as ListItem.Root, etc. */
 export interface ListItemProps extends Omit<ComponentProps<'span'>, 'children'> {
+  /** A compact section label with the same inline alignment and slots as a regular row. */
+  variant?: 'default' | 'header'
   /** First line. Hosts pass their own text part here, such as Select.ItemText. */
   label?: ReactNode
   /** Second line, clipped with an ellipsis. Its row grows by one line and keeps its padding. */
@@ -79,6 +87,7 @@ const present = (node: ReactNode) => node != null && node !== false && node !== 
  */
 export const ListItem = Object.assign(
   function ListItem({
+    variant,
     label,
     description,
     icon,
@@ -97,7 +106,12 @@ export const ListItem = Object.assign(
     const hasShortcut = present(shortcut)
     const hasIndicator = present(indicator)
     return (
-      <ListItemRoot {...props} {...parts.root} className={cn(className, parts.root?.className)}>
+      <ListItemRoot
+        data-variant={variant}
+        {...props}
+        {...parts.root}
+        className={cn(className, parts.root?.className)}
+      >
         {(checkbox || hasIcon) && (
           <ListItemLeading {...parts.leading}>
             {checkbox && <ListItemCheckbox {...parts.checkbox} checked={checked} />}
@@ -132,6 +146,8 @@ export const ListItem = Object.assign(
   },
   {
     Root: ListItemRoot,
+    Divider: ListItemDivider,
+    Groups: ListItemGroups,
     Leading: ListItemLeading,
     Checkbox: ListItemCheckbox,
     Content: ListItemContent,

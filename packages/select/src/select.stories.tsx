@@ -239,6 +239,42 @@ export const LoadingSelectedValue: Story = {
   },
 }
 
+/** Group labels and rules are outside the collection and cannot be selected. */
+export const Grouped: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ inlineSize: '16rem', minBlockSize: '18rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
+  args: {
+    label: 'Time zone',
+    items: [
+      { value: 'Europe/Berlin', label: 'Berlin', group: 'Europe' },
+      { value: 'Europe/London', label: 'London', group: 'Europe' },
+      { value: 'Asia/Tokyo', label: 'Tokyo', group: 'Asia' },
+      { value: 'Asia/Seoul', label: 'Seoul', group: 'Asia' },
+    ],
+    parts: { root: { defaultValue: ['Europe/London'] } },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('combobox', { name: 'Time zone' })
+    await userEvent.click(trigger)
+    await waitFor(() => expect(canvas.getByRole('group', { name: 'Asia' })).toBeVisible())
+    await expect(canvas.getAllByRole('option')).toHaveLength(4)
+    await userEvent.keyboard('{ArrowDown}{Enter}')
+    await waitFor(() => expect(trigger).toHaveTextContent('Tokyo'))
+    await userEvent.click(trigger)
+    await waitFor(() =>
+      expect(canvas.getByRole('option', { name: 'Tokyo' })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      ),
+    )
+  },
+}
+
 const compose = compositionStories(
   import.meta.glob('./examples/*.tsx', { eager: true, import: 'default' }),
   import.meta.glob('./examples/*', { eager: true, import: 'default', query: '?raw' }),

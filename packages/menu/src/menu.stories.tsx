@@ -270,6 +270,7 @@ export const WithItemActions: Story = {
     const body = within(document.body)
     await userEvent.click(canvas.getByRole('button', { name: 'Recent files' }))
     const report = await body.findByRole('menuitem', { name: /report\.pdf/ })
+    await waitFor(() => expect(report).toBeVisible())
     const plain = body.getByRole('menuitem', { name: 'Clear recent files' })
     await expect(report).toHaveAttribute('aria-keyshortcuts', 'F2 Delete')
     // The inline actions leave the row exactly as tall as a row without them.
@@ -291,6 +292,34 @@ export const WithItemActions: Story = {
     // Selecting the row itself still works.
     await userEvent.keyboard('{Enter}')
     await expect(canvas.getByRole('status')).toHaveTextContent('open notes.md')
+  },
+}
+
+/** Group adjacent actions and separate a destructive action within its group. */
+export const Grouped: Story = {
+  args: {
+    items: [
+      { value: 'rename', label: 'Rename', group: 'Document' },
+      { value: 'duplicate', label: 'Duplicate', group: 'Document' },
+      { value: 'archive', label: 'Archive', group: 'Organize' },
+      { value: 'delete', label: 'Move to trash', group: 'Organize', dividerBefore: true },
+    ],
+  },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Document actions' })
+    trigger.focus()
+    await userEvent.keyboard('{ArrowDown}')
+    await waitFor(() => expect(canvas.getByRole('group', { name: 'Document' })).toBeVisible())
+    await expect(canvas.getAllByRole('menuitem')).toHaveLength(4)
+    await expect(canvas.getAllByRole('separator')).toHaveLength(2)
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}')
+    await expect(canvas.getByRole('menuitem', { name: 'Archive' })).toHaveAttribute(
+      'data-highlighted',
+    )
+    await userEvent.keyboard('{ArrowDown}')
+    await expect(canvas.getByRole('menuitem', { name: 'Move to trash' })).toHaveAttribute(
+      'data-highlighted',
+    )
   },
 }
 

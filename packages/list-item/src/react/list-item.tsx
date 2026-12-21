@@ -1,10 +1,12 @@
-import type { ComponentProps } from 'react'
+import { Fragment, type ComponentProps, type ComponentType, type ReactNode } from 'react'
 import { cn } from '@spark/utils/spark-utils.ts'
 import {
   checkboxPaths,
   checkboxState,
   classes,
   type ListItemChecked,
+  type ListItemSection,
+  listSections,
 } from '../common/anatomy.ts'
 
 type SpanProps = ComponentProps<'span'>
@@ -84,4 +86,48 @@ export function ListItemShortcut({ className, ...props }: ComponentProps<'kbd'>)
 /** Trailing column: shortcut, end icon and the host's indicator, centered on the label line. */
 export function ListItemTrailing({ className, ...props }: SpanProps) {
   return <span data-combo="trailing" {...props} className={cn(classes.trailing, className)} />
+}
+
+export type ListItemDividerProps = Omit<SpanProps, 'children'>
+
+/** A non-focusable rule. Hide decorative rules from assistive technology inside a listbox. */
+export function ListItemDivider({ className, ...props }: ListItemDividerProps) {
+  return (
+    <span role="separator" data-slot="list-divider" {...props} className={cn(classes.divider, className)} />
+  )
+}
+
+type GroupPart = ComponentType<{ children: ReactNode }>
+
+/** Keep the host's group and label IDs together, without adding headings to its collection. */
+export function ListItemGroups<T extends ListItemSection & { value: string }>({
+  items,
+  host: { ItemGroup, ItemGroupLabel, Separator },
+  children,
+}: {
+  items: T[]
+  host: { ItemGroup: GroupPart; ItemGroupLabel: GroupPart; Separator?: ComponentType }
+  children: (item: T) => ReactNode
+}) {
+  // Menu exposes a semantic separator. A listbox only accepts options and groups.
+  const divider = Separator ? <Separator /> : <ListItemDivider aria-hidden="true" />
+  return listSections(items).map(({ label, rows }, index) => {
+    const content = rows.map((item, i) => (
+      <Fragment key={item.value}>
+        {i > 0 && item.dividerBefore && divider}
+        {children(item)}
+      </Fragment>
+    ))
+    return (
+      <Fragment key={index}>
+        {index > 0 && divider}
+        {label ? (
+          <ItemGroup>
+            <ItemGroupLabel>{label}</ItemGroupLabel>
+            {content}
+          </ItemGroup>
+        ) : content}
+      </Fragment>
+    )
+  })
 }

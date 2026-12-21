@@ -22,6 +22,7 @@
  *   overlay panel      floating surface: layer 3, divider edge, overlay radius and shadow
  *   overlay list       padding of a dropdown list, the row inset that keeps its icons in the
  *                      trigger's icon column, and the ring of its highlighted row
+ *   list sections      aligned headers and dividers between rows
  *   interactive row    list row states: hover, highlight, press, selection, disabled
  *
  * Disabled parts are inert: hover, highlight, focus and press looks apply to enabled parts
@@ -844,6 +845,48 @@
     &:has([data-highlighted]) {
       outline: none;
     }
+  }
+
+  /* List sections. A plain group label reserves the same edge as a combo block.
+     Keep the host's group and label semantics, including in custom compositions. */
+  :where(
+    [data-combo~='block'][data-variant='header'],
+    [data-scope='menu'][data-part='item-group-label'],
+    [data-scope='select'][data-part='item-group-label'],
+    [data-scope='combobox'][data-part='item-group-label'],
+    [data-scope='listbox'][data-part='item-group-label']
+  ) {
+    min-block-size: 0;
+    padding-block: var(--space-content-gap) var(--space-list-inset);
+    color: color-mix(in srgb, var(--color-text-secondary) 60%, var(--color-text-primary));
+    font-size: var(--font-size-description);
+    font-weight: var(--font-weight-title);
+    line-height: var(--line-height-control);
+
+    &:not(:where([data-combo~='block'])) {
+      min-inline-size: 0;
+      padding-inline: var(--s-combo--padding-inline, var(--space-row-inline));
+      border: var(--size-border) solid transparent;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  :where([data-slot='list-divider'], [data-scope='menu'][data-part='separator']) {
+    display: block;
+    flex: none;
+    align-self: stretch;
+    border: 0;
+    border-block-start: var(--size-border) solid var(--color-border-divider);
+    margin-block: var(--space-list-inset);
+  }
+
+  :where([data-scope='listbox'][data-part='content'][data-orientation='horizontal'])
+    > :where([data-slot='list-divider']) {
+    border-block-start: 0;
+    border-inline-start: var(--size-border) solid var(--color-border-divider);
+    margin: 0;
   }
 
   /* ─── Interactive row ────────────────────────────────────────────────────────────

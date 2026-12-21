@@ -1,5 +1,6 @@
 import './styles.css'
 
+import type { ListItemSection } from '@spark/list-item/svelte.ts'
 import type { ComponentProps, Snippet } from 'svelte'
 import { Listbox as ComponentParts } from './svelte/ark/index.ts'
 import type { HTMLAttributes } from 'svelte/elements'
@@ -7,7 +8,7 @@ import AssembledComponent from './svelte/listbox-composition.svelte'
 export * from './svelte/ark/index.ts'
 
 /** Optional row content of an option, next to `value`, `label` and `disabled`. */
-export interface ListboxItemData {
+export interface ListboxItemData extends ListItemSection {
   /** Second line under the label, clipped with an ellipsis. */
   description?: string
   /** Leading icon, rendered in the shared icon slot. */
@@ -25,6 +26,7 @@ export interface ListboxProps {
   /**
    * Options; this wrapper builds the list collection. Each option is a `data-combo` row with
    * optional `icon`, `description`, `endIcon` and `shortcut`.
+   * Set `group` on adjacent items for a section header or `dividerBefore` for a rule.
    */
   items: ({ value: string; label: string; disabled?: boolean } & ListboxItemData)[]
   /** Selected option marker. Defaults to the Tabler `check` icon. */

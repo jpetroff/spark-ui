@@ -2,7 +2,7 @@
 
 Check `ListboxProps` in your installed `{{ui}}/listbox` entry (index.tsx) for the complete local API.
 
-- `items` (required) — `({ value: string; label: string; disabled?: boolean } & ListboxItemData)[]` — Options; this wrapper builds the list collection. Each option is a `data-combo` row with optional `icon`, `description`, `endIcon` and `shortcut`.
+- `items` (required) — `({ value: string; label: string; disabled?: boolean } & ListboxItemData)[]` — Options; this wrapper builds the list collection. Each option is a `data-combo` row with optional `icon`, `description`, `endIcon` and `shortcut`. Give adjacent items the same `group` string to share a header. A divider separates groups. Set `dividerBefore: true` to separate individual rows.
 - `itemIndicator` — `ReactNode` — Selected option marker. Defaults to the Tabler `check` icon.
 - `itemControl` — `'indicator' | 'checkbox'` — How options show that they are selected: the trailing `itemIndicator` (default), or a leading checkbox mark, which suits multiple selection.
 

@@ -15,19 +15,6 @@
     min-inline-size: min(12rem, var(--available-width, 100vw));
   }
 
-  :where([data-scope='menu'][data-part='separator']) {
-    border: 0;
-    border-block-start: var(--size-border) solid var(--color-border-divider);
-    margin-block: var(--space-list-inset);
-  }
-
-  /* Starts where row content starts: the rows' inline padding plus their edge. */
-  :where([data-scope='menu'][data-part='item-group-label']) {
-    padding-inline: calc(var(--s-combo--padding-inline) + var(--size-border));
-    color: var(--color-text-secondary);
-    font-weight: var(--font-weight-label);
-  }
-
   /* Row actions: inline icon Buttons in the trailing slot, muted until the row is highlighted. */
   :where([data-combo~='block']:not([data-highlighted]) > [data-combo~='trailing'])
     > :where(.spark-menu-item-action:not(:disabled)) {

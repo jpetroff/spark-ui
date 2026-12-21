@@ -2,6 +2,7 @@
 
 Check `ListItemProps` in your installed `{{ui}}/list-item` entry (index.tsx) for the complete local API.
 
+- `variant` — `'default' | 'header'` — Use `header` for a compact section label with the same icon and text columns.
 - `label` — `ReactNode` — First line. Hosts pass their own text part here, such as Select.ItemText.
 - `description` — `ReactNode` — Second line, clipped with an ellipsis. Its row grows by one line and keeps its padding.
 - `icon` — `ReactNode` — Leading icon, rendered in the shared icon slot.

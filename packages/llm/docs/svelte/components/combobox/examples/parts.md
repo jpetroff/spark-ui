@@ -37,7 +37,7 @@ Customize individual parts.
     <Combobox.Positioner>
       <Combobox.Content>
         <Combobox.Empty>Nothing matches “{query}”</Combobox.Empty>
-        <!-- Grouped options: markup the assembled Combobox does not render. -->
+        <!-- Build groups from the filtered collection so empty groups disappear. -->
         {#each groups as group (group)}
           <Combobox.ItemGroup>
             <Combobox.ItemGroupLabel>{group}</Combobox.ItemGroupLabel>

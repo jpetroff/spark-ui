@@ -1,5 +1,6 @@
 import './styles.css'
 
+import type { ListItemSection } from '@spark/list-item/svelte.ts'
 import type { ComponentProps, Snippet } from 'svelte'
 import { Combobox as ComponentParts } from './svelte/ark/index.ts'
 import type { HTMLAttributes } from 'svelte/elements'
@@ -8,7 +9,7 @@ import type { Skeleton } from '@spark/skeleton/svelte.ts'
 export * from './svelte/ark/index.ts'
 
 /** Optional row content of an option, next to `value`, `label` and `disabled`. */
-export interface ComboboxItemData {
+export interface ComboboxItemData extends ListItemSection {
   /** Second line under the label, clipped with an ellipsis. */
   description?: string
   /** Leading icon, rendered in the shared icon slot. */
@@ -27,6 +28,7 @@ export interface ComboboxProps {
    * Options. The wrapper filters them by the typed text (case-insensitive substring) and builds the
    * list collection. Each option is a `data-combo` row with optional `icon`, `description`,
    * `endIcon` and `shortcut`.
+   * Set `group` on adjacent items for a section header or `dividerBefore` for a rule.
    */
   items: ({ value: string; label: string; disabled?: boolean } & ComboboxItemData)[]
   /** Input hint. */

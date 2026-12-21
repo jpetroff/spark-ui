@@ -1,5 +1,6 @@
 import './styles.css'
 
+import type { ListItemSection } from '@spark/list-item/svelte.ts'
 import type { ComponentProps, Snippet } from 'svelte'
 import { Menu as ComponentParts } from './svelte/ark/index.ts'
 import type { HTMLAttributes } from 'svelte/elements'
@@ -30,7 +31,7 @@ export interface MenuItemAction {
  * One menu row. `icon` sits in the same column as the trigger icon, `description` adds a second
  * line, and `shortcut`, `endIcon` and `actions` go to the end of the row.
  */
-export interface MenuItemData {
+export interface MenuItemData extends ListItemSection {
   /** Reported through parts.root.onSelect, or onCheckedChange for a checkbox item. */
   value: string
   /** First line, rendered in Menu.ItemText. */
@@ -68,6 +69,7 @@ export interface MenuProps {
    * leading slot (checkbox mark and icon), a mid slot (label and description) and a trailing slot
    * (shortcut, end icon and actions). Give an item `checked` to make it a checkbox item;
    * changes are reported through `onCheckedChange`.
+   * Set `group` on adjacent items for a section header or `dividerBefore` for a rule.
    */
   items: MenuItemData[]
   /** Called when a checkbox item (one with `checked`) is toggled. */
