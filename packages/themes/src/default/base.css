@@ -145,7 +145,7 @@
     block-size: var(--s-checkmark--box);
     border: var(--size-border) solid
       var(--s-checkmark--edge-off, var(--s-checkmark--edge, var(--color-border-control)));
-    border-radius: var(--radius-control);
+    border-radius: calc(var(--radius-control) - var(--space-list-inset) / 2);
     background-color: var(
       --s-checkmark--fill-off,
       var(--s-checkmark--fill, var(--color-background-field))

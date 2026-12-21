@@ -540,7 +540,7 @@
     /* Box of an icon in the shared icon slot.
        Used by: data-slot="icon" in Button, Field and Select (base.css), Menu.Item icons,
        TreeView.BranchIndicator. */
-    --size-icon: 1rem;
+    --size-icon: 1.125rem;
     /* Box of a binary indicator. The switch track is two of these wide.
        Used by: RadioGroup.ItemControl, Switch.Thumb. */
     --size-indicator: 0.875rem;
@@ -548,7 +548,7 @@
        icon-sized footprint (base.css).
        Used by: Checkbox.Control, the checkbox mark of Menu, Select, Combobox, Listbox and
        ListItem rows. */
-    --size-checkmark-shrink: 2px;
+    --size-checkmark-shrink: 0px;
     /* Text size inside controls; each component file also uses it as its base font size.
        Used by: Button label, Field.Input, Menu.Item. */
     --font-size-control: 0.875rem;
@@ -636,7 +636,7 @@
   /* sm: compact. Also loaded by data-combo="block sm", such as Button size="sm". */
   :where([data-density='sm'], [data-layout~='sm'], [data-combo~='sm']) {
     --size-row-min: 1.75rem;
-    --size-icon: 1rem;
+    --size-icon: 1.125rem;
     --size-indicator: 0.875rem;
     --size-checkmark-shrink: 0px;
     --font-size-control: 0.875rem;
@@ -678,7 +678,7 @@
     --size-row-min: 2.625rem;
     --size-icon: 1.25rem;
     --size-indicator: 1rem;
-    --size-checkmark-shrink: 2px;
+    --size-checkmark-shrink: 0px;
     --font-size-control: 1rem;
     --line-height-control: 1.375rem;
     --space-row-inline: calc(3.5 * var(--space-unit));
