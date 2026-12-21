@@ -548,7 +548,7 @@
        icon-sized footprint (base.css).
        Used by: Checkbox.Control, the checkbox mark of Menu, Select, Combobox, Listbox and
        ListItem rows. */
-    --size-checkmark-shrink: 0px;
+    --size-checkmark-shrink: 2px;
     /* Text size inside controls; each component file also uses it as its base font size.
        Used by: Button label, Field.Input, Menu.Item. */
     --font-size-control: 0.875rem;
@@ -638,7 +638,7 @@
     --size-row-min: 1.75rem;
     --size-icon: 1.125rem;
     --size-indicator: 0.875rem;
-    --size-checkmark-shrink: 0px;
+    --size-checkmark-shrink: 2px;
     --font-size-control: 0.875rem;
     --line-height-control: 1rem;
     --space-row-inline: calc(2 * var(--space-unit));
@@ -678,7 +678,7 @@
     --size-row-min: 2.625rem;
     --size-icon: 1.25rem;
     --size-indicator: 1rem;
-    --size-checkmark-shrink: 0px;
+    --size-checkmark-shrink: 2px;
     --font-size-control: 1rem;
     --line-height-control: 1.375rem;
     --space-row-inline: calc(3.5 * var(--space-unit));
