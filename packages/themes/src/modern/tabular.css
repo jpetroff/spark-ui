@@ -1,10 +1,11 @@
-/* Use the same hooks on a grid or a table with collapsed borders. No display rules here. */
+/* Use the same hooks on a grid or a table with collapsed borders. The host owns the column layout. */
 @layer spark.components {
   :where([data-tabular='header']) {
     border-block-end: var(--size-border) solid var(--color-border-control);
   }
 
-  :where([data-tabular='row']) {
+  /* Let the header supply its own edge when table borders collapse. */
+  :where([data-tabular='row']:not(thead > tr:last-child)) {
     border-block-end: var(--size-border) solid var(--color-border-divider);
   }
 
@@ -20,6 +21,14 @@
 
   :where([data-tabular='heading']) {
     font-weight: var(--font-weight-strong);
+  }
+
+  :where([data-tabular='cell'] > [data-layout~='row'][data-layout~='wrap']) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-content-gap);
+    min-inline-size: 0;
   }
 
   :where([data-tabular='cell'] > span[data-combo~='block']) {

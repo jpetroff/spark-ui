@@ -151,6 +151,7 @@ try {
       'environment',
       'date-picker',
       'structured-list',
+      'table',
       'tags-input',
       'select',
     ]
@@ -184,6 +185,7 @@ try {
       'popover',
       'date-picker',
       'structured-list',
+      'table',
       'tags-input',
       'tag', // Installed transitively by TagsInput.
     ]) {
@@ -267,6 +269,7 @@ try {
     }
     // Keep Tag after StructuredList to exercise repeated foundation imports in consumer CSS.
     const listImports = `import { StructuredList } from './components/ui/structured-list/index'
+import { Table } from './components/ui/table/index'
 import { Tag } from './components/ui/tag/index'
 import { TagsInput } from './components/ui/tags-input/index'`
     const listSample = `<StructuredList aria-label="Projects" columns={[{key:"name",label:"Project"},{key:"topic",label:"Topic"}]}>
@@ -275,6 +278,10 @@ import { TagsInput } from './components/ui/tags-input/index'`
     <StructuredList.Cell column="topic"><Tag>Design</Tag></StructuredList.Cell>
   </StructuredList.Row>
 </StructuredList>
+<Table caption="Inventory">
+  <Table.Header><Table.Row><Table.HeaderCell>Product</Table.HeaderCell><Table.HeaderCell>Units</Table.HeaderCell></Table.Row></Table.Header>
+  <Table.Body><Table.Row><Table.HeaderCell scope="row">Notebook</Table.HeaderCell><Table.Cell>12</Table.Cell></Table.Row></Table.Body>
+</Table>
 <form><TagsInput parts={{ root: {name:"topics",defaultValue:["design","dev"]}, input: {"aria-label":"Topics"} }} /></form>`
     const selectItems = JSON.stringify(
       Array.from({ length: 30 }, (_, index) => ({

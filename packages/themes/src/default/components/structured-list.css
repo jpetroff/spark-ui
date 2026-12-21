@@ -6,14 +6,6 @@
     gap: var(--space-content-gap);
   }
 
-  :where([data-structured-list='cell'] > [data-layout~='row'][data-layout~='wrap']) {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-content-gap);
-    min-inline-size: 0;
-  }
-
   :where([data-structured-list='cell'] > span[data-combo~='block']) {
     flex: 1 1 100%;
     min-inline-size: 0;

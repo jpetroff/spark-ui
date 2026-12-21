@@ -82,6 +82,7 @@
       "@spark/styles/*": ["./packages/styles/src/*"],
       "@spark/swap/*": ["./packages/swap/src/*"],
       "@spark/switch/*": ["./packages/switch/src/*"],
+      "@spark/table/*": ["./packages/table/src/*"],
       "@spark/tabs/*": ["./packages/tabs/src/*"],
       "@spark/tag/*": ["./packages/tag/src/*"],
       "@spark/tags-input/*": ["./packages/tags-input/src/*"],
