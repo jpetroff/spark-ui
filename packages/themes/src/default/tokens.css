@@ -87,6 +87,15 @@
     /* Supporting copy, one step quieter than primary.
        Used by: Field.HelperText, Dialog.Description, Menu.ItemGroupLabel. */
     --color-text-secondary: var(--color-stone-neutral-375);
+    /* Ark JSON syntax colors for light and dark surfaces.
+       Used by: JsonTreeView.ItemText and JsonTreeView.BranchText. */
+    --color-json-string: light-dark(#c9453b, #ff7b72);
+    --color-json-number: light-dark(#0550ae, #79c0ff);
+    --color-json-boolean: light-dark(#b35900, #ffa657);
+    --color-json-key: light-dark(#116329, #7ee787);
+    --color-json-accent: light-dark(#6f42c1, #d2a8ff);
+    --color-json-muted: light-dark(#82827c, #7c7b74);
+    --color-json-foreground: light-dark(#21201c, #eeeeec);
     /* Inline link text.
        Used by: HoverCard.Trigger. */
     --color-text-link: var(--color-primary-275);

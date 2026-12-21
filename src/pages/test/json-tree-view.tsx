@@ -1,4 +1,5 @@
 import { JsonTreeView } from '@spark/json-tree-view/react.tsx'
+import { jsonPathToValue } from '@spark/shared/common/zag/json-tree-utils/index.ts'
 import { Case, Densities, TestPage } from '../test-page.tsx'
 
 const data = {
@@ -28,7 +29,19 @@ export default function JsonTreeViewTest() {
               <JsonTreeView
                 label="Project configuration"
                 data={data}
-                parts={{ root: { defaultExpandedDepth: 3 } }}
+                parts={{
+                  root: {
+                    defaultExpandedDepth: 3,
+                    defaultSelectedValue: [jsonPathToValue('$.theme.mode')],
+                  },
+                }}
+              />
+            </Case>
+            <Case name="without-selection" width={width}>
+              <JsonTreeView
+                label="Project configuration"
+                data={data}
+                parts={{ root: { defaultExpandedDepth: 1, selectedValue: [] } }}
               />
             </Case>
             <Case name="unquoted-short-preview" width={width}>

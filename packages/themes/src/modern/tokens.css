@@ -565,7 +565,7 @@
        profile so it follows that profile's --space-row-inline.
        Used by: Field control box, Clipboard, Combobox, DateInput, PasswordInput and TagsInput
        controls, Select.Trigger. */
-    --space-field-end: calc(var(--space-row-inline) / 2 + var(--size-border));
+    --space-field-end: calc( (var(--size-row-min) - var(--size-icon)) / 2 - var(--size-border));
     /* Gap between siblings in one control or row, such as an icon and its label.
        Used by: Button, Field control box, Menu.Item. */
     --space-content-gap: calc(2 * var(--space-unit));
@@ -642,7 +642,7 @@
     --font-size-control: 0.875rem;
     --line-height-control: 1rem;
     --space-row-inline: calc(2 * var(--space-unit));
-    --space-field-end: calc(var(--space-row-inline) / 2 + var(--size-border));
+    --space-field-end: calc( (var(--size-row-min) - var(--size-icon)) / 2 - var(--size-border));
     --space-content-gap: calc(1.5 * var(--space-unit));
     --space-stack-gap: calc(2 * var(--space-unit));
     --space-panel-inset: calc(3 * var(--space-unit));
@@ -682,7 +682,7 @@
     --font-size-control: 1rem;
     --line-height-control: 1.375rem;
     --space-row-inline: calc(3.5 * var(--space-unit));
-    --space-field-end: calc(var(--space-row-inline) / 2 + var(--size-border));
+    --space-field-end: calc( (var(--size-row-min) - var(--size-icon)) / 2 - var(--size-border));
     --space-content-gap: calc(2.5 * var(--space-unit));
     --space-stack-gap: calc(4 * var(--space-unit));
     --space-panel-inset: calc(6 * var(--space-unit));

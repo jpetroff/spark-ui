@@ -7,7 +7,7 @@ export default function JsonTreeViewParts() {
   return (
     <figure style={{ margin: 0 }}>
       <figcaption>GET /api/user/7</figcaption>
-      <JsonTreeView.Root data={response} defaultExpandedDepth={2}>
+      <JsonTreeView.Root data={response} defaultExpandedDepth={2} selectedValue={[]}>
         <JsonTreeView.Tree
           aria-label="Response body"
           arrow={<IconChevronRight />}
