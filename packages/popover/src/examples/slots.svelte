@@ -7,5 +7,5 @@
   {#snippet title()}How billing works{/snippet}
   {#snippet description()}You pay <strong>per seat</strong>, billed monthly.{/snippet}
   {#snippet closeLabel()}Got it{/snippet}
-  <a href="#pricing">See all plans</a>
+  {#snippet footer()}<a href="#pricing">See all plans</a>{/snippet}
 </Popover>

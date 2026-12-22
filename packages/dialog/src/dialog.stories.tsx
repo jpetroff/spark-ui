@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, within } from 'storybook/test'
+import { expect, waitFor, within } from 'storybook/test'
 import { Button } from '@spark/button/react.tsx'
 import { Dialog } from './react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -59,7 +59,11 @@ export const CustomizedWrapper: Story = {
     await userEvent.click(trigger)
     const dialog = await within(document.body).findByRole('dialog', { name: 'Edit profile' })
     const close = within(dialog).getByRole('button', { name: 'Close' })
-    await expect(close).toHaveClass('spark-button', 'spark-button-outline')
+    await expect(close).toHaveClass('spark-button', 'spark-button-inline')
+    await expect(close.closest('header')).toHaveAttribute(
+      'data-layout',
+      expect.stringContaining('modal-header'),
+    )
     await userEvent.click(close)
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   },
@@ -81,8 +85,33 @@ export const TextTrigger: Story = {
     await expect(getComputedStyle(trigger).borderStyle).toBe('none')
     await userEvent.click(trigger)
     const dialog = await within(document.body).findByRole('dialog', { name: 'Edit profile' })
-    await expect(dialog).toBeVisible()
+    await waitFor(() => expect(dialog).toBeVisible())
     await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  },
+}
+
+export const WithFooter: Story = {
+  render: (args) => (
+    <Dialog
+      title="Project notifications"
+      trigger={<Button>Open settings</Button>}
+      closeLabel="Done"
+      description="Email updates are enabled for this project."
+      footer={
+        <Dialog.Context>
+          {(dialog) => <Button onClick={() => dialog.setOpen(false)}>Keep settings</Button>}
+        </Dialog.Context>
+      }
+      parts={{ root: args }}
+    />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Open settings' })
+    await userEvent.click(trigger)
+    const action = await canvas.findByRole('button', { name: 'Keep settings' })
+    await waitFor(() => expect(action).toBeVisible())
+    await userEvent.click(canvas.getByRole('button', { name: 'Done' }))
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   },
 }

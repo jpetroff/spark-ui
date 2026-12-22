@@ -1,4 +1,5 @@
 import { IconX } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { Popover } from '@/components/ui/popover'
 
 export default function PopoverParts() {
@@ -10,14 +11,16 @@ export default function PopoverParts() {
           <Popover.Arrow>
             <Popover.ArrowTip />
           </Popover.Arrow>
-          <header style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <header data-layout="popover-header row start between">
             <Popover.Title>Share document</Popover.Title>
-            <Popover.CloseTrigger aria-label="Close">
-              <IconX />
+            <Popover.CloseTrigger asChild aria-label="Close">
+              <Button variant="inline" backdrop icon={<IconX />} />
             </Popover.CloseTrigger>
           </header>
-          <Popover.Description>Anyone with the link can view.</Popover.Description>
-          <input aria-label="Link" readOnly value="https://example.com/d/42" />
+          <div data-layout="popover-content column">
+            <Popover.Description>Anyone with the link can view.</Popover.Description>
+            <input aria-label="Link" readOnly value="https://example.com/d/42" />
+          </div>
         </Popover.Content>
       </Popover.Positioner>
     </Popover.Root>

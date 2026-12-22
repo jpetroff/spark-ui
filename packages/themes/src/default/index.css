@@ -7,6 +7,7 @@
  *   tokens.css               semantic tokens; edit to retheme a role, density or layer
  *   base.css                 page surface, fonts and the shared icon slot
  *   combo.css                data-combo keywords for rows: leading, text and trailing slots
+ *   layout.css               data-layout keywords for panels, bars and groups
  *   patterns.css             looks shared by many components, as grouped selectors
  *   tabular.css              headings, rows and cells shared by lists and tables
  *   loading.css              shimmer utilities and Skeleton placeholders, on one shared beat
@@ -24,6 +25,7 @@
 @import './tokens.css';
 @import './base.css';
 @import './combo.css';
+@import './layout.css';
 @import './patterns.css';
 @import './tabular.css';
 @import './loading.css';

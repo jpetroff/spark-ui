@@ -2,10 +2,11 @@
 <script lang="ts">
   import type { DialogProps } from '../svelte.ts'
   import { Dialog } from './ark/index.ts'
+  import IconX from '@tabler/icons-svelte-runes/icons/x'
   import { Button } from '@spark/button/svelte.ts'
   import { cn } from '@spark/utils/spark-utils.ts'
 
-  let { title, description, trigger, children, closeLabel, parts = {} }: DialogProps = $props()
+  let { title, description, trigger, children, footer, closeLabel, parts = {} }: DialogProps = $props()
 </script>
 
 <Dialog.Root {...parts.root}>
@@ -20,22 +21,31 @@
   <Dialog.Backdrop {...parts.backdrop} />
   <Dialog.Positioner {...parts.positioner}>
     <Dialog.Content {...parts.content}>
-      <Dialog.Title {...parts.title}>{@render title()}</Dialog.Title>
-      {#if description}
-        <Dialog.Description {...parts.description}>{@render description()}</Dialog.Description>
-      {/if}
-      {@render children?.()}
-      <Dialog.CloseTrigger {...parts.closeTrigger}>
-        {#snippet asChild(props)}
-          <Button variant="outline" {...props()}>
+      <header data-layout="modal-header row start between">
+        <Dialog.Title {...parts.title}>{@render title()}</Dialog.Title>
+        <Dialog.CloseTrigger aria-label={closeLabel ? undefined : 'Close'} {...parts.closeTrigger}>
+          {#snippet asChild(props)}
             {#if closeLabel}
-              {@render closeLabel()}
+              <Button variant="outline" {...props()}>{@render closeLabel()}</Button>
             {:else}
-              Close
+              <Button variant="inline" backdrop {...props()}>
+                {#snippet icon()}<IconX />{/snippet}
+              </Button>
             {/if}
-          </Button>
-        {/snippet}
-      </Dialog.CloseTrigger>
+          {/snippet}
+        </Dialog.CloseTrigger>
+      </header>
+      {#if description || children}
+        <div data-layout="modal-content column">
+          {#if description}
+            <Dialog.Description {...parts.description}>{@render description()}</Dialog.Description>
+          {/if}
+          {@render children?.()}
+        </div>
+      {/if}
+      {#if footer}
+        <footer data-layout="modal-footer row wrap">{@render footer()}</footer>
+      {/if}
     </Dialog.Content>
   </Dialog.Positioner>
 </Dialog.Root>

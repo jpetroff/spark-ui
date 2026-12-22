@@ -11,17 +11,23 @@ export default function DialogParts() {
       <Dialog.Backdrop />
       <Dialog.Positioner>
         <Dialog.Content>
-          <header style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <header data-layout="modal-header row start between">
             <Dialog.Title>Delete project?</Dialog.Title>
             <Dialog.CloseTrigger asChild>
-              <Button variant="ghost" icon={<IconX />} aria-label="Close" />
+              <Button variant="inline" backdrop icon={<IconX />} aria-label="Close" />
             </Dialog.CloseTrigger>
           </header>
-          <Dialog.Description>This removes all files and cannot be undone.</Dialog.Description>
-          <footer style={{ display: 'flex', gap: '0.5rem', justifyContent: 'end' }}>
-            <Dialog.CloseTrigger asChild>
-              <Button variant="ghost">Cancel</Button>
-            </Dialog.CloseTrigger>
+          <div data-layout="modal-content column">
+            <Dialog.Description>This removes all files and cannot be undone.</Dialog.Description>
+          </div>
+          <footer data-layout="modal-footer row wrap">
+            <Dialog.Context>
+              {(dialog) => (
+                <Button variant="ghost" onClick={() => dialog.setOpen(false)}>
+                  Cancel
+                </Button>
+              )}
+            </Dialog.Context>
             <Button>Delete</Button>
           </footer>
         </Dialog.Content>

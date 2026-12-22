@@ -62,6 +62,8 @@ export const Default: Story = {
     const dismiss = await body.findByRole('button', { name: 'Dismiss notification' })
     await expect(dismiss).toHaveClass('spark-button', 'spark-button-outline')
     await expect(dismiss).toHaveAttribute('data-part', 'close-trigger')
+    await expect(dismiss.closest('[data-part="root"]')).toHaveAttribute('data-layout', 'toast')
+    await expect(dismiss.parentElement).toHaveAttribute('data-combo', 'trailing center')
   },
 }
 

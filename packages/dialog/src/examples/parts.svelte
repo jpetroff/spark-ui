@@ -1,4 +1,5 @@
 <script lang="ts">
+  import IconX from '@tabler/icons-svelte-runes/icons/x'
   import { Button } from '@spark/button/svelte.ts'
   import { Dialog } from '@spark/dialog/svelte.ts'
 </script>
@@ -12,21 +13,23 @@
   <Dialog.Backdrop />
   <Dialog.Positioner>
     <Dialog.Content>
-      <header style="display: flex; justify-content: space-between">
+      <header data-layout="modal-header row start between">
         <Dialog.Title>Delete project?</Dialog.Title>
         <Dialog.CloseTrigger aria-label="Close">
           {#snippet asChild(props)}
-            <Button variant="ghost" {...props()}>{#snippet icon()}✕{/snippet}</Button>
+            <Button variant="inline" backdrop {...props()}>{#snippet icon()}<IconX />{/snippet}</Button>
           {/snippet}
         </Dialog.CloseTrigger>
       </header>
-      <Dialog.Description>This removes all files and cannot be undone.</Dialog.Description>
-      <footer style="display: flex; gap: 0.5rem; justify-content: end">
-        <Dialog.CloseTrigger>
-          {#snippet asChild(props)}
-            <Button variant="ghost" {...props()}>Cancel</Button>
+      <div data-layout="modal-content column">
+        <Dialog.Description>This removes all files and cannot be undone.</Dialog.Description>
+      </div>
+      <footer data-layout="modal-footer row wrap">
+        <Dialog.Context>
+          {#snippet render(dialog)}
+            <Button variant="ghost" onclick={() => dialog().setOpen(false)}>Cancel</Button>
           {/snippet}
-        </Dialog.CloseTrigger>
+        </Dialog.Context>
         <Button>Delete</Button>
       </footer>
     </Dialog.Content>

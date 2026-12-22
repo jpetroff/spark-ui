@@ -7,6 +7,7 @@ import Storage from './examples/slots.tsx'
 import { Table } from './react.tsx'
 
 const meta = {
+  title: 'Components/Table',
   component: Table,
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof Table>

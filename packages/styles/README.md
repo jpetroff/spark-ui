@@ -183,6 +183,22 @@ In `modern`, fields on layers 0 and 1 use layers 2 and 3 respectively. Fields on
 
 Set `data-density="sm|default|lg"` on a document or subtree, or add the same word to its `data-layout` (for example `data-layout="outer column sm"`). Default density is `default`. Buttons with explicit `sm` and `lg` sizes use those profiles. Apply the subtree density to a portal mount outside that subtree so its controls match.
 
+### Layout padding
+
+Use `data-layout="sidebar column"` for a navigation rail and `data-layout="toast"` alongside `data-combo="block"` for a notification. Both follow the nearest density.
+
+Dialog and Popover use three sections. When composing parts, put these wrappers directly inside the surface so the sections own the padding and share a single gap.
+
+| Section | Dialog                           | Popover                            |
+| ------- | -------------------------------- | ---------------------------------- |
+| Header  | `modal-header row start between` | `popover-header row start between` |
+| Body    | `modal-content column`           | `popover-content column`           |
+| Footer  | `modal-footer row wrap`          | `popover-footer row wrap`          |
+
+Place the title first and an inline icon Button last in the header. The end inset leaves room for the close button’s hover and focus states. Popovers use three quarters of the dialog’s horizontal inset. Omit empty sections.
+
+The assembled components provide the close icon. Use `closeLabel` to replace it, `parts.closeTrigger` to customize the trigger, and `footer` to supply optional actions.
+
 ## Why `@layer` is plain CSS
 
 `@layer` is a native CSS cascade feature, standardized in [CSS Cascading and Inheritance Level 5](https://www.w3.org/TR/css-cascade-5/#layering) and described by [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer). Browsers interpret it directly; it does not require Tailwind or a plugin. The default declaration names only Spark's own layers:

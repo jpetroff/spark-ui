@@ -5,15 +5,37 @@
 @layer spark.components {
   :where(.spark-popover-content) {
     display: grid;
-    gap: var(--space-stack-gap);
-    padding: var(--space-panel-inset);
+    /* Unsectioned compound markup keeps the original panel spacing. */
+    &:where(
+      :not(
+        :has(
+          > [data-layout~='popover-header'],
+          > [data-layout~='popover-content'],
+          > [data-layout~='popover-footer']
+        )
+      )
+    ) {
+      gap: var(--space-stack-gap);
+      padding: var(--space-panel-inset);
+    }
     inline-size: 18rem;
+  }
+
+  :where([data-layout~='popover-header']) > :where(.spark-popover-title) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    line-height: var(--line-height-heading-3);
   }
 
   :where(.spark-popover-title) {
     margin: 0;
     font-size: var(--font-size-title);
     font-weight: var(--font-weight-title);
+  }
+
+  :where([data-layout~='popover-content']) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   :where(.spark-popover-description) {

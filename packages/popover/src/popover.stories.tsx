@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, waitFor } from 'storybook/test'
 import { Button } from '@spark/button/react.tsx'
 import { Popover } from './react.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
@@ -53,6 +54,29 @@ export const CustomizedWrapper: Story = {
       parts={{ root: args, trigger: { asChild: true }, closeTrigger: { asChild: true } }}
     />
   ),
+}
+
+export const WithFooter: Story = {
+  render: (args) => (
+    <Popover
+      title="Notifications"
+      description="You are all caught up."
+      footer={
+        <Popover.Context>
+          {(popover) => <Button onClick={() => popover.setOpen(false)}>Done</Button>}
+        </Popover.Context>
+      }
+      parts={{ root: args }}
+    />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Open popover' })
+    await userEvent.click(trigger)
+    const action = await canvas.findByRole('button', { name: 'Done' })
+    await waitFor(() => expect(action).toBeVisible())
+    await userEvent.click(canvas.getByRole('button', { name: /^close$/i }))
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  },
 }
 
 const compose = compositionStories(

@@ -32,7 +32,9 @@ export interface PopoverProps {
   trigger?: Snippet
   /** Optional body content after the description. */
   children?: Snippet
-  /** Close trigger content; defaults to Close. */
+  /** Optional actions below the body. */
+  footer?: Snippet
+  /** Replaces the default close icon in the header. */
   closeLabel?: Snippet
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {

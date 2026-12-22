@@ -13,7 +13,15 @@
   /* Toasts sit in a fixed group with no width of their own: give them one. */
   :where([data-scope='toast'][data-part='root']) {
     inline-size: min(22rem, calc(100vw - 2 * var(--space-panel-inset)));
-    padding: var(--space-panel-inset);
+    &:where(:not([data-layout~='toast'])) {
+      padding: var(--space-panel-inset);
+    }
+    &:where([data-layout~='toast']) {
+      align-items: center;
+      max-inline-size: calc(
+        100vw - var(--viewport-offset-left, 0px) - var(--viewport-offset-right, 0px)
+      );
+    }
     translate: var(--x, 0) var(--y, 0);
     scale: var(--scale, 1);
     opacity: var(--opacity, 1);
@@ -59,6 +67,7 @@
   /* TODO(combo): a message wraps rather than clips; a wrap keyword on mid would replace this. */
   :where([data-scope='toast'][data-part='root']) > :where([data-combo~='mid']) > :where(*) {
     white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   /* Overlapped toasts tucked behind the front one show only their edges: their content fades

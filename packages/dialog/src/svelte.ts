@@ -39,7 +39,9 @@ export interface DialogProps {
   trigger?: string | Snippet<[PropsFn<'button'>]>
   /** Optional body content after the description. */
   children?: Snippet
-  /** Label of the close Button (variant="outline"); defaults to Close. */
+  /** Optional actions below the body. */
+  footer?: Snippet
+  /** Replaces the default close icon in the header. */
   closeLabel?: Snippet
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {

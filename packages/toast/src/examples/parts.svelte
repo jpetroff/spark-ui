@@ -16,12 +16,12 @@
 </Button>
 <Toaster {toaster} label="Notifications">
   {#snippet children(toast)}
-    <Toast.Root data-combo="block">
+    <Toast.Root data-layout="toast" data-combo="block">
       <div data-combo="mid multiline">
         <Toast.Title>{@render toast().title?.()}</Toast.Title>
         <Toast.Description>{@render toast().description?.()}</Toast.Description>
       </div>
-      <div data-combo="trailing">
+      <div data-combo="trailing center">
         {#if toast().action}
           <Toast.ActionTrigger>
             {#snippet asChild(props)}<Button variant="secondary" {...props()}>{toast().action?.label}</Button>{/snippet}

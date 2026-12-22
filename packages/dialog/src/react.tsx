@@ -4,6 +4,7 @@ import './styles.css'
 
 import { Fragment, isValidElement } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
+import { IconX } from '@tabler/icons-react'
 import { Dialog as DialogParts } from './react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
 import { cn } from '@spark/utils/spark-utils.ts'
@@ -31,7 +32,9 @@ export interface DialogProps {
   trigger?: ReactNode
   /** Optional body content after the description. */
   children?: ReactNode
-  /** Label of the close Button (variant="outline"); defaults to Close. */
+  /** Optional actions below the body. */
+  footer?: ReactNode
+  /** Replaces the default close icon in the header. */
   closeLabel?: ReactNode
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
@@ -65,7 +68,8 @@ export const Dialog = Object.assign(function Dialog({
   description,
   trigger,
   children,
-  closeLabel = 'Close',
+  footer,
+  closeLabel,
   parts = {},
 }: DialogProps) {
   // An element becomes the trigger (asChild); anything else is text in a plain native button.
@@ -84,14 +88,31 @@ export const Dialog = Object.assign(function Dialog({
       <DialogParts.Backdrop {...parts.backdrop} />
       <DialogParts.Positioner {...parts.positioner}>
         <DialogParts.Content {...parts.content}>
-          <DialogParts.Title {...parts.title}>{title}</DialogParts.Title>
-          {description != null && (
-            <DialogParts.Description {...parts.description}>{description}</DialogParts.Description>
+          <header data-layout="modal-header row start between">
+            <DialogParts.Title {...parts.title}>{title}</DialogParts.Title>
+            <DialogParts.CloseTrigger
+              aria-label={closeLabel == null ? 'Close' : undefined}
+              {...parts.closeTrigger}
+              asChild
+            >
+              {closeLabel == null ? (
+                <Button variant="inline" backdrop icon={<IconX />} />
+              ) : (
+                <Button variant="outline">{closeLabel}</Button>
+              )}
+            </DialogParts.CloseTrigger>
+          </header>
+          {(description != null || children != null) && (
+            <div data-layout="modal-content column">
+              {description != null && (
+                <DialogParts.Description {...parts.description}>
+                  {description}
+                </DialogParts.Description>
+              )}
+              {children}
+            </div>
           )}
-          {children}
-          <DialogParts.CloseTrigger {...parts.closeTrigger} asChild>
-            <Button variant="outline">{closeLabel}</Button>
-          </DialogParts.CloseTrigger>
+          {footer != null && <footer data-layout="modal-footer row wrap">{footer}</footer>}
         </DialogParts.Content>
       </DialogParts.Positioner>
     </DialogParts.Root>

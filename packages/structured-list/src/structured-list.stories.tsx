@@ -5,6 +5,7 @@ import { StructuredList } from './react.tsx'
 import Projects from './examples/object.tsx'
 
 const meta = {
+  title: 'Components/Structured List',
   component: StructuredList,
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof StructuredList>

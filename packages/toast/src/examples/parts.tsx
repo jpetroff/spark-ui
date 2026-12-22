@@ -20,12 +20,12 @@ export default function ToastParts() {
       </Button>
       <Toaster toaster={toaster} label="Notifications">
         {(toast) => (
-          <Toast.Root data-combo="block">
+          <Toast.Root data-layout="toast" data-combo="block">
             <div data-combo="mid multiline">
               <Toast.Title>{toast.title}</Toast.Title>
               <Toast.Description>{toast.description}</Toast.Description>
             </div>
-            <div data-combo="trailing">
+            <div data-combo="trailing center">
               {toast.action && (
                 <Toast.ActionTrigger asChild>
                   <Button variant="secondary">{toast.action.label}</Button>

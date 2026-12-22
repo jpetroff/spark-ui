@@ -4,7 +4,7 @@ import { compositionStories } from '@/docs/composition.tsx'
 import { Tag } from './react.tsx'
 import TopicFilter from './examples/slots.tsx'
 
-const meta = { component: Tag } satisfies Meta<typeof Tag>
+const meta = { title: 'Components/Tag', component: Tag } satisfies Meta<typeof Tag>
 export default meta
 type Story = StoryObj<typeof Tag>
 export const Default: Story = { args: { children: 'Design' } }

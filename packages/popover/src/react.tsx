@@ -3,6 +3,8 @@
 import './styles.css'
 
 import type { ComponentProps, ReactNode } from 'react'
+import { IconX } from '@tabler/icons-react'
+import { Button } from '@spark/button/react.tsx'
 import { Popover as PopoverParts } from './react/ark/index.ts'
 export * from './react/ark/index.ts'
 
@@ -23,7 +25,9 @@ export interface PopoverProps {
   trigger?: ReactNode
   /** Optional body content after the description. */
   children?: ReactNode
-  /** Close trigger content; defaults to Close. */
+  /** Optional actions below the body. */
+  footer?: ReactNode
+  /** Replaces the default close icon in the header. */
   closeLabel?: ReactNode
   /** Props for the nested primitives. Add or remove entries with the markup. */
   parts?: {
@@ -55,7 +59,8 @@ export const Popover = Object.assign(function Popover({
   description,
   trigger = 'Open popover',
   children,
-  closeLabel = 'Close',
+  footer,
+  closeLabel,
   parts = {},
 }: PopoverProps) {
   return (
@@ -64,16 +69,29 @@ export const Popover = Object.assign(function Popover({
 
       <PopoverParts.Positioner {...parts.positioner}>
         <PopoverParts.Content {...parts.content}>
-          <PopoverParts.Title {...parts.title}>{title}</PopoverParts.Title>
-          {description != null && (
-            <PopoverParts.Description {...parts.description}>
-              {description}
-            </PopoverParts.Description>
+          <header data-layout="popover-header row start between">
+            <PopoverParts.Title {...parts.title}>{title}</PopoverParts.Title>
+            {closeLabel == null ? (
+              <PopoverParts.CloseTrigger {...parts.closeTrigger} asChild>
+                <Button variant="inline" backdrop icon={<IconX />} />
+              </PopoverParts.CloseTrigger>
+            ) : (
+              <PopoverParts.CloseTrigger aria-label="" {...parts.closeTrigger}>
+                {closeLabel}
+              </PopoverParts.CloseTrigger>
+            )}
+          </header>
+          {(description != null || children != null) && (
+            <div data-layout="popover-content column">
+              {description != null && (
+                <PopoverParts.Description {...parts.description}>
+                  {description}
+                </PopoverParts.Description>
+              )}
+              {children}
+            </div>
           )}
-          {children}
-          <PopoverParts.CloseTrigger {...parts.closeTrigger}>
-            {closeLabel}
-          </PopoverParts.CloseTrigger>
+          {footer != null && <footer data-layout="popover-footer row wrap">{footer}</footer>}
         </PopoverParts.Content>
       </PopoverParts.Positioner>
     </PopoverParts.Root>

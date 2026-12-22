@@ -12,8 +12,7 @@ export default function PopoverSlots() {
         </>
       }
       closeLabel="Got it"
-    >
-      <a href="#pricing">See all plans</a>
-    </Popover>
+      footer={<a href="#pricing">See all plans</a>}
+    />
   )
 }
