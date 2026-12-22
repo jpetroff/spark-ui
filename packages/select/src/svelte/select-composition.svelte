@@ -10,6 +10,8 @@
 
   let {
     items,
+    value,
+    onchange,
     placeholder = 'Select an option',
     icon,
     indicator,
@@ -21,12 +23,18 @@
     parts = {},
   }: SelectProps = $props()
   const collection = $derived(createListCollection({ items }))
+  const selected = $derived(typeof value === 'string' ? (value === '' ? [] : [value]) : value)
   const checkbox = $derived(itemControl === 'checkbox')
   /* Placeholder rows take the leading column when real rows have one. */
   const skeletonIcon = $derived(checkbox || !!icon || items.some((item) => !!item.icon))
 </script>
 
-<ComponentParts.Root {...parts.root} {collection}>
+<ComponentParts.Root
+  {...parts.root}
+  {collection}
+  value={selected ?? parts.root?.value}
+  nativeChange={value !== undefined || !!onchange}
+>
   <ComponentParts.Control {...parts.control}>
     <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
       {#if icon}<span data-combo="leading"><span data-slot="icon" aria-hidden="true">{@render icon()}</span></span>{/if}
@@ -80,7 +88,13 @@
       </ComponentParts.List>
     </ComponentParts.Content>
   </ComponentParts.Positioner>
-  <ComponentParts.HiddenSelect {...parts.hiddenSelect} />
+  <ComponentParts.HiddenSelect
+    {...parts.hiddenSelect}
+    onchange={(event) => {
+      onchange?.(event)
+      parts.hiddenSelect?.onchange?.(event)
+    }}
+  />
 </ComponentParts.Root>
 
 <!-- Decorative checkbox mark; drawn by the shared checkmark (base.css), it follows the data-state of its option. -->

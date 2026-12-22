@@ -3,7 +3,7 @@ import './styles.css'
 import type { ListItemSection } from '@spark/list-item/svelte.ts'
 import type { ComponentProps, Snippet } from 'svelte'
 import { Select as ComponentParts } from './svelte/ark/index.ts'
-import type { HTMLAttributes } from 'svelte/elements'
+import type { HTMLAttributes, HTMLSelectAttributes } from 'svelte/elements'
 import AssembledComponent from './svelte/select-composition.svelte'
 import type { Skeleton } from '@spark/skeleton/svelte.ts'
 export * from './svelte/ark/index.ts'
@@ -31,6 +31,10 @@ export interface SelectProps {
    * Set `group` on adjacent items for a section header or `dividerBefore` for a rule.
    */
   items: ({ value: string; label: string; disabled?: boolean } & SelectItemData)[]
+  /** Controlled selection. Use an empty string to clear, or an array with parts.root.multiple. Overrides parts.root.value. */
+  value?: string | string[]
+  /** Native select change. Read currentTarget.value or currentTarget.selectedOptions. */
+  onchange?: HTMLSelectAttributes['onchange']
   /** Displayed before a value is selected. */
   placeholder?: string
   /** Leading trigger icon, rendered in the shared icon slot. */
@@ -58,7 +62,10 @@ export interface SelectProps {
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, multiple, onValueChange, disabled, name and positioning. */
-    root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children' | 'collection'>
+    root?: Omit<
+      ComponentProps<typeof ComponentParts.Root>,
+      'children' | 'collection' | 'nativeChange'
+    >
     /** Control layout props. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Select trigger button props. */

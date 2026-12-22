@@ -3,6 +3,8 @@
 Check `SelectProps` in your installed `{{ui}}/select` entry (index.tsx) for the complete local API.
 
 - `items` (required) — `({ value: string; label: string; disabled?: boolean } & SelectItemData)[]` — Unique values and labels; this wrapper builds a list collection for you. Each option is a `data-combo` row: `icon` sits in the same column as the trigger `icon`, `description` adds a second line, and `endIcon` and `shortcut` go to the end of the row. Give adjacent items the same `group` string to share a header. A divider separates groups. Set `dividerBefore: true` to separate individual rows.
+- `value` — `string | string[]` — Controlled selection. Pass an empty string to clear a single selection. Takes precedence over `parts.root.value`.
+- `onChange` — `ComponentProps<'select'>['onChange']` — Read `event.currentTarget.value` or `event.currentTarget.selectedOptions` from the hidden select.
 - `placeholder` — `string` — Displayed before a value is selected.
 - `icon` — `ReactNode` — Leading trigger icon, rendered in the shared icon slot.
 - `indicator` — `ReactNode` — Dropdown caret content. Defaults to the Tabler `chevron-down` icon; pass an icon element to replace it.

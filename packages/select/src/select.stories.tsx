@@ -4,7 +4,7 @@ import { Select } from './react.tsx'
 import { Field } from '@spark/field/react.tsx'
 import { Input } from '@spark/input/react.tsx'
 import { useState } from 'react'
-import { expect, waitFor } from 'storybook/test'
+import { expect, fn, waitFor } from 'storybook/test'
 import { icons } from '@/icons-tabler.tsx'
 import { compositionStories } from '@/docs/composition.tsx'
 import { useSimulatedLoad } from '@/docs/simulated-load.ts'
@@ -48,16 +48,54 @@ export const CustomizedWrapper: Story = {
   },
 }
 export const Controlled: Story = {
+  args: { onChange: fn() },
   render: function Controlled({ label, ...args }) {
-    const [value, setValue] = useState<string[]>([])
+    const [value, setValue] = useState('react')
     return (
       <Field label={label}>
         <Select
           {...args}
-          parts={{ root: { value, onValueChange: (details) => setValue(details.value) } }}
+          value={value}
+          onChange={(event) => {
+            setValue(event.target.value)
+            args.onChange?.(event)
+          }}
         />
       </Field>
     )
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    const trigger = canvas.getByRole('combobox', { name: 'Framework' })
+    await expect(trigger).toHaveTextContent('React')
+    await userEvent.click(trigger)
+    await userEvent.click(await canvas.findByRole('option', { name: 'Svelte' }))
+    await expect(trigger).toHaveTextContent('Svelte')
+    await expect(args.onChange).toHaveBeenCalledTimes(1)
+  },
+}
+
+export const ControlledMultiple: Story = {
+  args: { parts: { root: { multiple: true } } },
+  render: function ControlledMultiple({ label, ...args }) {
+    const [value, setValue] = useState(['react'])
+    return (
+      <Field label={label}>
+        <Select
+          {...args}
+          value={value}
+          onChange={(event) => {
+            setValue(Array.from(event.currentTarget.selectedOptions, (option) => option.value))
+          }}
+        />
+      </Field>
+    )
+  },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('combobox', { name: 'Framework' })
+    await userEvent.click(trigger)
+    await userEvent.click(await canvas.findByRole('option', { name: 'Svelte' }))
+    await expect(trigger).toHaveTextContent(/React.*Svelte/)
+    await userEvent.keyboard('{Escape}')
   },
 }
 

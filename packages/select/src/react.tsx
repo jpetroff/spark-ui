@@ -34,6 +34,10 @@ export interface SelectProps {
    * Set `group` on adjacent items for a section header or `dividerBefore` for a rule.
    */
   items: ({ value: string; label: string; disabled?: boolean } & SelectItemData)[]
+  /** Controlled selection. Use an empty string to clear, or an array with parts.root.multiple. Overrides parts.root.value. */
+  value?: string | string[]
+  /** Native select change. Read currentTarget.value or currentTarget.selectedOptions. */
+  onChange?: ComponentProps<'select'>['onChange']
   /** Displayed before a value is selected. */
   placeholder?: string
   /** Leading trigger icon, rendered in the shared icon slot. */
@@ -61,7 +65,10 @@ export interface SelectProps {
   /** Typed primitive props. Customize markup here; use className (React) or class (Svelte). */
   parts?: {
     /** Value/defaultValue, multiple, onValueChange, disabled, name and positioning. */
-    root?: Omit<ComponentProps<typeof ComponentParts.Root>, 'children' | 'collection'>
+    root?: Omit<
+      ComponentProps<typeof ComponentParts.Root>,
+      'children' | 'collection' | 'nativeChange'
+    >
     /** Control layout props. */
     control?: Omit<ComponentProps<typeof ComponentParts.Control>, 'children'>
     /** Select trigger button props. */
@@ -134,6 +141,8 @@ function Checkmark() {
  */
 export const Select = Object.assign(function Select({
   items,
+  value,
+  onChange,
   placeholder = 'Select an option',
   icon,
   indicator = <IconChevronDown />,
@@ -145,11 +154,17 @@ export const Select = Object.assign(function Select({
   parts = {},
 }: SelectProps) {
   const collection = useMemo(() => createListCollection({ items }), [items])
+  const selected = typeof value === 'string' ? (value === '' ? [] : [value]) : value
   const checkbox = itemControl === 'checkbox'
   /* Placeholder rows take the leading column when real rows have one. */
   const skeletonIcon = checkbox || present(icon) || items.some((item) => present(item.icon))
   return (
-    <ComponentParts.Root {...parts.root} collection={collection}>
+    <ComponentParts.Root
+      {...parts.root}
+      collection={collection}
+      value={selected ?? parts.root?.value}
+      nativeChange={value !== undefined || !!onChange}
+    >
       <ComponentParts.Control {...parts.control}>
         <ComponentParts.Trigger data-combo="block" {...parts.trigger}>
           {present(icon) && (
@@ -233,7 +248,13 @@ export const Select = Object.assign(function Select({
           </ComponentParts.List>
         </ComponentParts.Content>
       </ComponentParts.Positioner>
-      <ComponentParts.HiddenSelect {...parts.hiddenSelect} />
+      <ComponentParts.HiddenSelect
+        {...parts.hiddenSelect}
+        onChange={(event) => {
+          onChange?.(event)
+          parts.hiddenSelect?.onChange?.(event)
+        }}
+      />
     </ComponentParts.Root>
   )
 }, ComponentParts)

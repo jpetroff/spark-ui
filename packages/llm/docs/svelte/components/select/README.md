@@ -1,6 +1,6 @@
 # Select
 
-Pick options from a dropdown. Supply items with unique values and labels and configure selection in parts.root.
+Pick options from a dropdown. Supply items with unique values and labels. Control the selection with `value` and `onchange`, or use `parts.root.defaultValue` for an initial selection.
 
 ```svelte
 <script lang="ts">

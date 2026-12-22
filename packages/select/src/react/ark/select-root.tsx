@@ -39,6 +39,7 @@ const SelectImpl = <T extends CollectionItem>(props: SelectRootProps<T>, ref: Re
     'loopFocus',
     'multiple',
     'name',
+    'nativeChange',
     'onFocusOutside',
     'onHighlightChange',
     'onInteractOutside',
