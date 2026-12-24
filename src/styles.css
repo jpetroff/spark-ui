@@ -1,0 +1,108 @@
+@import 'tailwindcss' source('./');
+@import '../src-display/fonts/fonts.css';
+
+@theme static {
+  --font-sans: 'PT Root UI', sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+  --color-carbon: #111214;
+  --color-slab: #18191c;
+  --color-jet: #0c0d0f;
+  --color-ruling: #37383d;
+  --color-crossing: #5a5d63;
+  --color-chalk: #f4f3ef;
+  --color-ash: #b9bbc1;
+  --color-faint: #9ea0a8;
+  --color-apricot: #ffaa7d;
+  --color-oxide: #59392c;
+  --color-mist: #b5c9ed;
+  --color-metal: #28292e;
+  --color-active: #353234;
+  --color-graphite: #202126;
+}
+
+@layer base {
+  body,
+  button {
+    text-rendering: geometricPrecision;
+  }
+
+  body {
+    color-scheme: dark;
+    background: var(--color-carbon);
+    color: var(--color-chalk);
+    font: 400 18px/1.53 var(--font-sans);
+  }
+
+  h1,
+  h2 {
+    font-weight: 475;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font-size: clamp(42px, 4vw, 60px);
+  }
+  h2 {
+    font-size: clamp(32px, 3vw, 44px);
+  }
+
+  p {
+    max-width: 49ch;
+    color: var(--color-ash);
+    text-wrap: pretty;
+  }
+  p + p {
+    margin-top: 16px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:active {
+    opacity: 0.78;
+  }
+  a:hover {
+    color: var(--color-apricot);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-apricot);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--color-apricot);
+    color: var(--color-carbon);
+  }
+
+  @media (max-width: 830px) {
+    body {
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 520px) {
+    h1 {
+      font-size: clamp(31px, 8.5vw, 41px);
+    }
+  }
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--color-ruling);
+}
+.split > div {
+  padding-inline: var(--inset);
+  min-width: 0;
+}
+@media (width > 830px) {
+  .split > div + div {
+    border-left: 1px solid var(--color-ruling);
+  }
+}
+@media (max-width: 830px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

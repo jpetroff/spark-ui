@@ -17,7 +17,7 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["vite/client", "node"],
     "paths": {
-      "@/*": ["./src/*"],
+      "@/*": ["./src/*", "./src-display/*"],
       "@/components/ui/*": ["./packages/*/src/react.tsx"],
       "@/lib/spark-utils": ["./packages/utils/src/spark-utils.ts"],
       "@spark/accordion/*": ["./packages/accordion/src/*"],

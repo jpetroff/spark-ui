@@ -1,4 +1,6 @@
 import react from '@vitejs/plugin-react'
+import { svelte } from '@sveltejs/vite-plugin-svelte'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Connect, type Plugin } from 'vite'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -39,7 +41,7 @@ function registryRoutes(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), registryRoutes()],
+  plugins: [react(), svelte(), tailwindcss(), registryRoutes()],
   resolve: {
     tsconfigPaths: true,
     alias: viteAliases(
