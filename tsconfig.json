@@ -17,7 +17,7 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["vite/client", "node"],
     "paths": {
-      "@/*": ["./src/*", "./src-display/*"],
+      "@/*": ["./src-display/*"],
       "@/components/ui/*": ["./packages/*/src/react.tsx"],
       "@/lib/spark-utils": ["./packages/utils/src/spark-utils.ts"],
       "@spark/accordion/*": ["./packages/accordion/src/*"],
@@ -100,13 +100,16 @@
   },
   "include": [
     "src",
-    "src/**/*.css",
+    "src-display",
+    "src-display/**/*.css",
     "packages/button/src/react.tsx",
     "packages/*/src/*.stories.tsx",
     "packages/*/src/examples/*.tsx",
     "packages/styles/*.stories.tsx",
     "packages/utils",
     ".storybook",
-    "vite.config.ts"
+    "vite.config.ts",
+    "vite.display.config.ts",
+    "vite.shared.ts"
   ]
 }

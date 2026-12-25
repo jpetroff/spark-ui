@@ -2,7 +2,7 @@ import type { Preview } from '@storybook/react-vite'
 import { applyTheme, initialTheme, themes } from './themes.ts'
 import { sparkBackgrounds, sparkTheme } from './storybook-theme.ts'
 import './preview.css'
-import { ComponentDocsPage, isCompositionStory } from '../src/docs/composition.tsx'
+import { ComponentDocsPage, isCompositionStory } from '../src-display/docs/composition.tsx'
 
 const preview: Preview = {
   tags: ['autodocs'],

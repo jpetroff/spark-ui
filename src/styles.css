@@ -1,9 +1,10 @@
 @import 'tailwindcss' source('./');
-@import '../src-display/fonts/fonts.css';
+@import './fonts/fonts.css';
 
 @theme static {
   --font-sans: 'PT Root UI', sans-serif;
   --font-mono: 'Roboto Mono', monospace;
+  --font-header: 'PP Mori', sans-serif;
   --color-carbon: #111214;
   --color-slab: #18191c;
   --color-jet: #0c0d0f;
@@ -35,7 +36,8 @@
 
   h1,
   h2 {
-    font-weight: 475;
+    font-family: var(--font-header);
+    font-weight: 500;
     line-height: 1.08;
     letter-spacing: -0.03em;
     text-wrap: balance;
@@ -92,12 +94,19 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-bottom: 1px solid var(--color-ruling);
 }
-.split > div {
+.split-7-5 {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  border-bottom: 1px solid var(--color-ruling);
+}
+.split > div,
+.split-7-5 > div {
   padding-inline: var(--inset);
   min-width: 0;
 }
 @media (width > 830px) {
-  .split > div + div {
+  .split > div + div,
+  .split-7-5 > div + div {
     border-left: 1px solid var(--color-ruling);
   }
 }

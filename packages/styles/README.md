@@ -23,7 +23,7 @@ Import one theme near the top of your global stylesheet so portals inherit its t
 @import './components/css/modern/index.css';
 ```
 
-For the compact theme, use `@spark/spark-theme-default` and `./components/css/default/index.css`. The playground uses the import in `src/sample-styles.css`. Storybook has its own **Theme** toolbar.
+For the compact theme, use `@spark/spark-theme-default` and `./components/css/default/index.css`. The display bench uses the import in `src-display/sample-styles.css`. Storybook has its own **Theme** toolbar.
 
 To make a project theme, copy a theme folder as a sibling and point the import at its `index.css`. Keep semantic roles in place and edit their values in `tokens.css`. Use `data-layout` for groups and `data-combo` for rows with icons, labels and actions. Modern derives layout padding from the row minimum and adds one list inset to the control radius for floating panels.
 

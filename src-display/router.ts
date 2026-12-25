@@ -2,9 +2,9 @@ import { useSyncExternalStore } from 'react'
 
 /**
  * Hash routing for the playground: `#/components/sm` → `/components/sm`. Hashes need no
- * server rewrites, so the same links work in `pnpm dev` and in the static `vite build`.
+ * server rewrites, so the same links work wherever the bench is served.
  * Without a hash the real path counts too, so `/test/button` opens the same page as
- * `#/test/button` wherever the server falls back to index.html (as `pnpm dev` does).
+ * `#/test/button` wherever the server falls back to index.html (as `pnpm display` does).
  */
 function subscribe(onChange: () => void) {
   window.addEventListener('hashchange', onChange)

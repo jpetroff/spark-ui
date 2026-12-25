@@ -464,7 +464,7 @@
 
     /* Interface font. Each components/<name>.css sets its font from it.
        Used by: the page root (base.css), Button, Field.Input. */
-    --font-family-ui: 'PT Root UI', ui-sans-serif,  system-ui, sans-serif;
+    --font-family-ui: 'PT Root UI', ui-sans-serif, system-ui, sans-serif;
     /* Code and data font.
        Used by: code, kbd, pre and samp elements (base.css), the whole JsonTreeView. */
     --font-family-mono: 'JetBrains Mono', 'Roboto Mono', ui-monospace, monospace;

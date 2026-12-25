@@ -85,10 +85,16 @@
 </section>
 
 <style>
-  .principles > div { padding-block: 56px; }
+  .principles > div { padding-block: 56px;  }
   .topic { border-top: 1px solid var(--color-ruling); }
   .topic:last-child { border-bottom: 1px solid var(--color-ruling); }
   .expanded { border-color: var(--color-apricot); }
+  .content-center {
+    background: color-mix(in srgb, var(--color-carbon) 72%, transparent);
+  }
+  .stage {
+    background: color-mix(in srgb, var(--color-slab) 72%, transparent);
+  }
   button {
     color: var(--color-ash);
     font-size: clamp(20px, 1.85vw, 27px);

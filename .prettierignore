@@ -4,6 +4,9 @@ storybook-static
 public/r
 pnpm-lock.yaml
 .serena
+# Third-party skill, kept as published.
+.agents/skills/impeccable
+.claude/skills/impeccable
 # Preserve upstream formatting and deterministic generated hashes.
 packages/*/src/common/
 packages/*/src/react/

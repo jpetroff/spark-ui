@@ -71,7 +71,7 @@ packages/shared/src/
 - Install under the UI alias: `<component>/index.tsx` for React, `<component>/index.ts` for Svelte; shared sources under `_spark/`.
 - Recalculate relative imports for installed paths. React uses `registry:file` with `@ui/` targets; Svelte uses `registry:ui` with relative UI targets.
 - Declare external runtime packages and required ambient types in registry metadata. Preserve Ark/Zag licenses.
-- `REGISTRY_BASE_URL` defaults to `http://localhost:5173/r`. Release identity hashes lock metadata, source contents, target-policy marker, and base URL.
+- `REGISTRY_BASE_URL` defaults to `homepage` in `registry.json` plus `/r`, or `http://localhost:5173/r` without a homepage. Release identity hashes lock metadata, source contents, target-policy marker, and base URL.
 - Emit immutable dependencies under `public/r/<release>/<framework>/`; public aliases under `public/r/<framework>/`. React also has root public aliases.
 - Publish the complete output and retain old release directories. Upgrade interacting components together; consumer upgrades do not perform three-way merges.
 

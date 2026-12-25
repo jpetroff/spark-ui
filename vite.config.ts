@@ -1,12 +1,9 @@
-import react from '@vitejs/plugin-react'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Connect, type Plugin } from 'vite'
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { viteAliases } from './scripts/vendor/aliases.ts'
-import tsconfig from './tsconfig.json' with { type: 'json' }
+import { resolve } from './vite.shared.ts'
 
 // Registry clients must get JSON or a clear 404, never the app's HTML fallback. `/r/` files are
 // read from disk here: Vite's public-file index can lag behind a `registry:build` that adds files.
@@ -40,17 +37,14 @@ function registryRoutes(): Plugin {
   }
 }
 
+// The public landing page in src/, with the shadcn registry at /r/.
 export default defineConfig({
-  plugins: [react(), svelte(), tailwindcss(), registryRoutes()],
-  resolve: {
-    tsconfigPaths: true,
-    alias: viteAliases(
-      tsconfig.compilerOptions.paths,
-      fileURLToPath(new URL('.', import.meta.url)),
-    ),
-    dedupe: ['react', 'react-dom'],
-  },
+  plugins: [svelte(), tailwindcss(), registryRoutes()],
+  resolve,
   server: {
+    // Registry items link to this port through `homepage` in registry.json, so never pick another.
+    port: 5173,
+    strictPort: true,
     allowedHosts: true,
   },
 })

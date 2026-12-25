@@ -37,10 +37,12 @@ const allowedHosts =
     : []
 
 const config: StorybookConfig = {
-  stories: ['../src/docs/**/*.mdx', '../packages/**/*.stories.@(ts|tsx)'],
+  stories: ['../src-display/docs/**/*.mdx', '../packages/**/*.stories.@(ts|tsx)'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
-  framework: '@storybook/react-vite',
-  staticDirs: ['../public'],
+  framework: {
+    name: '@storybook/react-vite',
+    options: { builder: { viteConfigPath: '.storybook/vite.config.ts' } },
+  },
   core: { disableTelemetry: true, allowedHosts },
   storySorts: [{ method: 'alphabetical' }],
 }

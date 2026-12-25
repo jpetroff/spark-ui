@@ -1,6 +1,6 @@
 # Spark UI
 
-A pnpm workspace for React components distributed as source through a [shadcn registry](https://ui.shadcn.com/docs/registry). Components live in source directories and share the root project dependencies and TypeScript aliases. Consumers copy components into their own codebase with the shadcn CLI.
+A pnpm workspace for React and Svelte components distributed as source through a [shadcn registry](https://ui.shadcn.com/docs/registry). Components live in source directories and share the root project dependencies and TypeScript aliases. Consumers copy components into their own codebase with the shadcn CLI.
 
 ## Getting started
 
@@ -8,9 +8,21 @@ Use Node.js 22.18+ and pnpm 12.16.1 (pinned in `package.json`). Install pnpm usi
 
 ```sh
 pnpm install
-pnpm dev        # Component canvas and registry: http://localhost:5173
-pnpm storybook  # All component stories: http://localhost:6006
+pnpm dev        # Landing page and registry: http://localhost:5173
+pnpm storybook  # Component documentation: http://localhost:6006
+pnpm display    # Internal display bench: http://localhost:5174
 ```
+
+`make` lists every command. The repository contains four parts:
+
+| Part            | Source                          | Develop          | Build                                        | Audience                 |
+| --------------- | ------------------------------- | ---------------- | -------------------------------------------- | ------------------------ |
+| Landing page    | `src/`                          | `pnpm dev`       | `pnpm build` → `dist/`                       | Public                   |
+| shadcn registry | `registry.json`, `packages/`    | `pnpm dev`       | `pnpm build` → `dist/r/`                     | Public, at `/r/`         |
+| Storybook       | `.storybook/`, `packages/*/src` | `pnpm storybook` | `pnpm storybook:build` → `storybook-static/` | Public documentation     |
+| Display bench   | `src-display/`                  | `pnpm display`   | None                                         | Internal, for inspection |
+
+The registry always runs and ships with the landing page. Storybook and the display bench don't serve it. All three servers can run at the same time.
 
 ## Local documentation for coding agents
 
@@ -34,7 +46,13 @@ packages/
       common/variants.ts     Shared classes, variants, and sizes
       button.stories.tsx      Stories colocated with the component
   utils/                     @spark-ui/utils, shared source utilities
-src/                         Vite playground and shared preview styles
+src/                         Public landing page (Svelte, Tailwind)
+src-display/                 Internal display bench (React)
+  docs/, fonts/, icons-tabler.tsx  Also used by Storybook; keep them when changing the bench
+vite.config.ts               Landing page and registry server
+vite.display.config.ts       Display bench server
+.storybook/vite.config.ts    Storybook's Vite plugins
+vite.shared.ts               Source aliases for all three
 components.json              Local shadcn aliases and Tailwind configuration
 registry.json                Installable items and their source files
 public/r/                    Generated registry JSON (gitignored)
@@ -42,7 +60,7 @@ public/r/                    Generated registry JSON (gitignored)
 
 Component directories do not need package manifests: local imports use TypeScript source aliases, and registry consumers copy the source. `utils` retains a private workspace manifest for `clsx`; `vendor-tools` isolates the Svelte tooling dependencies. Shared development and framework dependencies belong in the root `package.json`.
 
-TypeScript `paths` provide `@/*` for playground source, `@/components/ui/<name>` for component package entry points, and `@/lib/spark-utils` for the shared utility. Vite's `resolve.tsconfigPaths` reads those same mappings, including in Storybook; keep mappings in `tsconfig.json` rather than duplicating them in Vite.
+TypeScript `paths` provide `@/*` for `src-display/` (the landing page uses relative imports), `@/components/ui/<name>` for component package entry points, and `@/lib/spark-utils` for the shared utility. Vite's `resolve.tsconfigPaths` reads those same mappings, including in Storybook; keep mappings in `tsconfig.json` rather than duplicating them in Vite.
 
 Cross-component implementation imports use `@spark/<name>/…`, which resolves to `packages/<name>/src/…`. For example:
 
@@ -63,7 +81,7 @@ pnpm dlx shadcn@latest add http://localhost:5173/r/button.json
 
 Button uses the same framework layout as the other components: `button/index.tsx` for React or `button/index.ts` for Svelte, plus its framework implementation, shared variants, and stylesheet. The registry also includes `_spark/utils/spark-utils.ts`, installs `clsx`, and resolves the shared `spark-styles` dependency. Imports are rewritten to relative paths; consumers need no Spark aliases. The existing `button.json` URL remains a React alias for `button-react.json`. ListItem (`list-item-react`, `list-item-svelte`, with the `list-item.json` React alias) is a native item of the same layout; it is a display-only row, and no other component imports it. The registry build adds a package to an item's `registryDependencies` whenever that item imports another package's native item. Components load their functional CSS automatically. Install `spark-theme-default` or `spark-theme-modern` separately and import the chosen stylesheet globally. See [styling and customization](packages/styles/README.md) for theme installation, customization, and optional Tailwind integration.
 
-Registry JSON is also served by Storybook at `http://localhost:6006/r/button.json`. To publish, set `homepage` in `registry.json` to your public URL (the registry is served from `<homepage>/r`), run a build, and host either `dist/` or `storybook-static/` as static files. Consumers can then use the deployed item URL or configure their own namespace:
+To publish, set `homepage` in `registry.json` to your public URL (the registry is served from `<homepage>/r`), run a build, and host `dist/` as static files. It contains the landing page and the registry. Consumers can then use the deployed item URL or configure their own namespace:
 
 ```json
 {
@@ -77,7 +95,7 @@ Registry JSON is also served by Storybook at `http://localhost:6006/r/button.jso
 pnpm dlx shadcn@latest add @spark-ui/button
 ```
 
-The registry homepage is `https://5173--main--spark-ui--eugene.coder.intranet`, the dev server's public address, so `pnpm dev` serves the registry at `https://5173--main--spark-ui--eugene.coder.intranet/r`. Every `registryDependencies` URL in the generated items is absolute and derived from it.
+The registry homepage is `https://5173--main--spark-ui--eugene.coder.intranet`, the dev server's public address, so `pnpm dev` always uses port 5173 and serves the registry at `https://5173--main--spark-ui--eugene.coder.intranet/r`. Every `registryDependencies` URL in the generated items is absolute and derived from it.
 
 ## Adding a component
 
@@ -92,21 +110,23 @@ Native framework items declare `meta.framework` (`react` or `svelte`) in `regist
 
 ## Commands
 
-| Command                | Purpose                                                                  |
-| ---------------------- | ------------------------------------------------------------------------ |
-| `pnpm dev`             | Build registry JSON and start the component canvas                       |
-| `pnpm storybook`       | Build registry JSON and start all component stories                      |
-| `pnpm build`           | Typecheck, build registry JSON, and build the canvas into `dist/`        |
-| `pnpm storybook:build` | Build registry JSON and static Storybook into `storybook-static/`        |
-| `pnpm registry:build`  | Rebuild installable JSON in `public/r/` after source or metadata changes |
-| `pnpm typecheck`       | Check playground, config, stories, and workspace packages                |
-| `pnpm check`           | Check alias drift, TypeScript, and formatting                            |
-| `pnpm aliases:sync`    | Regenerate `@spark` mappings from component source roots                 |
-| `pnpm aliases:check`   | Verify `@spark` mappings without changing configuration                  |
-| `pnpm format`          | Format repository source and configuration                               |
-| `pnpm preview`         | Preview the production playground build                                  |
+| Command                  | Purpose                                                                  |
+| ------------------------ | ------------------------------------------------------------------------ |
+| `pnpm dev`               | Build registry JSON and start the landing page with the registry         |
+| `pnpm display`           | Start the internal display bench                                         |
+| `pnpm storybook`         | Start Storybook with all component stories and guides                    |
+| `pnpm build`             | Typecheck, build registry JSON, and build the landing page into `dist/`  |
+| `pnpm preview`           | Serve `dist/` on port 4173                                               |
+| `pnpm storybook:build`   | Build static Storybook into `storybook-static/`                          |
+| `pnpm storybook:preview` | Serve `storybook-static/` on port 6006                                   |
+| `pnpm registry:build`    | Rebuild installable JSON in `public/r/` after source or metadata changes |
+| `pnpm typecheck`         | Check landing page, bench, config, stories, and workspace packages       |
+| `pnpm check`             | Check alias drift, TypeScript, and formatting                            |
+| `pnpm aliases:sync`      | Regenerate `@spark` mappings from component source roots                 |
+| `pnpm aliases:check`     | Verify `@spark` mappings without changing configuration                  |
+| `pnpm format`            | Format repository source and configuration                               |
 
-Registry JSON is generated before either dev server starts. Re-run `pnpm registry:build` after editing source to refresh the copy served at `/r/`; component previews update through Vite HMR.
+`pnpm dev` generates the registry JSON once, before the server starts. Re-run `pnpm registry:build` after editing source to refresh the copy served at `/r/`; component previews update through Vite HMR. Each changed build adds a release directory to `public/r/`, and `pnpm build` copies them all. When local builds get slow, run `make registry-prune` to keep only the current release. Don't prune a deployed registry that consumers still install from.
 
 Storybook loads every theme in `packages/themes/src/<name>/index.css`. Use the **Theme** toolbar to switch between the compact `default` theme and the rounded `modern` theme. Storybook keeps the choice in the URL (`&globals=theme:modern`). A new theme directory appears there without configuration. To choose themes when starting or building Storybook:
 
@@ -116,7 +136,7 @@ STORYBOOK_THEMES=<name> pnpm storybook:build      # ship <name> only, no dropdow
 STORYBOOK_THEMES=default,<name> pnpm storybook    # limit the dropdown
 ```
 
-Unknown names in these variables stop Storybook at startup. A theme in a URL that Storybook no longer offers falls back to the initial theme. The playground canvas still takes its theme from the import in `src/sample-styles.css`.
+Unknown names in these variables stop Storybook at startup. A theme in a URL that Storybook no longer offers falls back to the initial theme. The display bench takes its theme from the import in `src-display/sample-styles.css`.
 
 ## Editable Ark/Zag imports
 

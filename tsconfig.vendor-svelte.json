@@ -7,6 +7,7 @@
     "types": ["vite/client", "svelte", "node"]
   },
   "include": [
+    "src",
     "packages/*/src/common/**/*.ts",
     "packages/*/src/svelte/**/*",
     "packages/*/src/svelte.ts",

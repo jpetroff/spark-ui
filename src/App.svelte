@@ -26,18 +26,18 @@
   </header>
 
   <main>
-    <section class="split hero">
-      <div><h1>Design system for complex applications</h1></div>
+    <section class="split-7-5 hero">
+      <div><h1>Design system for&nbsp;complex products</h1></div>
       <div>
         <p>
-          Spark UI combines Ark UI components with semantic tokens and shared layouts. You and
-          your AI agents can inspect and edit the React or Svelte source in your project.
+          Spark UI combines Ark UI components with&nbsp;semantic tokens and&nbsp;shared layouts. You&nbsp;and&nbsp;your
+          AI&nbsp;agents can inspect and&nbsp;edit the&nbsp;React or&nbsp;Svelte source in&nbsp;your&nbsp;project.
         </p>
       </div>
     </section>
 
-    <figure class="plate relative overflow-hidden border-b border-ruling" aria-hidden="true">
-      <canvas use:mesh class="absolute inset-0 size-full"></canvas>
+    <figure class="plate relative border-b border-ruling" aria-hidden="true">
+      <canvas use:mesh class="pointer-events-none absolute"></canvas>
     </figure>
 
     <Principles />
@@ -78,7 +78,8 @@
 <style>
   .sheet {
     --inset: 40px;
-    width: min(1280px, 100% - 128px);
+    --gutter: 0px;
+    width: min(1280px, 100% - 2 * var(--gutter));
   }
   header, footer {
     padding-inline: var(--inset);
@@ -97,6 +98,9 @@
     display: flex;
     align-items: center;
     padding-block: 60px;
+    background: var(--color-jet);
+    position: relative;
+    z-index: -2;
   }
   .hero p {
     font-size: clamp(18px, 1.42vw, 21px);
@@ -105,8 +109,21 @@
     max-width: 45ch;
   }
   .plate {
+    --bleed: 192px;
     aspect-ratio: 4.7;
     background: var(--color-jet);
+    position: relative;
+    z-index: -1;
+  }
+  .plate canvas {
+    top: calc(-1 * var(--bleed));
+    left: calc(-1 * var(--gutter));
+    width: calc(100% + 2 * var(--gutter));
+    height: calc(100% + 2 * var(--bleed));
+    mask-image:
+      linear-gradient(to right, transparent, black var(--gutter), black calc(100% - var(--gutter)), transparent),
+      linear-gradient(to bottom, transparent, black var(--bleed), black calc(100% - var(--bleed)), transparent);
+    mask-composite: intersect;
   }
   .plate::after {
     content: '';
@@ -125,22 +142,23 @@
     font-size: 16px;
   }
   @media (max-width: 1120px) {
+    .plate { --bleed: 32px; }
     .sheet {
       --inset: 28px;
-      width: calc(100% - 64px);
+      --gutter: 32px;
     }
   }
   @media (max-width: 830px) {
     .sheet {
       --inset: 24px;
-      width: calc(100% - 32px);
+      --gutter: 16px;
     }
     header { padding-block: 16px; }
     nav { column-gap: 20px; font-size: 14px; }
     .hero > div { padding-block: 32px 16px; }
     .hero > div + div { padding-block: 0 36px; }
     .hero p { font-size: 17px; }
-    .plate { aspect-ratio: 2.7; }
+    .plate { --bleed: 24px; aspect-ratio: 2.7; }
     .agents > div, .development > div { padding-block: 32px; }
     .agents > div + div, .development > div + div { padding-top: 0; }
   }
