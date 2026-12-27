@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { useState } from 'react'
+import { expect, waitFor } from 'storybook/test'
 import { Input, NativeSelect, Textarea } from './react.tsx'
 import { Button } from '@spark/button/react.tsx'
 import { Field } from '@spark/field/react.tsx'
@@ -244,6 +245,62 @@ export const NativeSelectWithIcon: Story = {
       </NativeSelect>
     </Field>
   ),
+}
+
+function RenamedOption() {
+  const [plan, setPlan] = useState('Starter')
+  return (
+    <div style={{ display: 'grid', gap: '1rem', inlineSize: '16rem' }}>
+      <Field label="Workspace">
+        <Input defaultValue="Starter" />
+      </Field>
+      <Field label="Plan">
+        <NativeSelect defaultValue="starter">
+          <option value="starter">{plan}</option>
+          <option value="team">Team</option>
+        </NativeSelect>
+      </Field>
+      <Button onClick={() => setPlan('Basic')}>Rename Starter</Button>
+    </div>
+  )
+}
+
+/** The value lines up with the text of an Input and follows the selected option's label. */
+export const NativeSelectValue: Story = {
+  render: () => <RenamedOption />,
+  play: async ({ canvas, userEvent }) => {
+    const select = canvas.getByRole('combobox', { name: 'Plan' })
+    const shown = select.querySelector('selectedcontent')
+    // Browsers without customizable selects draw the value themselves.
+    if (!CSS.supports('appearance', 'base-select')) return
+    const input = canvas.getByRole('textbox', { name: 'Workspace' })
+    await expect(shown?.getBoundingClientRect().left).toBe(input.getBoundingClientRect().left)
+    const middle = (element: Element) => {
+      const { top, height } = element.getBoundingClientRect()
+      return top + height / 2
+    }
+    await expect(Math.abs(middle(shown!) - middle(select))).toBeLessThanOrEqual(1)
+    await userEvent.click(canvas.getByRole('button', { name: 'Rename Starter' }))
+    await waitFor(() => expect(shown).toHaveTextContent('Basic'))
+    await userEvent.selectOptions(select, 'team')
+    await expect(shown).toHaveTextContent('Team')
+  },
+}
+
+/** With `multiple` the select is a list box: the options show in place, without a button. */
+export const NativeSelectMultiple: Story = {
+  render: () => (
+    <Field label="Countries">
+      <NativeSelect multiple defaultValue={['fi']}>
+        <option value="fi">Finland</option>
+        <option value="gb">United Kingdom</option>
+      </NativeSelect>
+    </Field>
+  ),
+  play: async ({ canvas }) => {
+    const list = canvas.getByRole('listbox', { name: 'Countries' })
+    await expect(list.querySelector('button')).toBeNull()
+  },
 }
 
 const compose = compositionStories(

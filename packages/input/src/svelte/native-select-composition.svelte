@@ -14,11 +14,17 @@
     children,
     ...props
   }: NativeSelectProps = $props()
+
+  // A list box shows its options in place and has no button.
+  const listbox = $derived(props.multiple || Number(props.size) > 1)
 </script>
 
 <InputControl {...parts.control}>
   {#if startIcon}<span data-slot="icon" aria-hidden="true">{@render startIcon()}</span>{/if}
-  <Field.Select {...props} bind:ref bind:value>{@render children?.()}</Field.Select>
+  <Field.Select {...props} bind:ref bind:value>
+    {#if !listbox}<button type="button"><selectedcontent></selectedcontent></button>{/if}
+    {@render children?.()}
+  </Field.Select>
   {#if endIcon}<span data-slot="icon" aria-hidden="true">{@render endIcon()}</span>{/if}
   {@render endSlot?.()}
 </InputControl>

@@ -108,4 +108,19 @@
     appearance: none;
     display: none;
   }
+
+  /* Caret of a native select: the same chevron, size and color as the Select trigger's icon. */
+  :where(.spark-field-select)::picker-icon {
+    --s-native-select--caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E");
+    content: '';
+    flex: none;
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
+    background-color: var(--color-icon-default);
+    mask: var(--s-native-select--caret) center / contain no-repeat;
+  }
+
+  :where(.spark-field-select:disabled)::picker-icon {
+    background-color: var(--color-icon-disabled);
+  }
 }

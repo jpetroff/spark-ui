@@ -79,7 +79,10 @@ export interface TextareaProps
 
 type TextareaSlotProps = Omit<InputSlotProps, 'children' | 'side'>
 
-/** Native select. Its children are the option elements. */
+/**
+ * Native select. Its children are the option elements; the button that shows the selected one
+ * is added before them. For a button of your own, compose NativeSelect.Native.
+ */
 export interface NativeSelectProps extends ComponentProps<typeof FieldParts.Select>, ControlSlots {}
 
 /**

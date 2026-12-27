@@ -2,4 +2,25 @@
   :where(.spark-field-textarea) {
     resize: vertical;
   }
+
+  /*
+   * A select that shows its value through <selectedcontent>. The browser's own select drawing
+   * insets the text by a fixed amount that no padding reset reaches; base-select removes it, so
+   * the text starts where it does in an input. The option list stays the browser's own.
+   * Browsers without base-select ignore this and keep their native select.
+   */
+  :where(.spark-field-select):where(:has(> button > selectedcontent)) {
+    appearance: base-select;
+    align-items: center;
+  }
+
+  :where(.spark-field-select > button > selectedcontent) {
+    flex: 1;
+    min-inline-size: 0;
+    padding: 0;
+    /* Inline axis only: a tight line height must not cut off descenders. */
+    overflow-x: clip;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

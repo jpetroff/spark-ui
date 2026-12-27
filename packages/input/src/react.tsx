@@ -3,7 +3,7 @@
 import './styles.css'
 
 import type { ComponentProps, InputEvent, ReactNode, Ref } from 'react'
-import { useRef, useState } from 'react'
+import { createElement, useEffect, useRef, useState } from 'react'
 import { Field as FieldParts, useFieldContext } from '@spark/field/react/ark/index.ts'
 import { Button } from '@spark/button/react.tsx'
 import { IconX } from '@tabler/icons-react'
@@ -82,7 +82,10 @@ export interface TextareaProps
 
 type TextareaSlotProps = Omit<InputSlotProps, 'children' | 'side'>
 
-/** Native select. Its children are the option elements. */
+/**
+ * Native select. Its children are the option elements; the button that shows the selected one
+ * is added before them. For a button of your own, compose NativeSelect.Native.
+ */
 export interface NativeSelectProps extends ComponentProps<typeof FieldParts.Select>, ControlSlots {}
 
 function Icon({ children }: { children: ReactNode }) {
@@ -224,11 +227,23 @@ export const Textarea = Object.assign(
  * </Field>
  */
 export const NativeSelect = Object.assign(
-  function NativeSelect({ startIcon, endIcon, endSlot, parts = {}, ...props }: NativeSelectProps) {
+  function NativeSelect({
+    startIcon,
+    endIcon,
+    endSlot,
+    parts = {},
+    children,
+    ...props
+  }: NativeSelectProps) {
+    // A list box shows its options in place and has no button.
+    const listbox = props.multiple || Number(props.size) > 1
     return (
       <InputControl {...parts.control}>
         <Icon>{startIcon}</Icon>
-        <FieldParts.Select {...props} />
+        <FieldParts.Select {...props}>
+          {!listbox && <SelectedOption />}
+          {children}
+        </FieldParts.Select>
         <Icon>{endIcon}</Icon>
         {endSlot}
       </InputControl>
@@ -236,6 +251,38 @@ export const NativeSelect = Object.assign(
   },
   { Control: InputControl, Native: FieldParts.Select },
 )
+
+// The browser copies the selected option into this element, on server-rendered pages before React
+// hydrates. Constant raw content keeps React from comparing or clearing that copy.
+const selectedContent = createElement('selectedcontent', {
+  dangerouslySetInnerHTML: { __html: '' },
+  suppressHydrationWarning: true,
+})
+
+/** Button of a customizable select, showing the selected option. */
+function SelectedOption() {
+  const ref = useRef<HTMLButtonElement>(null)
+
+  // Browsers copy the option when the selection changes, not when the option's own content does.
+  useEffect(() => {
+    const select = ref.current?.closest('select')
+    const target = ref.current?.querySelector('selectedcontent')
+    if (!select || !target || !('HTMLSelectedContentElement' in window)) return
+    const observer = new MutationObserver((changes) => {
+      const option = select.selectedOptions[0]
+      if (!option || !changes.some((change) => option.contains(change.target))) return
+      target.replaceChildren(...option.cloneNode(true).childNodes)
+    })
+    observer.observe(select, { characterData: true, childList: true, subtree: true })
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <button ref={ref} type="button">
+      {selectedContent}
+    </button>
+  )
+}
 
 const present = (node: ReactNode) => node != null && node !== false && node !== ''
 
