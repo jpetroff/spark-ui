@@ -46,16 +46,16 @@
     </div>
     <button
       type="button"
-      class="grid size-10 shrink-0 place-items-center text-ash hover:text-apricot"
+      class="grid size-10 shrink-0 place-items-center text-ash hover:text-spark"
       aria-label="Copy {command}"
       onclick={() => copy(command, snippets[index])}
     >
       {#if copied === command}
-        <Check size={17} class="text-apricot" />
+        <Check size={17} class="text-spark" />
       {:else}
         <Copy size={17} />
       {/if}
     </button>
   </div>
 {/each}
-<div role="status" class="min-h-5 text-[14px] text-apricot">{status}</div>
+<div role="status" class="min-h-5 text-[14px] text-spark">{status}</div>

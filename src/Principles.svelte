@@ -29,7 +29,7 @@
   let selected = $state('comment')
 </script>
 
-<section class="split principles" id="design" aria-label="Design principles">
+<section class="split by-half principles" id="design" aria-label="Design principles">
   <div class="content-center">
     {#each topics as topic, index}
       {@const expanded = active === index}
@@ -65,12 +65,12 @@
           </thead>
           <tbody>
             <tr><td>Small</td><td>28 px</td><td>18 px</td><td>6 px</td></tr>
-            <tr class="text-apricot"><td>Default</td><td>36 px</td><td>18 px</td><td>8 px</td></tr>
+            <tr class="text-spark"><td>Default</td><td>36 px</td><td>18 px</td><td>8 px</td></tr>
             <tr><td>Large</td><td>42 px</td><td>20 px</td><td>10 px</td></tr>
           </tbody>
         </table>
         <p class="text-[15px] leading-[1.4]">Values shown at a 16 px root font size.</p>
-        <code class="text-[14px] leading-normal text-apricot">
+        <code class="text-[14px] leading-normal text-spark">
           &lt;form data-density="default"&gt;<br />
           　&lt;aside data-density="sm"&gt;…&lt;/aside&gt;<br />
           &lt;/form&gt;
@@ -88,7 +88,7 @@
   .principles > div { padding-block: 56px;  }
   .topic { border-top: 1px solid var(--color-ruling); }
   .topic:last-child { border-bottom: 1px solid var(--color-ruling); }
-  .expanded { border-color: var(--color-apricot); }
+  .expanded { border-color: var(--color-spark); }
   .content-center {
     background: color-mix(in srgb, var(--color-carbon) 72%, transparent);
   }
@@ -104,7 +104,7 @@
     padding-block: 24px;
   }
   button:hover, .expanded button { color: var(--color-chalk); }
-  button:hover .sign, .expanded .sign { color: var(--color-apricot); }
+  button:hover .sign, .expanded .sign { color: var(--color-spark); }
   .sign::before, .sign::after {
     content: '';
     position: absolute;

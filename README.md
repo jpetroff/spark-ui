@@ -47,6 +47,7 @@ packages/
       button.stories.tsx      Stories colocated with the component
   utils/                     @spark-ui/utils, shared source utilities
 src/                         Public landing page (Svelte, Tailwind)
+  docs/content/              Markdown pages served at /docs
 src-display/                 Internal display bench (React)
   docs/, fonts/, icons-tabler.tsx  Also used by Storybook; keep them when changing the bench
 vite.config.ts               Landing page and registry server
@@ -70,6 +71,13 @@ import { useFieldContext } from '@spark/field/react/ark/use-field-context.ts'
 ```
 
 Keep relative imports within the same component's `src` tree, including `../`. The `@spark/<name>/*` mappings are generated in the root `tsconfig.json` from all `packages/<name>/src` directories, including internal dependencies such as Presence. Run `pnpm aliases:sync` after adding or removing a source root; `pnpm aliases:check` detects missing, incorrect, or stale mappings and runs as part of `pnpm check`. Unrelated aliases remain unchanged. Component imports synchronize aliases automatically. Each source directory has a `tsconfig.json` extending `../../tsconfig.json` with `include: ["src"]`, so editors inherit these aliases even for files outside the root project include. These configs provide editor project boundaries; use the root React and Svelte checks for framework-aware validation. Vite derives explicit aliases from the same entries so files outside the root tsconfig's `include` resolve in both the playground and Storybook.
+
+## Website documentation
+
+Every Markdown file in `src/docs/content/` is a page: `guides/themes.md` is served at `/docs/guides/themes`, and `index.md` at `/docs`. The sidebar lists the files in `guides/` and `components/`. An empty file shows a placeholder. Two tags work in these pages, each on its own line with blank lines around it:
+
+- `<preview example="button/slots" />` renders `packages/button/src/examples/slots.svelte` as a live component.
+- `<tabs>` … `</tabs>` puts the code fences inside it in React (`tsx`, `jsx`) and Svelte (`svelte`) tabs. Fences in other languages appear in both.
 
 ## Registry installation
 

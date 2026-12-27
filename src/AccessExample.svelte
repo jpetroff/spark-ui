@@ -24,7 +24,7 @@
 
 <div class="example grid w-full max-w-[380px]" class:measured>
   {#if measured}
-    <div class="flex justify-between px-1 text-[14px] text-apricot">
+    <div class="flex justify-between px-1 text-[14px] text-spark">
       <span>Icon</span><span>Label and description</span><span>State</span>
     </div>
   {/if}
@@ -79,7 +79,7 @@
 
   <div class="flex flex-wrap items-center justify-between gap-2 border-t border-ruling pt-4 text-[15px] leading-[1.4] text-ash">
     <span>{measured ? 'Slot spacing' : 'Selected value'}</span>
-    <output class="font-mono text-[14px] leading-normal text-apricot">
+    <output class="font-mono text-[14px] leading-normal text-spark">
       {measured ? '--space-content-gap' : selected}
     </output>
   </div>
@@ -110,7 +110,7 @@
   label:hover { background: var(--color-metal); }
   label:has(:checked) {
     background: var(--color-active);
-    color: var(--color-apricot);
+    color: var(--color-spark);
   }
   .measured .permissions { min-height: 0; }
   .measured .choices {
@@ -123,16 +123,16 @@
   .measured label {
     outline: 1px solid var(--color-crossing);
     background: transparent;
-    color: var(--color-apricot);
+    color: var(--color-spark);
     border-radius: 0;
     gap: 8px;
   }
   .measured .value {
-    outline: 1px dashed var(--color-apricot);
+    outline: 1px dashed var(--color-spark);
     outline-offset: 4px;
   }
   label:has(:focus-visible) {
-    outline: 2px solid var(--color-apricot);
+    outline: 2px solid var(--color-spark);
     outline-offset: 1px;
   }
   @media (max-width: 830px) {
