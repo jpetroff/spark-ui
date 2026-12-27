@@ -111,4 +111,4 @@ verify-imports: ## Check the import boundaries of the editable sources
 
 ##@ Tools
 serena: ## Serena code navigation MCP server on :9121
-	uvx --from git+https://github.com/oraios/serena serena start-mcp-server --transport streamable-http --port 9121 --project-from-cwd --context codex
+	ulimit -c 0; uvx --from git+https://github.com/oraios/serena serena start-mcp-server --transport streamable-http --port 9121 --project-from-cwd --context codex
