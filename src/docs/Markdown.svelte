@@ -1,14 +1,24 @@
-<!-- A Markdown page with its table of contents. -->
+<!-- A Markdown page. It reports its headings for the table of contents. -->
+<script module lang="ts">
+  export interface PageHeading {
+    value: string
+    label: string
+    depth: number
+  }
+</script>
+
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { Toc } from '@spark/toc/svelte.ts'
   import { clipboard } from '../copy.svelte'
   import Prose from './Prose.svelte'
 
-  let { source }: { source: string } = $props()
+  interface Props {
+    source: string
+    headings?: PageHeading[]
+  }
+  let { source, headings = $bindable([]) }: Props = $props()
 
   let page = $state<HTMLElement>()
-  let headings = $state.raw<{ value: string; label: string; depth: number }[]>([])
 
   onMount(() => {
     headings = Array.from(page!.querySelectorAll('.prose > :is(h2, h3)[id]'), (heading) => ({
@@ -20,42 +30,35 @@
       depth: Number(heading.tagName[1]),
     }))
     // The page renders after the browser has already looked for the #heading in the URL.
-    document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    if (target) return holdInView(target)
   })
+
+  /** Live components load later and push the target away, so follow it until the reader acts. */
+  function holdInView(target: HTMLElement) {
+    const observer = new ResizeObserver(() => target.scrollIntoView())
+    const release = new AbortController()
+    const stop = () => {
+      observer.disconnect()
+      release.abort()
+    }
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      addEventListener(type, stop, { capture: true, passive: true, signal: release.signal })
+    }
+    // Observing also reports the current size, which makes the first scroll.
+    observer.observe(page!.firstElementChild!)
+    return stop
+  }
 </script>
 
-<div class="page" class:with-toc={headings.length > 2}>
-  <div class="min-w-0" bind:this={page}><Prose {source} /></div>
-  {#if headings.length > 2}
-    <aside><Toc items={headings} /></aside>
-  {/if}
-</div>
+<div class="contents" bind:this={page}><Prose {source} /></div>
 <div role="status" class:shown={clipboard.status}>{clipboard.status}</div>
 
 <style>
-  aside { display: none; }
-  @media (min-width: 1200px) {
-    .with-toc {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 184px;
-      gap: 48px;
-    }
-    aside {
-      display: block;
-      position: sticky;
-      top: 40px;
-      align-self: start;
-      max-height: calc(100vh - 80px);
-      overflow-y: auto;
-    }
-    aside :global([data-part='nav']) { inline-size: auto; }
-    /* Long headings wrap instead of ending mid-word. */
-    aside :global([data-combo='mid'] > span) { white-space: normal; }
-  }
   [role='status'] {
     position: fixed;
     right: 24px;
-    bottom: 24px;
+    bottom: calc(var(--footer) + 16px);
     z-index: 10;
     max-width: calc(100vw - 48px);
     font: 500 14px/20px var(--font-sans);

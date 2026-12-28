@@ -2,10 +2,11 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
 
-  let { children }: { children?: Snippet } = $props()
+  let { attributes = {}, children }: { attributes?: Record<string, string>; children?: Snippet } =
+    $props()
 </script>
 
-<div>{@render children?.()}</div>
+<div data-layout={attributes['data-layout']}>{@render children?.()}</div>
 
 <style>
   div {

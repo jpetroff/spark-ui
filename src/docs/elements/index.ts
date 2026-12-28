@@ -9,6 +9,7 @@ import CodeBlock from './CodeBlock.svelte'
 import Column from './Column.svelte'
 import Columns from './Columns.svelte'
 import Contrast from './Contrast.svelte'
+import Div from './Div.svelte'
 import Do from './Do.svelte'
 import Dont from './Dont.svelte'
 import Files from './Files.svelte'
@@ -45,6 +46,7 @@ export const renderers: Record<string, Component<any> | Record<string, Component
     columns: Columns,
     compare: Columns,
     contrast: Contrast,
+    div: Div,
     do: Do,
     dont: Dont,
     files: Files,

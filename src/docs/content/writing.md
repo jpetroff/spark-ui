@@ -90,6 +90,38 @@ Text in quotes after the address becomes a caption.
 ![Alternative text for people who can’t see the image](/diagram.png 'Caption')
 ```
 
+## Width
+
+Text and elements share one column. Add `data-layout="bleed"` to a tag to extend it into the margins on both sides. On narrow screens there are no margins to use, so the tag keeps the width of the text.
+
+<preview example="button/slots" align="center" data-layout="bleed" />
+
+```md
+<preview example="button/slots" align="center" data-layout="bleed" />
+```
+
+It works on `preview`, `states`, `tokens`, `palette`, `contrast`, `columns`, `compare`, `cards`, `files`, `steps`, `tabs` and `reference`. Put a `div` around Markdown that has no tag, such as a table, an image or a code block.
+
+<div data-layout="bleed">
+
+| Region        | Width                                | Narrow screens              |
+| ------------- | ------------------------------------ | --------------------------- |
+| Pages         | Fixed                                | Behind the All pages button |
+| Content       | Fixed maximum, centered in its space | Full width                  |
+| Contents list | Fixed                                | Hidden                      |
+
+</div>
+
+```md
+<div data-layout="bleed">
+
+| Region | Width |
+| ------ | ----- |
+| Pages  | Fixed |
+
+</div>
+```
+
 ## Callouts
 
 > [!NOTE]

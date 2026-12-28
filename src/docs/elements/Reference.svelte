@@ -25,7 +25,7 @@
   <!-- No heading ids: both tabs would repeat them. -->
   {#snippet react()}<div class="reference"><Prose source={reactSource} headerIds={false} nested /></div>{/snippet}
   {#snippet svelte()}<div class="reference"><Prose source={svelteSource} headerIds={false} nested /></div>{/snippet}
-  <FrameworkTabs {react} {svelte} />
+  <FrameworkTabs {attributes} {react} {svelte} />
 {:catch error}
   <Problem>{error.message}</Problem>
 {/await}

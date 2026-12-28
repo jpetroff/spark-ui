@@ -2,7 +2,12 @@
   import type { Snippet } from 'svelte'
   import SparkIcon from './SparkIcon.svelte'
 
-  let { children }: { children: Snippet } = $props()
+  interface Props {
+    children: Snippet
+    /** Keeps the header on screen, except on small screens. */
+    pinned?: boolean
+  }
+  let { children, pinned = false }: Props = $props()
 
   // '#' marks pages that don't exist yet.
   const links = [
@@ -13,7 +18,7 @@
   ]
 </script>
 
-<div class="sheet mx-auto border-x border-ruling">
+<div class="sheet mx-auto border-x border-ruling" class:pinned>
   <header class="flex min-h-20 flex-wrap items-center justify-between gap-3 border-b border-ruling">
     <a
       href="/"
@@ -31,21 +36,51 @@
 
   <main>{@render children()}</main>
 
-  <footer class="flex items-center justify-between gap-6 py-6 text-[15px] leading-[1.4] text-ash">
+  <footer class="flex items-center justify-between gap-6 border-t border-ruling text-ash">
     <span>Spark UI</span>
-    <a class="underline underline-offset-4" href="#top">Back to top</a>
+    <a href="#top">Back to top</a>
   </footer>
 </div>
 
 <style>
+  /* Keeps anchors and focused elements clear of the footer. */
+  :global(:root) { scroll-padding-bottom: 36px; }
   .sheet {
+    /* Screen height taken by the pinned bars. */
+    --header: 0px;
+    --footer: 28px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
     --inset: 40px;
     --gutter: 0px;
-    width: min(1280px, 100% - 2 * var(--gutter));
+    width: min(var(--sheet-width, 1280px), 100% - 2 * var(--gutter));
   }
   header, footer {
     padding-inline: var(--inset);
   }
+  main { flex: 1 0 auto; }
+  .pinned { --header: 80px; }
+  .pinned header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: var(--header);
+    background: var(--color-carbon);
+  }
+  footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    height: var(--footer);
+    /* Covers the border of the last section. */
+    margin-top: -1px;
+    background: var(--color-carbon);
+    font-size: 12px;
+    line-height: 1;
+  }
+  footer a { display: flex; align-items: center; height: 100%; }
+  footer a:focus-visible { outline-offset: -2px; }
   nav {
     column-gap: var(--inset);
     font-size: 15px;
@@ -69,6 +104,8 @@
       --inset: 24px;
       --gutter: 16px;
     }
+    .pinned { --header: 0px; }
+    .pinned header { position: static; height: auto; }
     header { padding-block: 16px; }
     nav { column-gap: 20px; font-size: 14px; }
   }

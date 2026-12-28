@@ -1,11 +1,13 @@
 <script lang="ts">
   import '@spark/themes/modern/index.css'
+  import { Toc } from '@spark/toc/svelte.ts'
   import Layout from '../Layout.svelte'
-  import Markdown from './Markdown.svelte'
+  import Markdown, { type PageHeading } from './Markdown.svelte'
   import { findPage, sections } from './pages'
 
   const page = findPage(location.pathname)
   let menuOpen = $state(false)
+  let headings = $state.raw<PageHeading[]>([])
 
   // Every page load starts the long list at the top, so bring the current page back into view.
   function showCurrent(nav: HTMLElement) {
@@ -24,7 +26,7 @@
   </a>
 {/snippet}
 
-<Layout>
+<Layout pinned>
   <div class="docs">
     <div class="side">
       <button
@@ -51,7 +53,7 @@
       {#if page}
         {#await page.load() then source}
           {#if source.trim()}
-            <Markdown {source} />
+            <Markdown {source} bind:headings />
           {:else}
             <h1>{page.title}</h1>
             <p class="mt-5">This page hasn’t been written yet.</p>
@@ -68,36 +70,72 @@
         </p>
       {/if}
     </article>
+
+    <!-- The column stays when a page has no table of contents, so the content keeps its place. -->
+    <aside data-density="sm">
+      {#if headings.length > 2}<Toc items={headings} />{/if}
+    </aside>
   </div>
 </Layout>
 
 <style>
   /* The theme paints the root with its own surface. */
-  :global(:root) { background: var(--color-carbon); }
+  :global(:root) {
+    --sheet-width: 1366px;
+    background: var(--color-carbon);
+    scroll-padding-top: 80px;
+  }
   .docs {
+    --side: 224px;
+    /* Text and elements share this width. data-layout="bleed" goes past it, see prose.css. */
+    --content: 680px;
+    /* What the header and footer leave of the screen. */
+    --view: calc(100dvh - var(--header) - var(--footer));
     display: grid;
-    grid-template-columns: 264px minmax(0, 1fr);
-    border-bottom: 1px solid var(--color-ruling);
+    grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+    min-height: var(--view);
   }
   .side { border-right: 1px solid var(--color-ruling); }
   .toggle { display: none; }
   nav {
     position: sticky;
-    top: 0;
-    max-height: 100vh;
+    top: var(--header);
+    max-height: var(--view);
     overflow-y: auto;
-    padding: 40px 24px 40px var(--inset);
+    overscroll-behavior: contain;
+    padding: 32px 24px 40px 24px;
     font-size: 15px;
     line-height: 1.4;
   }
   nav a:hover, nav a[aria-current] { color: var(--color-spark); }
   article {
-    min-height: 70vh;
-    padding: 40px var(--inset) 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--content)) minmax(0, 1fr);
+    align-content: start;
+    padding: 64px 32px 80px;
   }
+  article > :global(*) { grid-column: 2; }
+  article :global(.prose) { grid-column: 1 / -1; }
+  aside {
+    position: sticky;
+    top: var(--header);
+    align-self: start;
+    max-height: var(--view);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 64px 24px 40px 0;
+  }
+  aside :global([data-part='nav']) { inline-size: auto; }
+  /* Long headings wrap instead of ending mid-word. */
+  aside :global([data-combo='mid'] > span) { white-space: normal; }
   h1 { font-size: clamp(32px, 3vw, 44px); }
+  @media (max-width: 1199px) {
+    .docs { grid-template-columns: var(--side) minmax(0, 1fr); }
+    aside { display: none; }
+  }
   @media (max-width: 830px) {
-    .docs { grid-template-columns: minmax(0, 1fr); }
+    :global(:root) { scroll-padding-top: 0; }
+    .docs { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     .side {
       padding-inline: var(--inset);
       border-right: none;
@@ -111,6 +149,6 @@
       padding: 0 0 24px;
     }
     nav.open { display: block; }
-    article { padding-block: 32px 56px; }
+    article { padding: 32px var(--inset) 56px; }
   }
 </style>

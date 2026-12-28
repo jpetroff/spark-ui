@@ -20,6 +20,7 @@
   const parsed = $derived.by(() => {
     const { component, export: exported, target, show = 'rest', rows = '', layer, ...rest } =
       attributes
+    delete rest['data-layout']
     if (!component) return
     const [, prop = '', values = ''] = rows.match(/^\s*([\w-]+)\s*:\s*(.+)$/) ?? []
     const list = (text: string) => text.split(/[\s,]+/).filter(Boolean)
@@ -49,7 +50,7 @@
 {#if !parsed}
   <Problem>States need a component.</Problem>
 {:else}
-  <div class="states" data-spark-layer={parsed.layer ?? '0'}>
+  <div class="states" data-layout={attributes['data-layout']} data-spark-layer={parsed.layer ?? '0'}>
     {#each parsed.table as { row, cells } (row)}
       {#if row}<div class="row">{label(row)}</div>{/if}
       <div class="cells">

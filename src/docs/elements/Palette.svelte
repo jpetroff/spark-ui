@@ -38,7 +38,7 @@
     Use {[...palette.keys()].join(', ')}.
   </Problem>
 {:else}
-  <div>
+  <div data-layout={attributes['data-layout']}>
     <FormatPicker />
     <div class={grid ? 'grid' : 'ramps'}>
       {#each families as { name, steps } (name)}

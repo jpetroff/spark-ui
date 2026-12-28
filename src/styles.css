@@ -79,7 +79,7 @@
 
   @media (max-width: 830px) {
     body {
-      font-size: 17px;
+      font-size: 15px;
     }
   }
   @media (max-width: 520px) {
@@ -112,4 +112,15 @@
   .split {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* 
+  Component overrides
+ */
+
+:where([data-scope="toc"][data-part="list"]) {
+  border-inline-start: none;
+}
+:where([data-scope="toc"][data-part="title"]) {
+  padding-inline-start: var(--space-row-inline);
 }

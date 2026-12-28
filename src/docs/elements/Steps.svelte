@@ -2,15 +2,16 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
 
-  let { children }: { children?: Snippet } = $props()
+  let { attributes = {}, children }: { attributes?: Record<string, string>; children?: Snippet } =
+    $props()
 </script>
 
-<div class="flow">{@render children?.()}</div>
+<div class="flow" data-layout={attributes['data-layout']}>{@render children?.()}</div>
 
 <style>
   div > :global(ol) { max-width: none; padding: 0; counter-reset: step; list-style: none; }
   div > :global(ol > li > * + *) { margin-top: 14px; }
-  div > :global(ol > li > p) { max-width: 65ch; }
+  div > :global(ol > li > p) { max-width: none; }
   div > :global(ol > li) {
     position: relative;
     min-width: 0;

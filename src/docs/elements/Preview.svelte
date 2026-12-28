@@ -29,7 +29,7 @@
     const { align, height, static: still, ...rest } = attributes
     const stage = { layer, density, align, height, still: still !== undefined }
     for (const name of ['example', 'component', 'export', 'state', 'target', 'code']) delete rest[name]
-    for (const name of ['layer', 'density']) delete rest[name]
+    for (const name of ['layer', 'density', 'data-layout']) delete rest[name]
     try {
       if (!example && !component) throw new Error('A preview needs an example or a component.')
       if (state && !forcedStates.includes(state)) {
@@ -56,7 +56,7 @@
   <Problem>{parsed.problem}</Problem>
 {:else}
   {@const { example, component, exported, state, target, code, stage, props } = parsed}
-  <div class="preview">
+  <div class="preview" data-layout={attributes['data-layout']}>
     <div
       class={['stage', stage.align]}
       class:pinned={pins.length > 0}

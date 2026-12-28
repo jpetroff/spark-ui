@@ -1,4 +1,4 @@
-const containers = 'compare|do|dont|columns|column|steps|files|tabs|cards|details'
+const containers = 'div|compare|do|dont|columns|column|steps|files|tabs|cards|details'
 const containerTag = new RegExp(`^ {0,3}</?(${containers})(\\s[^>]*)?>\\s*$`)
 const summary = /^ {0,3}<summary>.*<\/summary>\s*$/
 

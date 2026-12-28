@@ -24,7 +24,7 @@
 </script>
 
 {#if rows.length}
-  <div bind:this={root}>
+  <div bind:this={root} data-layout={attributes['data-layout']}>
     {#if rows.some(({ name }) => isColor(name))}<FormatPicker />{/if}
     <div class="scroll">
       <table>

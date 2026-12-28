@@ -5,17 +5,17 @@
 :is(.prose, .flow) {
   min-width: 0;
   color: var(--color-ash);
+  font: 400 16px/1.53 var(--font-sans);
 
   > * + * {
     margin-top: 20px;
   }
-  > :is(p, ul, ol, blockquote, details) {
-    max-width: 65ch;
+  > p {
+    max-width: none;
   }
 
   > :is(h1, h2, h3, h4) {
     position: relative;
-    max-width: 24em;
     color: var(--color-chalk);
     scroll-margin-top: 24px;
     text-wrap: balance;
@@ -100,8 +100,11 @@
   > blockquote > * + * {
     margin-top: 12px;
   }
+  > hr,
+  > hr + :not(h2) {
+    margin-top: 48px;
+  }
   > hr {
-    margin-block: 48px;
     border-color: var(--color-ruling);
   }
 
@@ -145,6 +148,23 @@
   }
 }
 
+/*
+ * The page is a column of --content width, centered between equal margins. Its parts stay in that
+ * column; data-layout="bleed" lets one take the margins too.
+ */
+.prose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--content)) minmax(0, 1fr);
+
+  > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+  > [data-layout='bleed'] {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Several author errors in a row each get their own line. */
 :is(.prose, .flow) > [role='alert'] {
   display: block;
@@ -152,7 +172,6 @@
 
 /* A lead under the page title. */
 .prose > h1 + p {
-  max-width: 52ch;
   margin-top: 16px;
   font-size: 21px;
   line-height: 1.45;
@@ -254,7 +273,7 @@
   }
   th {
     position: sticky;
-    top: 0;
+    top: var(--header);
     z-index: 1;
     background: var(--color-carbon);
     color: var(--color-chalk);

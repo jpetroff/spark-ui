@@ -28,7 +28,7 @@
 </script>
 
 {#if valid}
-  <div class="contrast" bind:this={root}>
+  <div class="contrast" data-layout={attributes['data-layout']} bind:this={root}>
     <div class="sample" style:background="var(--{surface})" style:color="var(--{text})">
       <span>Aa</span> The quick brown fox
     </div>

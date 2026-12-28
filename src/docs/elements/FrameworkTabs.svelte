@@ -8,17 +8,18 @@
   import { preferences } from '../lib/preferences.svelte'
 
   interface Props {
+    attributes?: Record<string, string>
     children?: Snippet
     react?: Snippet
     svelte?: Snippet
   }
-  let { children, react = reactFences, svelte = svelteFences }: Props = $props()
+  let { attributes = {}, children, react = reactFences, svelte = svelteFences }: Props = $props()
 </script>
 
 {#snippet reactFences()}<div class="react flow">{@render children?.()}</div>{/snippet}
 {#snippet svelteFences()}<div class="svelte flow">{@render children?.()}</div>{/snippet}
 
-<div class="tabs">
+<div class="tabs" data-layout={attributes['data-layout']}>
   <Tabs
     label="Framework"
     items={[
