@@ -3,21 +3,31 @@
   import { Toc } from '@spark/toc/svelte.ts'
   import Layout from '../Layout.svelte'
   import Markdown, { type PageHeading } from './Markdown.svelte'
-  import { findPage, sections } from './pages'
+  import { sections } from './pages'
+  import { router } from './router.svelte'
 
-  const page = findPage(location.pathname)
+  const page = $derived(router.view.page)
+  const source = $derived(router.view.source)
+  const title = $derived(page?.title ?? 'Page not found')
+  let nav = $state<HTMLElement>()
   let menuOpen = $state(false)
   let headings = $state.raw<PageHeading[]>([])
 
-  // Every page load starts the long list at the top, so bring the current page back into view.
-  function showCurrent(nav: HTMLElement) {
-    const current = nav.querySelector<HTMLElement>('[aria-current]')
-    if (current) nav.scrollTop = current.offsetTop - nav.clientHeight / 2
-  }
+  // A page can open from outside the list, so bring its link into view unless it already is.
+  $effect(() => {
+    void router.view
+    menuOpen = false
+    const current = nav?.querySelector<HTMLElement>('[aria-current]')
+    if (!nav || !current) return
+    const top = current.offsetTop - nav.scrollTop
+    if (top < 0 || top + current.offsetHeight > nav.clientHeight) {
+      nav.scrollTop = current.offsetTop - nav.clientHeight / 2
+    }
+  })
 </script>
 
 <svelte:head>
-  <title>{page?.title ?? 'Page not found'} | Spark UI</title>
+  <title>{title} | Spark UI</title>
 </svelte:head>
 
 {#snippet link(href: string, title: string)}
@@ -38,7 +48,7 @@
       >
         {menuOpen ? 'Hide pages' : 'All pages'}
       </button>
-      <nav use:showCurrent id="docs-menu" class:open={menuOpen} aria-label="Documentation">
+      <nav bind:this={nav} id="docs-menu" class:open={menuOpen} aria-label="Documentation">
         {@render link('/docs', 'Documentation')}
         {#each sections as section}
           <div class="mt-6 mb-1 font-medium">{section.title}</div>
@@ -51,17 +61,16 @@
 
     <article class="min-w-0">
       {#if page}
-        {#await page.load() then source}
-          {#if source.trim()}
-            <Markdown {source} bind:headings />
-          {:else}
-            <h1>{page.title}</h1>
-            <p class="mt-5">This page hasn’t been written yet.</p>
-          {/if}
-        {:catch}
+        {#if router.view.failed}
           <h1>{page.title}</h1>
           <p class="mt-5">This page couldn’t load. Check your connection and reload.</p>
-        {/await}
+        {:else if source?.trim()}
+          <!-- The renderer numbers repeated heading ids, so each page needs its own. -->
+          {#key page}<Markdown {source} bind:headings />{/key}
+        {:else if source !== undefined}
+          <h1>{page.title}</h1>
+          <p class="mt-5">This page hasn’t been written yet.</p>
+        {/if}
       {:else}
         <h1>Page not found</h1>
         <p class="mt-5">
@@ -73,9 +82,14 @@
 
     <!-- The column stays when a page has no table of contents, so the content keeps its place. -->
     <aside data-density="sm">
-      {#if headings.length > 2}<Toc items={headings} />{/if}
+      {#if source?.trim() && headings.length > 2}
+        <!-- Toc keeps the heading elements it found, even when the next page has the same ids. -->
+        {#key headings}<Toc items={headings} />{/key}
+      {/if}
     </aside>
   </div>
+  <!-- Screen readers announce the title only on a full page load. -->
+  <div class="sr-only" role="status">{router.navigated ? title : ''}</div>
 </Layout>
 
 <style>

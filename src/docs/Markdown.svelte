@@ -29,6 +29,8 @@
       ).join(''),
       depth: Number(heading.tagName[1]),
     }))
+    // Back and forward return to where the reader was, not to the heading.
+    if (window.navigation?.transition?.navigationType === 'traverse') return
     // The page renders after the browser has already looked for the #heading in the URL.
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
     if (target) return holdInView(target)
