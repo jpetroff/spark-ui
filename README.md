@@ -74,10 +74,28 @@ Keep relative imports within the same component's `src` tree, including `../`. T
 
 ## Website documentation
 
-Every Markdown file in `src/docs/content/` is a page: `guides/themes.md` is served at `/docs/guides/themes`, and `index.md` at `/docs`. The sidebar lists the files in `guides/` and `components/`. An empty file shows a placeholder. Two tags work in these pages, each on its own line with blank lines around it:
+Every Markdown file in `src/docs/content/` is a page: `guides/themes.md` is served at `/docs/guides/themes`, and `index.md` at `/docs`. The sidebar lists the files in `guides/` and `components/`. An empty file shows a placeholder. Pages with three or more second- and third-level headings get a table of contents on wide screens.
 
-- `<preview example="button/slots" />` renders `packages/button/src/examples/slots.svelte` as a live component.
-- `<tabs>` … `</tabs>` puts the code fences inside it in React (`tsx`, `jsx`) and Svelte (`svelte`) tabs. Fences in other languages appear in both.
+`/docs/writing` ([source](src/docs/content/writing.md)) shows every element with its Markdown. It isn't linked from the sidebar. Besides Markdown, pages can use:
+
+| Element                                                           | Purpose                                                        |
+| ----------------------------------------------------------------- | -------------------------------------------------------------- |
+| `<preview example="button/slots" code />`                         | Live example, with its source                                  |
+| `<preview component="button" state="hover">`                      | Live component in a chosen state                               |
+| `<pin part="icon" side="bottom">`                                 | Label attached to a part, inside a preview                     |
+| `<states component="button" show="rest hover disabled">`          | One component in several states                                |
+| `<token name="color-text-info" />`                                | Token pill with a swatch                                       |
+| `<tokens match="color-text-*" />`                                 | Token table, read from the theme's `tokens.css`                |
+| `<palette name="info" />`                                         | Color ramp with copyable HEX, RGB, HSL and OKLCH values        |
+| `<contrast text="…" surface="…" />`                               | Contrast ratio of two color tokens                             |
+| `<compare>`, `<do>`, `<dont>`                                     | Guidance side by side                                          |
+| `<columns>`, `<column>`, `<steps>`, `<cards>`, `<card>`           | Page structure                                                 |
+| `<files>`, `<badge type="new" />`                                 | File tree and status label                                     |
+| `<tabs>`                                                          | React (`tsx`, `jsx`) and Svelte (`svelte`) code fences in tabs |
+| `<reference component="button" page="props" />`                   | A page of `packages/llm/docs/` in both frameworks              |
+| `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]` | Callout, with an optional title on the same line               |
+
+Put block tags on their own line, with blank lines around them. The elements are Svelte components in `src/docs/elements/`, registered in its `index.ts`. When a page needs a state that takes markup, add an example to `src/docs/examples/<component>/`. Run `node --test src/docs/lib/lib.test.ts` after changing the parsers in `src/docs/lib/`.
 
 ## Registry installation
 

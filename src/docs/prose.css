@@ -1,0 +1,289 @@
+/*
+ * Markdown styles. .prose is the page; .flow marks the elements that hold more Markdown, such as
+ * callouts and columns. Only direct children are styled, so live components keep their own look.
+ */
+:is(.prose, .flow) {
+  min-width: 0;
+  color: var(--color-ash);
+
+  > * + * {
+    margin-top: 20px;
+  }
+  > :is(p, ul, ol, blockquote, details) {
+    max-width: 65ch;
+  }
+
+  > :is(h1, h2, h3, h4) {
+    position: relative;
+    max-width: 24em;
+    color: var(--color-chalk);
+    scroll-margin-top: 24px;
+    text-wrap: balance;
+  }
+  > h1 {
+    font-size: clamp(32px, 3vw, 44px);
+  }
+  > h2 {
+    margin-top: 64px;
+    font-size: 28px;
+  }
+  > h3 {
+    margin-top: 40px;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  > h4 {
+    margin-top: 32px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  > :is(h2, h3, h4) + * {
+    margin-top: 14px;
+  }
+  > h2 + h3 {
+    margin-top: 24px;
+  }
+
+  .anchor {
+    margin-left: 0.35em;
+    color: var(--color-faint);
+    font-weight: 400;
+    opacity: 0;
+  }
+  > :hover > .anchor,
+  .anchor:focus-visible {
+    opacity: 1;
+  }
+  .anchor:hover {
+    color: var(--color-spark);
+  }
+
+  > :is(ul, ol) {
+    padding-left: 24px;
+  }
+  > :is(ul, ol) :is(ul, ol) {
+    margin-top: 8px;
+    padding-left: 24px;
+  }
+  > ul,
+  > :is(ul, ol) ul {
+    list-style: disc;
+  }
+  > ol,
+  > :is(ul, ol) ol {
+    list-style: decimal;
+  }
+  > :is(ul, ol) li::marker {
+    color: var(--color-spark);
+  }
+  > :is(ul, ol) li + li {
+    margin-top: 8px;
+  }
+  > :is(ul, ol) li > p + * {
+    margin-top: 12px;
+  }
+  > :is(ul, ol) li:has(> input[type='checkbox'][disabled]) {
+    margin-left: -24px;
+    list-style: none;
+  }
+  input[type='checkbox'][disabled] {
+    margin-right: 10px;
+    accent-color: var(--color-spark);
+  }
+
+  > blockquote {
+    padding-left: 20px;
+    border-left: 1px solid var(--color-crossing);
+  }
+  > blockquote > * + * {
+    margin-top: 12px;
+  }
+  > hr {
+    margin-block: 48px;
+    border-color: var(--color-ruling);
+  }
+
+  > img,
+  > p > img {
+    max-width: 100%;
+    height: auto;
+  }
+  > p > figure {
+    max-width: 100%;
+  }
+  > p > figure > figcaption {
+    margin-top: 10px;
+    color: var(--color-faint);
+    font-size: 15px;
+  }
+
+  > details {
+    border-block: 1px solid var(--color-ruling);
+  }
+  > details + details {
+    margin-top: -1px;
+  }
+  > details > summary {
+    padding-block: 12px;
+    color: var(--color-chalk);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  > details > summary:hover {
+    color: var(--color-spark);
+  }
+  > details > summary::marker {
+    color: var(--color-faint);
+  }
+  > details[open] {
+    padding-bottom: 16px;
+  }
+  > details > :not(summary) + * {
+    margin-top: 12px;
+  }
+}
+
+/* Several author errors in a row each get their own line. */
+:is(.prose, .flow) > [role='alert'] {
+  display: block;
+}
+
+/* A lead under the page title. */
+.prose > h1 + p {
+  max-width: 52ch;
+  margin-top: 16px;
+  font-size: 21px;
+  line-height: 1.45;
+}
+
+/* A page inside a page keeps its headings below the ones around it. */
+.flow {
+  > h2 {
+    margin-top: 32px;
+    font: 500 21px/1.3 var(--font-sans);
+    letter-spacing: normal;
+  }
+  > h3 {
+    margin-top: 28px;
+    font-size: 18px;
+  }
+  > :first-child {
+    margin-top: 0;
+  }
+}
+
+/* Tighter rhythm inside boxes. */
+.flow.compact {
+  font-size: 16px;
+  line-height: 1.5;
+
+  > * + * {
+    margin-top: 12px;
+  }
+}
+
+/* Text elements, wherever Markdown puts them. */
+:is(.prose, .flow) > :is(p, ul, ol, blockquote, details, .table-scroll, h1, h2, h3, h4) {
+  :is(strong, b) {
+    color: var(--color-chalk);
+    font-weight: 500;
+  }
+
+  a:not(.anchor, [data-preview] *) {
+    color: var(--color-chalk);
+    text-decoration: underline;
+    text-decoration-color: var(--color-crossing);
+    text-underline-offset: 4px;
+  }
+  a:not(.anchor, [data-preview] *):hover {
+    color: var(--color-spark);
+    text-decoration-color: currentColor;
+  }
+  a.external::after {
+    content: '\2197' / '';
+    margin-left: 0.15em;
+    font-size: 0.8em;
+  }
+
+  code:not(pre *, [data-preview] *) {
+    padding: 0.12em 0.35em;
+    background: var(--color-metal);
+    color: var(--color-chalk);
+    font: 0.86em var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+
+  kbd:not([data-preview] *) {
+    display: inline-block;
+    min-width: 1.7em;
+    padding: 0.1em 0.45em;
+    border: 1px solid var(--color-crossing);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    color: var(--color-chalk);
+    font: 0.8em/1.5 var(--font-sans);
+    text-align: center;
+  }
+
+  sup a {
+    margin-left: 2px;
+  }
+  mark {
+    background: var(--color-spark-dim);
+    color: var(--color-chalk);
+  }
+}
+
+:is(.prose, .flow) > .table-scroll {
+  font-size: 16px;
+  line-height: 1.5;
+
+  table {
+    width: 100%;
+  }
+  :is(th, td) {
+    padding: 12px 24px 12px 0;
+    border-bottom: 1px solid var(--color-ruling);
+    text-align: left;
+    vertical-align: top;
+  }
+  :is(th, td):last-child {
+    padding-right: 0;
+  }
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--color-carbon);
+    color: var(--color-chalk);
+    font-weight: 500;
+  }
+  @media (max-width: 830px) {
+    overflow-x: auto;
+    table {
+      min-width: 520px;
+    }
+  }
+}
+
+/* The site's own heading, paragraph and button rules stop at a live component. */
+@layer base {
+  [data-preview] {
+    :is(h1, h2) {
+      font: inherit;
+      letter-spacing: normal;
+    }
+    p {
+      max-width: none;
+      color: inherit;
+    }
+    p + p {
+      margin-top: 0;
+    }
+    button:active {
+      opacity: 1;
+    }
+  }
+}

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { onDestroy } from 'svelte'
   import Check from '@lucide/svelte/icons/check'
   import Copy from '@lucide/svelte/icons/copy'
+  import { clipboard } from './copy.svelte'
 
   const commands = [
     ['List the component parts', 'node .spark-ui/cli.mjs parts select'],
@@ -10,28 +10,6 @@
   ]
 
   const snippets: HTMLElement[] = []
-  let copied = $state('')
-  let status = $state('')
-  let timer: ReturnType<typeof setTimeout>
-
-  async function copy(command: string, code: HTMLElement) {
-    clearTimeout(timer)
-    try {
-      await navigator.clipboard.writeText(command)
-      copied = command
-      status = 'Command copied'
-    } catch {
-      window.getSelection()?.selectAllChildren(code)
-      copied = ''
-      status = 'Command selected. Use your keyboard to copy it.'
-    }
-    timer = setTimeout(() => {
-      copied = ''
-      status = ''
-    }, 3000)
-  }
-
-  onDestroy(() => clearTimeout(timer))
 </script>
 
 <div class="mb-5 text-[15px] leading-[1.4]">Select reference</div>
@@ -48,9 +26,9 @@
       type="button"
       class="grid size-10 shrink-0 place-items-center text-ash hover:text-spark"
       aria-label="Copy {command}"
-      onclick={() => copy(command, snippets[index])}
+      onclick={() => clipboard.copy(command, { what: 'Command', source: snippets[index] })}
     >
-      {#if copied === command}
+      {#if clipboard.copied === command}
         <Check size={17} class="text-spark" />
       {:else}
         <Copy size={17} />
@@ -58,4 +36,4 @@
     </button>
   </div>
 {/each}
-<div role="status" class="min-h-5 text-[14px] text-spark">{status}</div>
+<div role="status" class="min-h-5 text-[14px] text-spark">{clipboard.status}</div>

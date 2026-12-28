@@ -1,71 +1,64 @@
-<!--
-  Markdown page with two tags of our own. Give each tag its own line, with blank lines around it.
-
-  <preview example="button/slots" />   the live component from that package's examples
-  <tabs> … </tabs>                     React and Svelte tabs for the tsx and svelte fences
--->
+<!-- A Markdown page with its table of contents. -->
 <script lang="ts">
   import { onMount } from 'svelte'
-  import SvelteMarkdown, { type HtmlSnippetProps } from '@humanspeak/svelte-markdown'
-  import CodeTabs from './CodeTabs.svelte'
-  import SparkPreview from './SparkPreview.svelte'
+  import { Toc } from '@spark/toc/svelte.ts'
+  import { clipboard } from '../copy.svelte'
+  import Prose from './Prose.svelte'
 
   let { source }: { source: string } = $props()
 
-  // The page renders after the browser has already looked for the #heading in the URL.
+  let page = $state<HTMLElement>()
+  let headings = $state.raw<{ value: string; label: string; depth: number }[]>([])
+
   onMount(() => {
+    headings = Array.from(page!.querySelectorAll('.prose > :is(h2, h3)[id]'), (heading) => ({
+      value: heading.id,
+      // The last child is the link to the section.
+      label: Array.from(heading.childNodes, (node) =>
+        node instanceof HTMLElement && node.matches('.anchor') ? '' : node.textContent,
+      ).join(''),
+      depth: Number(heading.tagName[1]),
+    }))
+    // The page renders after the browser has already looked for the #heading in the URL.
     document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
   })
 </script>
 
-<div class="prose">
-  <SvelteMarkdown {source}>
-    {#snippet html_preview({ attributes }: HtmlSnippetProps)}
-      <SparkPreview example={String(attributes?.example ?? '')} />
-    {/snippet}
-    {#snippet html_tabs({ children }: HtmlSnippetProps)}
-      <CodeTabs {children} />
-    {/snippet}
-  </SvelteMarkdown>
+<div class="page" class:with-toc={headings.length > 2}>
+  <div class="min-w-0" bind:this={page}><Prose {source} /></div>
+  {#if headings.length > 2}
+    <aside><Toc items={headings} /></aside>
+  {/if}
 </div>
+<div role="status" class:shown={clipboard.status}>{clipboard.status}</div>
 
 <style>
-  /* Child selectors keep these rules out of the live previews. */
-  .prose > :global(* + *) { margin-top: 20px; }
-  .prose > :global(p), .prose > :global(ul), .prose > :global(ol) { max-width: 65ch; }
-  .prose > :global(h1) { font-size: clamp(32px, 3vw, 44px); }
-  .prose > :global(h2) { margin-top: 48px; font-size: 28px; }
-  .prose > :global(h3) { margin-top: 36px; font-size: 21px; font-weight: 500; line-height: 1.3; }
-  .prose > :global(:is(h1, h2, h3)) { scroll-margin-top: 24px; }
-  .prose > :global(:is(ul, ol)) { padding-left: 24px; color: var(--color-ash); }
-  .prose > :global(ul) { list-style: disc; }
-  .prose > :global(ol) { list-style: decimal; }
-  .prose > :global(:is(ul, ol) li + li) { margin-top: 8px; }
-  .prose > :global(blockquote) { padding-left: 20px; border-left: 1px solid var(--color-crossing); }
-  .prose > :global(hr) { margin-block: 40px; border-color: var(--color-ruling); }
-  .prose > :global(table) { display: block; overflow-x: auto; font-size: 16px; }
-  .prose > :global(table :is(th, td)) {
-    padding: 12px 24px 12px 0;
-    border-bottom: 1px solid var(--color-ruling);
-    text-align: left;
-    vertical-align: top;
+  aside { display: none; }
+  @media (min-width: 1200px) {
+    .with-toc {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 184px;
+      gap: 48px;
+    }
+    aside {
+      display: block;
+      position: sticky;
+      top: 40px;
+      align-self: start;
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+    }
+    aside :global([data-part='nav']) { inline-size: auto; }
+    /* Long headings wrap instead of ending mid-word. */
+    aside :global([data-combo='mid'] > span) { white-space: normal; }
   }
-  .prose > :global(:is(p, ul, ol, blockquote, table) a) {
-    color: var(--color-chalk);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  [role='status'] {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10;
+    max-width: calc(100vw - 48px);
+    font: 500 14px/20px var(--font-sans);
   }
-  .prose > :global(:is(p, ul, ol, blockquote, table) a:hover) { color: var(--color-spark); }
-  .prose > :global(:is(p, ul, ol, blockquote, table) code) {
-    font: 0.88em var(--font-mono);
-    color: var(--color-chalk);
-  }
-  .prose :global(pre:not([data-preview] *)) {
-    padding: 20px;
-    overflow-x: auto;
-    border: 1px solid var(--color-ruling);
-    background: var(--color-jet);
-    font: 14px/1.6 var(--font-mono);
-  }
-  .prose :global(pre:not([data-preview] *) code) { font: inherit; }
+  .shown { padding: 10px 14px; background: var(--color-spark); color: var(--color-carbon); }
 </style>
