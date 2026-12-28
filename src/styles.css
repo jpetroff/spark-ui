@@ -118,9 +118,9 @@
   Component overrides
  */
 
-:where([data-scope="toc"][data-part="list"]) {
+:where([data-scope='toc'][data-part='list']) {
   border-inline-start: none;
 }
-:where([data-scope="toc"][data-part="title"]) {
+:where([data-scope='toc'][data-part='title']) {
   padding-inline-start: var(--space-row-inline);
 }
