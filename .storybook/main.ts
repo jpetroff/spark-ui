@@ -1,6 +1,7 @@
 import type { StorybookConfig } from '@storybook/react-vite'
 import { readdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { coderHosts } from '../coder-hosts.ts'
 
 // Fail fast on a mistyped STORYBOOK_THEME or STORYBOOK_THEMES; see .storybook/themes.ts.
 const themesDir = fileURLToPath(new URL('../packages/themes/src/', import.meta.url))
@@ -24,26 +25,27 @@ if (selected && requested.length && !requested.includes(selected)) {
   throw new Error(`STORYBOOK_THEME=${selected} is not listed in STORYBOOK_THEMES`)
 }
 
-// Coder forwards the browser's original Host header to the loopback server.
-const {
-  CODER_AGENT_URL: coderUrl,
-  CODER_WORKSPACE_AGENT_NAME: agent,
-  CODER_WORKSPACE_NAME: workspace,
-  CODER_WORKSPACE_OWNER_NAME: owner,
-} = process.env
-const allowedHosts =
-  coderUrl && agent && workspace && owner
-    ? [`6006--${agent}--${workspace}--${owner}.${new URL(coderUrl).hostname}`]
-    : []
-
 const config: StorybookConfig = {
-  stories: ['../src-display/docs/**/*.mdx', '../packages/**/*.stories.@(ts|tsx)'],
+  // Builds get published, so they leave out the landing page story: it bundles PP Mori, which is
+  // not an open font. scripts/storybook-release.ts fails the build if the font gets in anyway.
+  stories: (_, { configType }) => [
+    '../src-display/docs/**/*.mdx',
+    configType === 'PRODUCTION'
+      ? '../packages/**/!(mesh).stories.@(ts|tsx)'
+      : '../packages/**/*.stories.@(ts|tsx)',
+  ],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   framework: {
     name: '@storybook/react-vite',
     options: { builder: { viteConfigPath: '.storybook/vite.config.ts' } },
   },
-  core: { disableTelemetry: true, allowedHosts },
+  core: { disableTelemetry: true, disableProjectJson: true, allowedHosts: coderHosts(6006) },
+  // Lists the licenses of bundled npm packages; scripts/storybook-release.ts adds the rest.
+  // Storybook ignores `build` in .storybook/vite.config.ts, so it is set here.
+  viteFinal: (config) => ({
+    ...config,
+    build: { ...config.build, license: { fileName: 'licenses/npm.md' } },
+  }),
   storySorts: [{ method: 'alphabetical' }],
 }
 

@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { fileURLToPath } from 'node:url'
+import { coderHosts } from './coder-hosts.ts'
 import { resolve } from './vite.shared.ts'
 
 // The internal display bench: serves whatever is in src-display/, without the registry.
@@ -14,6 +15,6 @@ export default defineConfig({
   server: {
     port: 5174,
     strictPort: true,
-    allowedHosts: true,
+    allowedHosts: coderHosts(5174),
   },
 })

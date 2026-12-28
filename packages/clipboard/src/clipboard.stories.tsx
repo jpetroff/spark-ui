@@ -8,7 +8,7 @@ const meta = {
   component: Clipboard,
   args: {
     label: 'Invite link',
-    parts: { root: { defaultValue: 'https://spark-ui.dev/invite/7f3k2' } },
+    parts: { root: { defaultValue: 'https://example.com/invite/7f3k2' } },
   },
   decorators: [(Story) => <div style={{ inlineSize: '22rem' }}>{Story()}</div>],
 } satisfies Meta<typeof Clipboard>

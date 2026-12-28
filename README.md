@@ -143,7 +143,7 @@ Native framework items declare `meta.framework` (`react` or `svelte`) in `regist
 | `pnpm storybook`         | Start Storybook with all component stories and guides                    |
 | `pnpm build`             | Typecheck, build registry JSON, and build the landing page into `dist/`  |
 | `pnpm preview`           | Serve `dist/` on port 4173                                               |
-| `pnpm storybook:build`   | Build static Storybook into `storybook-static/`                          |
+| `pnpm storybook:build`   | Build and check the publishable Storybook in `storybook-static/`         |
 | `pnpm storybook:preview` | Serve `storybook-static/` on port 6006                                   |
 | `pnpm registry:build`    | Rebuild installable JSON in `public/r/` after source or metadata changes |
 | `pnpm typecheck`         | Check landing page, bench, config, stories, and workspace packages       |
@@ -163,6 +163,17 @@ STORYBOOK_THEMES=default,<name> pnpm storybook    # limit the dropdown
 ```
 
 Unknown names in these variables stop Storybook at startup. A theme in a URL that Storybook no longer offers falls back to the initial theme. The display bench takes its theme from the import in `src-display/sample-styles.css`.
+
+## Publishing Storybook
+
+Host the output of `pnpm storybook:build` as static files. Never expose `pnpm storybook` or `pnpm storybook:preview` to the internet. After the build, `scripts/storybook-release.ts`:
+
+- adds a Content Security Policy to both HTML pages. Its script hashes change with the build, so never copy them by hand;
+- writes `_headers` with the full set of response headers. Netlify and Cloudflare Pages read this file; on any other host, configure the same headers. `frame-ancestors`, which stops other sites from embedding Storybook, works only as a response header;
+- collects third-party licenses in `licenses/`;
+- fails if the output contains PP Mori, internal hostnames, local paths, credentials, source maps or `project.json`.
+
+Serve it from its own origin, with no login or cookies shared with other sites: a built Storybook accepts control messages from any page that opens it. Builds leave out the landing page story (`packages/styles/mesh.stories.tsx`) because it bundles PP Mori.
 
 ## Editable Ark/Zag imports
 

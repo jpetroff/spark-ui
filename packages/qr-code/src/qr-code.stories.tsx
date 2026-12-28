@@ -6,8 +6,8 @@ const meta = {
   title: 'Components/QrCode',
   component: QrCode,
   args: {
-    label: 'Link to spark-ui.dev',
-    parts: { root: { defaultValue: 'https://spark-ui.dev' } },
+    label: 'Link to example.com',
+    parts: { root: { defaultValue: 'https://example.com' } },
   },
 } satisfies Meta<typeof QrCode>
 
@@ -19,7 +19,7 @@ export const WithDownload: Story = { args: { downloadLabel: 'Download PNG' } }
 export const WithOverlay: Story = {
   args: {
     overlay: <strong>S</strong>,
-    parts: { root: { defaultValue: 'https://spark-ui.dev', encoding: { ecc: 'H' } } },
+    parts: { root: { defaultValue: 'https://example.com', encoding: { ecc: 'H' } } },
   },
 }
 

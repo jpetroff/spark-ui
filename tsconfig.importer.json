@@ -10,6 +10,7 @@
     "types": ["node"]
   },
   "include": [
+    "scripts/storybook-release.ts",
     "scripts/vendor/graph.ts",
     "scripts/vendor/import.ts",
     "scripts/vendor/update.ts",

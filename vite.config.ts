@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Connect, type Plugin } from 'vite'
 import fs from 'node:fs'
 import path from 'node:path'
+import { coderHosts } from './coder-hosts.ts'
 import { resolve } from './vite.shared.ts'
 
 // Registry clients must get JSON or a clear 404, never the app's HTML fallback. `/r/` files are
@@ -45,6 +46,6 @@ export default defineConfig({
     // Registry items link to this port through `homepage` in registry.json, so never pick another.
     port: 5173,
     strictPort: true,
-    allowedHosts: true,
+    allowedHosts: coderHosts(5173),
   },
 })
