@@ -143,6 +143,23 @@ export const WithShortcut: Story = {
   },
 }
 
+/** Inline markup stays in the label's line, so part of a label can be emphasized. */
+export const WithInlineMarkup: Story = {
+  render: () => (
+    <Button endIcon={icons.arrow} parts={{ button: { variant: 'outline' } }}>
+      Continue to <strong>checkout</strong>
+    </Button>
+  ),
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Continue to checkout' })
+    await expect(getComputedStyle(canvas.getByText('checkout')).display).toBe('inline')
+    await expect(button.getBoundingClientRect().height).toBeCloseTo(
+      remOf(button, '--size-row-min'),
+      0,
+    )
+  },
+}
+
 /**
  * Button.Root composed by hand from Button.Icon, Button.Label and Button.Shortcut renders the
  * same markup as the assembled Button, so both are the same size at every density.
@@ -347,7 +364,7 @@ export const InlineIgnoresSize: Story = {
 }
 
 /**
- * Inside a control the inline button does not change its height: a clearable Field with a
+ * Inside a control the inline button does not change its height: a clearable Input with a
  * value is exactly --size-row-min tall at every density, like the empty one beside it.
  */
 export const InlineInsideControls: Story = {
@@ -373,7 +390,7 @@ export const InlineInsideControls: Story = {
   play: async ({ canvas, canvasElement }) => {
     for (const density of densities) {
       const row = canvas.getByTestId(density)
-      const [filled, empty] = row.querySelectorAll('.spark-field-control')
+      const [filled, empty] = row.querySelectorAll('.spark-input-control')
       await expect(filled.querySelector('.spark-button-inline')).not.toBeNull()
       await expect(empty.querySelector('.spark-button-inline')).toBeNull()
       const rowMin = remOf(filled, '--size-row-min')

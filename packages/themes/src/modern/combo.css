@@ -153,7 +153,8 @@
     gap: calc(0.5 * var(--space-unit));
   }
 
-  :where([data-combo~='mid']) > :where(*) {
+  /* Each child is a line. A button label is itself the line, so its children stay inline. */
+  :where([data-combo~='mid']:not(.spark-button-label)) > :where(*) {
     display: block;
     min-inline-size: 0;
     overflow: hidden;
