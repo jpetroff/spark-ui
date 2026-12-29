@@ -1,0 +1,102 @@
+{
+  "pages": {
+    "index.md": "Introduction",
+    "writing.md": "Writing"
+  },
+  "sections": {
+    "foundation": {
+      "label": "Foundation",
+      "pages": {
+        "colors.md": "Colors",
+        "semantic-space.md": "Semantic space",
+        "layouts.md": "Layouts",
+        "layers.md": "Layers",
+        "patterns.md": "Patterns"
+      }
+    },
+    "guides": {
+      "label": "Guides",
+      "pages": {
+        "installation.md": "Installation",
+        "design.md": "Design",
+        "themes.md": "Themes",
+        "ai-readiness.md": "AI readiness",
+        "accessibility.md": "Accessibility"
+      }
+    },
+    "components": {
+      "label": "Components",
+      "pages": {
+        "accordion.md": "Accordion",
+        "angle-slider.md": "AngleSlider",
+        "avatar.md": "Avatar",
+        "button.md": "Button",
+        "carousel.md": "Carousel",
+        "checkbox.md": "Checkbox",
+        "client-only.md": "ClientOnly",
+        "clipboard.md": "Clipboard",
+        "collapsible.md": "Collapsible",
+        "color-picker.md": "ColorPicker",
+        "combobox.md": "Combobox",
+        "date-input.md": "DateInput",
+        "date-picker.md": "DatePicker",
+        "dialog.md": "Dialog",
+        "download-trigger.md": "DownloadTrigger",
+        "drawer.md": "Drawer",
+        "editable.md": "Editable",
+        "environment.md": "Environment",
+        "field.md": "Field",
+        "fieldset.md": "Fieldset",
+        "file-upload.md": "FileUpload",
+        "floating-panel.md": "FloatingPanel",
+        "focus-trap.md": "FocusTrap",
+        "format.md": "Format",
+        "frame.md": "Frame",
+        "highlight.md": "Highlight",
+        "hover-card.md": "HoverCard",
+        "image-cropper.md": "ImageCropper",
+        "input.md": "Input",
+        "json-tree-view.md": "JsonTreeView",
+        "list-item.md": "ListItem",
+        "listbox.md": "Listbox",
+        "locale.md": "Locale",
+        "marquee.md": "Marquee",
+        "menu.md": "Menu",
+        "navigation-menu.md": "NavigationMenu",
+        "number-input.md": "NumberInput",
+        "pagination.md": "Pagination",
+        "password-input.md": "PasswordInput",
+        "pin-input.md": "PinInput",
+        "popover.md": "Popover",
+        "portal.md": "Portal",
+        "progress.md": "Progress",
+        "qr-code.md": "QrCode",
+        "radio-group.md": "RadioGroup",
+        "rating-group.md": "RatingGroup",
+        "scroll-area.md": "ScrollArea",
+        "segment-group.md": "SegmentGroup",
+        "select.md": "Select",
+        "signature-pad.md": "SignaturePad",
+        "skeleton.md": "Skeleton",
+        "slider.md": "Slider",
+        "splitter.md": "Splitter",
+        "steps.md": "Steps",
+        "structured-list.md": "StructuredList",
+        "swap.md": "Swap",
+        "switch.md": "Switch",
+        "table.md": "Table",
+        "tabs.md": "Tabs",
+        "tag.md": "Tag",
+        "tags-input.md": "TagsInput",
+        "timer.md": "Timer",
+        "toast.md": "Toast",
+        "toc.md": "Toc",
+        "toggle-group.md": "ToggleGroup",
+        "toggle.md": "Toggle",
+        "tooltip.md": "Tooltip",
+        "tour.md": "Tour",
+        "tree-view.md": "TreeView"
+      }
+    }
+  }
+}

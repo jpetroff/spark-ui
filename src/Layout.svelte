@@ -29,7 +29,7 @@
     </a>
     <nav class="flex flex-wrap font-medium text-ash" aria-label="Main">
       {#each links as { href, label }}
-        <a {href} aria-current={location.pathname.startsWith(href) ? 'true' : undefined}>{label}</a>
+        <a class="header-nav-link" {href} aria-current={location.pathname.startsWith(href) ? 'true' : undefined}>{label}</a>
       {/each}
     </nav>
   </header>
@@ -57,7 +57,10 @@
     width: min(var(--sheet-width, 1280px), 100% - 2 * var(--gutter));
   }
   header, footer {
-    padding-inline: var(--inset);
+    padding-inline: calc(var(--inset) / 2) var(--inset);
+  }
+  .header-nav-link {
+    font-family: var(--font-header);
   }
   main { flex: 1 0 auto; }
   .pinned { --header: 80px; }

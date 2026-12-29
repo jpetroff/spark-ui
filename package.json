@@ -11,8 +11,9 @@
   "scripts": {
     "llm:build": "pnpm --filter @spark-ui/llm run build",
     "test:llm": "pnpm llm:build && node --test packages/llm/*.test.ts",
-    "dev": "pnpm registry:build && vite",
-    "build": "pnpm typecheck && pnpm registry:build && vite build",
+    "docs:index": "node scripts/docs-index.ts",
+    "dev": "pnpm docs:index && pnpm registry:build && vite",
+    "build": "pnpm docs:index && pnpm typecheck && pnpm registry:build && vite build",
     "preview": "vite preview",
     "display": "vite --config vite.display.config.ts",
     "storybook": "storybook dev -p 6006",

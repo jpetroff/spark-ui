@@ -3,8 +3,9 @@
   import { Toc } from '@spark/toc/svelte.ts'
   import Layout from '../Layout.svelte'
   import Markdown, { type PageHeading } from './Markdown.svelte'
-  import { sections } from './pages'
+  import { home, sections } from './pages'
   import { router } from './router.svelte'
+  import StorybookIcon from '../assets/icon-storybook-inverse.svg?url'
 
   const page = $derived(router.view.page)
   const source = $derived(router.view.source)
@@ -49,12 +50,19 @@
         {menuOpen ? 'Hide pages' : 'All pages'}
       </button>
       <nav bind:this={nav} id="docs-menu" class:open={menuOpen} aria-label="Documentation">
-        {@render link('/docs', 'Documentation')}
+        {#if home}{@render link(home.href, home.title)}{/if}
         {#each sections as section}
           <div class="mt-6 mb-1 font-medium">{section.title}</div>
+          {#if section.title == 'Components'}
+            <a data-layout="row" data-combo="block" class="spark-docs-rich-link" href="/storybook">
+              <img src={StorybookIcon} alt="Storybook Logo"/>
+              <span>Available in&nbsp;Storybook</span>
+            </a>
+          {:else}
           {#each section.pages as { href, title }}
             {@render link(href, title)}
           {/each}
+          {/if}
         {/each}
       </nav>
     </div>
@@ -143,6 +151,14 @@
   /* Long headings wrap instead of ending mid-word. */
   aside :global([data-combo='mid'] > span) { white-space: normal; }
   h1 { font-size: clamp(32px, 3vw, 44px); }
+  .spark-docs-rich-link {
+    border: var(--color-ruling) 1px solid;
+    border-radius: 4px;
+    margin-inline: calc(-1 * var(--space-row-inline));
+  }
+  .spark-docs-rich-link > img {
+    block-size: 24px;
+  }
   @media (max-width: 1199px) {
     .docs { grid-template-columns: var(--side) minmax(0, 1fr); }
     aside { display: none; }

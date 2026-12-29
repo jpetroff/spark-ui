@@ -74,7 +74,7 @@ Keep relative imports within the same component's `src` tree, including `../`. T
 
 ## Website documentation
 
-Every Markdown file in `src/docs/content/` is a page: `guides/themes.md` is served at `/docs/guides/themes`, and `index.md` at `/docs`. The sidebar lists the files in `guides/` and `components/`. An empty file shows a placeholder. Links between docs pages load only the new page's content and swap it in place, through the [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) (`src/docs/router.svelte.ts`); browsers without it load each page in full. Pages with three or more second- and third-level headings get a table of contents on wide screens.
+Every Markdown file in `src/docs/content/` is a page: `guides/themes.md` is served at `/docs/guides/themes`, and `index.md` at `/docs`. `index.json` in the same folder sets their order and labels; `pnpm docs:index` adds new files to it, and `pnpm dev` and `pnpm build` run that first (see [src/README.md](src/README.md)). An empty file shows a placeholder. Links between docs pages load only the new page's content and swap it in place, through the [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) (`src/docs/router.svelte.ts`); browsers without it load each page in full. Pages with three or more second- and third-level headings get a table of contents on wide screens.
 
 `/docs/writing` ([source](src/docs/content/writing.md)) shows every element with its Markdown. It isn't linked from the sidebar. Besides Markdown, pages can use:
 
