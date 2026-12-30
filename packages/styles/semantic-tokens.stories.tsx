@@ -337,9 +337,9 @@ const documented = [sizing, spacing, focus, colors, typography, radii, elevation
 )
 const catalogNames = documented.map(([name]) => name)
 
-// The catalog describes the default theme. Fail visibly if its source or the catalog changes
+// The catalog describes the retro theme. Fail visibly if its source or the catalog changes
 // without updating its counterpart; other themes may omit or add tokens and only show the gap.
-const { names: sourceNames, base, profiles } = valuesFor('default')
+const { names: sourceNames, base, profiles } = valuesFor('retro')
 const missing = [...sourceNames].filter((name) => !catalogNames.includes(name))
 const invalid = documented.filter(
   ([name, description], index) =>

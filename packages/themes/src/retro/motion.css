@@ -1,6 +1,6 @@
 /*
- * Spark default theme: motion
- * ===========================
+ * Spark retro theme: motion
+ * =========================
  * How parts arrive and leave. Motion here explains a change of state; it never decorates.
  * Everything runs on the motion tokens (tokens.css section 12): arrivals use --ease-enter and
  * settle gently, departures use --ease-exit and are shorter, so dismissing never feels slow.

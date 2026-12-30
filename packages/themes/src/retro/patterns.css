@@ -1,6 +1,6 @@
 /*
- * Spark default theme: shared patterns
- * ====================================
+ * Spark retro theme: shared patterns
+ * ==================================
  * Looks that many components share, written once as grouped selectors. Each section lists
  * its members; to give a part the pattern, add its selector to that list rather than copying
  * the rules into the component file. Component files come after this one in the same layer,

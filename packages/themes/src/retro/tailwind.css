@@ -1,6 +1,6 @@
 /*
- * Spark default theme: optional Tailwind v4 adapter
- * =================================================
+ * Spark retro theme: optional Tailwind v4 adapter
+ * ===============================================
  * Import this after tailwindcss and the theme index if your app styles its own markup with
  * Tailwind. Each alias below points at a semantic token from tokens.css, so utilities follow
  * the theme, its density profile and its layer scopes. Spark components do not use these

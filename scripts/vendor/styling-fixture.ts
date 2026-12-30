@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { root } from './import.ts'
 
-export const stylingModes = ['functional', 'default', 'alternate', 'tailwind'] as const
+export const stylingModes = ['functional', 'retro', 'alternate', 'tailwind'] as const
 type StylingMode = (typeof stylingModes)[number]
 
 export function configureStyling(dir: string, mode: StylingMode) {
@@ -14,7 +14,7 @@ export function configureStyling(dir: string, mode: StylingMode) {
 
   // Exercise a full theme folder with different tokens and component rules.
   if (createAlternate) {
-    fs.cpSync(path.join(themes, 'default'), alternate, { recursive: true })
+    fs.cpSync(path.join(themes, 'retro'), alternate, { recursive: true })
     const tokens = path.join(alternate, 'tokens.css')
     fs.writeFileSync(
       tokens,
@@ -34,7 +34,7 @@ export function configureStyling(dir: string, mode: StylingMode) {
     )
   }
 
-  const theme = createAlternate ? 'alternate' : 'default'
+  const theme = createAlternate ? 'alternate' : 'retro'
   const imports = mode === 'functional' ? [] : [`@import './components/css/${theme}/index.css';`]
   if (mode === 'tailwind') {
     imports.unshift(
@@ -42,7 +42,7 @@ export function configureStyling(dir: string, mode: StylingMode) {
       `@import '${path.join(root, 'node_modules/tailwindcss/index.css')}';`,
     )
     imports.push(
-      "@import './components/css/default/tailwind.css';",
+      "@import './components/css/retro/tailwind.css';",
       "@source inline('bg-spark-info-surface');",
     )
   }

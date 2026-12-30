@@ -1,10 +1,10 @@
 /*
  * Storybook chrome theme: the sidebar, toolbar and addon panels (manager.ts) and the docs
  * pages (preview.ts). Spark ships dark-only themes, so the chrome is dark too and matches
- * the default theme's planes and text from packages/themes/src/default.
+ * the retro theme's planes and text from packages/themes/src/retro.
  *
  * Storybook paints its chrome outside the Spark CSS, so these are literal colors. Keep them
- * in step with packages/themes/src/default/colors.css (the token each one follows is noted).
+ * in step with packages/themes/src/retro/colors.css (the token each one follows is noted).
  */
 import { create } from 'storybook/theming'
 

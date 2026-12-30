@@ -26,7 +26,7 @@ Spark UI isn’t a runtime dependency. The shadcn CLI copies component source in
 
 2. **Install a theme**
 
-   Choose `modern` or `default`. See [Themes](/docs/guides/themes) for the difference.
+   Choose `modern` or `retro`. See [Themes](/docs/guides/themes) for the difference.
 
    ```bash
    pnpm dlx shadcn@latest add @spark/spark-theme-modern

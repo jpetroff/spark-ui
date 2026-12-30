@@ -160,7 +160,7 @@ try {
     )
     await run(process.execPath, [cli, 'add', urls.at(-1)!, '--cwd', dir, '--yes'])
     const ui = path.join(dir, 'src/components/ui')
-    const themeDir = path.join(dir, 'src/components/css/default')
+    const themeDir = path.join(dir, 'src/components/css/retro')
     assert.ok(fs.existsSync(path.join(ui, 'styles/functional-tokens.css')))
     assert.ok(!fs.existsSync(path.join(ui, 'styles/tokens.css')))
     assert.ok(!fs.existsSync(themeDir))
@@ -222,7 +222,7 @@ try {
     await run(process.execPath, [
       cli,
       'add',
-      `${process.env.REGISTRY_BASE_URL}/${framework}/spark-theme-default.json`,
+      `${process.env.REGISTRY_BASE_URL}/${framework}/spark-theme-retro.json`,
       '--cwd',
       dir,
       '--yes',

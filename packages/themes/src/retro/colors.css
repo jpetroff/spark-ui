@@ -1,6 +1,6 @@
 /*
- * Spark default theme: primitive palette
- * ======================================
+ * Spark retro theme: primitive palette
+ * ====================================
  * Raw color ramps. Components never read these directly; tokens.css maps them to roles
  * such as text-primary or background-action. To retheme a role, edit tokens.css. To shift
  * a hue everywhere it is used, edit the steps here.

@@ -4,7 +4,7 @@
  * Every packages/themes/src/<name>/index.css is a theme. Each one is compiled to its own lazy
  * chunk and injected as a single <style> element, so only the selected theme is ever applied.
  *
- *   STORYBOOK_THEME=<name>          theme selected on load (default: "default")
+ *   STORYBOOK_THEME=<name>          theme selected on load (default: "retro")
  *   STORYBOOK_THEMES=<a>,<b>,...    themes offered in the toolbar (default: all of them);
  *                                   with one name the toolbar is hidden and the theme is fixed
  *
@@ -28,8 +28,11 @@ function list(value: string | undefined) {
     .filter(Boolean)
 }
 
+/** Listed first in the toolbar, and selected when nothing else is. */
+const defaultTheme = 'retro'
+
 const available = [...loaders.keys()].sort((a, b) =>
-  a === 'default' ? -1 : b === 'default' ? 1 : a.localeCompare(b),
+  a === defaultTheme ? -1 : b === defaultTheme ? 1 : a.localeCompare(b),
 )
 const requested = list(import.meta.env.STORYBOOK_THEMES)
 
@@ -40,7 +43,7 @@ export const themes = requested?.length ? requested.filter((name) => loaders.has
 export const initialTheme = (() => {
   const name = import.meta.env.STORYBOOK_THEME?.trim()
   if (name && themes.includes(name)) return name
-  return themes.includes('default') ? 'default' : themes[0]
+  return themes.includes(defaultTheme) ? defaultTheme : themes[0]
 })()
 
 /**

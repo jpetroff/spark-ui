@@ -6,10 +6,10 @@ Component installs include the CSS required for positioning, overlay stacking, s
 
 React and Svelte share the same themes. Each theme installs under `<components alias>/css/<name>/`, beside `ui/`. Component installs leave these folders alone.
 
-| Theme     | Appearance                            | Minimum input and row height at sm / default / lg |
-| --------- | ------------------------------------- | ------------------------------------------------- |
-| `default` | Compact, square controls              | 26 / 32 / 40 px                                   |
-| `modern`  | Rounded controls with neutral accents | 28 / 36 / 42 px                                   |
+| Theme    | Appearance                            | Minimum input and row height at sm / default / lg |
+| -------- | ------------------------------------- | ------------------------------------------------- |
+| `retro`  | Compact, square controls              | 26 / 32 / 40 px                                   |
+| `modern` | Rounded controls with neutral accents | 28 / 36 / 42 px                                   |
 
 With the `@spark` registry configured in `components.json`, install the theme you want. For example, to use Modern, run
 
@@ -23,7 +23,7 @@ Import one theme near the top of your global stylesheet so portals inherit its t
 @import './components/css/modern/index.css';
 ```
 
-For the compact theme, use `@spark/spark-theme-default` and `./components/css/default/index.css`. The display bench uses the import in `src-display/sample-styles.css`. Storybook has its own **Theme** toolbar.
+For the compact theme, use `@spark/spark-theme-retro` and `./components/css/retro/index.css`. The display bench uses the import in `src-display/sample-styles.css`. Storybook has its own **Theme** toolbar.
 
 To make a project theme, copy a theme folder as a sibling and point the import at its `index.css`. Keep semantic roles in place and edit their values in `tokens.css`. Use `data-layout` for groups and `data-combo` for rows with icons, labels and actions. Modern derives layout padding from the row minimum and adds one list inset to the control radius for floating panels.
 
@@ -219,8 +219,8 @@ Nothing in the default component setup imports Tailwind, uses utility classes, o
 /* Your application's CSS entry. Configure Tailwind in your application build. */
 @layer theme, base, spark.tokens, spark.base, spark.components, components, utilities;
 @import 'tailwindcss';
-@import './components/css/default/index.css';
-@import './components/css/default/tailwind.css';
+@import './components/css/retro/index.css';
+@import './components/css/retro/tailwind.css';
 ```
 
 You can then add literal utility strings to `className` / `class` in the public wrappers, or through `parts`. Include those installed source files in your Tailwind source scanning. With this order, normal utilities override Spark's component layer. Utilities that reference Spark tokens use the selected theme's values or your own definitions. Tailwind's optional reset is the application's choice.
@@ -229,6 +229,6 @@ You can then add literal utility strings to `className` / `class` in the public 
 
 Keep functional positioning, layer indices, presence behavior, native focus indicators, and hidden inputs intact when customizing. For machine-managed element IDs, configure `parts.root.ids` where supported instead of overriding an individual part's `id`; the positioning and dismissal code queries those IDs. Dialog scrolling belongs to its fixed positioner, allowing nested inline popovers to overflow the content correctly.
 
-Normal registry installations preserve edited files when overwrite is declined. A component reinstall leaves theme folders alone. Keep customized themes in a project-named folder so you can reinstall the default theme independently.
+Normal registry installations preserve edited files when overwrite is declined. A component reinstall leaves theme folders alone. Keep customized themes in a project-named folder so you can reinstall the `retro` theme independently.
 
 After distributed-source edits, run `pnpm registry:build`. `pnpm verify-imports` checks consumer-compatible imports. `pnpm test:registry` installs and builds actual React/Svelte consumers without Tailwind; `pnpm test:styling` checks functional defaults, both test themes, and optional Tailwind; `pnpm test:browser` exercises the same installed APIs across those modes. Run those three suites sequentially because they share consumer fixtures. The latter two change the theme import in each consumer's global CSS and restore the file afterward. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` for the available browser if needed.

@@ -24,8 +24,8 @@ Nothing in the default component setup imports Tailwind, uses utility classes, o
 /* Your application's CSS entry. Configure Tailwind in your application build. */
 @layer theme, base, spark.tokens, spark.base, spark.components, components, utilities;
 @import 'tailwindcss';
-@import '<components>/css/default/index.css';
-@import '<components>/css/default/tailwind.css';
+@import '<components>/css/retro/index.css';
+@import '<components>/css/retro/tailwind.css';
 ```
 
 You can then add literal utility strings to `className` / `class` in the public wrappers, or through `parts`. Include those installed source files in your Tailwind source scanning. With this order, normal utilities override Spark's component layer. Utilities that reference Spark tokens use the selected theme's values or your own definitions. Tailwind's optional reset is the application's choice.

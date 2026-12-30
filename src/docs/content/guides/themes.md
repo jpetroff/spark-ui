@@ -4,10 +4,10 @@ A theme is a folder of CSS in your project. It holds every visual decision, and 
 
 ## Included themes
 
-| Theme     | Character                     | Row height at `sm`, `default`, `lg` |
-| --------- | ----------------------------- | ----------------------------------- |
-| `default` | Compact, with square controls | 26, 32, 40 px                       |
-| `modern`  | Rounded, with neutral accents | 28, 36, 42 px                       |
+| Theme    | Character                     | Row height at `sm`, `default`, `lg` |
+| -------- | ----------------------------- | ----------------------------------- |
+| `retro`  | Compact, with square controls | 26, 32, 40 px                       |
+| `modern` | Rounded, with neutral accents | 28, 36, 42 px                       |
 
 Both are dark. This site uses `modern`. Import one theme, once, in your global stylesheet.
 

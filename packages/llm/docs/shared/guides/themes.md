@@ -1,6 +1,6 @@
 # Themes
 
-Install spark-theme-default or spark-theme-modern from the configured registry. Import one theme globally from the installed components CSS directory so portals inherit the same tokens.
+Install spark-theme-retro or spark-theme-modern from the configured registry. Import one theme globally from the installed components CSS directory so portals inherit the same tokens.
 
 To make a project theme, copy a theme folder as a sibling and point the import at its `index.css`. Keep semantic roles in place and edit their values in `tokens.css`. Use `data-layout` for groups and `data-combo` for rows with icons, labels and actions. Modern derives layout padding from the row minimum and adds one list inset to the control radius for floating panels.
 

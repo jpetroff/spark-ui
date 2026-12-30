@@ -105,7 +105,7 @@ Start `pnpm dev`, then run this from a consumer project already initialized with
 pnpm dlx shadcn@latest add http://localhost:5173/r/button.json
 ```
 
-Button uses the same framework layout as the other components: `button/index.tsx` for React or `button/index.ts` for Svelte, plus its framework implementation, shared variants, and stylesheet. The registry also includes `_spark/utils/spark-utils.ts`, installs `clsx`, and resolves the shared `spark-styles` dependency. Imports are rewritten to relative paths; consumers need no Spark aliases. The existing `button.json` URL remains a React alias for `button-react.json`. ListItem (`list-item-react`, `list-item-svelte`, with the `list-item.json` React alias) is a native item of the same layout; it is a display-only row, and no other component imports it. The registry build adds a package to an item's `registryDependencies` whenever that item imports another package's native item. Components load their functional CSS automatically. Install `spark-theme-default` or `spark-theme-modern` separately and import the chosen stylesheet globally. See [styling and customization](packages/styles/README.md) for theme installation, customization, and optional Tailwind integration.
+Button uses the same framework layout as the other components: `button/index.tsx` for React or `button/index.ts` for Svelte, plus its framework implementation, shared variants, and stylesheet. The registry also includes `_spark/utils/spark-utils.ts`, installs `clsx`, and resolves the shared `spark-styles` dependency. Imports are rewritten to relative paths; consumers need no Spark aliases. The existing `button.json` URL remains a React alias for `button-react.json`. ListItem (`list-item-react`, `list-item-svelte`, with the `list-item.json` React alias) is a native item of the same layout; it is a display-only row, and no other component imports it. The registry build adds a package to an item's `registryDependencies` whenever that item imports another package's native item. Components load their functional CSS automatically. Install `spark-theme-retro` or `spark-theme-modern` separately and import the chosen stylesheet globally. See [styling and customization](packages/styles/README.md) for theme installation, customization, and optional Tailwind integration.
 
 To publish, set `homepage` in `registry.json` to your public URL (the registry is served from `<homepage>/r`), run a build, and host `dist/` as static files. It contains the landing page and the registry. Consumers can then use the deployed item URL or configure their own namespace:
 
@@ -154,12 +154,12 @@ Native framework items declare `meta.framework` (`react` or `svelte`) in `regist
 
 `pnpm dev` generates the registry JSON once, before the server starts. Re-run `pnpm registry:build` after editing source to refresh the copy served at `/r/`; component previews update through Vite HMR. Each changed build adds a release directory to `public/r/`, and `pnpm build` copies them all. When local builds get slow, run `make registry-prune` to keep only the current release. Don't prune a deployed registry that consumers still install from.
 
-Storybook loads every theme in `packages/themes/src/<name>/index.css`. Use the **Theme** toolbar to switch between the compact `default` theme and the rounded `modern` theme. Storybook keeps the choice in the URL (`&globals=theme:modern`). A new theme directory appears there without configuration. To choose themes when starting or building Storybook:
+Storybook loads every theme in `packages/themes/src/<name>/index.css`. Use the **Theme** toolbar to switch between the compact `retro` theme and the rounded `modern` theme. Storybook keeps the choice in the URL (`&globals=theme:modern`). A new theme directory appears there without configuration. To choose themes when starting or building Storybook:
 
 ```sh
 STORYBOOK_THEME=<name> pnpm storybook             # start on <name>, keep the dropdown
 STORYBOOK_THEMES=<name> pnpm storybook:build      # ship <name> only, no dropdown
-STORYBOOK_THEMES=default,<name> pnpm storybook    # limit the dropdown
+STORYBOOK_THEMES=retro,<name> pnpm storybook      # limit the dropdown
 ```
 
 Unknown names in these variables stop Storybook at startup. A theme in a URL that Storybook no longer offers falls back to the initial theme. The display bench takes its theme from the import in `src-display/sample-styles.css`.
