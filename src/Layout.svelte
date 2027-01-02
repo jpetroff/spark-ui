@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
-  import SparkIcon from './SparkIcon.svelte'
+  import { sparkIcon } from './assets/icons.svelte'
 
   interface Props {
     children: Snippet
@@ -14,7 +14,7 @@
     { href: '/docs', label: 'Docs' },
     { href: '#', label: 'Design principles' },
     { href: '#', label: 'Storybook' },
-    { href: '#', label: 'Installation' },
+    { href: '/#installation', label: 'Installation' },
   ]
 </script>
 
@@ -24,7 +24,7 @@
       href="/"
       class="inline-flex items-center gap-3 text-[26px] leading-[1.2] font-[625] tracking-[-0.035em]"
     >
-      <SparkIcon size={36} class="text-spark" />
+      {@render sparkIcon({ size: 36, class: 'text-spark' })}
       Spark UI
     </a>
     <nav class="flex flex-wrap font-medium text-ash" aria-label="Main">

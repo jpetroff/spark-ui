@@ -1,5 +1,8 @@
 @import 'tailwindcss' source('./');
 @import './fonts/fonts.css';
+@import '../packages/themes/src/modern/tokens.css';
+@import '../packages/themes/src/modern/layout.css';
+@import '../packages/themes/src/modern/combo.css';
 
 @theme static {
   --font-sans: 'PT Root UI', sans-serif;
@@ -93,17 +96,17 @@
   display: grid;
   border-bottom: 1px solid var(--color-ruling);
 }
-.split.by-half {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.split.by-7-5 {
-  grid-template-columns: 7fr 5fr;
-}
 .split > div {
   padding-inline: var(--inset);
   min-width: 0;
 }
 @media (width > 830px) {
+  .split.by-half {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split.by-7-5 {
+    grid-template-columns: 7fr 5fr;
+  }
   .split > div + div {
     border-left: 1px solid var(--color-ruling);
   }

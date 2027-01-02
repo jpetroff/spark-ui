@@ -9,6 +9,10 @@
       content="Spark UI component source, layout conventions and size profiles for React and Svelte."
     />
     <title>Spark UI | Design system for complex applications</title>
+    <!-- Component chunks may load first. Keep Tailwind's reset below Spark's layout rules. -->
+    <style>
+      @layer theme, base, spark, components, utilities;
+    </style>
   </head>
   <body id="top">
     <div id="root"></div>

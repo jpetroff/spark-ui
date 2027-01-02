@@ -5,7 +5,7 @@
   import Markdown, { type PageHeading } from './Markdown.svelte'
   import { home, sections } from './pages'
   import { router } from './router.svelte'
-  import StorybookIcon from '../assets/icon-storybook-inverse.svg?url'
+  import { storybookIcon } from '../assets/icons.svelte'
 
   const page = $derived(router.view.page)
   const source = $derived(router.view.source)
@@ -55,7 +55,7 @@
           <div class="mt-6 mb-1 font-medium">{section.title}</div>
           {#if section.title == 'Components'}
             <a data-layout="row" data-combo="block" class="spark-docs-rich-link" href="/storybook">
-              <img src={StorybookIcon} alt="Storybook Logo"/>
+              {@render storybookIcon({ class: 'h-6 w-auto' })}
               <span>Available in&nbsp;Storybook</span>
             </a>
           {:else}
@@ -155,9 +155,6 @@
     border: var(--color-ruling) 1px solid;
     border-radius: 4px;
     margin-inline: calc(-1 * var(--space-row-inline));
-  }
-  .spark-docs-rich-link > img {
-    block-size: 24px;
   }
   @media (max-width: 1199px) {
     .docs { grid-template-columns: var(--side) minmax(0, 1fr); }

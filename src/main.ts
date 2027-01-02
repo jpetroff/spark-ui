@@ -1,10 +1,10 @@
 import { mount } from 'svelte'
+// Load Tailwind's reset before the Spark layout and combo layers.
+import './styles.css'
 import App from './App.svelte'
 import { inDocs } from './docs/path'
-import './styles.css'
 
-// Links between the landing page and the docs are full page loads, so the Spark theme that Docs
-// imports never reaches the landing page. Within the docs, router.svelte.ts swaps the page.
+// Only Docs loads the full Spark theme. Within the docs, router.svelte.ts swaps the page.
 const Page = inDocs(location.pathname) ? (await import('./docs/Docs.svelte')).default : App
 
 mount(Page, { target: document.getElementById('root')! })

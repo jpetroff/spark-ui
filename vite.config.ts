@@ -40,7 +40,23 @@ function registryRoutes(): Plugin {
 
 // The public landing page in src/, with the shadcn registry at /r/.
 export default defineConfig({
-  plugins: [svelte(), tailwindcss(), registryRoutes()],
+  plugins: [
+    svelte(),
+    tailwindcss(),
+    registryRoutes(),
+    {
+      name: 'spark-local-storybook',
+      configureServer(server) {
+        // The public host serves the catalog at /storybook. Use the local build when available.
+        server.middlewares.use((req, res, next) => {
+          if (req.url !== '/storybook' || !fs.existsSync('storybook-static/index.html'))
+            return next()
+          res.writeHead(302, { Location: '/storybook-static/' })
+          res.end()
+        })
+      },
+    },
+  ],
   resolve,
   server: {
     // Registry items link to this port through `homepage` in registry.json, so never pick another.

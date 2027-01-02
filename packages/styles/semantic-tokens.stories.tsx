@@ -242,6 +242,18 @@ const colors: TokenTable[] = [
     ],
   },
   {
+    title: 'JSON syntax',
+    tokens: [
+      ['--color-json-foreground', 'Braces, and any JSON text without a more specific color.'],
+      ['--color-json-key', 'Property names in a JSON tree.'],
+      ['--color-json-string', 'String values and errors.'],
+      ['--color-json-number', 'Number and date values.'],
+      ['--color-json-boolean', 'Boolean values and functions.'],
+      ['--color-json-accent', 'Regular expressions and constructor names.'],
+      ['--color-json-muted', 'Null and undefined values, colons and collapsed previews.'],
+    ],
+  },
+  {
     title: 'Feedback',
     tokens: (['info', 'success', 'warning', 'danger'] as const).flatMap(
       (status) =>
