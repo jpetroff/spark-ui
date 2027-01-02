@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/spark-logo-dark.svg" />
+  <img src=".github/assets/spark-logo-light.svg" alt="Spark UI logo" height="72" />
+</picture>
+
 # Spark UI
 
 A pnpm workspace for React and Svelte components distributed as source through a [shadcn registry](https://ui.shadcn.com/docs/registry). Components live in source directories and share the root project dependencies and TypeScript aliases. Consumers copy components into their own codebase with the shadcn CLI.
