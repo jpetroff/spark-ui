@@ -59,6 +59,7 @@
 <style>
   [role='status'] {
     position: fixed;
+    border-radius: var(--radius-site);
     right: 24px;
     bottom: calc(var(--footer) + 16px);
     z-index: 10;

@@ -4,7 +4,7 @@ import { defineConfig, type Connect, type Plugin } from 'vite'
 import fs from 'node:fs'
 import path from 'node:path'
 import { coderHosts } from './coder-hosts.ts'
-import { resolve } from './vite.shared.ts'
+import { fsDeny, resolve } from './vite.shared.ts'
 
 // Registry clients must get JSON or a clear 404, never the app's HTML fallback. `/r/` files are
 // read from disk here: Vite's public-file index can lag behind a `registry:build` that adds files.
@@ -59,9 +59,10 @@ export default defineConfig({
   ],
   resolve,
   server: {
-    // Registry items link to this port through `homepage` in registry.json, so never pick another.
+    // Local registry items link to this port (see scripts/registry.ts), so never pick another.
     port: 5173,
     strictPort: true,
     allowedHosts: coderHosts(5173),
+    fs: { deny: fsDeny },
   },
 })

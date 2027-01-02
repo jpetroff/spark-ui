@@ -46,7 +46,7 @@ storybook: ## Storybook on :6006 [STORYBOOK_THEME=...] [STORYBOOK_THEMES=...]
 	pnpm storybook
 
 ##@ Build and serve
-build: ## Landing page and registry into dist/ [REGISTRY_BASE_URL=...]
+build: ## Public site and registry into dist/ (needs REGISTRY_BASE_URL=https://.../r)
 	pnpm build
 
 preview: ## Serve dist/ on :4173
@@ -58,7 +58,7 @@ storybook-build: ## Static Storybook into storybook-static/
 storybook-preview: ## Serve storybook-static/ on :6006
 	pnpm storybook:preview
 
-registry: ## Rebuild public/r/ after editing component sources [REGISTRY_BASE_URL=...]
+registry: ## Rebuild the local registry in public/r/ after editing component sources
 	pnpm registry:build
 
 registry-prune: ## Delete every old release in public/r/ and rebuild the current one

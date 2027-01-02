@@ -113,6 +113,7 @@
     width: max-content;
     max-width: 220px;
     padding: 3px 8px;
+    border-radius: var(--radius-site);
     background: var(--color-spark);
     color: var(--color-carbon);
     font: 500 13px/20px var(--font-sans);

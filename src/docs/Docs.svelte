@@ -118,6 +118,7 @@
     min-height: var(--view);
   }
   .side { border-right: 1px solid var(--color-ruling); }
+  .toggle, nav a { border-radius: var(--radius-site); }
   .toggle { display: none; }
   nav {
     position: sticky;

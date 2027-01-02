@@ -12,6 +12,7 @@
   div {
     padding: 18px 20px;
     overflow-x: auto;
+    border-radius: var(--radius-site);
     border: 1px solid var(--color-ruling);
     background: var(--color-jet);
     color: var(--color-ash);

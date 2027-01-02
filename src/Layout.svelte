@@ -4,10 +4,14 @@
 
   interface Props {
     children: Snippet
-    /** Keeps the header on screen, except on small screens. */
-    pinned?: boolean
+    /** True pins the header on desktop. "always" also pins it when the nav wraps. */
+    pinned?: boolean | 'always'
+    /** The landing page lights the header mark and the rules below it. */
+    illuminated?: boolean
   }
-  let { children, pinned = false }: Props = $props()
+  let { children, pinned = false, illuminated = false }: Props = $props()
+
+  let headerHeight = $state(80)
 
   // '#' marks pages that don't exist yet.
   const links = [
@@ -18,13 +22,21 @@
   ]
 </script>
 
-<div class="sheet mx-auto border-x border-ruling" class:pinned>
-  <header class="flex min-h-20 flex-wrap items-center justify-between gap-3 border-b border-ruling">
+<div
+  class="sheet mx-auto border-x border-ruling"
+  class:pinned
+  class:always={pinned === 'always'}
+  class:illuminated
+>
+  <header
+    bind:offsetHeight={headerHeight}
+    class="flex min-h-20 flex-wrap items-center justify-between gap-3 border-b border-ruling"
+  >
     <a
       href="/"
       class="inline-flex items-center gap-3 text-[26px] leading-[1.2] font-[625] tracking-[-0.035em]"
     >
-      {@render sparkIcon({ size: 36, class: 'text-spark' })}
+      {@render sparkIcon({ on: illuminated, size: 36, class: 'text-spark' })}
       Spark UI
     </a>
     <nav class="flex flex-wrap font-medium text-ash" aria-label="Main">
@@ -34,7 +46,9 @@
     </nav>
   </header>
 
-  <main>{@render children()}</main>
+  <main style:--header={pinned === 'always' ? `${headerHeight}px` : undefined}>
+    {@render children()}
+  </main>
 
   <footer class="flex items-center justify-between gap-6 border-t border-ruling text-ash">
     <span>Spark UI</span>
@@ -59,10 +73,14 @@
   header, footer {
     padding-inline: calc(var(--inset) / 2) var(--inset);
   }
+  header { border-radius: 0 0 var(--radius-site) var(--radius-site); }
+  header a, footer a { border-radius: var(--radius-site); }
   .header-nav-link {
     font-family: var(--font-header);
   }
   main { flex: 1 0 auto; }
+  /* Keep section links and keyboard focus below the wrapped navigation. */
+  .always main :global(*) { scroll-margin-top: var(--header); }
   .pinned { --header: 80px; }
   .pinned header {
     position: sticky;
@@ -71,11 +89,20 @@
     height: var(--header);
     background: var(--color-carbon);
   }
+  @supports (backdrop-filter: blur(1px)) {
+    @media not (prefers-reduced-transparency: reduce) {
+      .pinned.illuminated header {
+        background: color-mix(in srgb, var(--color-carbon) 78%, transparent);
+        backdrop-filter: blur(6px);
+      }
+    }
+  }
   footer {
     position: sticky;
     bottom: 0;
     z-index: 5;
     height: var(--footer);
+    border-radius: var(--radius-site) var(--radius-site) 0 0;
     /* Covers the border of the last section. */
     margin-top: -1px;
     background: var(--color-carbon);
@@ -107,8 +134,9 @@
       --inset: 24px;
       --gutter: 16px;
     }
-    .pinned { --header: 0px; }
-    .pinned header { position: static; height: auto; }
+    .pinned:not(.always) { --header: 0px; }
+    .pinned:not(.always) header { position: static; }
+    .pinned header { height: auto; }
     header { padding-block: 16px; }
     nav { column-gap: 20px; font-size: 14px; }
   }

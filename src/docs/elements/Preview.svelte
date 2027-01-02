@@ -90,6 +90,7 @@
 <style>
   .stage {
     isolation: isolate;
+    border-radius: var(--radius-site);
     padding: 32px;
     overflow-x: auto;
     border: 1px solid var(--color-ruling);
@@ -101,7 +102,14 @@
   .end { display: grid; justify-items: end; }
   .pinned { display: grid; justify-items: center; }
   .pinned .content { width: fit-content; max-width: 100%; }
-  .preview > :global(* + *) { margin-top: 0; border-top: 0; }
+  /* A preview and its source share one outline. */
+  .stage:has(~ :global(:not([hidden]))) { border-radius: var(--radius-site) var(--radius-site) 0 0; }
+  .preview > :global(* + *) {
+    margin-top: 0;
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
   @media (max-width: 520px) {
     .stage { padding: 20px 16px; }
   }

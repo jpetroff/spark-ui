@@ -29,6 +29,7 @@
     place-items: center;
     width: 28px;
     height: 28px;
+    border-radius: var(--radius-site);
     border: 1px solid var(--color-crossing);
     color: var(--color-spark);
     font: 500 14px/1 var(--font-mono);

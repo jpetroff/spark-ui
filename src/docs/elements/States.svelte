@@ -75,7 +75,11 @@
 {/if}
 
 <style>
-  .states { padding: 28px 32px; border: 1px solid var(--color-ruling); }
+  .states {
+    padding: 28px 32px;
+    border: 1px solid var(--color-ruling);
+    border-radius: var(--radius-site);
+  }
   .cells {
     display: flex;
     flex-wrap: wrap;

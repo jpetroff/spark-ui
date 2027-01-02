@@ -56,12 +56,14 @@
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     border: 1px solid var(--color-ruling);
+    border-radius: var(--radius-site);
     font-size: 15px;
     line-height: 1.5;
   }
   .sample {
     display: grid;
     align-content: center;
+    border-radius: var(--radius-site) 0 0 var(--radius-site);
     gap: 4px;
     padding: 24px;
     font-family: var(--font-family-ui);
@@ -74,6 +76,7 @@
   li.pass { color: var(--color-text-success); }
   @media (max-width: 830px) {
     .contrast { grid-template-columns: minmax(0, 1fr); }
+    .sample { border-radius: var(--radius-site) var(--radius-site) 0 0; }
     .facts { border-top: 1px solid var(--color-ruling); border-left: 0; }
   }
 </style>

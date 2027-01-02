@@ -7,7 +7,7 @@
   color: var(--color-ash);
   font: 400 16px/1.53 var(--font-sans);
 
-  > * + * {
+  > * + :not(:where([role='tabpanel'] *)) {
     margin-top: 20px;
   }
   > p {
@@ -44,6 +44,10 @@
   }
   > h2 + h3 {
     margin-top: 24px;
+  }
+
+  :where(a, summary, img, mark):not([data-preview] *) {
+    border-radius: var(--radius-site);
   }
 
   .anchor {
@@ -229,6 +233,7 @@
   code:not(pre *, [data-preview] *) {
     padding: 0.12em 0.35em;
     background: var(--color-metal);
+    border-radius: var(--radius-site);
     color: var(--color-chalk);
     font: 0.86em var(--font-mono);
     overflow-wrap: anywhere;

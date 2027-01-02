@@ -65,7 +65,8 @@ for (const framework of ['react', 'svelte']) {
       for (const sample of samples) {
         const body = read(base + '/examples/' + sample)
         assert.ok(body.includes(framework === 'react' ? '```tsx' : '```svelte'))
-        assert.doesNotMatch(body, /@spark\/|@\/components\/ui|\{\{ui\}\}|coder\.intranet/)
+        assert.doesNotMatch(body, /@spark\/|@\/components\/ui|\{\{ui\}\}/)
+        assert.doesNotMatch(body, /https?:\/\/[\w.-]+\.(?:intranet|internal|corp)\b/)
       }
     }
     const before = fs.statSync(file('.spark-ui/manifest.json')).mtimeMs

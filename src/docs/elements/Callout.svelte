@@ -40,6 +40,7 @@
     grid-template-columns: 20px minmax(0, 1fr);
     gap: 14px;
     padding: 16px 20px;
+    border-radius: var(--radius-site);
     border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
     background: color-mix(in srgb, var(--fill) 35%, transparent);
   }

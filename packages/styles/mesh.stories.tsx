@@ -7,17 +7,20 @@ import styles from '../../src/styles.css?inline'
 const meta = {
   parameters: { layout: 'fullscreen' },
   tags: ['!autodocs'],
-  render: () => (
+  render: (_, { loaded }) => (
     <div
+      style={loaded.docs ? { maxWidth: 744, margin: 'auto', padding: 32 } : undefined}
       ref={(target) => {
         if (!target) return
-        // The landing page carries its own tokens and loads its reset before Spark.
+        // The site loads its own reset before Spark. Only docs need the full component theme.
         const theme = document.querySelector<HTMLStyleElement>('#spark-theme')
-        if (theme) theme.media = 'not all'
+        if (theme && !loaded.docs) theme.media = 'not all'
         const sheet = document.createElement('style')
         sheet.textContent = styles
         document.head.prepend(sheet)
-        const app = mount(App, { target })
+        const app = loaded.docs
+          ? mount(loaded.docs.Markdown, { target, props: { source: loaded.docs.source } })
+          : mount(App, { target })
         return () => {
           void unmount(app)
           sheet.remove()
@@ -33,6 +36,12 @@ type Story = StoryObj<typeof meta>
 /** Click the mesh to cycle palettes, or resize the viewport to check its crop. */
 export const LandingPage: Story = {
   play: async ({ canvas, userEvent }) => {
+    // The source of the light uses the same ON drawing as the closing mark.
+    const brand = canvas.getByRole('link', { name: 'Spark UI' })
+    const note = canvas.getByRole('region', { name: /Spark UI puts good design/ })
+    const mark = brand.querySelector('svg path')
+    await expect(mark).toHaveAttribute('d', note.querySelector('svg path')!.getAttribute('d')!)
+
     const mesh = canvas.getByRole('button', { name: /Change mesh palette/ })
     await expect(mesh).toHaveAccessibleName(/Periwinkle/)
     await userEvent.click(mesh)
@@ -41,6 +50,18 @@ export const LandingPage: Story = {
     await expect(mesh).toHaveAccessibleName(/Apricot/)
     await userEvent.keyboard(' ')
     await expect(mesh).toHaveAccessibleName(/Periwinkle/)
+  },
+}
+
+/** Review the sticky navigation against the bright folds of the mesh. */
+export const HeaderOverMesh: Story = {
+  play: async ({ canvas }) => {
+    const header = canvas.getByRole('banner')
+    const mesh = canvas.getByRole('button', { name: /Change mesh palette/ })
+    window.scrollBy(0, mesh.getBoundingClientRect().top)
+    await expect(header.getBoundingClientRect().top).toBe(0)
+    await expect(mesh.getBoundingClientRect().top).toBeLessThan(header.offsetHeight)
+    await expect(canvas.getByRole('link', { name: 'Installation' })).toBeVisible()
   },
 }
 
@@ -53,6 +74,11 @@ export const Installation: Story = {
       'href',
       '/#installation',
     )
+    section.scrollIntoView()
+    const header = canvas.getByRole('banner').getBoundingClientRect()
+    await expect(header.top).toBe(0)
+    await expect(section.getBoundingClientRect().top).toBeGreaterThanOrEqual(header.bottom - 1)
+
     const components = canvas.getByRole('link', { name: 'All components' })
     await expect(components).toHaveAttribute('href', '/storybook')
     // The Storybook icon takes its size from the caller and its color from the link.
@@ -153,5 +179,26 @@ export const ProjectNote: Story = {
     const link = canvas.getByRole('link', { name: 'Contribute on GitHub' })
     await expect(section).toContainElement(link)
     await expect(link).toHaveAttribute('href', 'https://github.com/jpetroff/spark-ui')
+  },
+}
+
+/** The docs authoring guide exercises the site's Markdown elements and live previews. */
+export const Documentation: Story = {
+  loaders: [
+    async () => {
+      const { default: Markdown } = await import('../../src/docs/Markdown.svelte')
+      const { default: source } = await import('../../src/docs/content/writing.md?raw')
+      return { docs: { Markdown, source } }
+    },
+  ],
+  play: async ({ canvas, userEvent }) => {
+    const note = canvas.getAllByRole('note')[0]!
+    await expect(note).toHaveStyle({ borderRadius: '3px' })
+    const summary = canvas.getByText('Why is this hidden?', { selector: 'summary' })
+    const details = summary.closest('details')
+    await userEvent.click(summary)
+    await expect(details).toHaveAttribute('open')
+    await userEvent.click(summary)
+    await expect(details).not.toHaveAttribute('open')
   },
 }

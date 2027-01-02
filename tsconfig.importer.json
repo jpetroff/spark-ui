@@ -10,6 +10,10 @@
     "types": ["node"]
   },
   "include": [
+    "scripts/registry.ts",
+    "scripts/release.ts",
+    "scripts/release-scan.ts",
+    "scripts/release-scan.test.ts",
     "scripts/storybook-release.ts",
     "scripts/vendor/graph.ts",
     "scripts/vendor/import.ts",

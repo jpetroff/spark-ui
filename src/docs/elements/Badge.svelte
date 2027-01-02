@@ -32,6 +32,7 @@
 <style>
   span {
     display: inline-block;
+    border-radius: var(--radius-site);
     padding: 1px 8px;
     background: var(--color-metal);
     color: var(--color-chalk);

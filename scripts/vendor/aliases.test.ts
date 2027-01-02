@@ -185,10 +185,11 @@ test('registry output resolves aliases to canonical installed files and verifier
       }),
     )
     const paths = syncAliases(dir)
-    const run = (command: string) =>
+    const run = (command: string, env = {}) =>
       execFileSync(process.execPath, ['scripts/vendor/import.ts', command], {
         cwd: dir,
         stdio: 'pipe',
+        env: { ...process.env, ...env },
       })
     run('verify')
     run('registry')
@@ -249,6 +250,14 @@ test('registry output resolves aliases to canonical installed files and verifier
     const published = JSON.parse(fs.readFileSync(path.join(dir, 'public/r/registry.json'), 'utf8'))
     const listed = new Set(published.items.map((entry: { name: string }) => entry.name))
     assert.ok(listed.has('sample-react') && listed.has('sample-svelte'))
+    // The tracked catalog must not depend on where the registry is served.
+    const tracked = () => fs.readFileSync(path.join(dir, 'registry.json'), 'utf8')
+    const before = tracked()
+    run('registry', { REGISTRY_BASE_URL: 'https://ui.example.com/r' })
+    assert.equal(tracked(), before)
+    assert.doesNotMatch(before, /registryDependencies|https?:/)
+    const moved = fs.readFileSync(path.join(dir, 'public/r/registry.json'), 'utf8')
+    assert.match(moved, /https:\/\/ui\.example\.com\/r\/\w+\/react\/row-react\.json/)
     const neutral = JSON.parse(
       fs.readFileSync(path.join(dir, 'public/r/colors/neutral.json'), 'utf8'),
     )

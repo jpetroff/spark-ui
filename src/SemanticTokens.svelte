@@ -135,7 +135,10 @@
   label:first-of-type { padding-left: 0; }
   label input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
   label:hover { color: var(--color-chalk); }
-  label:has(:checked) { color: var(--color-spark); box-shadow: inset 0 -2px; }
+  label:has(:checked) {
+    color: var(--color-spark);
+    background: linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat;
+  }
   label:has(:focus-visible) { outline: 2px solid var(--color-spark); outline-offset: 3px; }
 
   /* Magnify the real layout and combo together, leaving the labels at reading size. */
@@ -159,6 +162,7 @@
     --side-color: var(--minor);
     position: relative;
     zoom: var(--scale);
+    border-radius: calc(var(--radius-control) / var(--scale));
     background: var(--color-jet);
     color: var(--top-color);
     outline: 1px solid var(--color-crossing);
@@ -168,6 +172,9 @@
     --y: var(--space-layout-minor);
     --top-color: var(--minor);
     --side-color: var(--major);
+  }
+  .box::before, .row, .row::after, .row > :global([data-combo~='block']) {
+    border-radius: inherit;
   }
   /* Keep the hero's hairlines and square samples at screen size as the demo zooms.
      The inherited padding moves the color boundary without breaking the pattern. */

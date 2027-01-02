@@ -200,7 +200,7 @@ A process killed after the Git merge but before saving its commit can resume by 
 
 ## 8. Registry, aliases, and validation failures
 
-The internal post-integration command is `node scripts/vendor/import.ts registry`. It regenerates framework catalogs/artifacts and updates `registry.json`, then the update workflow commits that root metadata if changed. Full `pnpm registry:build` first invokes `shadcn build` for native entries, then runs the same framework builder. Neither registry path starts an import ledger operation by itself.
+The internal post-integration command is `node scripts/vendor/import.ts registry`. It regenerates framework catalogs/artifacts and updates `registry.json`, then the update workflow commits that root metadata if changed. Full `pnpm registry:build` first invokes `shadcn build` for native entries, then runs the same framework builder through `scripts/registry.ts`. Neither registry path starts an import ledger operation by itself.
 
 | Failure                                                              | Check and recovery                                                                                                                                                                                                                                                                                                                   |
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -223,7 +223,7 @@ pnpm test:importer
 pnpm verify-imports
 pnpm check
 pnpm registry:build
-pnpm build
+REGISTRY_BASE_URL=https://ui.example.com/r pnpm build
 pnpm storybook:build
 ```
 

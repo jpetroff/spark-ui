@@ -557,8 +557,20 @@ export function buildRegistry({ output }: { output?: string } = {}) {
     ),
     ...generated,
   ]
-  emit('registry.json', stringify(catalog))
-  // `shadcn build` copied the pre-rewrite catalog; refresh it so URLs match this release.
+  // The root catalog is tracked, so generated items leave out their dependency URLs: those hold the
+  // base URL and change with every release. Published catalogs and items keep them.
+  emit(
+    'registry.json',
+    stringify({
+      ...catalog,
+      items: catalog.items.map((item: any) => {
+        if (!generatedNames.has(item.name) && item.name !== 'spark-styles') return item
+        const { registryDependencies, ...rest } = item
+        return rest
+      }),
+    }),
+  )
+  // `shadcn build` copied the root catalog; replace it with the one whose URLs match this release.
   emit('public/r/registry.json', stringify({ ...catalog, homepage: base.replace(/\/r$/, '') }))
   for (const color of baseColors) emit(`public/r/colors/${color}.json`, stringify(emptyBaseColor))
   console.log(`Built React and Svelte registry release ${release}`)

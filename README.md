@@ -107,7 +107,13 @@ pnpm dlx shadcn@latest add http://localhost:5173/r/button.json
 
 Button uses the same framework layout as the other components: `button/index.tsx` for React or `button/index.ts` for Svelte, plus its framework implementation, shared variants, and stylesheet. The registry also includes `_spark/utils/spark-utils.ts`, installs `clsx`, and resolves the shared `spark-styles` dependency. Imports are rewritten to relative paths; consumers need no Spark aliases. The existing `button.json` URL remains a React alias for `button-react.json`. ListItem (`list-item-react`, `list-item-svelte`, with the `list-item.json` React alias) is a native item of the same layout; it is a display-only row, and no other component imports it. The registry build adds a package to an item's `registryDependencies` whenever that item imports another package's native item. Components load their functional CSS automatically. Install `spark-theme-retro` or `spark-theme-modern` separately and import the chosen stylesheet globally. See [styling and customization](packages/styles/README.md) for theme installation, customization, and optional Tailwind integration.
 
-To publish, set `homepage` in `registry.json` to your public URL (the registry is served from `<homepage>/r`), run a build, and host `dist/` as static files. It contains the landing page and the registry. Consumers can then use the deployed item URL or configure their own namespace:
+To publish, build with your public registry URL and host `dist/` as static files. It contains the landing page and, at `/r/`, the registry:
+
+```sh
+REGISTRY_BASE_URL=https://YOUR_HOST/r pnpm build
+```
+
+Consumers can then use the deployed item URL or configure their own namespace:
 
 ```json
 {
@@ -121,7 +127,7 @@ To publish, set `homepage` in `registry.json` to your public URL (the registry i
 pnpm dlx shadcn@latest add @spark-ui/button
 ```
 
-The registry homepage is `https://5173--main--spark-ui--eugene.coder.intranet`, the dev server's public address, so `pnpm dev` always uses port 5173 and serves the registry at `https://5173--main--spark-ui--eugene.coder.intranet/r`. Every `registryDependencies` URL in the generated items is absolute and derived from it.
+`pnpm dev` always uses port 5173, because every `registryDependencies` URL in the generated items is absolute. The local registry uses `REGISTRY_BASE_URL` when set, then the forwarded address of a Coder workspace, then `homepage` in `registry.json` (`http://localhost:5173`). Keep `homepage` generic: the file is tracked, and no build writes your address into it.
 
 ## Adding a component
 
@@ -136,23 +142,23 @@ Native framework items declare `meta.framework` (`react` or `svelte`) in `regist
 
 ## Commands
 
-| Command                  | Purpose                                                                  |
-| ------------------------ | ------------------------------------------------------------------------ |
-| `pnpm dev`               | Build registry JSON and start the landing page with the registry         |
-| `pnpm display`           | Start the internal display bench                                         |
-| `pnpm storybook`         | Start Storybook with all component stories and guides                    |
-| `pnpm build`             | Typecheck, build registry JSON, and build the landing page into `dist/`  |
-| `pnpm preview`           | Serve `dist/` on port 4173                                               |
-| `pnpm storybook:build`   | Build and check the publishable Storybook in `storybook-static/`         |
-| `pnpm storybook:preview` | Serve `storybook-static/` on port 6006                                   |
-| `pnpm registry:build`    | Rebuild installable JSON in `public/r/` after source or metadata changes |
-| `pnpm typecheck`         | Check landing page, bench, config, stories, and workspace packages       |
-| `pnpm check`             | Check alias drift, TypeScript, and formatting                            |
-| `pnpm aliases:sync`      | Regenerate `@spark` mappings from component source roots                 |
-| `pnpm aliases:check`     | Verify `@spark` mappings without changing configuration                  |
-| `pnpm format`            | Format repository source and configuration                               |
+| Command                  | Purpose                                                            |
+| ------------------------ | ------------------------------------------------------------------ |
+| `pnpm dev`               | Build registry JSON and start the landing page with the registry   |
+| `pnpm display`           | Start the internal display bench                                   |
+| `pnpm storybook`         | Start Storybook with all component stories and guides              |
+| `pnpm build`             | Build and check the public site; needs `REGISTRY_BASE_URL`         |
+| `pnpm preview`           | Serve `dist/` on port 4173                                         |
+| `pnpm storybook:build`   | Build and check the publishable Storybook in `storybook-static/`   |
+| `pnpm storybook:preview` | Serve `storybook-static/` on port 6006                             |
+| `pnpm registry:build`    | Rebuild the local registry in `public/r/` after source changes     |
+| `pnpm typecheck`         | Check landing page, bench, config, stories, and workspace packages |
+| `pnpm check`             | Check alias drift, TypeScript, and formatting                      |
+| `pnpm aliases:sync`      | Regenerate `@spark` mappings from component source roots           |
+| `pnpm aliases:check`     | Verify `@spark` mappings without changing configuration            |
+| `pnpm format`            | Format repository source and configuration                         |
 
-`pnpm dev` generates the registry JSON once, before the server starts. Re-run `pnpm registry:build` after editing source to refresh the copy served at `/r/`; component previews update through Vite HMR. Each changed build adds a release directory to `public/r/`, and `pnpm build` copies them all. When local builds get slow, run `make registry-prune` to keep only the current release. Don't prune a deployed registry that consumers still install from.
+`pnpm dev` generates the registry JSON once, before the server starts. Re-run `pnpm registry:build` after editing source to refresh the copy served at `/r/`; component previews update through Vite HMR. Each changed build adds a release directory to `public/r/`. Run `make registry-prune` to keep only the current one. `pnpm build` never reads `public/r/`: it builds the public registry separately, so local releases and URLs stay out of `dist/`.
 
 Storybook loads every theme in `packages/themes/src/<name>/index.css`. Use the **Theme** toolbar to switch between the compact `retro` theme and the rounded `modern` theme. Storybook keeps the choice in the URL (`&globals=theme:modern`). A new theme directory appears there without configuration. To choose themes when starting or building Storybook:
 
@@ -206,7 +212,7 @@ The registry works only with the `shadcn` CLI, for React and Svelte projects ali
 ```json
 {
   "registries": {
-    "@spark": "https://5173--main--spark-ui--eugene.coder.intranet/r/{name}.json"
+    "@spark": "https://YOUR_HOST/r/{name}.json"
   }
 }
 ```
@@ -214,7 +220,7 @@ The registry works only with the `shadcn` CLI, for React and Svelte projects ali
 ```sh
 pnpm dlx shadcn@latest add @spark/dialog-svelte @spark/tabs-svelte
 pnpm dlx shadcn@latest add @spark/dialog-react
-pnpm dlx shadcn@latest add https://5173--main--spark-ui--eugene.coder.intranet/r/tabs-svelte.json
+pnpm dlx shadcn@latest add https://YOUR_HOST/r/tabs-svelte.json
 ```
 
 Use `shadcn` 4.7.0 or later: earlier versions write `@ui/…` targets as literal `@ui/` folders. Pin it in the consumer when it runs a local `shadcn` binary.
@@ -222,26 +228,26 @@ Use `shadcn` 4.7.0 or later: earlier versions write `@ui/…` targets as literal
 `shadcn add` always fetches a base color, `colors/<baseColor>.json`, from `ui.shadcn.com`. Where that host is unreachable, set `REGISTRY_URL` to Spark's registry; the build serves an empty base color for every `shadcn` base color name (Spark items carry no color variables), and nothing else is requested from `REGISTRY_URL`:
 
 ```sh
-REGISTRY_URL=https://5173--main--spark-ui--eugene.coder.intranet/r pnpm dlx shadcn@latest add @spark/toast-svelte
+REGISTRY_URL=https://YOUR_HOST/r pnpm dlx shadcn@latest add @spark/toast-svelte
 ```
 
 The dev and preview servers answer missing `/r/…` paths with a JSON 404, never the app's HTML.
 
-Public React and Svelte items, `spark-styles`, and the themes are listed in the root `registry.json` (served as `r/registry.json`). `registry.react.json` and `registry.svelte.json` are generated catalogs.
+Public React and Svelte items, `spark-styles`, and the themes are listed in the root `registry.json`. Its generated items leave out their dependency URLs; the served `r/registry.json` has them. `registry.react.json` and `registry.svelte.json` are generated catalogs.
 
 The installed layout is `<ui alias>/<component>/index.tsx` (React) or `index.ts` (Svelte), `styles.css`, `react/` or `svelte/`, and `common/`. Every item, including the internal `source-*` dependencies, is `registry:lib`, and every file is a `registry:file` with an alias-prefixed target such as `@ui/select/index.tsx`; the registry build fails otherwise. The `shadcn` CLI resolves `@ui/` and `@components/` against the consumer's aliases and writes `registry:file` content unchanged, so `.svelte` files install as published. Shared files, including `spark-utils.ts`, install under `<ui alias>/_spark/`. Themes install under `<components alias>/css/<theme>/` (`@components/css/…` targets). Workspace `@spark/` imports are rewritten to normal relative imports during registry generation; consumers need no Spark aliases, Ark packages, or Zag packages. Each source module has one canonical target and one internal registry item; a public item explicitly lists its complete dependency closure, avoiding registry cycles. Installing another component reuses the same context/store/layer-stack files.
 
 Third-party packages such as Floating UI, Internationalized Date, and framework runtimes remain npm dependencies. Node ambient types are declared because upstream sources reference `process` and `Error.captureStackTrace`. Preserve the included Ark/Zag license notices when redistributing.
 
-For production, set the public registry URL before building. The base URL is taken from `REGISTRY_BASE_URL` when set, otherwise from `registry.json` `homepage` + `/r`:
+For production, set the public registry URL:
 
 ```sh
-REGISTRY_BASE_URL=https://your-domain.example/r pnpm registry:build
+REGISTRY_BASE_URL=https://YOUR_HOST/r pnpm build
 ```
 
-Check that no local URLs remain: `grep -rlE '127\.0\.0\.1|localhost' public/r/*.json public/r/react public/r/svelte` should print nothing. Old release directories under `public/r/<hash>/` keep their original URLs. `pnpm test:registry` builds its registry against a temporary `127.0.0.1` server into `.vendor-tests/registry/`, never into the served `public/r`.
+The build stops if the URL is missing, does not use HTTPS, or points to a private host. Afterwards it fails if `dist/` contains internal hostnames, local paths, credentials, or source maps (`scripts/release-scan.ts`, shared with the Storybook build). `pnpm test:registry` builds its registry against a temporary `127.0.0.1` server into `.vendor-tests/registry/`, never into the served `public/r`.
 
-Publish the entire `public/r` directory. Retain previous release directories: public aliases point to immutable, content-addressed release dependencies. Release identity includes the locked graph, source contents, and registry base URL. Do not mix shared sources from different releases in one consumer project; upgrade interacting components together. Registry CLI overwrite is not a three-way merge for consumer customizations.
+Publish the entire `dist/r` directory. It holds only the current release, so keep the `/r/<hash>/` directories already on the host: public aliases point to immutable, content-addressed release dependencies, and cached items can still request older ones. Release identity includes the locked graph, source contents, and registry base URL. Do not mix shared sources from different releases in one consumer project; upgrade interacting components together. Registry CLI overwrite is not a three-way merge for consumer customizations.
 
 ### Upstream update branches
 
@@ -288,7 +294,7 @@ If the target merge conflicts, resolve and commit on the target, then rerun the 
 pnpm test:importer       # parsing, dependency closure, version constraints, Git merge conflicts
 pnpm verify-imports
 pnpm check              # alias drift, app, imported React/Svelte types, authored formatting
-pnpm build
+REGISTRY_BASE_URL=https://ui.example.com/r pnpm build
 pnpm storybook:build
 pnpm test:registry       # real CLIs, isolated installs, reversed installation order, type checks
 pnpm exec playwright install chromium

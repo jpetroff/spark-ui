@@ -71,6 +71,7 @@
     --code-token-deleted: var(--color-text-danger);
     --code-token-changed: var(--color-text-warning);
     min-width: 0;
+    border-radius: var(--radius-site);
     border: 1px solid var(--color-ruling);
     background: var(--color-jet);
   }
@@ -81,6 +82,7 @@
     font: 13px/1.5 var(--font-mono);
   }
   .body { position: relative; }
+  pre, .copy, figure > button { border-radius: var(--radius-site); }
   pre {
     padding-block: 18px;
     overflow-x: auto;

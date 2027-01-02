@@ -4,10 +4,10 @@
  * "Publishing Storybook".
  */
 import { createHash } from 'node:crypto'
-import { cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
-import { join, relative } from 'node:path'
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { assertPublishable } from './release-scan.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const out = join(root, 'storybook-static')
@@ -68,38 +68,8 @@ if (!existsSync(npmLicenses)) throw new Error(`Vite did not write ${npmLicenses}
 cpSync(join(root, 'packages/shared/src/licenses'), licenses, { recursive: true })
 cpSync(join(root, 'src-display/fonts/OFL.txt'), join(licenses, 'fonts-OFL.txt'))
 
-const files = readdirSync(out, { recursive: true, withFileTypes: true })
-  .filter((entry) => entry.isFile())
-  .map((entry) => join(entry.parentPath, entry.name))
-
-const forbiddenFiles = [/PP-?Mori/i, /(^|\/)project\.json$/, /\.map$/, /(^|\/)\.env/]
-const forbiddenText: [string, RegExp | string][] = [
-  ['PP Mori', /PP ?Mori|PangramPangram/i],
-  ['local path', root.replace(/\/$/, '')],
-  ['home directory', `${homedir()}/`],
-  ['internal hostname', /\.intranet\b|https?:\/\/[\w.-]+\.(?:internal|corp)\b/i],
-  ['private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
-  ['GitHub token', /\b(?:gh[pousr]_[A-Za-z0-9]{36}|github_pat_\w{22})/],
-  ['AWS key', /\bAKIA[0-9A-Z]{16}\b/],
-  ['Google API key', /\bAIza[\w-]{35}/],
-  ['Slack token', /\bxox[abprs]-[\w-]{10}/],
-  ['API secret', /\bsk-[A-Za-z0-9_-]{32}/],
-  ['source map', /[#@] sourceMappingURL=/],
-]
-
-const problems: string[] = []
-for (const file of files) {
-  const name = relative(out, file)
-  if (forbiddenFiles.some((pattern) => pattern.test(name))) problems.push(`${name}: forbidden file`)
-  const text = readFileSync(file, 'latin1')
-  for (const [label, pattern] of forbiddenText) {
-    if (typeof pattern === 'string' ? text.includes(pattern) : pattern.test(text)) {
-      problems.push(`${name}: contains ${label}`)
-    }
-  }
-}
-if (problems.length) {
-  console.error(`Do not publish storybook-static/:\n  ${problems.join('\n  ')}`)
-  process.exit(1)
-}
-console.log(`storybook-static/ is ready to publish: ${files.length} files checked.`)
+const checked = assertPublishable(out, {
+  files: [/PP-?Mori/i],
+  text: [['PP Mori', /PP ?Mori|PangramPangram/i]],
+})
+console.log(`storybook-static/ is ready to publish: ${checked} files checked.`)

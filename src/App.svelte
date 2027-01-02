@@ -20,7 +20,7 @@
   const command = $derived(`${install} ${registry}${component}-${preferences.framework}.json`)
 </script>
 
-<Layout>
+<Layout pinned="always" illuminated>
   <section class="split by-7-5 hero">
     <div><h1>Design system for&nbsp;complex products</h1></div>
     <div>
@@ -51,8 +51,8 @@
       <h2 id="install-title">Installation</h2>
       <p class="mt-4">Use the shadcn CLI to add Button from the Spark UI registry.</p>
 
-      <div class="mt-7 border border-ruling bg-jet">
-        <div class="flex items-center justify-between border-b border-ruling bg-slab px-4">
+      <div class="mt-7 rounded-(--radius-control) border border-ruling bg-jet">
+        <div class="flex items-center justify-between rounded-t-(--radius-control) border-b border-ruling bg-slab px-4">
           <fieldset class="flex gap-6">
             <legend class="sr-only">Framework</legend>
             {#each ['React', 'Svelte'] as name}
@@ -123,6 +123,122 @@
 </Layout>
 
 <style>
+  /* The ray is only visible where it meets a rule. The first three hits
+     follow the ON mark, the cropped mesh crest and the 7/5 column split. */
+  :global {
+    .illuminated {
+      --radius-control: var(--radius-site);
+      --bloom: color-mix(in srgb, var(--color-spark) 4%, transparent);
+      --reflection: color-mix(in srgb, var(--color-spark) 8%, var(--color-ruling));
+    }
+    .illuminated main :where(a, button, label) { border-radius: var(--radius-control); }
+    .illuminated > header {
+      --hit: calc(var(--inset) / 2 + 90px);
+      --intensity: 36%;
+    }
+    .illuminated > header svg {
+      filter: drop-shadow(0 0 7px color-mix(in srgb, var(--color-spark) 19%, transparent))
+        drop-shadow(0 0 22px color-mix(in srgb, var(--color-spark) 14%, transparent));
+    }
+    .illuminated .project-note > svg {
+      filter: drop-shadow(0 0 16px color-mix(in srgb, var(--color-spark) 13%, transparent));
+    }
+    .illuminated .hero {
+      position: relative;
+      --hit: calc(26% + 96px);
+      --intensity: 52%;
+    }
+    .illuminated .installation {
+      --hit: 58.3333%;
+      --intensity: 24%;
+      --exit: 92%;
+    }
+    .illuminated > header::after,
+    .illuminated .hero::after,
+    .illuminated .installation::before {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      inset-inline: 0;
+      top: -60px;
+      /* The middle pixel lands on the existing 1px rule. */
+      height: 119px;
+      --glint: color-mix(in srgb, var(--color-spark) var(--intensity), transparent);
+      background:
+        radial-gradient(ellipse 18px 2px at var(--hit) center, var(--glint), transparent),
+        radial-gradient(ellipse 96px 1px at var(--hit) center, var(--glint), transparent) center / 100% 1px no-repeat,
+        radial-gradient(ellipse 54px 7px at var(--hit) center, color-mix(in srgb, var(--color-spark) 7%, transparent), transparent),
+        radial-gradient(ellipse 124px 58px at var(--hit) center, var(--bloom), transparent);
+    }
+    .illuminated > header::after,
+    .illuminated .hero::after { top: auto; bottom: -60px; }
+
+    /* A wider, dimmer reflection turns at the right edge of Semantic tokens
+       and crosses the AI ready column divider on the way back. */
+    .illuminated #semantic-tokens {
+      --exit: 58%;
+      overflow-clip-margin: 1px;
+    }
+    .illuminated .project-note { position: relative; }
+    .illuminated #semantic-tokens::after {
+      --bounce-side: right;
+      --turn: 15%;
+      right: -1px;
+    }
+    .illuminated .project-note::after {
+      --bounce-side: left;
+      --turn: 30%;
+      left: -1px;
+    }
+    .illuminated #semantic-tokens::after,
+    .illuminated .project-note::after {
+      content: '';
+      pointer-events: none;
+      position: absolute;
+      inset-block: 0;
+      width: 72px;
+      background:
+        radial-gradient(ellipse 1px 140px at center var(--turn), var(--reflection), var(--color-ruling)) var(--bounce-side) / 1px 100% no-repeat,
+        radial-gradient(ellipse 72px 110px at var(--bounce-side) var(--turn), var(--bloom), transparent);
+    }
+    .illuminated #ai-ready { --exit: 9%; }
+    .illuminated #semantic-tokens fieldset,
+    .illuminated #ai-ready .views {
+      --reflection: color-mix(in srgb, var(--color-spark) 8%, var(--color-crossing));
+      --rule: var(--color-crossing);
+    }
+    .illuminated #semantic-tokens fieldset:first-of-type { --exit: 94%; }
+    .illuminated #semantic-tokens fieldset:last-of-type { --exit: 39%; }
+    .illuminated #ai-ready .views { --exit: 9%; }
+    .illuminated #semantic-tokens fieldset,
+    .illuminated #ai-ready .views,
+    .illuminated .installation,
+    .illuminated #semantic-tokens,
+    .illuminated #ai-ready {
+      border-image: linear-gradient(90deg,
+        var(--rule, var(--color-ruling)) calc(var(--exit) - 22%),
+        var(--reflection) var(--exit),
+        var(--rule, var(--color-ruling)) calc(var(--exit) + 22%)) 1;
+    }
+    @media (width > 830px) {
+      .illuminated .installation > div + div {
+        border-image: linear-gradient(var(--reflection), var(--color-ruling) 32%) 1;
+      }
+      .illuminated #ai-ready > div + div {
+        border-image: linear-gradient(var(--color-ruling), var(--reflection) 33%, var(--color-ruling) 62%) 1;
+      }
+    }
+    @media (max-width: 830px) {
+      .illuminated > header { --hit: calc(var(--inset) / 2 + 72px); }
+      .illuminated .installation { --hit: 66%; --exit: 90%; }
+      .illuminated #semantic-tokens { --exit: 67%; }
+      .illuminated #semantic-tokens fieldset:last-of-type { --exit: 71%; }
+      .illuminated #ai-ready .views { --exit: 52%; }
+      .illuminated #ai-ready { --exit: 24%; }
+      .illuminated .project-note::after { --turn: 76%; }
+    }
+  }
+
   .hero > div {
     display: flex;
     align-items: center;

@@ -87,6 +87,11 @@
     font: 13px/20px var(--font-mono);
   }
   button:focus-visible { position: relative; z-index: 1; }
+  .ramps li:first-child button { border-radius: var(--radius-site) var(--radius-site) 0 0; }
+  .ramps li:last-child button {
+    border-bottom-left-radius: var(--radius-site);
+    border-bottom-right-radius: var(--radius-site);
+  }
   .ramps button { min-height: 36px; padding: 8px 14px; text-align: left; }
   .value { margin-left: auto; opacity: 0; }
   li:hover .value, button:focus-visible .value { opacity: 1; }
@@ -101,6 +106,7 @@
     justify-content: center;
     width: 48px;
     height: 48px;
+    border-radius: var(--radius-site);
     box-shadow: inset 0 0 0 1px #ffffff1f;
   }
   .grid button:has(:global(svg)) > span { display: none; }

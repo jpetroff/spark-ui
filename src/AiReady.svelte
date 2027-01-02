@@ -152,7 +152,9 @@
   label:has(:checked) { color: var(--color-spark); }
   label:has(:focus-visible) { outline: 2px solid var(--color-spark); outline-offset: 2px; }
   .views label { font-weight: 550; min-height: 48px; }
-  .views label:has(:checked) { box-shadow: inset 0 -2px; }
+  .views label:has(:checked) {
+    background: linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat;
+  }
   .questions { padding-block: 16px 24px; }
   .questions label { padding-inline: 16px; justify-content: space-between; font-size: 18px; min-height: 56px; }
   .questions label:hover, .files label:hover { background: var(--color-slab); }
@@ -170,10 +172,16 @@
     height: 100%;
     border: solid var(--color-crossing);
     border-width: 0 0 1px 1px;
+    border-bottom-left-radius: var(--radius-control);
   }
   .files label:first-of-type::before { height: 50%; }
-  figure { border: 1px solid var(--color-ruling); background: var(--color-jet); }
+  figure {
+    border: 1px solid var(--color-ruling);
+    border-radius: var(--radius-control);
+    background: var(--color-jet);
+  }
   figcaption {
+    border-radius: var(--radius-control) var(--radius-control) 0 0;
     padding: 8px 10px 8px 18px;
     min-height: 49px;
     background: var(--color-slab);

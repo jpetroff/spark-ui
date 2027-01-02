@@ -37,7 +37,10 @@
 </div>
 
 <style>
-  .tabs :global([data-part='content'] > figure) { border-top: 0; }
+  .tabs :global([data-part='content'] > figure) {
+    border-top: 0;
+    border-radius: 0 0 var(--radius-site) var(--radius-site);
+  }
   .react > :global(figure[data-lang='svelte']),
   .svelte > :global(:is(figure[data-lang='tsx'], figure[data-lang='jsx'])) {
     display: none;

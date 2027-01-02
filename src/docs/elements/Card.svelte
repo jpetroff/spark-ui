@@ -17,6 +17,7 @@
     align-content: start;
     gap: 6px;
     padding: 20px;
+    border-radius: var(--radius-site);
     box-shadow: 0 0 0 1px var(--color-ruling);
   }
   a.card:hover { background: var(--color-slab); }

@@ -33,7 +33,7 @@ export function readDocumentation(
       if (!known.has(slug)) throw Error(`Unknown ${framework} component documentation: ${slug}`)
     }
     if (!/^# .+\n\n/.test(body)) throw Error(`Missing document heading: ${framework}/${file}`)
-    if (/@spark\/|@\/components\/ui|coder\.intranet/.test(body))
+    if (/@spark\/|@\/components\/ui|https?:\/\/[\w.-]+\.(?:intranet|internal|corp)\b/.test(body))
       throw Error(`Workspace references in ${framework}/${file}`)
     for (const [, dependency] of body.matchAll(/\{\{ui\}\}\/([\w-]+)/g))
       if (!known.has(dependency)) throw Error(`Unknown component import in ${file}: ${dependency}`)
