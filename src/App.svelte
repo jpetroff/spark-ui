@@ -112,7 +112,7 @@
   <AiReady />
 
   <section class="project-note bg-jet border-b border-ruling" aria-labelledby="project-title">
-    {@render sparkIcon({ on: true, size: 36, class: 'text-spark' })}
+    {@render sparkIcon({ on: false, size: 72, class: 'text-spark ' })}
     <h2 id="project-title">Spark UI puts good design principles into practice.</h2>
     <p>Core principles and foundations are ready for you to adapt and extend to fit your product.</p>
     <p>

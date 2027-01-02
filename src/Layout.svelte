@@ -15,10 +15,10 @@
 
   // '#' marks pages that don't exist yet.
   const links = [
-    { href: '/docs', label: 'Docs' },
-    { href: '#', label: 'Design principles' },
-    { href: '#', label: 'Storybook' },
-    { href: '/#installation', label: 'Installation' },
+    { href: '/docs', label: 'Documentation' },
+    // { href: '#', label: 'Design principles' },
+    { href: '/storybook', label: 'Storybook' },
+    { href: '/docs/guides/installation', label: 'Installation' },
   ]
 </script>
 

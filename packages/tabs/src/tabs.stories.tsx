@@ -42,10 +42,10 @@ export const Default: Story = {
     await userEvent.click(settings)
     await expect(settings).toHaveAttribute('aria-selected', 'true')
     const line = underline(settings)
-    // The underline color fades in over --duration-interaction.
-    await waitFor(() =>
-      expect(underline(settings).color).toBe(resolve(canvasElement, '--color-background-action')),
-    )
+    // The underline color fades in over --duration-interaction. Resolve the token outside waitFor:
+    // it reruns on every DOM change, so adding the probe there would loop and freeze the page.
+    const action = resolve(canvasElement, '--color-background-action')
+    await waitFor(() => expect(underline(settings).color).toBe(action))
     await expect(line.height).toBe(getComputedStyle(list).getPropertyValue('--size-tab-indicator'))
     // The underline ends on the list's bottom edge, so it lies over the list line.
     await expect(line.box.bottom).toBeCloseTo(list.getBoundingClientRect().bottom, 0)
